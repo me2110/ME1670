@@ -1,0 +1,145 @@
+DESCRIPTION
+<p>
+<img alt="" role="presentation" src="2020-05-09%2019_03_51-Window.png" width="640" height="560">
+</p>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Just kidding. You'll be making an end mill, and it'll be easy! Mostly.</p>
+<p>
+<img alt="Rendered four-flute end mill with spiral cutting edges and a plain round shank with a flat." src="Endmill3-2.png" width="400" height="259">
+</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Set your units to IPS and material to have a mass density equal to 0.6864 lb/in<sup>3</sup> (19000kg/m<sup>3</sup>).</p>
+<p>Create a 1/2" x 4" long cylinder.&nbsp;</p>
+<p>
+<img alt="A blue cylinder in SolidWorks, diameter 0.5000 and 4.0000 long." style="max-width: 320px; max-height: 320px;" src="flex1.png">
+</p>
+<p>What is the mass of this cylinder?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>On one the end of the cylinder, create a sketch exactly like the following:</p>
+<p>
+<img alt="Sketch on the cylinder's end: a four-pointed pinwheel profile inside the circle, with 65 degree angles, .140, .060, .060, and .015 dimensions, an R.145 arc, and a pattern count of 4." src="flex2.png" width="640" height="574">
+</p>
+<p>What's the length of the entire sketch profile (centerlines not included)? In inches, 3 decimals.</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Add a 1" diameter circle around the entire sketch as shown below. Perform an extrude cut with a depth of 1.75" from the original face.</p>
+<p>What is the mass of the part now (pounds, three decimal places)?</p>
+<p>
+<img alt="The pinwheel sketch on the end face of a diameter 1.000 cylinder, fully defined." style="max-width: 320px; max-height: 320px;" src="flex4.png">
+<img alt="Preview of an extrude cut from the pinwheel sketch, with the end face shaded magenta and the cut region shown in yellow." src="flex5.png" width="640" height="357">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>On one of the default planes perpendicular to the axis of the cylinder, create a sketch exactly like the one below and use it to drive an Extrude Cut in one direction, through all in the direction shown.</p>
+<p>
+<img alt="Side sketch of the tip clearance: a .500 dimension, 45 degree and 71.5 degree angles, and .020." src="flex6.png" width="640" height="548">
+</p>
+<p>
+<img alt="Preview of an extrude cut through the tip of the fluted cylinder, using the clearance sketch." src="flex7.png" width="640" height="293">
+</p>
+<p>&nbsp;</p>
+<p>What is the surface of the resulting face shown below? (in<sup>2</sup>, three decimals)</p>
+<p>
+<img alt="The fluted end of the part with one angled face highlighted in blue." src="flex8.png" width="640" height="384">
+</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Create a new sketch on this face. Use Convert Entities to make an exact copy of this region's perimeter.</p>
+<p>
+<img alt="The fluted part with one curved face at the end of a flute highlighted in blue." src="flex9.png" width="640" height="401">
+</p>
+<p>
+<img alt="End view of the fluted part with a sketch on its face, made with Convert Entities to trace the region's perimeter." style="max-width: 320px; max-height: 320px;" src="flex10.png">
+</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>On a plane perpendicular to the axis of the cylinder AND perpendicular to the sketch you just created, create a centerline extending towards the cutting edge of the end mill, and a single .25" radius arc extending up and away from the cylinder.&nbsp;</p>
+<ul>
+<li>Make sure the arc is tangent to the centerline</li>
+<li>Make sure the arc is positioned so it intersects with the "cat eye" shape you created in the last question.</li>
+</ul>
+<p>
+<img alt="Wireframe of the fluted part with an R.250 arc sketched at the end of a flute, tangent to the centerline." src="flex11.png" width="640" height="265">
+</p>
+<p>
+<img alt="Close-up of the R.250 arc meeting the flute at a tangent point." src="flex12.png" width="640" height="364">
+</p>
+<p>&nbsp;</p>
+<p>Use this shape, as well as the "cat eye" shape from the last question, to drive a Swept Cut command with default settings.</p>
+<p>
+<img alt="Swept cut preview along the R.250 path using the cat-eye profile, with labels Path (Sketch19) and Profile (Sketch18)." src="flex13.png" width="640" height="346">
+</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Use a Circular Pattern feature to pattern the last two features (cat-eye sweep and double-angle tip clearance angle extrude cut) around the axis of the cylinder, 360 degrees, equal spacing, 4 instances.</p>
+<p>
+<img alt="Circular pattern preview of the cut features around the part's axis, with Direction 1 spacing 360 degrees and 4 instances." style="max-width: 320px; max-height: 320px;" src="flex14.png">
+<img alt="The patterned part showing four flutes and four swept runouts." style="max-width: 320px; max-height: 320px;" src="flex15.png">
+</p>
+<p>What is the mass of the part now (in pounds)?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Use a Flex feature with the following parameters:</p>
+<ul>
+<li>Flex input: Main body of end mill</li>
+<li>Mode: Twisting</li>
+<li>Angle: 360deg</li>
+<li>Hard edges: Yes</li>
+<li>Trim Plane 1: 1.75in</li>
+<li>Trim Plane 2: no selection</li>
+</ul>
+<p>What is the surface area of the final part (inches, 3 decimals)?</p>
+<p>
+<img alt="The finished end mill with twisted flutes and a round shank with a flat." src="Endmill3-1.png" width="640" height="414">
+</p>
+<p>(Weld-On shank shown in the sample image, not required for this assignment)</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Modify the part so it has a variable helix angle and twists a total of 175 degrees in the first inch, then another 145 degrees over the next 1.25".</p>
+<p>&nbsp;</p>
+<p>
+<img alt="Side view of the end mill: a 1.000 section with a total twist of 175 degrees, a 1.250 section with a total twist of 145 degrees, and a 1.750 shank." src="flex17.png" width="469" height="640">
+</p>
+<p>What is the length of one cutting edge? (two segments only as shown below)</p>
+<p>
+<img alt="The end mill in 3D with one cutting edge traced in blue across both twist regions, labeled 175 and 145 degrees." src="flex18.png" width="640" height="527">
+</p>
+</div>

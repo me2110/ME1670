@@ -1,0 +1,90 @@
+<p>This tutorial covers the Systematic Sketch Simplification Strategy, and how it relates to interpreting complex 2D drawings.</p>
+<p>
+<span>You will learn a systematic approach to analyzing complex drawings to understand the elements needed to build it (or anything else):</span>
+</p>
+<ol>
+<li>
+<span>Identify the next largest element which is feasible to model and identify what type of feature it is (extrude, revolve, fillet, chamfer, etc.)<br>Refer to the <a title="Parametric Flow Chart + SW Feature Guide" href="$WIKI_REFERENCE$/pages/" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/181596/pages/parametric-flow-chart-+-sw-feature-guide" data-api-returntype="Page">Parametric Flow Chart and Feature Guide</a> if you need help differentiating features and the prerequisites for each.</span>
+</li>
+<li>
+<span>Identify the parameters (length, width, height, axis of revolution, etc) needed to model the prerequisites for that feature (or the larger element from which it is cut)</span>
+</li>
+<li>
+<span>Build that feature (or the larger element from which it is cut) using only those parameters identified, and without worrying about the rest of the complicated drawing</span>
+</li>
+<li>
+<span>Fully define that sketch using geometric sketch relationships first, then Smart Dimensions. Create the boss feature if adding new material, and a cut feature of removing material.</span>
+</li>
+<li>
+<span>Repeat steps 1-4 until the complete model is built</span>
+</li>
+</ol>
+<p>
+<span>Drawing discussed in demo for reference: <a class="instructure_file_link instructure_scribd_file" title="Cylinder_Capsule.pdf" href="Cylinder_Capsule_accessible.pdf" target="_blank" data-canvas-previewable="false">Cylinder_Capsule.pdf</a>
+</span>
+</p>
+<h2>Interpreting Drawings</h2>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="00 Parametric Thinking 4 -Interpreting Drawings.mp4 (06:42)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_i17xfoqq/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501/" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+<h2>QuickTip about Quantities and Multiples on Drawings</h2>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="QuickTip_Multiples and TYP.mp4 (01:31)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_x05vmp6j/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501/" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+<h2>Additional Drawing Notes and Callouts</h2>
+<ul>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/English/SolidWorks/sldworks/c_hole_callouts.htm" target="_blank">Hole Callout</a>: This hole callout defines
+<ul>
+<li>14 holes</li>
+<li>Each of which are through holes 9.00mm in diameter (top line)&nbsp;</li>
+<li>an 8.00mm deep counterbore (recess to accommodate the head of a screw or bolt) which is 15.00mm in diameter</li>
+<li>A 90 degree near side chamfer with a final diameter of 17.300mm</li>
+<li>The hole is for a specific specification of screw (ANSI B18.3 Socket Head Cap Screw, M8x1.0 threads)<br>
+<img alt="Hole callout on a flange drawing, pointing to one of a ring of counterbored holes on an R84.00 bolt circle. The callout reads: 14X diameter 9.00 THRU; counterbore diameter 15.00, depth 8.00; countersink diameter 17.30 by 90 degrees, near side; ANSI B18.3.1M SHCS M8 x 1.0." src="hole-1.png" width="320" height="282" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/181596/files/18746149" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_title_block_tables_2.htm" target="_blank">Title Block</a>
+<br>
+<img alt="Example drawing title block with fields for scale, applicable specs, material, part number, designer, next assembly, final application, drawing name, drawing number, revision, and check, engineer, and approval initials. A notes box reads: unless otherwise specified, dimensions in inches, tolerances .XX plus or minus .01, .XXX plus or minus .005, fractions plus or minus 1/64, angles plus or minus 1 degree; remove all burrs and sharp corners." src="9b08fa0b8e8f73421a040e77c5a85f25.gif" width="320" height="154">
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_bill_of_materials_-_overview2.htm" target="_blank">Bill of Materials</a>
+<br>
+<img alt="Exploded view of a bench grinder with numbered balloons pointing to each part, above a bill of materials table listing each part's description, balloon ID, and quantity (for example, Base, ID 1, quantity 1; Hex Screw Grade C, ID 14, quantity 6)." src="Video-5-Image-Bill-of-Materials-SW-Composer-Quick-Start-Guide-615x476.jpg" width="320" height="248">
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_detail_view.htm" target="_blank">Detail View</a>
+<br>
+<img alt="Detail view example. A circle labeled A on a rectangular part's corner is shown enlarged beside it as Detail A at scale 2:1." src="detail.png" width="320" height="222">
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_model_break_views.htm" target="_blank">Break View</a>
+<br>
+<img alt="Break view example. A long pin drawn with zigzag break lines through its middle so it fits on the sheet, with the overall 3.750 length dimension still shown across the break." src="break.png" width="320" height="114">
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/t_inserting_section_view_drawing.htm" target="_blank">Section View</a>
+<ul>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_broken_out_section.htm" target="_blank">Broken-Out Section</a>
+<br>
+<img alt="Broken-out section example. A valve body (A) with a closed outline drawn on it, and the same part (B) with the material inside that outline cut away to show the internal passage." src="brkoutvw2.gif" width="200" height="130">
+</li>
+<li>Aligned Section<br>
+<img alt="Aligned section example. A gear assembly's front view with a cutting line labeled A-A that bends through the center, and Section A-A beside it showing the cut assembly with numbered balloons." src="2021-01-10%2016_25_04-aligned%20section%20view%20solidworks%20-%20Google%20Search%20-%20Brave.png" width="400" height="201">
+</li>
+</ul>
+</li>
+<li>
+<a class="instructure_file_link inline_disabled" href="https://help.solidworks.com/2020/english/solidworks/sldworks/c_crop_view.htm" target="_blank">Crop View</a>
+<br>
+<br>
+<img alt="Crop view example. A part's front view next to Detail A at scale 2:5, where the detail is cropped to a circle around one end of the part." src="crop.png" width="320" height="188">
+</li>
+</ul>
+<p>&nbsp;</p>

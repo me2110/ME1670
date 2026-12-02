@@ -1,0 +1,62 @@
+DESCRIPTION
+<p>
+<img alt="Rendered steel bracket on an orange background: a flat base plate with a hole, rising into an angled arm with an open pocket, and a U-shaped clevis at one end." src="p1.png" width="640" height="470">
+</p>
+<p>Use the direct modeling commands <strong>Move Face</strong> and <strong>Delete Face</strong> to modify the provided part file to match the ending point part specs.</p>
+<p>No other features should be added to the part to complete this exercise.</p>
+<p>This exercise is essential preparation for Part 2 of the CSWP certification exam.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Download this file as the starting point. <a id="13021807" class="instructure_file_link" title="Link" href="StartingPoint.SLDPRT" target="_blank">StartingPoint.SLDPRT</a>
+</p>
+<p>UNITS: MMGS (two decimals)<br>Material: AISI 1020 Steel</p>
+<p>Save a copy to use as the ending point before beginning your modifications, as you may want to refer to the original.</p>
+<p>JPGS for reference:&nbsp;</p>
+<p>
+<a title="Link" href="StartingPoint.JPG" target="_blank">StartingPoint.JPG</a>
+<br>
+<a title="Link" href="EndingPoint.JPG" target="_blank">EndingPoint.JPG</a>
+</p>
+<p>Starting Point geometry:</p>
+<p>
+<img alt="Direct Modeling Exercise, Starting Point, MMGS to two decimals, AISI 1020 steel. Section A-A, top, front, and side views, and a 3D view of the bracket, with a 17.50 height and 10.00 dimension called out." id="13021811" src="StartingPoint.JPG">
+</p>
+<p>What's the surface area of the starting point part in mm<sup>2</sup>, five significant figures?</p>
+</div>
+
+<iframe style="width: 720px; height: 405px;" title="CSWP1_Direct Modeling Solution.mp4 (02:11)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_mlomyh1w/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+
+Should be around 71,300mm<sup>2</sup>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Modify the part so it matches the new configuration. Use only Move Face and Delete Face commands.</p>
+<p>
+<img alt="Direct Modeling Exercise, Ending Point, MMGS to two decimals, AISI 1020 steel. The same views with changes: a 3.00 degree slope added to the base, a 9.50 height, 16.00 replacing 10.00, and a note to remove the cavity and hole on one side of the part. A note at the bottom says to use Hide/Show Temporary Axes to reveal the axis of rotation." id="13021813" src="EndingPoint.JPG">
+</p>
+<p>Hints:</p>
+<ul>
+<li>The face which is angled is the rotated around a temporary axis which is indicated in multiple views of the drawing. Turn on temporary axes to view this reference geometry. All circles, revolved solids, and slots have temporary axes which may be used for this and other features.</li>
+<li>Before you begin the manipulations, roll back before the Chamfer feature. The Chamfer feature can be re-applied after all the modifications are done.</li>
+<li>You may need to make use of the section view, hidden line or wireframe view, or select through the hole from the other side to choose all the correct faces for the Delete Face command. Verify that there are no internal voids in the part after deleting faces.</li>
+<li>Make sure you review the documents and change everything that needs to be adjusted. The order in which the features are adjusted/applied makes a difference. Apply additive features before applying subtractive features.</li>
+</ul>
+<p>
+<img alt="The modified bracket rendered on a blue background, seen from the clevis end." src="p2.png" width="330" height="220">
+<img alt="The modified bracket from above, showing the angled arm and the clevis with one hole." src="p3.png" width="332" height="220">
+<img alt="The modified bracket from the opposite side, showing the clevis end and the solid face where the cavity was removed." src="p4.png" width="302" height="220">
+</p>
+<p>What's the surface area of the modified part in mm<sup>2</sup>, three significant figures?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>What's the exact mass of the modified part (grams, two decimal places/6 sig figs)?</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Upload your endstate file for verification.</div>

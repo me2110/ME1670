@@ -1,0 +1,44 @@
+<p>
+<strong>Model Data</strong>
+</p>
+<ul>
+<li>Dimensions used many times such as wall thickness or overall part envelope dimensions are used only once, and thereafter referenced
+<ul>
+<li>all dimensions and feature data referenced from global variables or named parameters</li>
+<li>or by linking subsequent uses to the original occurrence of that data</li>
+<li>or by using geometric relations such as projected entities, converted entities, <img src="swi_relations__equal.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Equal, Mirror, etc.</li>
+</ul>
+</li>
+<li>Each component contains only a single solid body and no surface or geometry bodies.</li>
+<li>Model data includes clearances and topology required for manufacturing in the desired materials and processes</li>
+</ul>
+<p>
+<strong>Sketches</strong>
+</p>
+<ul>
+<li>All sketches are made as simple as possible, prioritizing simple geometric shapes such as squares, rectangles, circles, ellipses, etc. over compound shapes.</li>
+<li>All sketches are fully defined and related to the origin intentionally.</li>
+<li>Sketches are defined in this order of priority:
+<ul>
+<li>Referencing existing geometric data from named parameters or projected/included from previous model feature data.</li>
+<li>Imposing meaningful geometric relations for the figure such as <img src="swi_relations__parallel.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />parallelism, <img src="swi_relations__equal.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />equal, <img src="swi_relations__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />tangent, or <img src="swi_relations__symmetric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />symmetry, or pattern relationships.</li>
+<li>Introducing new named parameters for dimensions which may be reused elsewhere (such as a clearance for a bearing or shaft which may need to be modified in the future)</li>
+<li>Introducing new static dimensions such as offsets or data specific to a feature which will not be used anywhere else.</li>
+</ul>
+</li>
+<li>No sketches contain overlapping regions. When overlapping geometry must be used, the figure is trimmed or overlapping lines are set to Construction / Centerline</li>
+<li>No sketches contain extra points or lines which are not used for reference geometry or to enclose the primary region.</li>
+<li>No unused sketches are included in the parametric history or file data. Any reference or layout sketches which are used to drive features through geometric relationships or projection are hidden, but not deleted.</li>
+<li>No shared sketches are used to drive multiple features.</li>
+<li>All splines must be kept as simple as possible, and must be fully defined, ideally by referencing them geometrically to existing geometry.</li>
+</ul>
+<p>
+<strong>Features</strong>
+</p>
+<ul>
+<li>Simple features (Extrude, revolve, fillet, chamfer, combine) are used unless more advanced features such as Loft, Sweep, or surface modeling workflows are required</li>
+<li>When advanced features are used, the must form a single solid body, merged with the rest of the component, and all sketches, including splines, used in the formation of the design must be fully defined.</li>
+<li>Models are built with a single coherent design intent in the parametric design history – there may not be multiple attempts or types of features used, covered up or suppressed in the final model.</li>
+<li>Features are modeled using their original occurrence, rather than multiple steps of modification using direct modeling tools. For example, if you find that a hole of size A must be made larger to provide clearance for a bearing, edit the original sketch driving the hole feature with a parametric definition such as A +0.1mm in the dimension parameter, rather than adding an offset or move face feature to provide the clearance.</li>
+</ul>
+<p>&nbsp;</p>

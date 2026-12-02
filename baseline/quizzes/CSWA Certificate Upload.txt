@@ -1,0 +1,6 @@
+DESCRIPTION
+<p>Upload your official CSWA certificate (PDF or screenshot). Then complete the CSWA Attestation to receive your credit.</p>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your CSWA certificate.</div>

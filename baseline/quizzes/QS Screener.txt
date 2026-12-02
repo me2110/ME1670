@@ -1,0 +1,30 @@
+DESCRIPTION
+<p>
+<strong>The screener places you on the SolidWorks track that fits you best.</strong> It mixes short concept questions with modeling problems. Report mass values the same way you have in the Quick Start coilover checkpoints.</p>
+<ul>
+<li>You have <strong>90 minutes</strong> and <strong>one attempt</strong>. Find a quiet spot and a block of time before you start.</li>
+<li>Do your own work. This is about finding the right fit, not your grade. The screener itself doesn't count toward your grade.</li>
+<li>Your track page unlocks as soon as you submit.</li>
+</ul>
+<p>
+<strong>Already certified?</strong> Take the screener anyway so you're placed on a track. Then upload your certificate in the Certification module whenever you're ready. That earns credit for both of your SolidWorks modules right away.</p>
+<p style="background-color: #fbeeb8; padding: 8px;">
+<strong>PLACEHOLDER (unpublished).</strong> Screener questions go here: mixed concept questions and modeling problems with mass values. No file uploads, so it auto-grades and the mastery path releases right away.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>[PLACEHOLDER] Screener question.</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Screener 2</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>question 3</p>
+</div>

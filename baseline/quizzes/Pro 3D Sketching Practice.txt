@@ -1,0 +1,34 @@
+DESCRIPTION
+<p>In this exercise, you will be creating a geometric figure using 3d sketching. This exercise is similar to problems on the CSWP Advanced - Weldments and Certified SolidWorks Expert exams.&nbsp;</p>
+<p>It's not that hard, just remember that 3d sketches follow the same rules as 2d sketches. Keep everything simple and feel free to use multiple sketches to keep things organized. There are no dimensions missing from this problem set, use the geometry provided to create fully-defined geometry without making any assumptions.</p>
+<p>
+<img alt="Shaded blue 3D solid: a flat-topped block with angled faces on all sides and a triangular notch cut into the front." src="image-8ab526d6-6419-4ccc-8628-b947de3058fe.png">
+</p>
+<p>Credit to Reddit user <a class="inline_disabled" href="https://www.reddit.com/user/CADNurd_/" target="_blank">CADNurd_</a> for creating this figure (and several other cool challenges!)</p>
+<p>&nbsp;</p>
+
+
+QUESTION: Part [text_only_question]
+<div>
+<p>Create this figure using 3D sketches.</p>
+<ul>
+<li>It is recommended to make construction sketches (which may be 2d sketches or 3d sketches) and one final sketch with all the edges below (which includes no extra construction geometry).</li>
+<li>You may use solids as construction geometry if you like. You do not need to only use 3d sketches.</li>
+<li>The final measurements should be taken from one final 3d sketch with all lines below (dotted black lines and solid black lines) included in one 3d sketch.</li>
+<li>Use Convert Entities as necessary if you use solid modeling to build construction geometry.</li>
+<li>Do not trust your intuition about how the final shape should look.&nbsp;</li>
+</ul>
+<p>
+<img alt="Isometric drawing of the same solid with red dimensions: 70, 65, 55, 35, 25, 20, 10 (several), 5, and two 60 degree angles. Notes read Unit System MMGS, Material 1060 Alloy 2700 kilograms per cubic meter, Final Mass 264.83 grams followed by two question marks. A CADNurd watermark is across the drawing." src="nq4hu933slk81.png">
+</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<span>What is the sum of all the lengths in the figure, to <strong>two </strong>significant figures, in millimeters?</span>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>What is the sum of all the lengths in the figure, to four significant figures (one decimal place), in millimeters?</div>

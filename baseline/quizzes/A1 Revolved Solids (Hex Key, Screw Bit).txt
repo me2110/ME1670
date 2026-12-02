@@ -1,0 +1,115 @@
+DESCRIPTION
+<p>Optional: Here are some quick warm-up exercises for you. <a class="instructure_file_link instructure_scribd_file" title="RevolvedSolids.pdf" href="RevolvedSolids_accessible.pdf" target="_blank" data-canvas-previewable="false">RevolvedSolids.pdf</a>
+</p>
+<p>This quiz will be an exercise in your ability to <a title="Interpreting Drawings" href="$WIKI_REFERENCE$/pages/">read a complex 2D drawing</a>, create an <a title="Using Revolved Boss/Revolved Cut" href="$WIKI_REFERENCE$/pages/">accurate revolved solid, </a>and <a title="Applying Materials, Using Measure &amp; Mass Properties" href="$WIKI_REFERENCE$/pages/">analyze and report results </a>accurately.</p>
+<p>Unlimited attempts are available with no penalty for low scores. Hints and solutions are available in the feedback page after all submissions.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Make the Allen Key part based on the drawing provided below. PDF for reference: <a class="instructure_file_link instructure_scribd_file" title="AllenKey-1.pdf" href="AllenKey-1_accessible.pdf" target="_blank" data-canvas-previewable="false">AllenKey-1.pdf</a>&nbsp;&nbsp;<br>What is the mass of the part, in grams (three significant figures)?</p>
+<p>Units: inches, grams (two significant figures)&nbsp;</p>
+<p>Material: Stainles Steel (ferritic)</p>
+<p>Features: You may use Sketches, Extrude Boss, and Revolved Boss</p>
+<p>
+<img alt="Allen Key Exercise, inches, stainless steel (ferritic). An L-shaped hex key with a 2.00 long leg and a 0.75 short leg, with a hex cross section 0.125 across flats. Detail A at scale 6 to 1 shows the normal hexagon with 60 degree angles. A 3D render shows the bent key." src="2021-02-03%2019_18_23-AllenKey.pdf%20-%20Adobe%20Acrobat%20Pro%20DC.png">&nbsp;&nbsp;</p>
+</div>
+
+<p>Solution Video:</p>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="AllenKey_Solution.mp4 (01:22)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_3k98jdpz/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+
+<p>No, it's a little bit more than that. Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+
+<p>No, it's a fair bit more than that. Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+
+<p>No, it's slightly more than that. Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+
+
+QUESTION: Question [numerical_question]
+<div>What is the surface area of the Allen Key part, reported in square inches to three decimal places?</div>
+
+<p>No, you were off by more than the exam tolerance.</p>
+<p>Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+<p>If that doesn't help, review the solution video!</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Build the Screw Bit part. PDF for reference: <a class="instructure_file_link instructure_scribd_file" title="Screw Bit.PDF" href="Screw_Bit_accessible.pdf" target="_blank" data-canvas-previewable="false">Screw Bit.PDF</a>
+</p>
+<p>You may use the following features: Sketches, Extrude Boss, Extrude Cut, Revolved Boss, Revolved Cut, and Fillet.</p>
+<p>Units: millimeters, grams (2 decimal places)<br>Material: Stainless Steel (ferritic)<br>What is the mass of the part in grams?</p>
+<p>
+<img alt="Screw Bit drawing, MMGS, stainless steel (ferritic), density 7800 kilograms per cubic meter. A hex bit 17.00 long, with a normal hexagon 6.00 across corners and 4.00 across flats, a 4.00 long tip with 2X R1.00, an R4.50 transition, and 45 degree chamfers of 0.50 and 1.00 at the ends. A 3D render is included." src="ScrewBit2.png">
+</p>
+</div>
+
+<p>Solution Video:</p>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="ScrewBit_Solution.mp4 (06:03)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_c3szu25n/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501/" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+
+<p>No, you were off by more than the exam tolerance. The actual answer is a bit heavier.</p>
+<p>Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+<p>If that doesn't help, review the solution video!</p>
+
+<p>No, you were off by more than the exam tolerance. The actual answer is a lot lighter.</p>
+<p>Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+<p>If that doesn't help, review the solution video!</p>
+
+<p>No, you were off by more than the exam tolerance. The actual answer is slightly lighter.</p>
+<p>Check the following:</p>
+<p>-All sketches are fully defined.&nbsp;</p>
+<p>-All dimensions used, in the way they are provided</p>
+<p>-No mistakes between interpretation of radius and diameter causing a difference of 2x or 1/2x in the actual geometry</p>
+<p>-All Smart Dimensions and feature properties applied in such a way that matches up with the actual drawing</p>
+<p>If that doesn't help, review the solution video!</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Change the length of the part to 37mm. All other dimensions must remain identical. What is the mass of the part now (grams, two decimal places)?</p>
+<p>
+<img alt="The same Screw Bit drawing with the 17.00 length crossed out and replaced by 37.00 in orange handwriting." src="ScrewBit3.png">
+</p>
+</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<span>Please upload your Allen Key SolidWorks file. It will be used to help answer any questions you may have, as well as for verification purposes according to the Georgia Tech Honor Code.</span>
+</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<span>Please upload your Screw Bit SolidWorks file. It will be used to help answer any questions you may have, as well as for verification purposes according to the Georgia Tech Honor Code.</span>
+</div>

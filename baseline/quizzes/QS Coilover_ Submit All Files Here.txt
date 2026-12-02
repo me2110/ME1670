@@ -1,0 +1,18 @@
+DESCRIPTION
+<p>Upload your SolidWorks files for each coilover section. A .zip is fine if a section has several files. Your files help answer any questions you have, and they're used for verification under the Georgia Tech Honor Code.</p>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your files for QS Coilover 1: Cylinder Body.</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your files for QS Coilover 2: Piston and Rod.</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your files for QS Coilover 3: Seals, Spring, and Hardware.</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your files for QS Coilover 4: Suspension Assembly.</div>

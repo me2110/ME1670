@@ -1,0 +1,42 @@
+DESCRIPTION
+<p>1. Don't worry about getting every detail exactly right. You're not being graded, you're challenging yourself.</p>
+<p>2. Practice creating a positive atmosphere of challenge.&nbsp;</p>
+<p>3. The point is not to get a high score. The point is to DO the exercise.&nbsp;</p>
+<p>4. Remind yourself constantly that you need to keep every sketch as simple as possible.</p>
+<p>5. Don't use Undo.&nbsp;</p>
+<p>6. Make yourself always go Normal To a sketch, and always rotate the view to a 3/4 view (Ctrl-7) before applying a 3d feature like a Boss or Cut.</p>
+<p>7. Don't use any extraneous geometry (overlapping regions)</p>
+<p>8. Don't leave any sketches under-defined.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the following part. Dimensions are in inches. PDF download: </span>
+<span>
+<a class="instructure_file_link instructure_scribd_file" title="Scissors.PDF" href="$IMS-CC-FILEBASE$/Scissors_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Scissors.PDF</a>
+</span>
+</p>
+<p>
+<span>
+<img alt="Scissors, inches. Two crossing wire-form blades with round finger loops, hinged at the origin: .125 wire, R.50 loops, R.10 tips, 1.50 and 2.00 blade lengths, 30.00 degrees, diameter .05, .10 and .20 thicknesses, and a .22 hinge pin. 3D view included." src="$IMS-CC-FILEBASE$/scissors.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</span>
+</p>
+<p>When you're done and sure the part looks exactly like the drawing, enter the time it took to make this part. Any answer is fine.</p>
+<p>(This information will only be used anonymously to improve this course).</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the following part. Dimensions are in inches. PDF download:&nbsp;</span>
+</p>
+<p>
+<span>
+<img alt="Plunger, inches. A cross-shaped shaft 5.000 long with a cone tip and a round end: diameter 1.750 and 1.250 flanges, diameter .750, 20.00 degree cone, .200 TYP, 1.027, .100 TYP, and section A-A showing the cross ribs diameter .250 within 1.250. The origin is at the center back. Checkboxes: fully defined, no selected regions or extra geometry, matches drawing." src="$IMS-CC-FILEBASE$/plunger.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</span>
+</p>
+<p>When you're done and sure the part looks exactly like the drawing, enter the time it took to make this part. Any answer is fine.</p>
+<p>(This information will only be used anonymously to improve this course).</p>
+</div>

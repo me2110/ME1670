@@ -1,0 +1,62 @@
+DESCRIPTION
+<p>1. Don't worry about getting every detail exactly right. You're not being graded, you're challenging yourself.</p>
+<p>2. Practice creating a positive atmosphere of challenge.&nbsp;</p>
+<p>3. The point is not to get a high score. The point is to DO the exercise.&nbsp;</p>
+<p>4. Remind yourself constantly that you need to keep every sketch as simple as possible.</p>
+<p>5. Don't use Undo.&nbsp;</p>
+<p>6. Make yourself always go Normal To a sketch, and always rotate the view to a 3/4 view (Ctrl-7) before applying a 3d feature like a Boss or Cut.</p>
+<p>7. Don't use any extraneous geometry (overlapping regions)</p>
+<p>8. Don't leave any sketches under-defined.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Build the following part. Dimensions are in inches. PDF download: <a class="instructure_file_link instructure_scribd_file" title="Yolk 2018.PDF" href="$IMS-CC-FILEBASE$/Yolk_2018_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Yolk 2018.PDF</a>
+</p>
+<p>
+<img alt="SolidWorks Quiz: Yolk, inches. Top, front, and side views and a 3D view of an egg-shaped part with a hole through it: R1.500 bottom, R5.000 sides, diameter 1.500 THRU hole, diameter 1.500 top, 2.000 height to the hole center. Checkboxes: fully defined, no selected regions or extra geometry, matches drawing." src="$IMS-CC-FILEBASE$/yolk.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>When you're done and sure the part looks exactly like the drawing, enter the time it took to make this part. Any answer is fine.</p>
+<p>(This information will only be used anonymously to improve this course).</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the following part. Dimensions are in inches. PDF download: <a class="instructure_file_link instructure_scribd_file" title="Snorkle_Speed.PDF" href="$IMS-CC-FILEBASE$/Snorkle_Speed_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Snorkle_Speed.PDF</a>
+</span>
+</p>
+<p>
+<span>
+<img alt="SolidWorks Quiz: Snorkle, inches. Views and a 3D view of an L-shaped tube ending in an oval mouthpiece: diameter 1.500 tube, 5.000 and 7.250 heights, 1.500 widths, a 2.000 by R.500 and R.750 oval base, 3.500 and .750 at the top, and the origin marked at the base. Checkboxes: fully defined, no selected regions or extra geometry, matches drawing." src="$IMS-CC-FILEBASE$/snorkle.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</span>
+</p>
+<p>When you're done and sure the part looks exactly like the drawing, enter the time it took to make this part. Any answer is fine.</p>
+<p>(This information will only be used anonymously to improve this course).</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the following part. Dimensions are in inches. PDF download: <a class="instructure_file_link instructure_scribd_file" title="PotatoChip_Speed.PDF" href="$IMS-CC-FILEBASE$/PotatoChip_Speed_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">PotatoChip_Speed.PDF</a>
+</span>
+</p>
+<p>
+<span>NOTE: This is not based on a revolved solid. TYP means "typical of all dimensions like this one"</span>
+</p>
+<p>
+<span class="instructure_file_holder link_holder">
+<a class="instructure_file_link" title="Yolk 2018.PDF" href="$IMS-CC-FILEBASE$/Yolk_2018_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">
+</a>
+</span>
+</p>
+<p>
+<span class="instructure_file_holder link_holder">
+<img alt="Potato Chip, inches. A curved disk with a plus-shaped cutout: R12.00 curvature, 10.00 overall, 0.50 thick, 7.00 TYP arm length, R0.70 TYP and R1.00 TYP corners, and a 3D view. Checkboxes: fully defined, no selected regions or extra geometry, matches drawing." src="$IMS-CC-FILEBASE$/potato.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</span>
+</p>
+<p>When you're done and sure the part looks exactly like the drawing, enter the time it took to make this part. Any answer is fine.</p>
+<p>(This information will only be used anonymously to improve this course).</p>
+</div>

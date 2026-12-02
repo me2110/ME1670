@@ -1,0 +1,51 @@
+DESCRIPTION
+<p>
+<img alt="Rendered aluminum arm on a green background: a large round hub joined by an angled web to a small round boss." id="13023931" src="onepart.png" width="320" height="231">
+</p>
+<p>Here's a quiz similar to something you might run across in the CSWP exam.&nbsp;</p>
+<p>Check your work, and realize that there is no one right way to complete this.</p>
+<p>While the solution video shows one method, it's not the only method, by far. If you do it in a different way than the solution, that's perfectly fine as long as you get the correct results.</p>
+<p>You should aim to have the initial configuration done in 20 minutes or less, and the other two configurations done in less than 10 minutes additional.</p>
+<p>See how it goes!</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Model the part as shown below using the following parameters:</p>
+<p>Material: 6061-T6 aluminum<br>Units: MMGS, <strong>two decimals</strong>
+</p>
+<p>&nbsp;</p>
+<p>
+<img alt="That One Part, Phase 1, MMGS to two decimals. Top, front, and side views and a 3D view. A diameter 60.00 hub with a diameter 45.00 bore, 125.00 center distance to a diameter 25.00 boss with a diameter 15.00 hole, a diameter 8.80 THRU M10x1.25 tapped hole, 50.00 height, a 139.40 degree bend, R20.00 4x, and 6.00 web thickness." src="Phase%201-1.JPG" width="1000" height="773">
+</p>
+<p>What's the mass of the part in the first stage, in grams?</p>
+</div>
+
+<iframe style="width: 720px; height: 405px;" title="CSWP2_ThatOnePart_solution.mp4 (09:14)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_qmjd2a5w/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Here's the drawing for the second stage.</p>
+<p>
+<img alt="That One Part, Phase 2: the same part with 4.00 degree typical draft added and Section A-A at 1 to 1 showing the web cross-section. Other dimensions are unchanged from Phase 1." src="Phase%202-1.JPG" width="1000" height="773">
+</p>
+<p>What's the surface area of the part in the second stage, in mm<sup>2</sup> to two decimal points?</p>
+</div>
+
+No, please review the solution video. But don't feel like that's the only way to make it! The correct answer is approx. 30400mm<sup>2</sup>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Here's the third stage.</p>
+<p>
+<img alt="That One Part, Phase 3: a slot added in the web, centered on the fillet center, with R18.00 and R3.00 radii and 10.00, 18.00, 6.00, and 36.00 locating dimensions. Section A-A at 1 to 1 shows a 4.00 dimension." src="Phase%203-1.JPG" width="1000" height="773">
+</p>
+<p>What's the mass of the part, in grams?</p>
+</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Please upload the part with all three configurations for verification.</div>

@@ -1,0 +1,8 @@
+DESCRIPTION
+<p>Submitting with "I confirm" earns the Certification credit. It also unlocks your certificate credit for both SolidWorks modules, in the Certification module.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<strong>I passed the CSWA exam in a proctored ME1670 session (lab or office hours) and uploaded my certificate to the CSWA Certificate Upload.</strong>
+</div>

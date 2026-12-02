@@ -1,0 +1,837 @@
+<p>This is the <strong>piston rod</strong>, the long shaft of the strut. One end threads onto the rod end and the shaft slides through the Ø15 bore of the cylinder. As a model it is the simplest part in the series, a Ø15 cylinder 208 long with a 1 × 45° chamfer on each end, so it is also where you learn the SolidWorks basics.</p>
+<img src="rod_dwg_full.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138247" data-api-returntype="File" alt="Engineering drawing of the piston rod. Five notes at top left: dimensions in mm, material 4130 steel, ground finish on diameter Ra 0.4 micrometers, rod threads onto the rod end with the thread not shown, and remove all burrs and sharp edges. An end view shows a circle with a diameter 15 callout. A side view shows a long rod with a break in the middle, a 208 overall length dimension, a 2X 1 X 45 degree chamfer callout, a centerline, and a 0.4 surface finish symbol on the top edge. A small isometric view at top right shows the finished rod." width="1800" height="799" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+<p>
+<img src="rod_stages_overview.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138331" data-api-returntype="File" alt="Four diagrams of the piston rod build. 1, sketch: a blue circle on a translucent Front Plane at the origin, with the finished rod faint behind it. 2, Extruded Boss/Base: a gray shaded rod with a green arrow along its length labeled Blind 208. 3, Chamfer: the rod with thin red rings at both ends showing the removed material, and a zoomed corner section showing a red triangle 1 by 1 with a 45 degree angle. Done: the finished steel colored rod labeled AISI 4130, normalized at 870C." width="900" height="766" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</p>
+<h2>Read the Drawing</h2>
+<p>Before you open SolidWorks, read the drawing. These are the same conventions as <strong>HD Orthographic &amp; Isometric Views</strong>: the views line up, and each line type means one thing.</p>
+<img src="rod_read_labeled.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80139469" data-api-returntype="File" alt="The rod drawing with ten red labels pointing at its parts. Notes: rules for the whole part, units, material, finish, thread, burrs. Isometric view: a 3D picture of the rod, shape only, no dimensions. Diameter 15: the diameter symbol means diameter. End view: looking straight down the rod, you see a circle. Side view: looking at the rod from the side, you see its length. Break lines: the rod is longer than drawn and the middle is left out. Chamfer: 1 mm at 45 degrees, one on each end, 2X. Surface finish: ground to Ra 0.4 micrometers, not modeled. Centerline: the rod axis and the center of the circle. 208 overall length: the zigzag in the dimension line says the rod is drawn shorter than the real 208." width="2400" height="1232" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+<p style="margin-top: 14px;">
+<img src="rod_read_project.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138305" data-api-returntype="File" alt="The end view circle on the left and the side view on the right. Green dashed lines run from the top and bottom of the circle across to the top and bottom of the side view, labeled Ø15, same height in both views. A blue 208 dimension under the side view shows that the length appears only in the side view." width="900" height="383" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</p>
+<p>
+<img src="rod_line_types.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138289" data-api-returntype="File" alt="Six line types used on the drawing, each with a sample. Outline, the darkest line around the shape. Object line, a visible edge inside the outline. Centerline, long and short dashes in blue. Break line, a pair of zigzags. Dimension line, with arrows between two extension lines. Leader, a line with an arrow pointing at a feature." width="900" height="326" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</p>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">Set Up the Part</span>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s01_new_button.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140127" data-api-returntype="File" alt="The SolidWorks toolbar with the New button boxed in red. Its tooltip reads New (Ctrl+N)." width="400" height="52" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Open <strong>SolidWorks</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_standard__new.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>New</strong> (the white page icon at the top left).</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s02_new_dialog.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140129" data-api-returntype="File" alt="The New SOLIDWORKS Document dialog. 1, Part. 2, OK." width="735" height="555" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <strong>Part</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <strong>OK</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s03_window_tour.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140131" data-api-returntype="File" alt="The empty part window. 1, the CommandManager tabs and tools. 2, the FeatureManager design tree. 3, the graphics area. 4, the Heads-up View toolbar. 5, the status bar." width="1920" height="1040" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>CommandManager</strong>: tabs of tools. You will use Features and Sketch.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>FeatureManager</strong> design tree: a list of everything in the part, in the order you built it.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>graphics area</strong>: where the part appears. It is empty for now. The <strong>origin</strong> shows up when you start a sketch.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>Heads-up View</strong> toolbar: view controls.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_5.png" alt="5" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>status bar</strong>: it tells you if a sketch is fully defined.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s04_units.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140133" data-api-returntype="File" alt="The unit menu at the bottom right of the status bar. MMGS (millimeter, gram, second) is checked and boxed in red." width="280" height="190" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>unit selector</strong> at the bottom right of the status bar.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />It should already say <strong>MMGS</strong> (millimeter, gram, second). If not, pick it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s05_save.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140135" data-api-returntype="File" alt="The bottom of the Save As dialog. 1, the file name PistonRod. 2, the Save button." width="1250" height="205" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Press <strong>Ctrl+S</strong>. Type <strong>PistonRod</strong> as the <strong>File name</strong>. Use the same folder as your other coilover parts.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_standard__save.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Save</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s06_material_menu.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140137" data-api-returntype="File" alt="The feature tree with Material right-clicked, labeled Right-click. 1, Edit Material at the top of the menu." width="370" height="480" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Right-click <strong>Material</strong> in the tree.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_standard__edit_material.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Edit Material</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">7</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_s07_material_dialog.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140139" data-api-returntype="File" alt="The Material dialog. 1, 4130 typed in the search box. 2, AISI 4130 Steel, normalized at 870C selected. 3, Apply. 4, Close." width="830" height="610" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Search <strong>4130</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Pick <strong>AISI 4130 Steel, normalized at 870C</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <strong>Apply</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <strong>Close</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>Two 4130 entries show up. Pick the one that says <strong>normalized at 870C</strong>. The tree should now show it in place of Material &lt;not specified&gt;.</li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Feature 1 of 3</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">1. Sketch the Circle</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="rod_pic_1.png" alt="Step 1. A blue circle on a translucent Front Plane at the origin, with the finished rod drawn faint and dashed behind it. An arrow shows the plane normal." width="569" style="max-width: 100%; height: auto;" />
+</td>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">DRAWING</p>
+<img src="rod_dwg_sketch.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138251" data-api-returntype="File" alt="Drawing crop: the end view circle with the diameter 15 callout highlighted in yellow." width="420" height="489" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_concept_planes.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138239" data-api-returntype="File" alt="The three default planes in an isometric view with the origin at the center and X, Y, and Z axes. The Front Plane is highlighted in blue and labeled Sketch here. The Top Plane and Right Plane are gray. A rod extends from the Front Plane toward the viewer along Z, labeled Rod grows along Z." width="900" height="421" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_01_front_plane.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140141" data-api-returntype="File" alt="The feature tree with Front Plane selected. 1, Front Plane. 2, the Sketch button on the small toolbar that pops up." width="270" height="170" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <strong>Front Plane</strong> in the tree.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_sketch__sketch_or_exit_sketch.png" alt="Sketch" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Sketch</strong> on the toolbar that pops up.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_02_normal_to.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140143" data-api-returntype="File" alt="The sketch plane facing the viewer in the Front view. 1, the view label reads Front. 2, the Front Plane rectangle with the origin at its center." width="1160" height="665" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />SolidWorks turns the view for you. The label in the lower left reads <strong>*Front</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The plane faces you, with the <strong>origin</strong> (the red arrows) in the middle.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>Plane tilted or off to the side? Press <strong>Ctrl+8</strong> once to face it.</li>
+<li>Pressed it on a view that was already facing you, and now the label reads <strong>*Back</strong> and the text is mirrored? Press <strong>Ctrl+8</strong> again.</li>
+</ul>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_03_circle_tool.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140145" data-api-returntype="File" alt="The Sketch tab with the Circle button boxed in red and its tooltip showing." width="520" height="100" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />On the <strong>Sketch</strong> tab, click <img src="swi_sketch__circle.png" alt="Circle" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Circle</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_04_circle.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140147" data-api-returntype="File" alt="A circle being drawn. 1, the first click on the origin. 2, the second click out to the side. A radius label shows the current size." width="440" height="360" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>origin</strong> for the center.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Move out to the side and click again. The size doesn't matter yet, so ignore the number box.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_concept_states.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138241" data-api-returntype="File" alt="Three sketch states. Under Defined: a blue circle, the status bar reads Under Defined, and dragging changes its size. Fully Defined: a black circle with a diameter 15 dimension, nothing can move. Over Defined: a red circle with two conflicting dimensions, 15 and 16, so one must be deleted." width="900" height="278" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_05_under.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140149" data-api-returntype="File" alt="A blue circle on the sketch, and beside it the Under Defined message from the Circle PropertyManager. 1, the circle. 2, the words Under Defined." width="690" height="360" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The circle is <strong>blue</strong>. Blue means its size isn't locked yet.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The status bar says <strong>Under Defined</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>
+<strong>Blue</strong> means a line or point can still move. Drag it to see which way, then add the dimension or relation that stops it.</li>
+<li>Every sketch must tie back to the <strong>origin</strong>. A sketch that is the right size but floating is still under defined.</li>
+<li>Don't move on until the status bar says <strong>Fully Defined</strong>. Fixing it later is harder.</li>
+</ul>
+<p style="margin: 8px 0 4px 0;">
+<img style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" src="pm_drag_blue.png" alt="Two panels. 1, a rectangle on the origin with a height of 20, its right, top and bottom lines blue, a dashed copy stretched to the right, and a green arrow labeled Drag on the right edge, status Under Defined. 2, the same rectangle with a width of 40 added, all black, status Fully Defined." width="600" height="255">
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">On the Sketch tab, click <img src="swi_relations_and_menus__smart_dimension.png" alt="Smart Dimension" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Smart Dimension</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.7</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">Place each dimension <strong>outside the part</strong>, the way it would sit on a drawing: smaller dimensions closest to the part, larger ones outside them. Hover where it should go, then click.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.8</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_06_dim.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140151" data-api-returntype="File" alt="Smart Dimension on the circle. 1, the click on the circle edge. 2, the Modify box that opens with the dimension." width="525" height="480" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>edge of the circle</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Move the cursor <strong>outside the part</strong>, up and to the right, and click to place the dimension. The number is random for now.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.9</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_07_modify.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140153" data-api-returntype="File" alt="The Modify box. 1, the value 15 typed in. 2, the green check." width="206" height="142" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The <strong>Modify</strong> box opens. Type <strong>15</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the green check, or press <strong>Enter</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.10</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">Press <strong>Esc</strong> to leave <img src="swi_relations_and_menus__smart_dimension.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Smart Dimension, then <strong>F</strong> to zoom the circle to fit.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.11</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f1_08_defined.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140155" data-api-returntype="File" alt="A black circle dimensioned 15.00. 1, the status bar reading Fully Defined. 2, Sketch1 in the tree with no minus sign before it." width="885" height="430" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The circle is <strong>black</strong> and the status bar says <strong>Fully Defined</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<strong>Sketch1</strong> in the tree has no (-) in front of its name.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Feature 2 of 3</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">2. Extrude the Rod</span>
+<span style="background-color: #03893d; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">+ Add</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="rod_pic_2.png" alt="Step 2. A shaded gray rod with a green double arrow along its length labeled Blind 208." width="569" style="max-width: 100%; height: auto;" />
+</td>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">DRAWING</p>
+<img src="rod_dwg_extrude.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138245" data-api-returntype="File" alt="Drawing crop: the side view with the 208 overall length dimension highlighted in yellow." width="480" height="243" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_concept_extrude.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138237" data-api-returntype="File" alt="Three steps. Sketch, a flat blue circle on a plane with no thickness. Extruded Boss/Base, the same circle with a green arrow along the plane normal and a faint green cylinder showing the Depth. Solid, the finished cylinder. Below, two Direction 1 options: Blind stops at the depth you type, and Reverse Direction pushes the other way." width="900" height="354" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f2_01_boss_button.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140157" data-api-returntype="File" alt="The Features ribbon. 1, the Extruded Boss/Base button. 2, its tooltip." width="420" height="150" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>Features</strong> tab.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_features__extruded_boss_base.png" alt="Extruded Boss/Base" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Extruded Boss/Base</strong>. The sketch closes by itself.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f2_02_boss.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140103" data-api-returntype="File" alt="The Boss-Extrude PropertyManager. 1, Direction 1 set to Blind. 2, depth 208 mm. 3, the green check. A yellow preview rod extends from the circle." width="1440" height="780" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Direction 1 is <strong>Blind</strong>. Leave it.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Type <strong>208</strong> in the Depth box and press <strong>Tab</strong>. The default is 10.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>The rod went the wrong way? Click <strong>Reverse Direction</strong> beside Blind.</li>
+<li>The preview is only a thin disk? The depth box still has the default. Type <strong>208</strong> and press Enter.</li>
+</ul>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f2_03_result.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140105" data-api-returntype="File" alt="The finished extrusion with 1, Boss-Extrude1 in the feature tree." width="1440" height="760" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The rod appears in the tree as <strong>Boss-Extrude1</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_mass_button.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140119" data-api-returntype="File" alt="The ribbon. 1, the Evaluate tab. 2, the Mass Properties button." width="520" height="150" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>Evaluate</strong> tab.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_tools__mass_properties.png" alt="Mass Properties" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Mass Properties</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_mass_extrude.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140123" data-api-returntype="File" alt="The Mass Properties dialog after the extrude. 1, Volume 36756.63 cubic millimeters." width="500" height="760" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Volume reads <strong>36756.63 mm³</strong>. Close the dialog with the X.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #eef7f1; border-left: 5px solid #03893d;">
+<strong>Volume check</strong> Volume: <strong>36756.63 mm³</strong>. That is π × 7.5² × 208.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">Move Around the Part</span>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">Now there is a 3D part to look at. Try each one on the rod.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_nav_mouse.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138299" data-api-returntype="File" alt="Three mouse diagrams. Rotate: hold the wheel down and drag, with orange curved arrows around a small rod. Pan: hold Ctrl and the wheel and drag, with four orange arrows around the rod. Zoom: roll the wheel, with a dashed orange outline showing the rod larger. A note says Zoom to Fit is the F key." width="900" height="335" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_nav_views.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138301" data-api-returntype="File" alt="Four view tiles with their shortcuts. Front, Ctrl+1, shows a circle with a chamfer ring, the circle on the drawing. Right, Ctrl+4, shows the long rod view with a break, the long view on the drawing. Top, Ctrl+5, shows the rod running down the tile as seen from above. Isometric, Ctrl+7, shows the 3D rod." width="900" height="393" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<table style="border-collapse: collapse;" border="1" cellpadding="6">
+<thead>
+<tr>
+<th scope="col">Try this</th>
+<th scope="col">You should see</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hold the wheel and drag</td>
+<td>The rod turns. Spin it until you can see both ends.</td>
+</tr>
+<tr>
+<td>Press <strong>Ctrl+1</strong>
+</td>
+<td>The circle, as in the end view of the drawing.</td>
+</tr>
+<tr>
+<td>Press <strong>Ctrl+4</strong>
+</td>
+<td>The long view, as in the side view of the drawing.</td>
+</tr>
+<tr>
+<td>Press <strong>Ctrl+7</strong>
+</td>
+<td>The isometric view.</td>
+</tr>
+<tr>
+<td>Press <strong>F</strong>
+</td>
+<td>The whole rod fits the window.</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>Lost? Press <strong>Ctrl+7</strong>, then <strong>F</strong>. You are back to a clean view of the whole part.</li>
+<li>No mouse wheel? The shortcuts above work on any keyboard. A mouse with a wheel makes everything faster.</li>
+</ul>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Feature 3 of 3</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">3. Chamfer Both Ends</span>
+<span style="background-color: #b3261e; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">− Cut</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="rod_pic_3.png" alt="Step 3. The rod with thin red rings at both ends showing the chamfer material removed. A zoomed circle shows the corner in section: a red triangle 1 by 1 with a 45 degree angle." width="710" style="max-width: 100%; height: auto;" />
+</td>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">DRAWING</p>
+<img src="rod_dwg_chamfer.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138243" data-api-returntype="File" alt="Drawing crop: the side view with the 2X 1 X 45 degree callout highlighted, and both end chamfers highlighted in yellow." width="520" height="208" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_chamfer_options.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138233" data-api-returntype="File" alt="Two corner sections. Angle Distance uses a distance of 1 and an angle of 45 degrees. Distance Distance uses a distance of 1 on each side. Both give the same red triangle. A note says at 45 degrees the two give the same chamfer." width="900" height="278" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f3_01_chamfer_menu.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140107" data-api-returntype="File" alt="The Fillet button menu. 1, the small arrow under Fillet. 2, Chamfer." width="280" height="155" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the small arrow under <img src="swi_features__fillet.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Fillet</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Pick <img src="swi_features__chamfer.png" alt="Chamfer" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Chamfer</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f3_02_first_edge.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140109" data-api-returntype="File" alt="The Chamfer PropertyManager. 1, Angle Distance type. 2, the circular edge at the near end of the rod. 3, distance 1.00 mm. 4, angle 45.00 deg." width="500" height="450" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Chamfer Type: <strong>Angle Distance</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the <strong>circular edge</strong> at the end facing you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Distance <strong>1</strong>.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Angle <strong>45</strong>.</p>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<img src="rod_chamfer_pick.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80138235" data-api-returntype="File" alt="Two close views of a rod end. Left, correct: the circular edge of the end is highlighted blue and the list shows Edge&lt;1&gt;. Right, wrong: the whole flat end face is filled blue and the list shows Face&lt;1&gt;." width="900" height="306" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>The list shows <strong>Face&lt;1&gt;</strong>? You clicked the flat end. Click it again to remove it, then click the edge itself.</li>
+<li>Hovering lights up a whole face? Press <strong>E</strong> to select edges only (press <strong>E</strong> again to turn it off). <strong>X</strong> is faces and <strong>V</strong> is vertices.</li>
+</ul>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f3_03_rotate.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140111" data-api-returntype="File" alt="The rod rotated so the far end faces the viewer, with an orange arrow labeled Wheel drag. 1, the far end. 2, the first end, still selected." width="1140" height="800" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Hold the <strong>wheel</strong> and drag until the <strong>other end</strong> faces you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The first end stays selected.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f3_04_second_edge.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140113" data-api-returntype="File" alt="The Chamfer PropertyManager with Edge&lt;1&gt; and Edge&lt;2&gt; listed. 1, the far end edge, labeled Ctrl+click. 2, the list of two edges. 3, the green check. Both ends show a preview." width="1220" height="700" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Hold <strong>Ctrl</strong> and click the <strong>circular edge</strong> at this end.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The list shows <strong>two</strong> edges, and both ends show a preview.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">
+<p style="margin: 0 0 4px 0;">
+<strong>In case it didn't work</strong>
+</p>
+<ul style="margin: 0; padding-left: 20px;">
+<li>Only one end chamfered? The list had one edge. Edit the feature, hold <strong>Ctrl</strong>, and click the other end's edge.</li>
+</ul>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_f3_05_result.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140115" data-api-returntype="File" alt="The rod with both ends chamfered. 1, Chamfer1 in the feature tree." width="1560" height="660" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The tree now shows <strong>Chamfer1</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="rod_mass_chamfer.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140121" data-api-returntype="File" alt="The Mass Properties dialog after the chamfer. 1, Volume 36711.60 cubic millimeters." width="500" height="760" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Open <img src="swi_tools__mass_properties.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mass Properties again. Volume reads <strong>36711.60 mm³</strong>.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #eef7f1; border-left: 5px solid #03893d;">
+<strong>Volume check</strong> Volume: <strong>36711.60 mm³</strong>. Each chamfer removes about 22.5 mm³. If it still reads 36756.63, no chamfer happened.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">Final Check</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="border: none; padding: 8px; vertical-align: top;" width="516">
+<img src="rod_mass_final.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80140125" data-api-returntype="File" alt="The Mass Properties dialog. 1, Mass 288.19 grams. 2, Volume 36711.60 cubic millimeters. 3, Center of mass X 0, Y 0, Z 104." width="500" height="760" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+<td style="border: none; padding: 8px; vertical-align: top;">
+<table style="border-collapse: collapse;" border="1" cellpadding="6">
+<thead>
+<tr>
+<th scope="col">Property</th>
+<th scope="col">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mass</td>
+<td>288.19 g</td>
+</tr>
+<tr>
+<td>Volume</td>
+<td>36711.60 mm³</td>
+</tr>
+<tr>
+<td>Surface area</td>
+<td>10097.39 mm²</td>
+</tr>
+<tr>
+<td>Center of mass</td>
+<td>(0, 0, 104) mm</td>
+</tr>
+</tbody>
+</table>
+<p>Off? Compare each sketch and feature to the drawing. The sketch should be fully defined, with no <strong>(-)</strong> before its name.</p>
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; border-top: 1px solid #c9d2dc;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="border: none; padding: 8px; vertical-align: top;">
+<img src="rod_final_iso.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80139505" data-api-returntype="File" alt="The finished rod in the isometric view." width="1020" height="660" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+<td style="border: none; padding: 8px; vertical-align: top;">
+<img src="rod_final_end.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/593354/files/80139503" data-api-returntype="File" alt="A close view of one end of the finished rod showing the 1 by 45 degree chamfer." width="1100" height="810" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;">
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+</tbody>
+</table>
+<h2>Another Way</h2>
+<table style="border-collapse: collapse;" border="1" cellpadding="6">
+<thead>
+<tr>
+<th scope="col">Feature</th>
+<th scope="col">Option</th>
+<th scope="col">Trade-off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Body</td>
+<td>Revolve a rectangle 208 long and 7.5 tall about a centerline</td>
+<td>Good for shafts with steps. For a plain rod it needs a centerline and a radius instead of one circle and one diameter.</td>
+</tr>
+<tr>
+<td>Direction</td>
+<td>Extrude with Mid Plane</td>
+<td>The rod is centered on the Front Plane, 104 each way, so the origin sits at its middle. The drawing then has no obvious end to measure from.</td>
+</tr>
+<tr>
+<td>Axis</td>
+<td>Sketch on the Right Plane instead</td>
+<td>Same rod along X. Pick the axis that fits how the part will sit in an assembly.</td>
+</tr>
+<tr>
+<td>Chamfer</td>
+<td>Two separate Chamfer features</td>
+<td>Same result, but two features to edit instead of one. The 2X on the drawing says one.</td>
+</tr>
+<tr>
+<td>Chamfer</td>
+<td>Distance Distance, 1 and 1</td>
+<td>Identical at 45°. Angle Distance is better when the angle might change.</td>
+</tr>
+</tbody>
+</table>

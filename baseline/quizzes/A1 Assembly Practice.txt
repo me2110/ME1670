@@ -1,0 +1,76 @@
+DESCRIPTION
+<p>
+<img alt="Chain assembly of yellow links joined by green pins, with X, Y, and Z axes at the first pin. Balloon 1 points to a pin, balloon 2 to a pin hole, and balloon 3 to a link. Angles A, B, and C are marked between neighboring links." src="image-6.png">
+</p>
+<p>Build this assembly in SOLIDWORKS.</p>
+<ul>
+<li>Download the attached files and open them. (Note: If SOLIDWORKS prompts "Do you want to proceed with feature recognition?" please click "No".)</li>
+<li>Create the assembly using conditions listed in the first question of the quiz - especially pay attention to the location of the assembly origin.</li>
+</ul>
+<p>Download all three files here:&nbsp;</p>
+<p>
+<a class="instructure_file_link inline_disabled" title="chain_link.SLDPRT" href="chain_link.SLDPRT" target="_blank" data-canvas-previewable="false">chain_link.SLDPRT</a>
+</p>
+<p>
+<a class="instructure_file_link inline_disabled" title="long_pin.SLDPRT" href="long_pin.SLDPRT" target="_blank" data-canvas-previewable="false">long_pin.SLDPRT</a>
+</p>
+<p>
+<a class="instructure_file_link inline_disabled" title="short_pin.SLDPRT" href="short_pin.SLDPRT" target="_blank" data-canvas-previewable="false">short_pin.SLDPRT</a>
+</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Download and open the attached SolidWorks parts.&nbsp;</p>
+<p>
+<a id="60410085" class="instructure_file_link inline_disabled" title="Link" href="short_pin.SLDPRT" target="_blank">short_pin.SLDPRT</a>
+</p>
+<p>
+<a id="60410083" class="instructure_file_link inline_disabled" title="Link" href="long_pin.SLDPRT" target="_blank">long_pin.SLDPRT</a>
+</p>
+<p>
+<a id="60410077" class="instructure_file_link inline_disabled" title="Link" href="chain_link.SLDPRT" target="_blank">chain_link.SLDPRT</a>
+</p>
+<ul>
+<li>Build the assembly as shown below.</li>
+<li>Ensure that you place the origin in the indicated location and that the assembly is fully constrained before attempting to measure.&nbsp;</li>
+<li>Create the assembly using the following conditions:<br>1. &nbsp; &nbsp;Pins are mated concentric to chain link holes (no clearance).<br>2. &nbsp; &nbsp;Pin end faces are coincident to chain link side faces.</li>
+</ul>
+<p>
+<img alt="The same chain assembly of yellow links and green pins, with balloons 1 to 3, angles A, B, and C, and the X, Y, and Z axes at the first pin." src="intro.png">
+</p>
+<p>&nbsp;</p>
+<p>
+<strong>Unit system: </strong>MMGS (millimeter, gram, second)<br>
+<strong>Decimal places: </strong>2<br>
+<strong>Assembly origin:</strong> As shown in image<br>
+<strong>A </strong>= 25 degrees<br>
+<strong>B</strong> = 125 degrees<br>
+<strong>C</strong> = 130 degrees</p>
+<p>
+<br>
+<strong>What is the center of mass of the assembly (millimeters)?</strong>
+<br>Hint: If you don't find an option within 1% of your answer please re-check your<br>assembly.&nbsp;</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Modify the assembly in SOLIDWORKS.</p>
+<p>
+<br>
+<strong>Unit system: </strong>MMGS (millimeter, gram, second)&nbsp;<br>
+<strong>Decimal places: </strong>2 &nbsp;<br>
+<strong>Assembly origin: </strong>As shown in image<br>Using the same assembly created in the previous question modify the following parameters:</p>
+<p>&nbsp;<br>A = 30 degrees &nbsp;<br>B = 115 degrees&nbsp;<br>C = 135 degrees&nbsp;</p>
+<p>
+<br>
+<strong>What is the center of mass of the assembly (millimeters)?&nbsp;</strong>
+</p>
+</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<p class="shortdesc">Use the File &gt; Pack and Go function to pack up your SolidWorks assembly and upload it as a single ZIP file.&nbsp;</p>
+</div>

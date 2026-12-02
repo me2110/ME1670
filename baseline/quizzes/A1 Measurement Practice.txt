@@ -1,0 +1,48 @@
+DESCRIPTION
+<p>
+<img alt="Rendered model of swim-style goggles with a clear lens, gray frame with orange trim, and a black woven strap." src="goggles.png" width="400" height="189">
+</p>
+<p>&nbsp;</p>
+<p>After building anything, it is necessary to use the Measure tool to verify that the dimensions came out the way you expected. Don't just assume the resulting 3d volume matches the drawing because you typed in a number that matches what's on the drawing. That's one of the most common mistakes made on the CSWA and CSWP exams, because there are many different planes or planar surfaces on which a sketch could be placed, each resulting in a different final solid.</p>
+<p>Most questions in this course, and in the CSWA/CSWP exams, will require you to use the Measure and Mass Properties tools to evaluate existing parts and geometry.&nbsp;</p>
+<p>Evaluate the geometry in this file to answer the questions: <a class="instructure_file_link" title="Goggles.SLDPRT" href="Goggles.SLDPRT" target="_blank" data-canvas-previewable="false">Goggles.SLDPRT</a>
+</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>What's the length of webbing needed to make this strap, as modeled?<br>NOTE: There are several ways you could measure this. Just like you would if you were making a physical prototype, report the longest possible dimension. Multiple edges must be selected to get the correct result.<br>
+<br>Units: Inches, to 2 decimal places</p>
+<p>
+<img alt="The goggles from behind, with the edges of the strap highlighted in green to show the edges to select for measurement." src="goggles2.png">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>What's the total surface area of all bodies in this part?&nbsp;</p>
+<p>Units: mm<sup>2</sup> reported in 5 significant figures</p>
+</div>
+
+No, it's around 53400 mm<sup>2 </sup>but two more significant figures are required for a correct answer.&nbsp;Make sure you are reporting 5 significant figures, in this case by going to Options in the Mass Properties evaluation window and setting the decimal places to 4 digits so you are not thrown off by automatic rounding in the reported values.&nbsp;
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>What is the maximum thickness of the lens?&nbsp;</p>
+<p>Units: Inches, to 2 decimal places</p>
+<p>
+<img alt="Side view of the goggles with the blue lens highlighted, showing the lens's thickness from front to back." src="lens.png" width="320" height="271">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Assuming all elements of this part are made of rubber with a density of 1000 kg per cubic meter, what would be the mass of the goggles and strap?</p>
+<p>Units: grams, 3 significant figures/1 decimal place</p>
+</div>

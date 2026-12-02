@@ -1,0 +1,14 @@
+DESCRIPTION
+<p>You've finished A1: Making Perfect Parts. Submitting this earns the module's full credit.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<strong>Are you using a flexibility token for this module?</strong>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<strong>I've completed every challenge in this module.</strong>
+</div>

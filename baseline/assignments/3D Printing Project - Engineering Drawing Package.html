@@ -1,0 +1,210 @@
+<h2>
+<span style="color: #03893d;">Please submit all of your drawings as one multipage .pdf file, exported from a single multi-sheet .SLDDRW document.&nbsp;</span>
+</h2>
+<p>
+<span style="color: #03893d;">
+<span>When in doubt, reference ANSI/ASME Y14.5 or the&nbsp;</span>
+<a class="inline_disabled external" href="https://www.gtri.gatech.edu/pdfs/MSD_Drafting_Standards_for_GTRI_9_1_2011_updated_12_16.pdf" target="_blank">
+<span>GTRI Drafting Guidelines</span>
+<span class="external_link_icon" role="presentation">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+<span>&nbsp;(which are based on ANSI Y14.5).</span>
+</span>
+</p>
+<h2>Who reads your drawing?</h2>
+<p>Write every drawing as if it is going to a vendor who has never seen your model. They will quote, make, and inspect your part using only what is on the page.</p>
+<p>Drafting conventions exist to reduce the vendor's cognitive load. When every view and dimension is where they expect it, they can read the part without stopping to figure out what you meant. If they have to stop, they have to call you, and that costs time and money. A drawing that asks for better precision than the vendor can hold or that does not say how tightly an important feature has to be held looks naive at best, or leads to you overpaying for parts to be made more precisely than your design requires.</p>
+<p>In this course the vendor is a specific one: The Woodruff School's in-house 3D printing service. But every drawing is made with a specific vendor in mind.</p>
+<p>The vendor's capabilities set the expectations for each drawing. In ME1670, the SLS printing process has specific design requirements and capabilities which should be considered for each feature:</p>
+<ul>
+<li>Smallest feature: about 0.5 mm (.020 in).</li>
+<li>Tolerance (variability, not clearance): about ±0.1 mm (±.004 in) in both size AND position (and don't forget that size and location tolerances stack).</li>
+<li>Wall thickness: ≥1mm (.039 in), ≤4mm (.156 in)</li>
+</ul>
+<h2>A drawing is a design</h2>
+<p>You designed the part. Now you are designing the page that explains it. Every view you choose and every dimension you place is a decision about what the reader needs to know and what you want them to notice first. Your design intent, meaning what the part has to do and which features make it do that, should be visible on the sheet.</p>
+<p>An experienced reader picks up a drawing in a predictable way.</p>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>First impression.</strong> They take in the whole sheet. What is this part? Is the page clean or cluttered? Where are the features that matter?</li>
+<li>
+<strong>The fundamentals.</strong> They look for the overall size, the features, and the dimensions the function depends on.</li>
+<li>
+<strong>The details.</strong> Only then do they read individual callouts, symbols, and values.</li>
+</ol>
+<p>Most of what makes a drawing effective happens in the first two. A drawing can follow every convention and still be hard to read, because conventions do not define what matters for the part's function. You do.&nbsp;</p>
+<h2>The Five Fundamentals</h2>
+<p>These five ideas carry your design intent onto the page. Everything else on this page supports them.</p>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Group dimensions so the drawing tells a story.</strong> Dimension each feature on the view that shows its shape best, keep the dimensions for one feature together, and arrange them outside the part in an order that leads the reader through the geometry. <em>Ask yourself: could a teammate who has never seen the model find any feature's dimensions without hunting?</em>
+</li>
+<li>
+<strong>Every feature needs a size and a location.</strong> Go through the part feature by feature. Each one needs its size, and a location in each direction from a datum edge or another feature. <em>Ask yourself: could someone rebuild this part in CAD from the page alone?</em>
+</li>
+<li>
+<strong>Give the overall width, length, and height, measured to the part's edges.</strong> The vendor uses these first to identify the correct manufacturing process or tooling, to quote the job, and to inspect the finished part. Measure to the outer edges of the part, not to the line where a fillet ends. <em>Ask yourself: can I read all three overall sizes directly, without adding a radius to anything?</em>
+</li>
+<li>
+<strong>Dimension what the function depends on.</strong> When two features work together, such as two shaft holes that set a gear center distance, give that relationship directly as one dimension. <em>Ask yourself: what are the two or three values this part's job depends on, and is each one a single dimension on the sheet?</em>
+</li>
+<li>
+<strong>Match precision to the vendor.</strong> Decide which sizes and locations have to be controlled, and say how tightly. Everything else gets a clean, rounded value. <em>Ask yourself: does the drawing tell the vendor which features matter?</em>
+</li>
+</ol>
+<h2>Requirements</h2>
+<ol style="list-style-type: upper-alpha;">
+<li>Use good 3D modeling techniques and best practices to model your parts in SolidWorks. Build your models from design-intent values (for example, 19 instead of 18.93). <br>See more about best practices here: <a title="Good Design Practices for Solid Modeling" href="$WIKI_REFERENCE$/pages/" data-course-type="wikiPages" data-published="true" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/pages/good-design-practices-for-solid-modeling" data-api-returntype="Page">Good Design Practices for Solid Modeling</a>
+</li>
+<li>Review the drawings of other team members prior to submission. Use the <strong>Self-Review and Peer-Review Checklist</strong> at the bottom of this page to give each other feedback. A teammate who did not model the part will play the part of a vendor reviewing your drawing. Ask them what they think the part does and which features matter.&nbsp;</li>
+<li>For each part, generate a part drawing containing:
+<ol style="list-style-type: upper-roman;">
+<li>one set of fully-dimensioned multiviews (use the fewest views that fully define the part)</li>
+<li>one isometric view</li>
+<li>any other views such as detail, section, auxiliary, etc., as needed to appropriately convey design details</li>
+</ol>
+</li>
+<li>The drawings should be fully dimensioned for manufacturing with appropriate units, third-angle projection orthographic views, and any necessary section, detail, and pictorial views.</li>
+<li>Each part (which may include multiple orthographic views, pictorials, sections, and details on the same sheet) should be on a separate page. Do not show several parts or an assembly on one sheet in place of individual part drawings.</li>
+<li>Build all of your part drawings as sheets in <strong>one</strong> .SLDDRW document, and submit <strong>one</strong> PDF exported from it. Do not submit a separate PDF for each part. A vendor receives a drawing package, not a pile of loose files.</li>
+<li>The ME1670 template must be used on <strong>every</strong> sheet, with a complete title block (title, your name, course and section, date, scale, units, and sheet number).</li>
+<li>The title on each sheet names the assembly and the component, in the form "Assembly - Component" (for example, "Geneva Escapement - Base"). Anyone who picks up a single sheet should know what the part is and what it belongs to. Every sheet gets a different title.</li>
+<li>Part ownership (the student who created the part and drawing) should be clearly identified in the title block.</li>
+<li>Assembly drawings are not required.</li>
+</ol>
+<h2>Drawing Creation Steps</h2>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Plan before you open the template.</strong> List the features this part's function depends on, the parts it works with, and the view that shows each feature best. This is the story your drawing will tell.</li>
+<li>
+<a class="instructure_file_link inline_disabled" title="ME1670-11x17 Drawing Template.SLDDRW" href="ME1670-11x17%20Drawing%20Template.SLDDRW" target="_blank" data-canvas-previewable="false" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/78900525" data-api-returntype="File">Open the drawing template (linked here)</a>
+</li>
+<li>Save the drawing as a new file to avoid modifying the document template.&nbsp;</li>
+<li>Go to <strong>File </strong>&gt;<strong> Properties&nbsp;</strong>and customize the drawing properties<br>
+<ol style="list-style-type: decimal;">
+<li>Correct <strong>Your Name</strong>
+</li>
+<li>Correct <strong>Section&nbsp;</strong>
+</li>
+<li>Correct <strong>Semester</strong>
+</li>
+<li>
+<strong>Date is automatically filled</strong>
+</li>
+</ol>
+</li>
+<li>Add one sheet for each of your parts (right-click the sheet tab &gt; <strong>Add Sheet</strong>), and rename each tab with the component name. Make sure every sheet shows the full ME1670 title block.</li>
+<li>Set the title on <strong>each</strong> sheet to the assembly name and the component name, for example "Geneva Escapement - Base" on one sheet and "Geneva Escapement - Drive Wheel" on the next. Your name goes in the Name field, not the title.
+<ol style="list-style-type: decimal;">
+<li>Right-click an empty area of the sheet and choose <strong>Edit Sheet Format</strong>.</li>
+<li>Double-click the title text in the title block and type the title for that sheet.</li>
+<li>Right-click an empty area and choose <strong>Edit Sheet</strong> to return to your views.</li>
+<li>Repeat on every sheet, then flip through the sheets to make sure each one kept its own title.</li>
+</ol>
+</li>
+<li>Place the initial third-angle projection views (front, top, and right side, as needed) and the isometric pictorial view. Choose your front view as the view that best shows the part's shape, and choose a scale that fills the sheet so there is room for dimensions outside the part.</li>
+<li>Place section, detail, or auxiliary views. Delete any standard view that only repeats what a section already shows.</li>
+<li>Use additional views, additional pages, or alternate position views to fully communicate your design.&nbsp;</li>
+<li>Add center marks and centerlines to holes, arcs, and aligned features so you have something to dimension to.</li>
+<li>Add Smart Dimensions in this order, following the best practices below:
+<ol style="list-style-type: decimal;">
+<li>the overall length, width, and height, to the part's edges</li>
+<li>the functional relationships (center distances, spacing between mating features)</li>
+<li>the size and location of every remaining feature, one feature at a time</li>
+</ol>
+</li>
+<li>Add hole callouts.</li>
+<li>Mark the controlled features with a tolerance, and round everything else to design-intent values.</li>
+<li>Verify the note in the title block defining the units (decimal inches or millimeters) on every sheet, and make sure it matches the part.&nbsp;</li>
+<li>Review the <strong>Self-Review and Peer-Review Checklist</strong>, then trade drawings with a teammate and run through the checklist on their part.</li>
+<li>Export one PDF with <strong>File </strong>&gt;<strong> Save As </strong>&gt;<strong> PDF</strong>, and choose <strong>All sheets</strong>. Open the PDF and confirm that every part is there, one per page, before you submit.</li>
+</ol>
+<p>&nbsp;</p>
+<h2>Self-Review and Peer-Review Checklist</h2>
+<p>Use this on your own drawings and on your teammates' drawings, in the order a reader would: first impression, then the fundamentals, then the details. When you read a teammate's sheet, do not open their model. If you have to ask them what something means, the vendor would have had to call too.</p>
+<p>
+<strong>1. First impression.</strong> Print the sheet or view the full page, and take it in as a whole before you read a single number.</p>
+<ul>
+<li>The sheet looks clean, not cluttered.</li>
+<li>The views fill the sheet, and the part is not drawn small in a large empty area.</li>
+<li>The chosen views show the part clearly, and no view repeats what another already shows.</li>
+<li>Dimensions are grouped by feature and placed outside the part, not scattered across the interior.</li>
+<li>No leaders cross the part or each other, and no text overlaps.</li>
+<li>You can tell what the part does, point to the features that matter most, and find their dimensions right away.</li>
+</ul>
+<p>
+<strong>2. The five fundamentals.</strong> Ask each question of every sheet.</p>
+<ul>
+<li>
+<strong>Story:</strong> is each feature dimensioned on the view that shows it best, with its dimensions together and built out from a clear starting point?</li>
+<li>
+<strong>Size and location:</strong> going feature by feature, does every one have a size and a location in each direction?</li>
+<li>
+<strong>Overalls:</strong> are the overall length, width, and height on the sheet, measured to the part's edges and not to a fillet tangent line?</li>
+<li>
+<strong>Function:</strong> is every relationship between features that work together, on this part or with a teammate's part, given directly as one dimension?</li>
+<li>
+<strong>Precision:</strong> can our printers tell which features are controlled and how tightly, and is every other value a clean number they can hold?</li>
+</ul>
+<p>
+<strong>3. The details.</strong> These follow the three criteria in the rubric.</p>
+<p>
+<em>Adherence to Dimensioning Best Practices</em>
+</p>
+<ul>
+<li>No feature is dimensioned or called out twice, and no two dimensions conflict.</li>
+<li>Each dimension chain sits with its overall (as a reference in parentheses) on the same view.</li>
+<li>Stacked dimensions run from smallest (closest to the part) to largest, chained dimensions share one line, and no dimension lines cross.</li>
+<li>Holes, pins, and bosses are located from their centers, and those centers have center marks.</li>
+<li>No dimension is attached to a hidden line.</li>
+<li>Each hole has one callout with standard symbols. Blind holes carry their depth in the callout, and counterbores are called out as one feature.</li>
+<li>Repeated features use "NX" notation with the count first.</li>
+<li>Ø is on every full circle, R is on every arc of 180° or less, and no Ø is on a slot width.</li>
+<li>Slots and rounded ends use "2X R" with no value.</li>
+<li>Values reflect design intent. Metric: no trailing zeros, a leading zero below 1, nothing finer than 0.1. Inch: no leading zero, three places on controlled features, no fractions as dimension values.</li>
+<li>The same tolerance is not repeated on every dimension.</li>
+<li>The isometric view has no dimensions.</li>
+<li>Gear teeth are not dimensioned, and the gear outside diameter is a reference.</li>
+</ul>
+<p>
+<em>Creativity and Communication of Design Details</em>
+</p>
+<ul>
+<li>The drawing stands on its own, with no reference to the model and no feature left undefined.</li>
+<li>Internal features are shown and dimensioned in a section view.</li>
+<li>Gear notes describe the part as drawn, and the pitch and outside diameters check out with the formulas above.</li>
+<li>Gears that mesh share a module or pitch and a pressure angle.</li>
+<li>Matching or mirrored parts use the same values.</li>
+<li>Every clearance hole has something to fasten into.</li>
+<li>No wall, floor, rib, pin, or slot is thinner than about 0.5 mm (.020 in).</li>
+<li>Notes describe the finished part, not the modeling steps.</li>
+</ul>
+<p>
+<em>Legibility and Layout</em>
+</p>
+<ul>
+<li>The submission is one PDF, exported from one .SLDDRW document, with every part included.</li>
+<li>Every sheet uses the ME1670 template with the title, your name, course and section, date, scale, units, and sheet number.</li>
+<li>Each sheet's title reads "Assembly - Component" (for example, "Geneva Escapement - Base"), and no two sheets share a title.</li>
+<li>The units note names the correct unit, spelled correctly, and matches the part on every sheet.</li>
+<li>Each part is on its own sheet, with one isometric view.</li>
+<li>Views follow third-angle projection: top above front, right side to the right, all projected views at the same scale.</li>
+<li>Every hatched view has a cutting plane line and a label, and sits opposite the direction of the arrows. Its scale matches the parent view or is labeled.</li>
+<li>No dimension text or notes sit inside the part outline, cross section hatching, or run off the page.</li>
+<li>No yellow (dangling) annotations, dowel pin symbols, or center of mass symbols remain.</li>
+</ul>
+<p>
+<strong>Before you export, reflect.</strong> You do not need to submit these, but you should be able to answer them.</p>
+<ul>
+<li>What does this part have to do, and what two or three dimensions does that depend on? Where are they on the sheet?</li>
+<li>Which view and dimension choices did you make on purpose, and which did you accept because SolidWorks put them there?</li>
+<li>Where on this sheet would the vendor most likely have to stop and call you?</li>
+<li>What did you change after your teammate's review, and what did you find on theirs?</li>
+</ul>
+<h2>Basic Drawing Creation Tutorial</h2>
+<div class="dp-embed-wrapper">
+<iframe style="width: 1200px; height: 628px;" title="Part Drawing Creation Activity" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=169c9470-d85e-4552-94e1-72f8d6701c18" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+</div>

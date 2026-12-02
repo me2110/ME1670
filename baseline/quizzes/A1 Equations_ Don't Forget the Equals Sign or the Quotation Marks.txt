@@ -1,0 +1,134 @@
+DESCRIPTION
+<p>
+<img alt="Magenta CSWA practice part drawing: section views HH-HH, JJ-JJ, and KK-KK of a square base with two horizontal tubes meeting at a corner, an R15 fillet, a 6X R10 pocket, and a hole, with variable dimensions A, B, C, and D. A 3D view shows the part. Full dimensions are in the linked CSWA6 PDF." src="2021-05-14%2021_59_25-Window.png">&nbsp;&nbsp;</p>
+<p>Use the following PDF as a reference for this modeling challenge.</p>
+<p>Full credit is not required to unlock the solution video, so just give it your best effort!</p>
+<ul>
+<li>Use every dimension given</li>
+<li>Use every dimension in the way it is given</li>
+<li>Ensure that every sketch is fully defined and parametric (linked to Global Variables)</li>
+<li>Verify everything to make sure the resulting dimension on the 3d model is what you think it is (using the Measure tool)</li>
+<li>Use the <a title="Parametric Flow Chart + SW Feature Guide" href="$WIKI_REFERENCE$/pages/">Systematic Sketch Simplification Strategy</a> to create simple, easy-to-define sketches</li>
+<li>Use Global Variables and equations to allow you to create the correct geometry</li>
+<li>Don't use one-shot (non-parametric) dimension values - it won't update on the second question, and your result will be incorrect!</li>
+</ul>
+<p>Did I mention.. don't forget the equals sign or the quotation marks when you reference a global variable?</p>
+<p>
+<a class="instructure_file_link instructure_scribd_file" title="CSWA6_Challenge.pdf" href="$IMS-CC-FILEBASE$/CSWA6_Challenge-1_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">CSWA9_Challenge.pdf</a>
+</p>
+<p>
+<em>File uploads for attempts with passing grades will be reviewed for verification.&nbsp;</em>
+</p>
+
+
+QUESTION: Advice [true_false_question]
+<div>
+<p>
+<strong>This is a hard part to make.&nbsp;</strong>
+</p>
+<p>But none of the elements are actually complicated, there's just a lot of them. Work systematically, take your time. <br>All sketches but two in this entire part are either: a single circle in the sketch OR a single rectangle in the sketch.</p>
+<p>(For the two others, you will need a single point in a sketch to drive the Hole Wizard, and an Offset Entities command to create the "swimming pool") shape.&nbsp;</p>
+<p>
+<strong>If you get stuck, just submit the quiz and review the solution video.<br>
+</strong>
+<br>Don't worry about how long it takes you, shoot for accuracy, simplicity, and making everything fully defined (which ensures that you've included all the information).</p>
+<p>Before submitting your answers, go through the part and ensure that every single number or variable given has been input, and that it has been input in right direction and onto the correct elements. Then, use the Measure tool to make sure that your resulting geometry is correct.</p>
+<p>&nbsp;</p>
+<p>
+<strong>Q: You got this!?</strong>
+</p>
+</div>
+
+<iframe style="width: 720px; height: 405px;" title="CSWA6: Challenge Solution (17:39)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_4b3d6547/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Model the part as shown. The PDF has more detail and may be easier to read.</p>
+<p>Specifications:&nbsp;</p>
+<p>
+<strong>Unit system:</strong> MMGS (millimeter, gram, second)<br>
+<strong>Decimal places:</strong> 2<br>
+<strong>Part origin:</strong> Arbitrary<br>
+<strong>Material:</strong> Alloy Steel<br>
+<strong>Density =</strong> 0.0077 g/mm^3<br>All holes through all unless shown otherwise</p>
+<p>
+<br>Use the following parameters and equations which correspond to the dimensions labeled in the images:<br>A = 211 mm<br>B = 205 mm<br>C = 180 mm<br>D = 140 mm<br>E = 45 mm<br>F = <em>Hole Wizard Standard: Ansi Metric Counterbore</em>
+<br>
+<em>Type: Hex Bolt – ANSI B18.2.3.5M</em>
+<br>
+<em>Size: M8</em>
+<br>
+<em>Fit: Close</em>
+<br>
+<em>Through Hole Diameter: 15.00 mm</em>
+<br>
+<em>Counterbore Diameter: 30.00 mm</em>
+<br>
+<em>Counterbore Depth: 10.00 mm</em>
+<br>
+<em>End Condition: Through All</em>
+<br>X = A/3<br>Y = B/3 + 10mm</p>
+<p>Chamfers: Note that there are a total of four chamfers, two on the inner hole of each tube element.</p>
+<p>&nbsp;</p>
+<p>
+<img alt="The full CSWA6 drawing set: front and side views with tube diameters marked as variables, the three section views HH-HH, JJ-JJ, and KK-KK, and a 3D view. Full dimensions are in the linked CSWA6 PDF." src="$IMS-CC-FILEBASE$/CSWA6-1.png?canvas_download=1&amp;canvas_qs_download_frd=1">
+</p>
+<p>Let's see how close you got! What is the mass of the part (grams), rounded to exactly 1 significant figure?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Ok, now with two significant figures (grams)?</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>How about the exact answer in grams, to +/- 10 gram (4 sig figs)?</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Using the same model you previously built, apply the following specifications.</p>
+<p>Specifications:&nbsp;</p>
+<p>
+<strong>Unit system:</strong> MMGS (millimeter, gram, second)<br>
+<strong>Decimal places:</strong> 2<br>
+<strong>Part origin:</strong> Arbitrary<br>
+<strong>Material:</strong> Alloy Steel<br>
+<strong>Density =</strong> 0.0077 g/mm^3<br>All holes through all unless shown otherwise</p>
+<p>
+<br>Use the following parameters and equations which correspond to the dimensions labeled in the images:<br>A = 230 mm<br>B = 220 mm<br>C = 180 mm<br>D = 120 mm<br>E = 45 mm<br>F = <em>Hole Wizard Standard: Ansi Metric Counterbore</em>
+<br>
+<em>Type: Hex Bolt – ANSI B18.2.3.5M</em>
+<br>
+<em>Size: M8</em>
+<br>
+<em>Fit: Close</em>
+<br>
+<em>Through Hole Diameter: 15.00 mm</em>
+<br>
+<em>Counterbore Diameter: 30.00 mm</em>
+<br>
+<em>Counterbore Depth: 20.00 mm</em>
+<br>
+<em>End Condition: Through All</em>
+<br>X = A/3<br>Y = B/3 + 15mm</p>
+<p>&nbsp;</p>
+<p>
+<span>What is the mass of the part (grams, four significant figures)?</span>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>After the second stage specs are input into SolidWorks, X is evaluated to be:</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<span>Please upload your CSWA9 SolidWorks file. It will be used to help answer any questions you may have, as well as for verification purposes according to the Georgia Tech Honor Code.</span>
+</div>

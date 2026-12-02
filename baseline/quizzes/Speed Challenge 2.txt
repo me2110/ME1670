@@ -1,0 +1,37 @@
+DESCRIPTION
+<p>1. Don't worry about getting every detail exactly right. You're not being graded, you're challenging yourself.</p>
+<p>2. Practice creating a positive atmosphere of challenge.&nbsp;</p>
+<p>3. The point is not to get a high score. The point is to DO the exercise.&nbsp;</p>
+<p>4. Remind yourself constantly that you need to keep every sketch as simple as possible.</p>
+<p>5. Don't use Undo.&nbsp;</p>
+<p>6. Make yourself always go Normal To a sketch, and always rotate the view to a 3/4 view (Ctrl-7) before applying a 3d feature like a Boss or Cut.</p>
+<p>7. Don't use any extraneous geometry (overlapping regions)</p>
+<p>8. Don't leave any sketches under-defined.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Build the part shown. Dimensions are in inches. PDF file: <a class="instructure_file_link instructure_scribd_file" title="Otoscope_Handle_Speed.PDF" href="$IMS-CC-FILEBASE$/Otoscope_Handle_Speed_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Otoscope_Handle_Speed.PDF</a>
+</p>
+<p>
+<img alt="Otoscope Handle, inches. A cylindrical handle diameter 2.000 by 8.000, a R0.250 grip ring, a 45 degree chamfered neck, and a square head 1.000 by 2.000 with a diameter 1.125 side post, a diameter 0.300 hole, and 0.750, 0.500, and 0.200 dimensions. 3D view included." src="$IMS-CC-FILEBASE$/handle.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>Enter the time it took to build this part. <br>(This information will only be used anonymously to help improve the course.)</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the part shown. Dimensions are in inches. PDF file: <a class="instructure_file_link instructure_scribd_file" title="OtoScope_Speed.PDF" href="$IMS-CC-FILEBASE$/OtoScope_Speed_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">OtoScope_Speed.PDF</a>
+</span>
+</p>
+<p>
+<span>
+<img alt="Otoscope, inches. A flared, cone-shaped part: diameter 8.000 base, .400 thick flange with R.200 edge, R4.000 flare up to 3.151 tall, a diameter .400 top with a diameter .300 inner bore through the part. The origin is at the center bottom and the back of the part is flat. Checkboxes: fully defined, no selected regions or extra geometry, matches drawing." src="$IMS-CC-FILEBASE$/otoscope.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</span>
+</p>
+<p>
+<span>Enter the time it took to build this part.<br>(This information will only be used anonymously to help improve the course.)</span>
+</p>
+</div>

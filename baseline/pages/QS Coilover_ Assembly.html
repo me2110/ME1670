@@ -1,0 +1,1346 @@
+<p>An <strong>assembly</strong> puts finished parts together and tells SolidWorks how they touch. Each <strong>mate</strong> removes some of a part's freedom to slide or turn, until it can only move the way the real part moves. Read the <a href="$WIKI_REFERENCE$/pages/solidworks-assembly-dos-and-donts">Assembly Dos and Don'ts</a> before you start.</p>
+<img src="qsasm_QS_Coilover_Assembly_BOM.png" alt="Assembly drawing of the QS Coilover with balloons 1 to 6 and the bill of materials: 1 Cylinder, 2 Rod, 3 Rod End, 4 Spring Seat, 5 Preload Nut, 6 Spring." width="7376" style="max-width: 100%; height: auto;" />
+<h2>The Build</h2>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_asm_phase2_place.png" alt="Phase 1, Place. Step 1, place the Cylinder with the green check and give it a color." width="940" style="max-width: 100%; height: auto;" />
+</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_asm_phase2_rod.png" alt="Phase 2, Rod group. Step 2 Rod to Cylinder, Concentric. Step 3 Rod End to Rod, Concentric and Coincident. Step 4 stop the twist, Coincident Right planes. Step 5 Spring Seat to Rod End, Concentric and Coincident." width="940" style="max-width: 100%; height: auto;" />
+</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_asm_phase2_nut.png" alt="Phase 3, Preload nut. Step 6 nut on the Cylinder with temporary axes Coincident. Step 7 clear the threads in a section view. Step 8 Screw mate, 3 mm per revolution. Step 9 Distance 150 from the cylinder front to the flat back of the nut." width="940" style="max-width: 100%; height: auto;" />
+</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_asm_phase2_spring.png" alt="Phase 4, Spring. Step 10 spring Sketch1 Concentric to the rod. Step 11 two Tangent mates, flats to the seats. Done, 6 parts, 2454.7 g." width="940" style="max-width: 100%; height: auto;" />
+</p>
+<p style="margin: 34px 0 10px 0; padding: 6px 14px; background-color: #e8edf3; border-left: 6px solid #003057; font-size: 18px;">
+<strong style="color: #003057;">Place</strong>
+<span style="color: #5b6470; font-size: 14px;">· Step 1</span>
+</p>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Place · Step 1 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">1. Place the Cylinder</span>
+<span style="background-color: #03893d; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">+ Add</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_01.png" alt="Result. The Cylinder alone, fixed at the assembly origin." width="445" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<strong>Fixed base part.</strong> The largest part goes in first and stays put. Every other part is mated to it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">
+<img src="swi_standard__new.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />File > New > Assembly. <img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components opens on its own.</p>
+<p style="margin: 0 0 6px 0;">Click Browse, pick Cylinder.SLDPRT, click Open. Leave the configuration on Default.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a01_insert.png" alt="Insert Component PropertyManager with Cylinder in the list, configuration Default, and the gray Cylinder preview. The green check is circled, and a red flag in the empty graphics area reads Do not click in the graphics area to place it, with a red arrow pointing to the green check." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Cylinder is now in the list.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Configuration Default.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />the green check. Do not click in the graphics area. This is the only part placed this way.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FBEAE8; border-left: 5px solid #b3261e;">The green check puts the part origin on the assembly origin and lines up its planes with the assembly planes. A click in empty space drops it wherever you clicked, at an angle the rest of the build inherits.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_anchor.png" alt="Avoid, a base plate Fixed at an angle, its own origin and planes shown in orange well away from the assembly origin and planes shown in blue, with an empty Mates folder. Preferred, the part origin and planes coincide with the assembly origin and planes, held by three Coincident mates to the Front, Top and Right planes." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a01_placed.png" alt="The Cylinder placed, with (f) Cylinder in the FeatureManager tree marked." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />The tree shows (f) in front of Cylinder. It is fixed.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a01_appear.png" alt="Appearances tab with the Aluminum folder marked and a green arrow dragging blue anodized aluminum onto the gray Cylinder." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Open the <img src="swi_view__edit_appearance.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Appearances, Scenes and Decals tab on the right. Expand Appearances > Metal > Aluminum.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Drag blue anodized aluminum onto the Cylinder.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a01_popup.png" alt="Appearance target pop-up over the highlighted Cylinder. A zoomed inset shows the pop-up icons with the yellow part icon, labeled Cylinder, circled." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Choose the part icon (Cylinder) in the pop-up so the color is saved in the part. It is the yellow block, fourth from the left.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">No Appearances tab on the right? Turn off Simplified Interface. It hides the Task Pane tabs.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a01_colored.png" alt="The Cylinder in blue anodized aluminum." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">The Cylinder is blue.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<strong>Try it.</strong> Color each part the same way as you bring it in. Pick any colors you like, as long as neighboring parts look different.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1.7</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">
+<img src="swi_standard__save.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Save as QS Coilover Assembly.SLDASM in the same folder as your parts.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 34px 0 10px 0; padding: 6px 14px; background-color: #e8edf3; border-left: 6px solid #003057; font-size: 18px;">
+<strong style="color: #003057;">Rod group</strong>
+<span style="color: #5b6470; font-size: 14px;">· Steps 2 to 5</span>
+</p>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Rod group · Step 2 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">2. Rod to Cylinder</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_04.png" alt="Result. The Rod inside the Cylinder bore." width="742" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Concentric.</strong> Two round faces share one axis. The rod can still slide and turn.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a02_rod_in.png" alt="The blue Cylinder with the Rod dropped beside it, not mated yet. Rod is listed in the tree with a minus sign because it can still move." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components on the Assembly tab. Click Browse, pick Rod.SLDPRT, click Open.</p>
+<p style="margin: 0 0 6px 0;">Click in an open spot in the graphics area to drop it. The first part used the green check, every part after it is placed with a click. Put the Rod beside the Cylinder, not on top of it.</p>
+<p style="margin: 0 0 6px 0;">Color it the way you did in 1.4 and 1.5.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a02_pick1.png" alt="Mate PropertyManager open with the Cylinder bore face in Mate Selections. The Cylinder is see-through with the bore highlighted, and the Rod still sits beside it. The Mate tool, the bore face, Mate Selections and the Rod face are marked 1 to 4." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate on the Assembly tab. The Mate PropertyManager opens on the left.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the bore face inside the Cylinder. The Cylinder turns see-through so you can see the bore.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />It shows up in Mate Selections.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the round face of the Rod.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a02_conc.png" alt="Mate PropertyManager with the bore face and the Rod face in Mate Selections and Concentric marked, with the Rod previewed inside the see-through Cylinder." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Both faces are listed. The Rod jumps into the bore as a preview.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Concentric is picked for you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>New mate: Concentric.</strong> What it does and what it removes. More in Introduction to Mates.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_mates_concentric.png" alt="Concentric card. Before, a bolt floats beside and tilted from a hole in a block. After, the bolt is lined up on the hole's axis, a blue dash-dot line. Slide X, Slide Z, Turn X and Turn Z are removed, so 4 of 6. Slide Y and Turn Y stay free. Uses shown, a bolt in a hole, a shaft through a bearing, and a wheel on an axle, each removing 4." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FBEAE8; border-left: 5px solid #b3261e;">Select faces, planes or axes, never edges. An edge mate breaks as soon as a chamfer or fillet on that edge changes. Press X to turn on the <img src="swi_selection_filter__filter_faces.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Faces filter so only faces can be picked.<br />Filters stay on until you turn them off. Press X again, or press F5 to open the Selection Filter toolbar and click <img src="swi_selection_filter__clear_all_filters.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Clear All Filters. If you suddenly cannot pick something, check the filters first.<br />
+<img src="qsasm_a04_edge.png" alt="Avoid. An edge of the Spring Seat is picked instead of a face, circled in red." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a02_done.png" alt="The Rod concentric with the Cylinder bore." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">The Rod sits in the bore.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Rod group · Step 3 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">3. Rod End to Rod</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_05.png" alt="Result. The Rod End on the end of the Rod." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Concentric and Coincident.</strong> The Rod End slides on until the rod tip touches the bottom of its bore.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_placed.png" alt="The gray Rod End sits off to the side of the Rod, its flange and bore facing the viewer. An orange curved arrow labeled Wheel drag shows rotating the view." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components on the Assembly tab. Click Browse, pick RodEnd.SLDPRT, click Open.</p>
+<p style="margin: 0 0 6px 0;">Click in an open spot beside the Rod to drop it, not on top of it. Color it.</p>
+<p style="margin: 0 0 6px 0;">Rotate the view (hold the scroll wheel and drag) until you can see into the Rod End bore and the round face of the Rod at the same time. You can only click faces you can see.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_pick1.png" alt="Mate PropertyManager with the Rod End bore face in Mate Selections. The Rod End is see-through with the bore wall highlighted in blue and circled. The Rod round face, still apart from the Rod End, is circled as the next pick." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the round wall inside the Rod End bore. When you hover over it, the whole bore lights up. The Rod End turns see-through.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Mate Selections shows Face, not Edge.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the round face of the Rod.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_conc.png" alt="Mate PropertyManager with the Rod End bore face and the Rod face in Mate Selections and Concentric marked. The see-through Rod End is previewed on the end of the Rod." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Both faces are listed. The Rod End jumps onto the Rod as a preview.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Concentric is picked for you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Rod End facing the wrong way? Right-click the mate in the Mates folder and choose Flip Mate Alignment. Try the flip toggles before you add or delete mates.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_mate_flip.png" alt="An isometric hinge whose two leaves have knuckles side by side on the pin, with an Angle mate between the leaf faces, and four side views looking along the pin. As mated, the leaf is at 30 degrees. Flip Dimension mirrors it to minus 30 degrees. Flipping Mate Alignment gives 150 degrees, which is 180 minus 30. Both flipped gives 210 degrees, a half turn from 30." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_pulled.png" alt="The Rod End on the Rod axis, pulled back to leave a gap past the rod tip. A green arrow labeled Drag shows the Rod End being dragged away along the Rod." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Drag the Rod End back along the Rod so there is a gap between the rod tip and the Rod End. Concentric lets it slide, and now you can see both faces for the next mate.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_bottom.png" alt="Mate PropertyManager open with one face in Mate Selections. Looking into the see-through Rod End, the flat bottom of the bore is highlighted in blue and circled." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate again for the second mate.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Look into the bore and click its flat bottom face. When you hover over it, only a circle lights up. If the whole bore lights up you are on the wall.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Mate Selections shows Face.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_tip.png" alt="The view rotated so the flat end of the Rod faces the viewer through the gap, with the end face circled and a tooltip naming Boss-Extrude1 of Rod. An orange curved arrow labeled Wheel drag shows rotating the view." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Rotate the view until you can see the flat end of the Rod, then click it.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Face hidden? Hover over the part in the way and press Tab to hide it, or right-click and use Select Other. Shift+Tab shows it again.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.7</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_coinc.png" alt="Mate PropertyManager with the bore bottom and the Rod end face in Mate Selections and Coincident marked, with the Rod End previewed seated on the Rod." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Both faces are listed. The Rod End snaps onto the Rod.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident is picked for you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>New mate: Coincident.</strong> What it does and what it removes. More in Introduction to Mates.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_mates_coincident.png" alt="Coincident card. Before, a tilted block floats above a plate with the block's bottom face and the plate's top face selected. After, the block sits flat on the plate, still at its old position and turn. Six tiles show Slide Y, Turn X and Turn Z removed, so 3 of 6. Uses shown, face to face on a bracket and plate (removes 3), axis to axis on a bolt and hole (removes 4), and origin to origin on a block and plate (removes 3)." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3.8</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_seated.png" alt="The Rod End seated on the end of the Rod." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">The Rod End is seated on the Rod.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<strong>Why two mates.</strong> Concentric alone lets the Rod End slide right off the rod, like the hinge leaf below. Coincident takes away the slide. Give each part only the motion the real part has.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_dof.png" alt="A hinge with two leaves whose knuckles sit side by side on the pin. Avoid, held only by a Concentric mate, with a green arrow showing it rotates and red arrows showing the moving leaf can also slide along the pin, shown slid apart. Preferred, Concentric plus Coincident between the knuckle ends, with only the rotation arrow." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Rod group · Step 4 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">4. Stop the Twist</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_06.png" alt="Result. Both eyes line up." width="850" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Coincident planes.</strong> The Right planes of the two parts line up, so the eyes stay parallel. The rod still slides.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">4.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_flyout.png" alt="Close-up of the top left of the graphics area with the Mate PropertyManager open. The small arrow in front of Assem3 is circled and labeled Click." width="620" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Then click the small arrow at the top left of the graphics area. The FeatureManager tree flies out over the model.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">4.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_planes.png" alt="Mate with the fly-out FeatureManager tree open, the Cylinder Right Plane marked, and the Coincident preview." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />In the fly-out tree, click the arrow beside Cylinder to expand it and click Right Plane. Then expand RodEnd and click its Right Plane. Both land in Mate Selections.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Each Right Plane is in its own part's list, like this one under Cylinder.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident, <img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />green check.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">4.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a03_aligned.png" alt="The Rod End eye lined up with the Cylinder eye." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">The eyes are lined up.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<strong>Planes first.</strong> Every part has Front, Top and Right planes, and a feature edit can never delete them. Faces can disappear when a feature is remade. These parts were modeled with their origins on the axis, so plane mates line them up.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_plane_mates.png" alt="Both panels show each part's origin, orange for the bracket and purple for the shaft. Avoid, a bracket and a shaft whose Concentric and Coincident mates show red errors after the hole was remade with Hole Wizard, with the shaft and its origin left out of position. Preferred, both origins sit on the hole axis and three Coincident mates between the parts' Right, Top and Front planes hold the shaft in place." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Rod group · Step 5 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">5. Spring Seat to Rod End</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_07.png" alt="Result. The Spring Seat against the back of the Rod End." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Concentric and Coincident.</strong> The seat slides over the rod until its floor sits on the back face of the Rod End. The dished side faces the spring.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">5.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components on the Assembly tab. Click Browse, pick Spring Seat.SLDPRT, click Open.</p>
+<p style="margin: 0 0 6px 0;">Click in an open spot beside the Rod End to drop it. Color it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">5.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a04_pick.png" alt="Graphics area with the dark Spring Seat floating above the Rod, its C shaped opening facing left, and the Rod End and blue Cylinder below. The round outer rim of the seat, highlighted blue, is outlined and shown enlarged in an inset where it is circled and marked 1, and the round face of the Rod is circled and marked 2." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Rotate the view so you can see the outer rim of the Spring Seat and the side of the Rod. Click the round outer rim of the seat. It lights up blue, shown enlarged in the inset.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the round face of the Rod.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Concentric is picked for you. <img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">5.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a04_floor.png" alt="The Spring Seat slid onto the Rod beside the Rod End, with the flat floor inside the seat, a narrow ring around the hole, highlighted in blue." width="778" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">If the seat landed on top of the Rod End, drag it along the Rod so you can see both faces.</p>
+<p style="margin: 0 0 6px 0;">Before you start the next Mate, click the flat floor inside the seat. It is the ring highlighted in blue here, on the side facing the Rod End.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. The seat floor is already in Mate Selections.</p>
+<p style="margin: 0 0 6px 0;">Rotate the view until you can see the flat back face of the Rod End (the face toward the Cylinder), then click it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">5.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a04_coinc.png" alt="Mate PropertyManager with Coincident marked between the seat floor and the back of the Rod End, seen through the transparent seat." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Both faces are in Mate Selections.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident is picked for you.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Seat facing the wrong way? Flip Mate Alignment on its Concentric mate.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 34px 0 10px 0; padding: 6px 14px; background-color: #e8edf3; border-left: 6px solid #003057; font-size: 18px;">
+<strong style="color: #003057;">Preload nut</strong>
+<span style="color: #5b6470; font-size: 14px;">· Steps 6 to 9</span>
+</p>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Preload nut · Step 6 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">6. Nut on the Cylinder</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_08.png" alt="Result. The Preload Nut on the Cylinder." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Coincident axes, temporary.</strong> Lines the nut up with the cylinder so you can see the threads. You delete it in step 8.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">6.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_placed.png" alt="The red Preload Nut dropped near the assembly." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components on the Assembly tab. Click Browse, pick Preload Nut.SLDPRT, click Open.</p>
+<p style="margin: 0 0 6px 0;">Leave Configuration on Default.</p>
+<p style="margin: 0 0 6px 0;">Click in an open spot beside the Cylinder to drop it. Color it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">6.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_temp_axes.png" alt="A bracket with a shaft through its hole and a dashed temporary axis running through both. The mates list shows Coincident1 between Axis1 of the hole and Axis2 of the shaft, and Coincident2 between their Front planes." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+<p style="margin: 0 0 6px 0;">View > Hide/Show >
+<img src="swi_view__view_temporary_axes.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Temporary Axes turns on the axis of every round face.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">6.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_axes.png" alt="Mate PropertyManager with Coincident marked between the nut temporary axis and the Cylinder temporary axis." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Click the dashed axis line through the nut, then the dashed axis line through the Cylinder. Press X first if the Faces filter is on, or the axes cannot be picked.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<strong>Pro tip.</strong> You can skip the menu. Hover over any round face and its axis appears. Click it to use it in a mate.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_hover_axes.png" alt="Three parts, each with the pointer hovering over a round face shaded orange and its temporary axis shown as a blue dash-dot line: a block with a rounded corner fillet, a block with an extruded cut hole, and a stepped shaft with a keyway. Each cursor is labeled Hover." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">The threaded Cylinder is slow to redraw. Right-click it and switch to the nothread configuration while you rotate. Switch back to Default for the thread steps.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Preload nut · Step 7 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">7. Clear the Threads</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_09.png" alt="Result. Section view, nut threads sitting in the Cylinder threads." width="570" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_view__section_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Section View.</strong> Cuts the view, not the parts, so you can see the threads.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">7.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_section.png" alt="Section View PropertyManager with the Section 1 plane buttons and Right Plane marked, the offset distance marked, and the green check marked. In the graphics area the assembly is cut along the Right Plane, and a green arrow labeled Drag shows dragging the orange arrow handle to slide the cut." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_view__section_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Section View on the heads-up toolbar.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Under Section 1, pick the plane to cut on. Front, Top and Right are the three buttons, and the plane name shows below them. Right Plane cuts this coilover down its middle, through the threads.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Offset distance slides the cut parallel to that plane. Leave it at 0 here. You can also drag the arrow on the cutting plane to slide it, or drag the rings to tilt it.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">7.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_clear.png" alt="Section close-up, the red nut threads overlapping the blue Cylinder threads, with the overlap shaded dark." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Zoom in on the nut. The threads overlap.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">7.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_clash.png" alt="Section close-up after moving the nut, the threads nest with no overlap." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Drag the nut along the axis until the threads sit in each other's grooves. It slides and turns because only the axes are mated. Then click <img src="swi_view__section_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Section View again to turn the cut off.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Preload nut · Step 8 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">8. Screw Mate</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_10.png" alt="Result. The nut threaded onto the Cylinder." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__screw.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Screw.</strong> Turning the nut moves it along the axis, 3 mm per turn, like the real thread.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">8.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_screw.png" alt="Mate PropertyManager Mechanical tab with Screw, two faces, and 3.00 mm per revolution marked." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Open the Mechanical tab at the top of the Mate PropertyManager.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_mates__screw.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Screw.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Mate Selections: the outer round face of the nut and the smooth outer face of the Cylinder.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Distance/revolution <span style="background-color: #6A3D9A; color: #ffffff; font-weight: bold; padding: 1px 8px;">3</span> mm.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_5.png" alt="5" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">8.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">At the bottom of the FeatureManager tree, expand the Mates folder. Right-click the <img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident from step 6 (the one between the two axes) and choose Delete, then Yes. Screw already keeps the nut on the axis.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FBEAE8; border-left: 5px solid #b3261e;">Never leave two mates doing the same job. The repeat makes the assembly over defined and fragile.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_asm_redundant.png" alt="Avoid, a Mates folder with three Coincident mates plus a Parallel1 mate in red, and the assembly Over Defined. Preferred, the same three Coincident mates only, Fully Defined." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #eef7f1; border-left: 5px solid #03893d;">Drag the nut. It turns and travels along the Cylinder.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Preload nut · Step 9 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">9. Lock the Distance</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_12.png" alt="Result. The nut 150 mm from the front of the Cylinder." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__distance.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Distance.</strong> Fixes the nut so it sets the overall length when the spring changes.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">9.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a05_distance.png" alt="Mate PropertyManager with two faces and Distance 150 marked." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. The front face of the Cylinder (next to the thread chamfer) and the flat back face of the nut.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_mates__distance.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Distance and type <span style="background-color: #6A3D9A; color: #ffffff; font-weight: bold; padding: 1px 8px;">150</span> mm in the box.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<img src="swi_mates__distance.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>New mate: Distance.</strong> What it does and what it removes. More in Introduction to Mates.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_mates_distance.png" alt="Distance card. Before, a tilted block floats high above a plate with the block's bottom face and the plate's top face selected. After, the block is level with a 12 gap. Slide Y, Turn X and Turn Z are removed, so 3 of 6. Uses shown, a 0.3 clearance gap, a part placed 25 from an edge, and two plates spaced 20 apart on standoffs, each removing 3." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Nut on the wrong side? Click Flip Dimension in the Distance mate.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<p style="margin: 34px 0 10px 0; padding: 6px 14px; background-color: #e8edf3; border-left: 6px solid #003057; font-size: 18px;">
+<strong style="color: #003057;">Spring</strong>
+<span style="color: #5b6470; font-size: 14px;">· Steps 10 and 11</span>
+</p>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Spring · Step 10 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">10. Spring on the Rod</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_13.png" alt="Result. The spring centered on the rod." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Concentric with a sketch line.</strong> Sketch1 is the path the coils were swept along, so it is the true center of the spring.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">10.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_placed.png" alt="The Spring dropped beside the assembly." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="swi_assembly__insert_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Insert Components on the Assembly tab. Click Browse, pick Spring.SLDPRT, click Open.</p>
+<p style="margin: 0 0 6px 0;">Set Configuration to Preloaded.</p>
+<p style="margin: 0 0 6px 0;">Click in an open spot beside the assembly to drop it. Color it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">10.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_pulled.png" alt="The Rod End pulled out, leaving room for the spring." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Drag the Rod End out so the whole spring fits between the nut and the seat, like you would with real parts.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">10.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0 0 6px 0;">In the tree, expand Spring, then Sweep1. Click Sketch1 and choose Show on the context toolbar. A straight line appears down the center of the spring.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">10.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_conc.png" alt="Mate PropertyManager with Concentric between the spring Sketch1 line and the Rod." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Press F5 for the Selection Filter toolbar. Turn on <img src="swi_selection_filter__filter_sketch_segments.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Sketch Segments and <img src="swi_selection_filter__filter_faces.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Faces, so you can pick both the sketch line and the Rod face. The Faces filter alone will not pick a sketch line.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Click the Sketch1 line, then the round face of the Rod.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Concentric.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_4.png" alt="4" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_5.png" alt="5" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click <img src="swi_selection_filter__clear_all_filters.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Clear All Filters.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 12px; color: #c9d6e6;">Spring · Step 11 of 11</span>
+<br />
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">11. Flats to the Seats</span>
+<span style="background-color: #5b6470; color: #ffffff; font-size: 13px; font-weight: bold; padding: 3px 10px; margin-left: 10px; vertical-align: middle;">Mate</span>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 0; border: none; background-color: #f5f7fa;">
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<td style="padding: 12px 14px; vertical-align: top; border: none;">
+<p style="margin: 0 0 6px 0; font-size: 12px; font-weight: bold; color: #5b6470;">RESULT</p>
+<img src="qsasm_asm_pic_14.png" alt="Result. Both spring flats seated, one on the Spring Seat and one on the nut." width="818" style="max-width: 100%; height: auto;" />
+</td>
+</tr>
+</tbody>
+</table>
+</td>
+</tr>
+<tr>
+<td colspan="2" style="padding: 10px 14px; border: none; background-color: #f5f7fa; border-top: 1px solid #c9d2dc;">
+<p style="margin: 0;">
+<img src="swi_mates__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>Tangent.</strong> A round end of the spring touches a flat face. Either end works.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_seatface.png" alt="Close-up of the Spring Seat dished side with only the narrow flat outer ring highlighted in blue. The Rod passes through the center." width="410" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Find the face first. On the Spring Seat it is the narrow flat ring around the outside of the dished side, shown here in blue with the other parts hidden. Inside the Mate command the seat turns see-through, so know where it is before you start.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_tan_seat.png" alt="Mate PropertyManager with Tangent between the seat flat and the spring end." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. Click that flat ring on the Spring Seat. Rotate the view until you can see the round end coil of the spring next to it, then click the coil.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Tangent.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">
+<img src="swi_mates__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />
+<strong>New mate: Tangent.</strong> What it does and what it removes. More in Introduction to Mates.<p style="margin: 8px 0 0 0;">
+<img src="qsasm_mates_tangent.png" alt="Tangent card. Before, a cylinder floats above a plate with its axis pitched up. After, it rests on the plate with a line of contact. Slide Y and Turn X are removed, so 2 of 6. Uses shown, a wheel on a track (removes 2), a ball on a surface (removes 1), and two touching rollers (removes 2)." width="900" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</p>
+</div>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Spring cutting through the seat? Right-click the Tangent and choose Flip Mate Alignment.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_nutface.png" alt="Close-up of the red Preload Nut with only the narrow flat ring between the slots highlighted in blue, on the side facing the spring." width="373" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Now the nut. Before you start the Mate, click the flat face of the nut that faces the spring. It is the narrow ring between the slots, highlighted in blue here. Not the curved face inside it, and not the outside of the nut. The status bar shows no radius when you have the flat face.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_tan_pick.png" alt="Mate PropertyManager with the nut face in Mate Selections. The view is rotated to show the spring end coil next to the see-through nut, with the coil highlighted and circled, a tooltip naming Revolve1 of Spring, and an orange arrow labeled Wheel drag." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_assembly__mate.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Mate. The nut face you picked is already in Mate Selections.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Rotate the view until you can see the round end coil of the spring next to the nut, then click it.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.5</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_tan_nut.png" alt="Mate PropertyManager with the nut face and the spring end coil in Mate Selections and Tangent marked. The end coil, highlighted, sits against the spring side of the nut." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Both faces are listed. The spring end coil moves onto the nut face, and the Rod End pulls back in.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_mates__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Tangent.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_3.png" alt="3" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_standard__ok.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Green check.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #FDF6D8; border-left: 5px solid #DDBD1D;">Coil inside the nut? Flip the alignment with <img src="swi_mates__aligned.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Aligned or <img src="swi_mates__anti_aligned.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Anti-Aligned so the coil sits on the outside of the nut face.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.6</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_hide.png" alt="Context toolbar on Sketch1. A zoomed inset shows the toolbar with the Hide icon, an eye with a slash, circled." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Clean up. In the tree, under Spring > Sweep1, click Sketch1 and choose <img src="swi_assembly__hide_show_components.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Hide.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.7</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_axes.png" alt="View menu, Hide/Show submenu with Temporary Axes marked." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />View > Hide/Show.</p>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_2.png" alt="2" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />
+<img src="swi_view__view_temporary_axes.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Temporary Axes off.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #E8F0FB; border-left: 5px solid #1f5fbf;">A pro turns off sketches and temporary axes as soon as they are used. Nothing extra on the screen.</div>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">11.8</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a06_done.png" alt="The finished coilover with no sketches or axes showing." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">The assembly is done.</p>
+</td>
+</tr>
+</tbody>
+</table>
+<table style="width: 100%; border-collapse: collapse; border: 1px solid #c9d2dc; margin-bottom: 28px;">
+<tbody>
+<tr>
+<td colspan="2" style="background-color: #003057; color: #ffffff; padding: 10px 14px; border: none;">
+<span style="font-size: 22px; font-weight: bold; vertical-align: middle;">Final Check</span>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">1</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a07_picker.png" alt="Context toolbar on the Spring with the configuration list open, Compressed, Preloaded and Uncompressed." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">
+<img src="qsasm_badge_1.png" alt="1" width="22" height="22" style="vertical-align: middle; margin-right: 6px;" />Click the Spring in the graphics area. Open the configuration list on the context toolbar that pops up.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">2</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a07_comp.png" alt="Right view, Compressed spring, the coilover at its shortest." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Compressed. The rod slides in and the whole coilover gets shorter.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">3</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a07_unc.png" alt="Right view, Uncompressed spring, the coilover at its longest." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Uncompressed. The coilover is at its longest. The nut stays at 150, so only the Rod End moves.</p>
+</td>
+</tr>
+<tr>
+<td style="width: 44px; padding: 12px 0 0 14px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<span style="font-size: 18px; font-weight: bold; color: #003057;">4</span>
+</td>
+<td style="padding: 12px 14px 8px 8px; vertical-align: top; border: none; border-top: 1px solid #c9d2dc;">
+<div style="margin-bottom: 8px;">
+<img src="qsasm_a07_pre.png" alt="Right view, Preloaded spring." width="966" style="max-width: 100%; height: auto; border: 1px solid #d0d0d0;" />
+</div>
+<p style="margin: 0 0 6px 0;">Set it back to Preloaded. <img src="swi_standard__save.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Save.</p>
+</td>
+</tr>
+<tr>
+<td style="border: none;">
+</td>
+<td style="padding: 0 14px 10px 8px; border: none;">
+<div style="padding: 6px 12px; background-color: #eef7f1; border-left: 5px solid #03893d;">Mates folder: 4 <img src="swi_mates__concentric.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Concentric, 3 <img src="swi_mates__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Coincident, 1 <img src="swi_mates__screw.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Screw, 1 <img src="swi_mates__distance.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Distance, 2 <img src="swi_mates__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;" />Tangent. Eleven mates in all.</div>
+</td>
+</tr>
+</tbody>
+</table>
+<h2>Another Way</h2>
+<table style="width: 100%; border-collapse: collapse;">
+<tbody>
+<tr>
+<th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Instead of</th>
+<th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Why we did not</th>
+</tr>
+<tr>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">
+<strong>Mate the Cylinder to the assembly origin and planes</strong>
+</td>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Works, and it is the cleanest base. The green check does the same in one click.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">
+<strong>Mate the Spring Seat to the Cylinder</strong>
+</td>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">The seat moves with the Rod End in real life, so it is mated to the Rod End.</td>
+</tr>
+<tr>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">
+<strong>Concentric for the nut in step 6</strong>
+</td>
+<td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Same result as the axes. Either one is deleted after the Screw mate.</td>
+</tr>
+</tbody>
+</table>

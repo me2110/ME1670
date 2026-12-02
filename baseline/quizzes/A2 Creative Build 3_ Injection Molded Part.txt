@@ -1,0 +1,7 @@
+DESCRIPTION
+<p style="background-color: #fbeeb8; padding: 8px;">
+<strong>PLACEHOLDER (unpublished).</strong> DFM focus: design an injection-molded part.</p>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your SolidWorks file(s). They're used to answer your questions and for verification under the Georgia Tech Honor Code.</div>
