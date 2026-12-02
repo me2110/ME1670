@@ -19,3 +19,6 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 - Baseline moved to the live v3 export (`_v3live`), snapshot in `baseline/`.
 - Text snapshots and inventories (`snapshot.py`, `inventory.py`).
 - `steps/s01_pm_splines.py`: two spline figures on Part Dos and Don'ts. This was moved out of the frozen `patch_export.py`, where another chat first added it.
+- `steps/s02` to `s06`, plus `s90`, `build.sh` and `verify.py`. The full list is in each step's docstring.
+- **v4 built Dec 2** (`Canvas Exports/ME1670_Spring2027_build_v4.imscc`, 374 MB). Verify passed: every XML file parses, every link and file resolves, every image has alt text, and no new dashes. The inventory is in `builds/v4_inventory.csv`.
+- s90 found that the completion surveys and certificate claims had no Mastery Paths override, so every student would have seen, and been zeroed on, other tracks' surveys. That is fixed in the build.
