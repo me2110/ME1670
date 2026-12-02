@@ -13,18 +13,12 @@ DESCRIPTION
 
 
 QUESTION: Question [numerical_question]
-<div>
-<p>[PLACEHOLDER] Screener question.</p>
-</div>
+<div>[PLACEHOLDER] Screener question.</div>
 
 
 QUESTION: Question [multiple_choice_question]
-<div>
-<p>Screener 2</p>
-</div>
+<div>Screener 2</div>
 
 
 QUESTION: Question [multiple_choice_question]
-<div>
-<p>question 3</p>
-</div>
+<div>question 3</div>

@@ -10,19 +10,10 @@ Course Introduction,8,Page,P,The Dunning-Kruger Effect,,,,
 Course Introduction,9,Page,P,Class Schedule,,,,
 Course Introduction,10,Survey (ungraded),P,Course Feedback: Midterm (anonymous),,,,
 Course Introduction,11,Page,P,SolidWorks Part Modeling Dos and Don'ts,,,,
-Course Introduction,12,Page,U,Introduction to Mates,,,,
+Course Introduction,12,Page,P,Introduction to Mates,,,,
 Course Introduction,13,Page,P,SolidWorks Assembly Dos and Don'ts,,,,
-SolidWorks Quick Start: Coilover Build,1,Header,P,Setup and orientation,,,,
-SolidWorks Quick Start: Coilover Build,2,Page,U,move to a1  QS Customization & Shortcuts,,,,view
-SolidWorks Quick Start: Coilover Build,3,Page,U,delete QS Navigating in Space and Time,,,,view
-SolidWorks Quick Start: Coilover Build,4,Page,U,delete QS Quick Tip: Instant3D Is Bad,,,,
 SolidWorks Quick Start: Coilover Build,5,Header,P,Parametric philosophy,,,,
-SolidWorks Quick Start: Coilover Build,6,Page,U,delete QS Parametric CAD Process,,,,view
-SolidWorks Quick Start: Coilover Build,7,Page,P,QS Parametric Flow Chart + SW Feature Guide,,,,view
 SolidWorks Quick Start: Coilover Build,8,Page,P,Identifying the Seven Basic Features,,,,view
-SolidWorks Quick Start: Coilover Build,9,Page,U,move to a1 QS Interpreting Drawings,,,,view
-SolidWorks Quick Start: Coilover Build,10,Page,U,delete QS Selecting and Working With Sketch Relationships,,,,view
-SolidWorks Quick Start: Coilover Build,11,Page,U,delete QS Parametric CAD in 1962 (optional),,,,
 SolidWorks Quick Start: Coilover Build,12,Header,P,Coilover build,,,,
 SolidWorks Quick Start: Coilover Build,13,Quiz,U,QS Coilover 1 Checkpoint,10.0,Skill Building Practice,,score
 SolidWorks Quick Start: Coilover Build,14,Page,P,QS Coilover 1: Piston Rod,,,,view
@@ -31,12 +22,9 @@ SolidWorks Quick Start: Coilover Build,16,Quiz,U,QS Coilover 2 Checkpoint,10.0,S
 SolidWorks Quick Start: Coilover Build,17,Page,P,QS Coilover 3: Cylinder Body,,,,view
 SolidWorks Quick Start: Coilover Build,18,Page,P,QS Coilover: Spring Seat,,,,
 SolidWorks Quick Start: Coilover Build,19,Page,P,QS Coilover: Rod End,,,,
-SolidWorks Quick Start: Coilover Build,20,Page,U,QS Coilover: Assembly,,,,
-SolidWorks Quick Start: Coilover Build,21,Page,U,"QS Coilover 3: Seals, Spring, and Hardware",,,,view
+SolidWorks Quick Start: Coilover Build,20,Page,P,QS Coilover: Assembly,,,,
 SolidWorks Quick Start: Coilover Build,22,Quiz,U,QS Coilover 3 Checkpoint,10.0,Skill Building Practice,,score
-SolidWorks Quick Start: Coilover Build,23,Page,U,delete QS Assembly Mates,,,,view
-SolidWorks Quick Start: Coilover Build,24,Page,U,"delete QS Bottom-Up, Top-Down, and Contexts",,,,view
-SolidWorks Quick Start: Coilover Build,25,Page,U,QS Coilover 4: Suspension Assembly,,,,view
+SolidWorks Quick Start: Coilover Build,25,Page,U,Delete QS Coilover 4: Suspension Assembly,,,,view
 SolidWorks Quick Start: Coilover Build,26,Quiz,U,QS Coilover 4 Checkpoint,10.0,Skill Building Practice,,score
 SolidWorks Quick Start: Coilover Build,27,Quiz,U,QS Coilover: Submit All Files Here,0.0,Skill Building Practice,,submit
 SolidWorks Quick Start: Coilover Build,28,Header,P,Checkpoint,,,,
@@ -56,7 +44,6 @@ Rapid Hand Drawing,8,Page,P,HD: Cylinders Solution,,,,
 Rapid Hand Drawing,9,Page,P,HD Perspective Construction: Booleans,,,,
 Rapid Hand Drawing,10,Page,P,HD Perspective Construction: Complex Forms,,,,
 Rapid Hand Drawing,11,Assign,P,HD: Booleans & Complex Forms,15.0,Rapid Hand Drawing,2027-03-05 23:59,
-Rapid Hand Drawing,12,Page,U,HD: Booleans & Complex Forms Solution,,,,
 A1: Making Perfect Parts (CSWA),1,Page,P,"A1 Applying Materials, Using Measure & Mass Properties",,,,view
 A1: Making Perfect Parts (CSWA),2,Quiz,P,A1 Measurement Practice,4.0,Skill Building Practice,,score
 A1: Making Perfect Parts (CSWA),3,Page,P,A1 Measurement Practice Solution,,,,
