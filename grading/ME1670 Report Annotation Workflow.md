@@ -1,0 +1,151 @@
+# ME1670 Design Report Annotation Workflow
+
+Instructions for annotating ME1670 individual project reports (Design for Additive Manufacturing, SLS nylon) as in-line PDF comments that students review on their own.
+
+## Context
+
+- **Course:** ME1670, freshman introduction to engineering graphics and design.
+- **Assignment:** Individual design report on a mechanism designed in SolidWorks, printed by SLS in nylon, and measured with calipers.
+- **Purpose of the report:** Communicate the logic and evidence that led to the design. Credibility comes from showing the reasoning so it is traceable and backed by evidence.
+- **Not in scope:** Verification and validation testing, success criteria, repeat trials, or statistics. Students printed one set of parts and measured them once. Do not ask for more than that.
+- **Audience for comments:** The student. Write to them directly.
+
+## Required report structure (from the handout)
+
+1. **Cover page:** name, class and semester, project title, date.
+2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches.
+3. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
+4. **Design Embodiment (CAD):** process from functions to parts, named parts, supplier part numbers (McMaster-Carr) for hardware, a function tree, clear mapping of functions to physical parts, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
+5. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1 with Component and Feature, Reference, Nominal, Actual, Deviation. Clearances are calculated from measured sizes and marked with an asterisk.
+6. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
+7. **Engineering Drawings:** attached at the end.
+
+**Writing hints in the handout:** focus on the design, not "I" or "we"; give a rationale for every claim; passive voice and past tense; no vague or hedging language; evidence-based claims; concise; don't restate the assignment; name parts by function, not shape or material.
+
+## Rubric (10 points)
+
+| Criterion | Points |
+|---|---|
+| Introduction | 1 |
+| Manufacturing Rules | 2 |
+| Design Embodiment | 3 |
+| 3D Prints and Dimensional Analysis | 2 |
+| Conclusions and Opportunities for Improvement | 2 |
+
+Use the rubric to decide where comments matter most. Never put scores, rubric levels, or grades in the comments.
+
+## Annotation scheme
+
+| Color | Meaning |
+|---|---|
+| Green | Works well. Say briefly why, sometimes with a one-line next step. |
+| Yellow | Needs support, a number, a source, a figure reference, or a fix to an inconsistency. |
+| Red | Vague, hedging, filler, or restated assignment wording that adds nothing to the traceability argument or is not specific to this project. |
+
+- Text on the page gets **highlights** with a pop-up comment.
+- Text inside images (drawings, BOM screenshots, function trees, figure labels) gets an **outlined rectangle** with a comment: dark green, orange, or red border.
+- Function trees with colored nodes get outlines instead of highlights, because highlights blend into the node colors.
+- Author on every comment: **M. Jacobson**.
+
+## Comment style
+
+- Brief: one to three sentences.
+- Written to the student. Questions and pointers, not rewrites or replacement text.
+- Plain and direct. No em dashes, no AI filler, no softening that hides the problem.
+- Use the student's own numbers where possible (for example "Table 1 shows 0.14 mm, so where does 0.3 mm come from?").
+- Point to the specific figure, table row or section involved.
+- Name parts by function.
+- Keep it at freshman level. Stick to the fundamentals: traceability, evidence, specific numbers, consistent terminology.
+- Supportive but not soft. A strong report still gets yellow comments on its gaps.
+
+## What to check, section by section
+
+### Introduction
+- Mechanism and its function stated clearly; applications cited.
+- Tools, printer, software and hardware named; hardware has part numbers.
+- Figures referenced in the text.
+- Red: restated assignment purpose, vague lines about "ensuring accuracy."
+
+### Manufacturing Rules
+- At least 5 rules, each with a number and units.
+- Each rationale tied to a function or SLS constraint, not "sturdy," "adequate," "strong."
+- Source of each number (printer or vendor guidance, prior prints, a test).
+- Design-specific items (corner radii at fasteners, split-part decisions, project size limits) should move to Design Embodiment.
+- Is there a rule for fits and clearances between mating parts?
+- Do the rules conflict with the design or with Table 1 (for example a minimum feature size the design violates, a "hollow over 4 mm" rule on solid baseplates)?
+
+### Design Embodiment
+- Every part named; names consistent across text, exploded view, BOM, function tree, Table 1 and drawings.
+- Function tree branches are functions, not parts; each function maps to a physical part or feature.
+- Every key dimension stated with its reason (clearances, interference fits, stroke, offsets).
+- Figures referenced in the text and captioned with their purpose.
+- BOM complete, with descriptions and quantities that match the text.
+- Leftover terms from another design (for example "gear" in a design with no gear).
+
+### 3D Prints and Dimensional Analysis
+- Photos of assembled and disassembled parts.
+- Reference column filled in and pointing to the right figure or drawing.
+- Deviation column shows a sign (+ or -) so trends are visible.
+- The clearances that matter to the mechanism are present as calculated rows.
+- Arithmetic is correct (recompute each deviation and clearance).
+- Units in the column headings.
+- Terms in the table match the text and drawings.
+
+### Conclusions and Opportunities for Improvement
+- Trend stated **with its size and direction** from Table 1 (for example outer features 0.13 to 0.35 mm small, holes 0.01 to 0.28 mm large), plus an SLS reason.
+- Suitability argued for the design, not for "the machine's tolerance."
+- Observations instead of verdicts ("functioned as intended," "smoothly," "very little play," "no issues").
+- Every recommended number traceable to Table 1 or a stated basis. Show the math where possible.
+- Recommendations don't contradict the student's own rules or earlier sections.
+- Guesses are labeled as hypotheses and checked against the data available.
+
+### Drawings
+- All printed parts have a drawing, referenced in Table 1.
+- Title block correct: part name in TITLE, units note matches the dimensions.
+- Drawing values match the report and Table 1 (part numbers, pitch diameters, engraving depths, hole sizes).
+- Flag notes like "dimensions not shown must be queried from the 3D model": a vendor could not make the part from the sheet.
+
+### References
+- IEEE style, and each source cited in the text.
+
+## Cross-checks to run on every report
+
+These have caught the most useful issues:
+
+1. Recompute every deviation and calculated clearance in Table 1.
+2. Compare numbers in the text against Table 1 and the drawings (nominal vs. printed, part numbers, diameters).
+3. Compare part names across text, figures, BOM, function tree, table and drawings.
+4. Check each recommended value against the measured deviations.
+5. Check whether a conclusion contradicts a rule or an earlier section.
+6. Check hardware fit against printed holes (for example a 3 mm dowel in a 2.4 mm printed hole).
+
+When a comment relies on my own reading of a drawing or general knowledge (for example typical M3 head size), say so in the chat summary so it can be checked before returning the report.
+
+## Technical method (PyMuPDF)
+
+1. Copy the upload to the working folder; save the output as `<original name> - Annotated.pdf` in outputs.
+2. Extract text per page to find exact anchor wording.
+3. Match anchors by **word sequence**, normalizing zero-width characters, punctuation and case. Plain `search_for` misses text with hidden characters or line breaks.
+4. Highlight **all quads** for multi-line anchors. Using only the first quad leaves the second line unhighlighted.
+5. Set color, opacity about 0.55, comment text, author and subject on each annotation.
+6. For image text, crop and render at high DPI to read it, then place a rectangle annotation with a 2 pt border.
+7. Render annotated pages at about 75 to 100 DPI and view them to confirm placement. Adjust rectangle coordinates as needed.
+8. Confirm every anchor matched (no missing list) and count the annotations by type and color.
+
+## Chat summary after each report
+
+- First sentence: how many comments, and the file link.
+- One line on the color scheme.
+- The cross-check findings worth reading before return, as a short list.
+- Any comments that rely on my interpretation, flagged for a quick look.
+- Note that placement was checked by rendering but comment pop-ups were not opened in a viewer.
+
+## Reports annotated so far
+
+| Student | Mechanism |
+|---|---|
+| Justin Richardson | Manual 5-speed shifter |
+| Riley O'Neill | Gear system (revised from variable-pitch gears) |
+| (Function tree only) | Flywheel Nerf dart pusher |
+| Sameer Gosalia | Fidget pen clicker |
+| Miles McKenzie | Slider crank |

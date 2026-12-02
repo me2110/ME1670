@@ -1,0 +1,2112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perspective Trainer | ME1670</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F4F5F7; --sheet:#FFFFFF; --ink:#1E2329; --ink2:#5E6773; --ink3:#9AA2AD;
+  --rule:#E3E6EA; --fill:#EEF0F3; --good:#1F9D55; --mid:#C98A00; --bad:#D33A2C;
+  --font:"Roboto Flex", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:var(--font);color:var(--ink);background:var(--paper);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #1f6fd6;outline-offset:2px;border-radius:6px}
+
+/* top bar */
+header.top{display:flex;align-items:center;gap:20px;padding:10px 20px;background:var(--sheet);border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand b{font-weight:650;font-size:16px;letter-spacing:-.01em}
+.brand span{color:var(--ink3);font-size:13px}
+.seg{display:inline-flex;background:var(--fill);border-radius:10px;padding:3px;gap:2px}
+.tab{border:0;background:transparent;padding:7px 14px;border-radius:8px;font-size:14px;font-weight:550;color:var(--ink2);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(30,35,41,.1)}
+
+/* workspace */
+main{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;padding:20px;max-width:1640px;margin:0 auto}
+.stage{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden;align-self:start}
+.stagebar{border-bottom:1px solid var(--rule)}
+.tb{display:flex;align-items:center;gap:4px;padding:8px;flex-wrap:wrap}
+.grow{flex:1}
+.sep{width:1px;height:22px;background:var(--rule);margin:0 6px}
+.tool,.btn{height:34px;padding:0 11px;border:0;background:transparent;border-radius:8px;color:var(--ink2);font-size:14px;font-weight:550;display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}
+.tool:hover,.btn:hover{background:var(--fill);color:var(--ink)}
+.tool.on{background:var(--fill);color:var(--ink)}
+.tool svg,.btn svg{width:18px;height:18px;flex:none}
+.btn.primary{background:var(--ink);color:#fff;padding:0 16px}
+.btn.primary:hover{background:#343b44;color:#fff}
+.btn:disabled{opacity:.35;cursor:default;background:transparent}
+.btn.primary:disabled{background:var(--ink)}
+.btn.quiet{border:1px solid var(--rule)}
+kbd{font-family:inherit;font-size:11px;font-weight:500;color:var(--ink3);margin-left:2px}
+.btn.primary kbd{color:rgba(255,255,255,.55)}
+@media (hover:none){kbd{display:none}}
+.switch{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:550;color:var(--ink2);padding:0 8px;cursor:pointer;user-select:none}
+.switch input{position:absolute;opacity:0;width:0;height:0}
+.switch .trk{width:30px;height:18px;border-radius:9px;background:#CDD2D9;position:relative;transition:background .15s}
+.switch .trk:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:transform .15s}
+.switch input:checked + .trk{background:var(--ink)}
+.switch input:checked + .trk:after{transform:translateX(12px)}
+.switch input:focus-visible + .trk{outline:2px solid #1f6fd6;outline-offset:2px}
+#svgwrap{position:relative;background:var(--fill)}
+svg#svg{display:block;width:100%;aspect-ratio:3/2;height:auto;touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none}
+#status{font-size:13px;color:var(--ink3);padding:9px 14px;border-top:1px solid var(--rule);min-height:38px}
+
+/* inspector */
+aside{min-width:0}
+.sec{padding:2px 2px 20px;margin-bottom:20px;border-bottom:1px solid var(--rule)}
+.sec:last-of-type{border-bottom:0}
+.sec h2,details summary{font-size:15px;font-weight:650;margin:0 0 12px;letter-spacing:-.005em}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:12.5px;color:var(--ink2)}
+.field>div{color:var(--ink)}
+select,input[type=number],input[type=text]{height:36px;padding:0 10px;border:1px solid var(--rule);border-radius:8px;background:var(--sheet);font-size:14px;width:100%}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;background:var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%235E6773' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 11px center}
+select:hover,input:hover{border-color:#CDD2D9}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.row input[type=number]{width:96px;flex:none}
+label.inline{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink2);margin-right:10px}
+label.inline input{accent-color:var(--ink);width:15px;height:15px}
+
+/* results */
+.score{display:flex;align-items:baseline;gap:10px;margin-bottom:4px}
+.score .big{font-size:60px;font-weight:700;font-stretch:72%;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.score .att{color:var(--ink3);font-size:13px}
+.bar{margin:9px 0}
+.bar .lab{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.bar .lab b{color:var(--ink);font-variant-numeric:tabular-nums}
+.bar .lab .muted{color:var(--ink3)}
+.bar .track{height:5px;background:var(--fill);border-radius:3px;overflow:hidden}
+.bar .fill{height:100%;border-radius:3px}
+.stale{background:#FFF6DB;color:#6B5200;padding:8px 10px;border-radius:8px;font-size:13px;margin:8px 0}
+ul.msgs{list-style:none;padding:0;margin:12px 0}
+ul.msgs li{padding:7px 0 7px 18px;position:relative;font-size:14px;line-height:1.38;border-top:1px solid var(--rule)}
+ul.msgs li:first-child{border-top:0}
+ul.msgs li:before{content:"";position:absolute;left:1px;top:13px;width:8px;height:8px;border-radius:50%}
+ul.msgs li.bad:before,.fb li.bad:before{background:var(--bad)}
+ul.msgs li.warn:before,.fb li.warn:before{background:var(--mid)}
+ul.msgs li.good:before,.fb li.good:before{background:var(--good)}
+table.items{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
+table.items td{padding:5px 4px;border-top:1px solid var(--rule)}
+table.items td.pct{text-align:right;font-weight:650;font-variant-numeric:tabular-nums}
+details summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"";width:8px;height:8px;border-right:1.6px solid var(--ink2);border-bottom:1.6px solid var(--ink2);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .15s}
+details[open] summary:after{transform:rotate(-135deg);margin-bottom:-2px}
+details details summary{font-size:13.5px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
+.stat{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--ink2);margin:6px 0}
+.stat b{display:block;font-size:24px;font-weight:700;font-stretch:72%;color:var(--ink);font-variant-numeric:tabular-nums}
+.muted{color:var(--ink3);font-size:13px}
+ol.steps{padding-left:20px;margin:0}
+ol.steps li{margin-bottom:8px;line-height:1.45;font-size:14px;color:#3A424C;padding-left:2px}
+ol.steps li::marker{color:var(--ink3);font-variant-numeric:tabular-nums}
+.legend{display:grid;grid-template-columns:20px 1fr;gap:7px 10px;font-size:13px;color:var(--ink2);align-items:center;margin-top:14px}
+.legend .sw{width:20px;height:3px;border-radius:2px}
+.foot{font-size:12px;color:var(--ink3);margin:0 2px}
+
+/* feedback on the drawing */
+.fb{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(255,255,255,.97);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(30,35,41,.08);padding:10px 12px 10px 14px;display:flex;gap:16px;align-items:flex-start;font-size:14px;max-height:42%;overflow:auto}
+.fb.top{top:12px;bottom:auto}
+.fb.min{left:auto;padding:0}
+.fb .fbs{min-width:62px}
+.fb .sc{font-size:38px;font-weight:700;font-stretch:72%;line-height:.95;font-variant-numeric:tabular-nums}
+.fb .lab{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.fb .fbm{flex:1;min-width:0}
+.fb .sub{font-size:12.5px;color:var(--ink3);margin-bottom:4px}
+.fb ul{list-style:none;margin:0;padding:0}
+.fb li{position:relative;padding:2px 46px 2px 16px;line-height:1.35}
+.fb li:before{content:"";position:absolute;left:1px;top:8px;width:7px;height:7px;border-radius:50%}
+.fb li .p{position:absolute;right:0;top:2px;font-weight:650;font-variant-numeric:tabular-nums}
+.fb .more{font-size:12.5px;color:var(--ink2);margin-top:4px;display:inline-block}
+.fb .x{border:0;background:var(--fill);border-radius:8px;width:28px;height:28px;font-size:15px;line-height:1;cursor:pointer;color:var(--ink2);flex:none}
+.fb .exp{border:0;background:none;font-weight:650;font-size:14px;padding:8px 12px;cursor:pointer}
+
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:9px 10px 9px 16px;border-radius:12px;box-shadow:0 10px 30px rgba(30,35,41,.25);display:flex;gap:14px;align-items:center;z-index:50;font-size:14px;max-width:calc(100% - 24px)}
+#toast button{background:rgba(255,255,255,.14);color:#fff;border:0;border-radius:8px;height:30px;padding:0 12px;font-weight:650;cursor:pointer}
+#toast button:hover{background:rgba(255,255,255,.24)}
+#toast input{height:30px;font-size:12px;width:260px;max-width:50vw;color:var(--ink)}
+
+@media (max-width:1000px){
+  main{grid-template-columns:minmax(0,1fr);padding:14px;gap:18px}
+  header.top{padding:10px 14px;gap:10px}
+  .seg{width:100%}.tab{flex:1;padding:7px 6px}
+}
+@media (max-width:640px){
+  .seg{display:grid;grid-template-columns:1fr 1fr}
+  .tab{white-space:normal;line-height:1.2;padding:8px 6px}
+}
+@media (max-width:640px){
+  .tool .lbl,.btn.icon .lbl,.switch .lbl,kbd{display:none}
+  .tool,.btn{padding:0 9px}
+  #toolbar .grow{display:none}
+  #check{flex:1 0 100%;justify-content:center;height:38px;margin-top:4px}
+  #svgwrap{overflow:visible}
+  .fb,.fb.top{position:static;margin:0;border-radius:0;border-width:1px 0 0;box-shadow:none;max-height:none;font-size:13px;gap:10px}
+  .fb.min{display:block}
+  .fb .sc{font-size:28px}.fb .fbs{min-width:46px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true">
+      <line x1="1" y1="9" x2="29" y2="9" stroke="#D0218F" stroke-width="1.4"/>
+      <path d="M3 9 L15 13 M3 9 L15 26" stroke="#1F6FD6" stroke-width="1.5" fill="none"/>
+      <path d="M27 9 L15 13 M27 9 L15 26" stroke="#EF8A00" stroke-width="1.5" fill="none"/>
+      <path d="M15 13 V26" stroke="#1A9E3A" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="3" cy="9" r="2.2" fill="#fff" stroke="#1F6FD6" stroke-width="1.4"/>
+      <circle cx="27" cy="9" r="2.2" fill="#fff" stroke="#EF8A00" stroke-width="1.4"/>
+    </svg>
+    <b>Perspective Trainer</b><span>ME1670</span>
+  </div>
+  <nav class="seg" id="tabs" aria-label="Exercise">
+    <button class="tab" data-tab="build">Build a figure</button>
+    <button class="tab" data-tab="drill">Proportion drill</button>
+    <button class="tab" data-tab="ellipse">Ellipse drill</button>
+    <button class="tab" data-tab="cut">Cutting edges</button>
+  </nav>
+</header>
+
+<main>
+<section class="stage">
+  <div class="stagebar">
+    <div id="toolbar" class="tb">
+      <button class="tool" data-tool="D" title="Line: colors itself by where it points (D)"><svg viewBox="0 0 18 18"><path d="M3 14.5 L15 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="3" cy="14.5" r="1.8" fill="currentColor"/><circle cx="15" cy="3.5" r="1.8" fill="currentColor"/></svg><span class="lbl">Line</span><kbd>D</kbd></button>
+      <button class="tool" data-tool="C" title="Construction line, not graded (C)"><svg viewBox="0 0 18 18"><path d="M3 14.5 L15 3.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-dasharray="2.2 2.6"/></svg><span class="lbl">Construction</span><kbd>C</kbd></button>
+      <button class="tool" data-tool="E" id="toolE" title="Ellipse: drop a center, swing the minor axis, slide the degree (E)"><svg viewBox="0 0 18 18"><ellipse cx="9" cy="9" rx="7" ry="4" transform="rotate(-20 9 9)" fill="none" stroke="currentColor" stroke-width="1.7"/></svg><span class="lbl">Ellipse</span><kbd>E</kbd></button>
+      <span class="sep"></span>
+      <button class="btn icon" id="undo" title="Undo (Ctrl+Z)"><svg viewBox="0 0 18 18"><path d="M6.5 4 L3 7.5 L6.5 11" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 7.5 H11 a4 4 0 0 1 0 8 H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span class="lbl">Undo</span></button>
+      <button class="btn icon" id="clear" title="Clear the drawing"><svg viewBox="0 0 18 18"><path d="M3.5 5 H14.5 M7 5 V3.5 H11 V5 M5 5 l.8 9.5 H12.2 L13 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="lbl">Clear</span></button>
+      <label class="switch" title="Snap to points, lines and vanishing points"><input type="checkbox" id="snap" checked><span class="trk"></span><span class="lbl">Snap</span></label>
+      <span class="grow"></span>
+      <button class="btn primary" id="check" title="Enter">Check my work</button>
+    </div>
+    <div id="drillbar" class="tb">
+      <span class="grow"></span>
+      <button class="btn" id="dRetry">Try this view again <kbd>R</kbd></button>
+      <button class="btn primary" id="dNext">Next round <kbd>N</kbd></button>
+    </div>
+    <div id="cebar" class="tb">
+      <label class="switch" title="Shade the faces to help read the form (S)"><input type="checkbox" id="ceShade" checked><span class="trk"></span><span class="lbl">Shade faces</span></label>
+      <span class="grow"></span>
+      <button class="btn" id="ceRetry">Try again <kbd>R</kbd></button>
+      <button class="btn" id="ceNext">Next solid <kbd>N</kbd></button>
+      <button class="btn primary" id="ceCheck">Check my work <kbd>Enter</kbd></button>
+    </div>
+    <div id="ellbar" class="tb">
+      <span class="grow"></span>
+      <button class="btn" id="eRetry">Try again <kbd>R</kbd></button>
+      <button class="btn" id="eNext">Next round <kbd>N</kbd></button>
+      <button class="btn primary" id="eSet">Set ellipse <kbd>Enter</kbd></button>
+    </div>
+  </div>
+  <div id="svgwrap"><svg id="svg" viewBox="0 0 1200 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Drawing area"></svg><div id="fb" class="fb" hidden aria-live="polite"></div></div>
+  <div id="status"></div>
+</section>
+
+<aside>
+  <section class="sec" id="assigncard">
+    <h2>Setup</h2>
+    <div class="field" id="figfield">Figure
+      <select id="fig"></select>
+    </div>
+    <div class="field">Vanishing points
+      <select id="mode">
+        <option value="ruled">On the page (ruled)</option>
+        <option value="eye">Off the page (by eye)</option>
+      </select>
+    </div>
+    <div class="field" id="seedfield">Setup number
+      <div class="row" style="margin:0">
+        <input type="number" id="seed" min="1" max="99999">
+        <button class="btn quiet" id="go">Load</button>
+        <button class="btn quiet" id="rand">New random</button>
+      </div>
+    </div>
+    <div class="row" id="linkrow"><button class="btn quiet" id="copylink">Copy link to this setup</button></div>
+  </section>
+
+  <section class="sec" id="results">
+    <h2>Results</h2>
+    <div id="resbody" class="muted">Build the figure, then press Check my work.</div>
+  </section>
+
+  <section class="sec">
+    <details open id="howto"><summary id="howtitle">How to build it</summary><ol class="steps" id="steps"></ol></details>
+    <div id="buildlegend"><div class="legend">
+      <span class="sw" style="background:#d0218f"></span><span>Horizon line</span>
+      <span class="sw" style="background:#1f6fd6"></span><span>Length lines, to the length VP (left)</span>
+      <span class="sw" style="background:#ef8a00"></span><span>Width lines, to the width VP (right)</span>
+      <span class="sw" style="background:#1a9e3a"></span><span>Verticals, perpendicular to the horizon</span>
+      <span class="sw" style="background:#d62828"></span><span>Aims at neither VP and is not vertical</span>
+      <span class="sw" style="background:#9aa0a8"></span><span>Construction, such as diagonals (not graded)</span>
+      <span class="sw" style="background:#7b3fbf"></span><span>Ellipses</span>
+    </div>
+    <p class="muted" style="margin:12px 0 0">Lines color themselves by where they point, so a line that drifts off its VP shows the wrong color. Each line takes two clicks. On a touch screen, press and slide to fine-tune, then lift. Esc cancels a line in progress.</p></div>
+  </section>
+  <p class="foot">Scores are for practice and are not saved anywhere. Download the PNG if you need to submit your work.</p>
+</aside>
+</main>
+<div id="toast" hidden></div>
+
+<script>
+'use strict';
+/* =========================  CORE (no DOM)  ========================= */
+const PW = 1200, PH = 800;
+const COL = {V:'#1a9e3a', L:'#1f6fd6', W:'#ef8a00', C:'#9aa0a8', E:'#7b3fbf', HZ:'#d0218f', X:'#d62828'};
+const TNAME = {V:'green vertical', L:'blue length', W:'orange width', C:'gray construction', E:'ellipse', X:'red (non-converging)'};
+const RUNS = {V:'is vertical', L:'runs to the length VP', W:'runs to the width VP', X:'does not converge on either VP', C:'is a construction line'};
+const FIGS = {
+  cube:   {label:'Cube', L:1, W:1, H:1, axis:null},
+  prismL: {label:'Rectangular prism, 3 long x 1 wide x 1 tall', L:3, W:1, H:1, axis:null},
+  prismW: {label:'Rectangular prism, 1 long x 2 wide x 1 tall', L:1, W:2, H:1, axis:null},
+  prismH: {label:'Rectangular prism, 1 long x 1 wide x 2 tall', L:1, W:1, H:2, axis:null},
+  cylV:   {label:'Vertical cylinder, 1 diameter x 1 tall', L:1, W:1, H:1, axis:'V'},
+  cylL:   {label:'Horizontal cylinder along the length, 1 diameter x 2 long', L:2, W:1, H:1, axis:'L'},
+  cylW:   {label:'Horizontal cylinder along the width, 1 diameter x 2 long', L:1, W:2, H:1, axis:'W'},
+  dcylV:  {label:'drill', L:1, W:1, H:1, axis:'V', hidden:true},
+  dcylL:  {label:'drill', L:1.5, W:1, H:1, axis:'L', hidden:true},
+  dcylW:  {label:'drill', L:1, W:1.5, H:1, axis:'W', hidden:true},
+};
+const TOL = {
+  ruled: {angFull:0.5, angZero:3,  posFull:0.015, posZero:0.08, axFull:3, axZero:15, ellFull:0.02, ellZero:0.10},
+  eye:   {angFull:1.5, angZero:8,  posFull:0.03,  posZero:0.12, axFull:4, axZero:18, ellFull:0.03, ellZero:0.12},
+};
+const PROP_FULL = Math.log(1.15), PROP_ZERO = Math.log(1.75);
+const WEIGHT = {R:0.35, A:0.45, P:0.20};
+
+const hyp = Math.hypot;
+const mean = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : 0;
+function lin(v, full, zero){ if(v <= full) return 1; if(v >= zero) return 0; return 1 - (v - full) / (zero - full); }
+function norm3(v){ const n = hyp(v[0], v[1], v[2]); return [v[0]/n, v[1]/n, v[2]/n]; }
+function unit2(x, y){ const n = hyp(x, y) || 1; return {x:x/n, y:y/n}; }
+function angBetween(ax, ay, bx, by){
+  let a = Math.abs(Math.atan2(ax*by - ay*bx, ax*bx + ay*by)) * 180 / Math.PI;
+  return a > 90 ? 180 - a : a;
+}
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+
+/* Camera: center of vision at the front edge, horizontal view direction.
+   Box coords (a along length, b along width, c up from the bottom), world units = screen px at the front edge. */
+function proj(s, a, b, c){
+  const X = s.X0 + a*s.dL[0] + b*s.dW[0], Y = s.vBot - c, Z = s.f + a*s.dL[2] + b*s.dW[2];
+  return {x: s.cx + s.f*X/Z, y: s.hy + s.f*Y/Z, z: Z};
+}
+function depthFromX(s, x, dir){
+  const d = dir === 'L' ? s.dL : s.dW, u = x - s.cx, den = u*d[2] - s.f*d[0];
+  if(Math.abs(den) < 1e-9) return null;
+  return s.f*(s.X0 - u) / den;
+}
+
+function buildScene(figKey, mode, seed, big = 1, opt = {}){
+  const fig = FIGS[figKey];
+  const rnd = mulberry32(((seed >>> 0) * 2654435761) ^ (mode === 'eye' ? 0x9e37 : 0x51ed) ^ (figKey.charCodeAt(figKey.length - 1) * 131));
+  const R = (a, b) => a + (b - a) * rnd();
+  for(let k = 0; k < 2000; k++){
+    const shrink = k < 600 ? 1 : (k < 1300 ? 0.8 : 0.62);
+    const s = {figKey, fig, mode, seed};
+    if(mode === 'ruled'){
+      s.xL = R(30, 150); s.xR = R(1050, 1170); s.hy = R(230, 450);
+      const sp = s.xR - s.xL; s.xf = R(s.xL + 0.3*sp, s.xR - 0.3*sp);
+      s.Hs = R(110, 200) * shrink * big * (fig.H > 1 ? 1.45 : 1);
+    } else {
+      if(opt.near){ s.xL = R(-650, -60); s.xR = R(1260, 1850); s.hy = R(-700, 340); }
+      else { s.xL = R(-1500, -420); s.xR = R(1620, 2700); s.hy = R(-320, 340); }
+      s.xf = R(440, 760);
+      s.Hs = R(150, 250) * shrink * big * (fig.H > 1 ? 1.35 : 1);
+    }
+    const r = rnd(); s.pos = r < 0.5 ? 'below' : (r < 0.75 ? 'straddle' : 'above');
+    if(fig.axis === 'V' && s.pos === 'straddle') s.pos = r < 0.62 ? 'below' : 'above';
+    if(opt.pos) s.pos = opt.pos;
+    const vr = opt.vRange || [30, 220];
+    if(s.pos === 'below'){ s.yTop = s.hy + R(vr[0], vr[1]); s.yBot = s.yTop + s.Hs; }
+    else if(s.pos === 'above'){ s.yBot = s.hy - R(vr[0], vr[1]); s.yTop = s.yBot - s.Hs; }
+    else { s.yTop = s.hy - R(0.25, 0.75)*s.Hs; s.yBot = s.yTop + s.Hs; }
+    s.vTop = s.yTop - s.hy; s.vBot = s.yBot - s.hy;
+    if(Math.abs(s.vTop) < 25 || Math.abs(s.vBot) < 25) continue;
+    s.cx = s.xf; s.X0 = 0;
+    s.f = Math.sqrt((s.xf - s.xL) * (s.xR - s.xf));
+    s.dL = norm3([s.xL - s.cx, 0, s.f]); s.dW = norm3([s.xR - s.cx, 0, s.f]);
+    s.unit = s.Hs / fig.H; s.tA = fig.L * s.unit; s.tB = fig.W * s.unit;
+    s.topVis = s.vTop > 0; s.botVis = s.vBot < 0;
+    s.VPL = {x:s.xL, y:s.hy}; s.VPR = {x:s.xR, y:s.hy};
+    let ok = true; const m = 40;
+    for(const a of [0, s.tA]) for(const b of [0, s.tB]) for(const c of [0, s.Hs]){
+      const p = proj(s, a, b, c);
+      if(p.z < 20 || p.x < m || p.x > PW - m || p.y < m || p.y > PH - m) ok = false;
+      if(mode === 'ruled' && (p.x < s.xL + 40 || p.x > s.xR - 40)) ok = false;
+    }
+    if(!ok) continue;
+    if(s.xf - proj(s, s.tA, 0, 0).x < 45 || proj(s, 0, s.tB, 0).x - s.xf < 45) continue;
+    if(s.topVis && s.yTop - proj(s, s.tA, s.tB, s.Hs).y < 14) continue;
+    if(s.botVis && proj(s, s.tA, s.tB, 0).y - s.yBot < 14) continue;
+    // given geometry
+    s.FT = {x:s.xf, y:s.yTop}; s.FB = {x:s.xf, y:s.yBot};
+    s.given = [{x1:s.xf, y1:s.yTop, x2:s.xf, y2:s.yBot, type:'V', role:'front'}];
+    if(mode === 'eye'){
+      for(const [vp, t] of [[s.VPL, 'L'], [s.VPR, 'W']]){
+        const u = unit2(vp.x - s.xf, vp.y - s.yTop);
+        s.given.push({x1:s.xf, y1:s.yTop, x2:s.xf + u.x*75, y2:s.yTop + u.y*75, type:t, role:'starter'});
+      }
+    } else {
+      s.given.push({x1:0, y1:s.hy, x2:PW, y2:s.hy, type:'HZ', role:'horizon'});
+    }
+    return s;
+  }
+  return buildScene(figKey, mode, seed + 1, big, opt);
+}
+
+function visibleEdges(s, A, B){
+  const H = s.Hs, E = [];
+  E.push({id:'vL', type:'V', p:[A,0,0], q:[A,0,H], name:'Left vertical (sets the length depth)'});
+  E.push({id:'vW', type:'V', p:[0,B,0], q:[0,B,H], name:'Right vertical (sets the width depth)'});
+  E.push({id:'tL', type:'L', p:[0,0,H], q:[A,0,H], name:'Top edge on the left side'});
+  E.push({id:'tW', type:'W', p:[0,0,H], q:[0,B,H], name:'Top edge on the right side'});
+  E.push({id:'bL', type:'L', p:[0,0,0], q:[A,0,0], name:'Bottom edge on the left side'});
+  E.push({id:'bW', type:'W', p:[0,0,0], q:[0,B,0], name:'Bottom edge on the right side'});
+  if(s.topVis){
+    E.push({id:'tbL', type:'L', p:[0,B,H], q:[A,B,H], name:'Back top edge from the right corner'});
+    E.push({id:'tbW', type:'W', p:[A,0,H], q:[A,B,H], name:'Back top edge from the left corner'});
+  }
+  if(s.botVis){
+    E.push({id:'bbL', type:'L', p:[0,B,0], q:[A,B,0], name:'Back bottom edge from the right corner'});
+    E.push({id:'bbW', type:'W', p:[A,0,0], q:[A,B,0], name:'Back bottom edge from the left corner'});
+  }
+  for(const e of E){ e.P = proj(s, ...e.p); e.Q = proj(s, ...e.q); }
+  return E;
+}
+
+function cylFaces(s, A, B){
+  const H = s.Hs, ax = s.fig.axis;
+  let F;
+  if(ax === 'V') F = [
+    {name:'top', ctr:[A/2,B/2,H], u:[A/2,0,0], v:[0,B/2,0]},
+    {name:'bottom', ctr:[A/2,B/2,0], u:[A/2,0,0], v:[0,B/2,0]}];
+  else if(ax === 'L') F = [
+    {name:'near end', ctr:[0,B/2,H/2], u:[0,B/2,0], v:[0,0,H/2]},
+    {name:'far end', ctr:[A,B/2,H/2], u:[0,B/2,0], v:[0,0,H/2]}];
+  else F = [
+    {name:'near end', ctr:[A/2,0,H/2], u:[A/2,0,0], v:[0,0,H/2]},
+    {name:'far end', ctr:[A/2,B,H/2], u:[A/2,0,0], v:[0,0,H/2]}];
+  for(const fc of F){
+    fc.pts = [];
+    for(let i = 0; i < 144; i++){
+      const t = i / 144 * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t);
+      fc.pts.push(proj(s, fc.ctr[0] + c*fc.u[0] + sn*fc.v[0], fc.ctr[1] + c*fc.u[1] + sn*fc.v[1], fc.ctr[2] + c*fc.u[2] + sn*fc.v[2]));
+    }
+    fc.C = proj(s, ...fc.ctr);
+    const xs = fc.pts.map(p => p.x), ys = fc.pts.map(p => p.y);
+    fc.D = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+    fc.mdir = ax === 'V' ? {x:0, y:1} : unit2((ax === 'L' ? s.VPL : s.VPR).x - fc.C.x, (ax === 'L' ? s.VPL : s.VPR).y - fc.C.y);
+  }
+  return F;
+}
+
+function cylLimbs(s, F){
+  const ax = s.fig.axis, out = [];
+  if(ax === 'V'){
+    const ext = fc => { let lo = fc.pts[0], hi = fc.pts[0]; for(const p of fc.pts){ if(p.x < lo.x) lo = p; if(p.x > hi.x) hi = p; } return [lo, hi]; };
+    const [a0, a1] = ext(F[0]), [b0, b1] = ext(F[1]);
+    out.push({P:a0, Q:b0, type:'V', name:'Left side line of the cylinder'});
+    out.push({P:a1, Q:b1, type:'V', name:'Right side line of the cylinder'});
+  } else {
+    const vp = ax === 'L' ? s.VPL : s.VPR, d0 = unit2(F[0].C.x - vp.x, F[0].C.y - vp.y);
+    const ext = fc => { let lo = null, hi = null, la = 1e9, ha = -1e9;
+      for(const p of fc.pts){ const vx = p.x - vp.x, vy = p.y - vp.y; const a = Math.atan2(d0.x*vy - d0.y*vx, d0.x*vx + d0.y*vy); if(a < la){ la = a; lo = p; } if(a > ha){ ha = a; hi = p; } }
+      return [lo, hi]; };
+    const [a0, a1] = ext(F[0]), [b0, b1] = ext(F[1]);
+    out.push({P:a0, Q:b0, type:ax, name:'First side line of the cylinder'});
+    out.push({P:a1, Q:b1, type:ax, name:'Second side line of the cylinder'});
+  }
+  return out;
+}
+
+function segScore(A, B, ln, tol, Hs){
+  const dx = ln.x2 - ln.x1, dy = ln.y2 - ln.y1, len = hyp(dx, dy);
+  if(len < 1) return {s:0, d:1, cov:0};
+  const ux = dx/len, uy = dy/len;
+  const dA = Math.abs((A.x - ln.x1)*uy - (A.y - ln.y1)*ux), dB = Math.abs((B.x - ln.x1)*uy - (B.y - ln.y1)*ux);
+  const tA = (A.x - ln.x1)*ux + (A.y - ln.y1)*uy, tB = (B.x - ln.x1)*ux + (B.y - ln.y1)*uy;
+  const lo = Math.min(tA, tB), hi = Math.max(tA, tB), sl = 0.04*Hs;
+  const ov = Math.max(0, Math.min(hi, len + sl) - Math.max(lo, -sl));
+  const cov = hi - lo > 1e-6 ? ov / (hi - lo) : 0;
+  const d = Math.max(dA, dB) / Hs;
+  return {s: lin(d, tol.posFull, tol.posZero) * Math.min(1, cov / 0.9), d, cov};
+}
+
+function convErr(s, ln){
+  const dx = ln.x2 - ln.x1, dy = ln.y2 - ln.y1;
+  const vert = angBetween(dx, dy, 0, 1);
+  if(ln.type === 'V') return {err:vert, vert};
+  const vp = ln.type === 'L' ? s.VPL : s.VPR, other = ln.type === 'L' ? s.VPR : s.VPL;
+  const ref = p => hyp(ln.x1 - p.x, ln.y1 - p.y) > hyp(ln.x2 - p.x, ln.y2 - p.y) ? {x:ln.x1, y:ln.y1} : {x:ln.x2, y:ln.y2};
+  const r1 = ref(vp), r2 = ref(other);
+  return {err: angBetween(dx, dy, vp.x - r1.x, vp.y - r1.y), other: angBetween(dx, dy, other.x - r2.x, other.y - r2.y), vert};
+}
+
+/* Auto color: vertical, length (left VP) or width (right VP), whichever the line aims at best.
+   Beyond the zero-credit angle it is red (X). */
+function classify(s, ln){
+  const tol = TOL[s.mode], dx = ln.x2 - ln.x1, dy = ln.y2 - ln.y1;
+  const err = {V: angBetween(dx, dy, 0, 1)};
+  for(const [t, vp] of [['L', s.VPL], ['W', s.VPR]]){
+    const ref = hyp(ln.x1 - vp.x, ln.y1 - vp.y) > hyp(ln.x2 - vp.x, ln.y2 - vp.y) ? {x:ln.x1, y:ln.y1} : {x:ln.x2, y:ln.y2};
+    err[t] = angBetween(dx, dy, vp.x - ref.x, vp.y - ref.y);
+  }
+  let best = 'V'; for(const t of ['L', 'W']) if(err[t] < err[best]) best = t;
+  return {type: err[best] > tol.angZero ? 'X' : best, near: best, err: err[best]};
+}
+
+function findDepth(s, lines, dir, tol){
+  let best = null;
+  for(const ln of lines){
+    if(ln.type !== 'V') continue;
+    const mx = (ln.x1 + ln.x2) / 2, t = depthFromX(s, mx, dir);
+    if(t == null || !(t > 0.05*s.Hs) || t > 40*s.Hs) continue;
+    const a = dir === 'L' ? t : 0, b = dir === 'W' ? t : 0;
+    const top = proj(s, a, b, s.Hs), bot = proj(s, a, b, 0);
+    const r = segScore(top, bot, ln, tol, s.Hs);
+    if(r.cov < 0.6) continue;
+    if(!best || t > best.t) best = {t, ln, r};
+  }
+  return best;
+}
+
+function ellPts(cx, cy, mx, my, a, b, n){
+  const Mx = -my, My = mx, out = [];
+  for(let i = 0; i < n; i++){ const t = i / n * 2 * Math.PI, c = Math.cos(t), sn = Math.sin(t); out.push({x: cx + a*c*Mx + b*sn*mx, y: cy + a*c*My + b*sn*my}); }
+  return out;
+}
+function meanMin(P, Q){ let tot = 0; for(const p of P){ let m = 1e18; for(const q of Q){ const d = (p.x - q.x)**2 + (p.y - q.y)**2; if(d < m) m = d; } tot += Math.sqrt(m); } return tot / P.length; }
+
+function ellScore(s, el, fc, tol){
+  if(!fc.fit) fc.fit = fitConic(fc.pts, fc.C);
+  const dC = Math.min(hyp(el.cx - fc.C.x, el.cy - fc.C.y), hyp(el.cx - fc.fit.cx, el.cy - fc.fit.cy)) / fc.D;
+  const c = lin(dC, tol.ellFull, tol.ellZero);
+  let mx = el.mx, my = el.my, a = el.a, b = el.b;
+  if(b > a){ [a, b] = [b, a]; [mx, my] = [-my, mx]; }
+  // accept the drafting convention (minor axis on the cylinder axis) or the true projected minor axis
+  const axErr = Math.min(angBetween(mx, my, fc.mdir.x, fc.mdir.y), angBetween(mx, my, fc.fit.m.x, fc.fit.m.y));
+  const ax = lin(axErr, tol.axFull, tol.axZero);
+  const sp = ellPts(el.cx, el.cy, mx, my, a, b, 180);
+  const dm = (meanMin(fc.pts, sp) + meanMin(sp, fc.pts)) / 2 / fc.D;
+  const sh = lin(dm, tol.ellFull, tol.ellZero);
+  return {c, ax, sh, axErr, dC, dm, total:(c + ax + sh) / 3};
+}
+
+function assess(s, items){
+  const tol = TOL[s.mode], Hs = s.Hs, VP = {L:'length VP', W:'width VP'};
+  const num = new Map(); items.forEach((it, i) => num.set(it, i + 1));
+  const lines = items.filter(it => it.kind === 'line' && hyp(it.x2 - it.x1, it.y2 - it.y1) >= 8);
+  const ells = items.filter(it => it.kind === 'ell');
+  const per = new Map(), msgs = [], Rs = [], As = [], Ps = [];
+  const say = (lvl, text) => msgs.push({lvl, text});
+
+  // 1. Rules: color each line by where it points, then score how close it comes
+  for(const ln of lines){
+    if(ln.type === 'C'){ per.set(ln, {pct:null}); continue; }
+    const c = classify(s, ln); ln.type = c.type;
+    const sc = c.type === 'X' ? 0 : lin(c.err, tol.angFull, tol.angZero);
+    per.set(ln, {conv:sc, err:c.err, edge:null});
+    Rs.push(sc);
+    const n = '#' + num.get(ln);
+    const off = c.near === 'V' ? `${c.err.toFixed(1)}° off vertical` : `${c.err.toFixed(1)}° off the ${VP[c.near]}`;
+    if(c.type === 'X') say('bad', `${n} is red: it does not aim at either VP and is not vertical. Closest is ${off}.`);
+    else if(sc < 0.6) say('bad', `${n} ${TNAME[c.type]} line is ${off}.`);
+    else if(sc < 0.95) say('warn', `${n} ${TNAME[c.type]} line is ${off}.`);
+  }
+
+  // 2. Depths the student chose (by eye), then the ideal box built from those depths
+  const dL = findDepth(s, lines, 'L', tol), dW = findDepth(s, lines, 'W', tol);
+  const A = dL ? dL.t : s.tA, B = dW ? dW.t : s.tB;
+  const edges = visibleEdges(s, A, B);
+  const scoreAgainst = (P, Q, type, name) => {
+    let best = {s:0, ln:null};
+    for(const ln of lines) if(ln.type === type){ const r = segScore(P, Q, ln, tol, Hs); if(r.s > best.s) best = {s:r.s, ln}; }
+    let wrong = null;
+    if(best.s < 0.5){
+      for(const ln of lines) if(ln.type !== type){ const r = segScore(P, Q, ln, tol, Hs); if(r.s > 0.7 && (!wrong || r.s > wrong.s)) wrong = {s:r.s, ln}; }
+      if(wrong) best.s = Math.max(best.s, 0.4 * wrong.s);
+    }
+    if(best.ln){ const p = per.get(best.ln); if(p && p.conv != null) p.edge = Math.max(p.edge ?? 0, best.s); }
+    if(wrong) say('bad', `${name}: #${num.get(wrong.ln)} ${RUNS[wrong.ln.type]}, but this edge ${RUNS[type]}.`);
+    else if(best.s < 0.3) say('bad', `Missing or misplaced: ${name.charAt(0).toLowerCase() + name.slice(1)} (${TNAME[type]}).`);
+    else if(best.s < 0.8) say('warn', `${name}: close, but a corner is off or the line stops short.`);
+    return {s:best.s, ln:best.ln, wrong};
+  };
+  for(const e of edges){
+    if(e.id === 'vL' || e.id === 'vW'){
+      const d = e.id === 'vL' ? dL : dW;
+      if(d){
+        e.s = d.r.s; e.ln = d.ln;
+        const p = per.get(d.ln); if(p) p.edge = Math.max(p.edge ?? 0, e.s);
+        if(e.s < 0.8) say('warn', `${e.name}: it should run all the way between the ${e.id === 'vL' ? 'blue' : 'orange'} lines.`);
+      } else {
+        e.s = 0;
+        say('bad', `${e.name} not found. Draw a vertical between the ${e.id === 'vL' ? 'top and bottom blue lines' : 'top and bottom orange lines'}.`);
+      }
+    } else Object.assign(e, scoreAgainst(e.P, e.Q, e.type, e.name));
+    As.push(e.s);
+  }
+
+  // 3. Proportion
+  const prop = [];
+  for(const [d, target, label, dimName] of [[dL, s.tA, 'Length', 'long'], [dW, s.tB, 'Width', 'wide']]){
+    if(!d){ Ps.push(0); prop.push(null); continue; }
+    const e = Math.abs(Math.log(d.t / target)), sc = lin(e, PROP_FULL, PROP_ZERO);
+    Ps.push(sc); prop.push({units:d.t / s.unit, target:target / s.unit, sc});
+    const u = (d.t / s.unit).toFixed(2), tu = +(target / s.unit).toFixed(2);
+    if(sc >= 0.95) say('good', `${label} reads ${u} units ${dimName} (target ${tu}). Well judged.`);
+    else say(sc < 0.5 ? 'bad' : 'warn', `${label} reads ${u} units ${dimName} (target ${tu}), ${d.t > target ? 'too long' : 'too short'}. Move the ${label === 'Length' ? 'left' : 'right'} vertical ${d.t > target ? 'toward' : 'away from'} the front edge.`);
+  }
+
+  // 4. Cylinders
+  let faces = [], limbs = [];
+  if(s.fig.axis){
+    faces = cylFaces(s, A, B);
+    const used = new Set();
+    for(const fc of faces){
+      let best = null;
+      for(const el of ells){ if(used.has(el)) continue; const r = ellScore(s, el, fc, tol); if(!best || r.total > best.total) best = {...r, el}; }
+      if(best && best.total > 0.15){
+        used.add(best.el); fc.res = best;
+        Rs.push(best.ax); As.push((best.c + best.sh) / 2);
+        per.set(best.el, {pct:best.total});
+        const n = '#' + num.get(best.el);
+        if(best.ax < 0.6) say('bad', `${n} ellipse (${fc.name}): the minor axis is ${best.axErr.toFixed(0)}° off the cylinder axis. ${s.fig.axis === 'V' ? 'For a vertical cylinder it is vertical.' : 'It should aim at the ' + VP[s.fig.axis] + '.'}`);
+        else if(best.ax < 0.95) say('warn', `${n} ellipse (${fc.name}): minor axis is ${best.axErr.toFixed(0)}° off the cylinder axis.`);
+        if(best.c < 0.6) say('bad', `${n} ellipse (${fc.name}): the center is off. It belongs where the face diagonals cross.`);
+        else if(best.c < 0.95) say('warn', `${n} ellipse (${fc.name}): center is a little off the diagonal crossing.`);
+        if(best.sh < 0.6) say('bad', `${n} ellipse (${fc.name}): wrong size or shape. It should touch the middle of each face edge.`);
+        else if(best.sh < 0.95) say('warn', `${n} ellipse (${fc.name}): size is close. Aim to touch the middle of each face edge.`);
+      } else {
+        As.push(0); fc.res = null;
+        say('bad', `Missing ellipse on the ${fc.name} face.`);
+      }
+    }
+    for(const el of ells) if(!used.has(el)) per.set(el, {pct:null, extra:true});
+    limbs = cylLimbs(s, faces);
+    for(const lb of limbs){ Object.assign(lb, scoreAgainst(lb.P, lb.Q, lb.type, lb.name)); As.push(lb.s); }
+  } else {
+    for(const el of ells) per.set(el, {pct:null, extra:true});
+  }
+
+  // 5. Per-line percent
+  for(const [it, p] of per){
+    if(it.kind === 'line' && p.conv != null) p.pct = p.edge != null ? (p.conv + p.edge) / 2 : p.conv;
+  }
+  const R = mean(Rs), Acc = mean(As), P = mean(Ps);
+  let total = Math.round(100 * (WEIGHT.R*R + WEIGHT.A*Acc + WEIGHT.P*P));
+  if(!lines.length && !ells.length) total = 0;
+  if(total >= 90 && !msgs.some(m => m.lvl === 'bad')) msgs.unshift({lvl:'good', text:'Clean construction. Every visible edge follows the rules.'});
+  const order = {bad:0, warn:1, good:2};
+  msgs.sort((a, b) => order[a.lvl] - order[b.lvl]);
+  return {total, R, A:Acc, P, msgs, per, edges, faces, limbs, dims:{A, B}, dL, dW, prop, num};
+}
+
+/* =========================  UI  ========================= */
+const S = {figKey:'cube', mode:'ruled', seed:1, sc:null, items:[], tool:'D', pending:[], hover:null,
+           snapOn:true, result:null, stale:false, attempts:0, show:{badges:true, target:false, conv:false, zoom:false}};
+let svg;
+
+function fmt(n){ return Math.round(n * 10) / 10; }
+function L(x1, y1, x2, y2, stroke, w, extra = ''){ return `<line x1="${fmt(x1)}" y1="${fmt(y1)}" x2="${fmt(x2)}" y2="${fmt(y2)}" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" vector-effect="non-scaling-stroke" ${extra}/>`; }
+function T(x, y, txt, size, fill = '#333', extra = ''){ return `<text x="${fmt(x)}" y="${fmt(y)}" font-family="Roboto Flex, Roboto, Arial, Helvetica, sans-serif" font-size="${fmt(size)}" fill="${fill}" ${extra}>${txt}</text>`; }
+function poly(pts, stroke, w, extra = ''){ return `<polygon points="${pts.map(p => fmt(p.x) + ',' + fmt(p.y)).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${w}" vector-effect="non-scaling-stroke" ${extra}/>`; }
+function pctColor(p){ return p >= 0.9 ? '#1F9D55' : (p >= 0.6 ? '#C98A00' : '#D33A2C'); }
+
+function snapRadius(pt){
+  const m = svg.getScreenCTM(); const sc = m ? Math.abs(m.a) : 1;
+  return (pt === 'touch' ? 24 : 12) / sc;
+}
+function toSvg(e){
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+  const q = p.matrixTransform(svg.getScreenCTM().inverse()); return {x:q.x, y:q.y};
+}
+function allSegs(){
+  const segs = S.sc.given.slice();
+  for(const it of S.items) if(it.kind === 'line') segs.push(it);
+  return segs;
+}
+function segX(a, b){
+  const d1x = a.x2 - a.x1, d1y = a.y2 - a.y1, d2x = b.x2 - b.x1, d2y = b.y2 - b.y1;
+  const den = d1x*d2y - d1y*d2x; if(Math.abs(den) < 1e-9) return null;
+  const t = ((b.x1 - a.x1)*d2y - (b.y1 - a.y1)*d2x) / den, u = ((b.x1 - a.x1)*d1y - (b.y1 - a.y1)*d1x) / den;
+  if(t < -0.02 || t > 1.02 || u < -0.02 || u > 1.02) return null;
+  return {x: a.x1 + t*d1x, y: a.y1 + t*d1y};
+}
+function lockX(p){
+  if(!(S.sc.mode === 'ruled' && S.snapOn && S.tool === 'D' && S.pending.length === 1 && p)) return null;
+  const q = S.pending[0];
+  return (hyp(p.x - q.x, p.y - q.y) > 10 && angBetween(p.x - q.x, p.y - q.y, 0, 1) < 4) ? q.x : null;
+}
+
+function snap(p, lx, ptype){
+  if(lx != null) p = {x:lx, y:p.y};
+  if(!S.snapOn) return {x:p.x, y:p.y, snap:null};
+  const r = snapRadius(ptype), segs = allSegs(), pts = [];
+  pts.push(S.sc.FT, S.sc.FB);
+  if(S.sc.mode === 'ruled'){ pts.push(S.sc.VPL, S.sc.VPR); }
+  for(const sg of segs){ if(sg.role === 'horizon') continue; pts.push({x:sg.x1, y:sg.y1}, {x:sg.x2, y:sg.y2}); }
+  for(let i = 0; i < segs.length; i++) for(let j = i + 1; j < segs.length; j++){ const q = segX(segs[i], segs[j]); if(q) pts.push(q); }
+  for(const it of S.items) if(it.kind === 'ell' && it !== S.edit) pts.push({x:it.px ?? it.cx, y:it.py ?? it.cy});
+  if(lx != null){
+    let best = null, bd = r;
+    const vseg = {x1:lx, y1:-1e5, x2:lx, y2:1e5};
+    for(const sg of segs){ if(Math.abs(sg.x2 - sg.x1) < 1e-6) continue; const q = segX(vseg, sg); if(q){ const d = Math.abs(q.y - p.y); if(d < bd){ bd = d; best = q; } } }
+    for(const q of pts){ if(Math.abs(q.x - lx) < 1 && Math.abs(q.y - p.y) < bd){ bd = Math.abs(q.y - p.y); best = q; } }
+    return best ? {x:lx, y:best.y, snap:'pt'} : {x:lx, y:p.y, snap:null};
+  }
+  let best = null, bd = r;
+  for(const q of pts){ const d = hyp(q.x - p.x, q.y - p.y); if(d < bd){ bd = d; best = q; } }
+  if(best) return {x:best.x, y:best.y, snap:'pt'};
+  bd = r * 0.8;
+  for(const sg of segs){
+    const dx = sg.x2 - sg.x1, dy = sg.y2 - sg.y1, l2 = dx*dx + dy*dy; if(l2 < 1) continue;
+    let t = ((p.x - sg.x1)*dx + (p.y - sg.y1)*dy) / l2; t = Math.max(0, Math.min(1, t));
+    const q = {x: sg.x1 + t*dx, y: sg.y1 + t*dy}, d = hyp(q.x - p.x, q.y - p.y);
+    if(d < bd){ bd = d; best = q; }
+  }
+  if(best) return {x:best.x, y:best.y, snap:'line'};
+  return {x:p.x, y:p.y, snap:null};
+}
+
+function viewBox(){
+  const s = S.sc;
+  if(!(S.show.zoom && s.mode === 'eye')) return [0, 0, PW, PH];
+  let x0 = Math.min(0, s.xL) - 120, x1 = Math.max(PW, s.xR) + 120, y0 = Math.min(0, s.hy) - 160, y1 = Math.max(PH, s.hy) + 160;
+  let w = x1 - x0, h = y1 - y0;
+  if(w / h > 1.5){ const nh = w / 1.5; y0 -= (nh - h) / 2; h = nh; } else { const nw = h * 1.5; x0 -= (nw - w) / 2; w = nw; }
+  return [x0, y0, w, h];
+}
+
+function render(){
+  if(S.tab === 'cut') return ceRender();
+  if(S.tab === 'ellipse') return renderEll();
+  if(S.tab === 'drill') return renderDrill();
+  refreshEllSizes();
+  const s = S.sc, vb = viewBox(), k = vb[2] / PW, zoomed = k > 1.001;
+  svg.setAttribute('viewBox', vb.map(fmt).join(' '));
+  let h = '';
+  h += `<rect x="${fmt(vb[0] - 10)}" y="${fmt(vb[1] - 10)}" width="${fmt(vb[2] + 20)}" height="${fmt(vb[3] + 20)}" fill="#EEF0F3"/>`;
+  h += `<rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff" stroke="#E3E6EA" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  // horizon and VPs
+  if(s.mode === 'ruled' || zoomed){
+    h += L(vb[0], s.hy, vb[0] + vb[2], s.hy, COL.HZ, 1.5);
+    for(const [vp, lab, c] of [[s.VPL, 'Length VP', COL.L], [s.VPR, 'Width VP', COL.W]]){
+      h += `<circle cx="${fmt(vp.x)}" cy="${fmt(vp.y)}" r="${fmt(6*k)}" fill="#fff" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+      h += T(zoomed ? vp.x : Math.min(PW - 45, Math.max(45, vp.x)), vp.y - 12*k, lab, 15*k, c, `text-anchor="middle" font-weight="bold"`);
+    }
+    if(s.mode === 'ruled') h += T(s.xR - 70, s.hy + 18, 'Horizon', 13, COL.HZ, `text-anchor="end"`);
+  }
+  // convergence overlay
+  if(S.show.conv){
+    for(const it of S.items) if(it.kind === 'line' && it.type !== 'C'){
+      const u = unit2(it.x2 - it.x1, it.y2 - it.y1), E = 9000;
+      h += L(it.x1 - u.x*E, it.y1 - u.y*E, it.x1 + u.x*E, it.y1 + u.y*E, COL[it.type], 1, `opacity="0.35"`);
+    }
+  }
+  // given
+  for(const g of s.given){
+    if(g.role === 'front') h += L(g.x1, g.y1, g.x2, g.y2, COL.V, 4);
+    if(g.role === 'starter') h += L(g.x1, g.y1, g.x2, g.y2, COL[g.type], 3, `stroke-dasharray="7 5"`);
+  }
+  if(!zoomed) h += T(s.xf + 8, (s.yTop + s.yBot) / 2, 'given', 12, '#1a9e3a', `font-style="italic"`);
+  // target overlay
+  const res = S.result;
+  if(S.show.target && res){
+    for(const e of visibleEdges(s, s.tA, s.tB)) h += L(e.P.x, e.P.y, e.Q.x, e.Q.y, '#7b3fbf', 1.5, `stroke-dasharray="2 4" opacity="0.8"`);
+    for(const e of res.edges) h += L(e.P.x, e.P.y, e.Q.x, e.Q.y, e.s < 0.5 ? '#d62828' : '#222', e.s < 0.5 ? 2.5 : 1.5, `stroke-dasharray="8 5"`);
+    for(const fc of res.faces) h += poly(fc.pts, fc.res ? '#222' : '#d62828', 1.5, `stroke-dasharray="8 5"`);
+    for(const lb of res.limbs) h += L(lb.P.x, lb.P.y, lb.Q.x, lb.Q.y, lb.s < 0.5 ? '#d62828' : '#222', 1.5, `stroke-dasharray="8 5"`);
+  }
+  // student work
+  for(const it of S.items){
+    if(it.kind === 'line'){
+      h += L(it.x1, it.y1, it.x2, it.y2, COL[it.type], it.type === 'C' ? 1.5 : 2.2);
+      if(!zoomed) h += `<circle cx="${fmt(it.x1)}" cy="${fmt(it.y1)}" r="2.6" fill="${COL[it.type]}"/><circle cx="${fmt(it.x2)}" cy="${fmt(it.y2)}" r="2.6" fill="${COL[it.type]}"/>`;
+    } else {
+      const ang = Math.atan2(it.mx, -it.my) * 180 / Math.PI;
+      h += `<ellipse cx="${fmt(it.cx)}" cy="${fmt(it.cy)}" rx="${fmt(it.a)}" ry="${fmt(it.b)}" transform="rotate(${fmt(ang)} ${fmt(it.cx)} ${fmt(it.cy)})" fill="none" stroke="${COL.E}" stroke-width="2.2" vector-effect="non-scaling-stroke"/>`;
+      h += L(it.cx - it.mx*it.b, it.cy - it.my*it.b, it.cx + it.mx*it.b, it.cy + it.my*it.b, COL.E, 1, `opacity="0.5" stroke-dasharray="3 3"`);
+      h += `<circle cx="${fmt(it.cx)}" cy="${fmt(it.cy)}" r="2.6" fill="${COL.E}"/>`;
+      if(it === S.edit && !zoomed) h += ellWidgetsSvg(it);
+    }
+  }
+  // score badges
+  if(res && !S.stale && S.show.badges && !zoomed){
+    S.items.forEach((it, i) => {
+      const p = res.per.get(it); if(!p || p.pct == null) return;
+      let x, y; if(it.kind === 'line'){ x = it.x1 + (it.x2 - it.x1)*0.5; y = it.y1 + (it.y2 - it.y1)*0.5; if(hyp(it.x2 - it.x1, it.y2 - it.y1) > 400){ const u = unit2(it.x2 - it.x1, it.y2 - it.y1); x = it.x1 + u.x*90; y = it.y1 + u.y*90; } } else { x = it.cx + it.a*0.7; y = it.cy - it.b - 10; }
+      h += `<circle cx="${fmt(x)}" cy="${fmt(y)}" r="11" fill="${pctColor(p.pct)}" stroke="#fff" stroke-width="1.5"/>`;
+      h += T(x, y + 4, String(i + 1), 11.5, '#fff', `text-anchor="middle" font-weight="bold"`);
+    });
+  }
+  svg.innerHTML = h + '<g id="pv"></g>';
+  renderPreview();
+  renderStatus();
+}
+
+function renderPreview(){
+  const g = svg.querySelector('#pv'); if(!g) return;
+  const k = viewBox()[2] / PW; let h = '';
+  const P = S.pending, hv = S.hover, t = S.tool;
+  if(P.length && hv){
+    if(t !== 'E'){ const pl = {x1:P[0].x, y1:P[0].y, x2:hv.x, y2:hv.y}; const c = t === 'C' || hyp(pl.x2 - pl.x1, pl.y2 - pl.y1) < 6 ? '#555' : COL[classify(S.sc, pl).type]; h += L(pl.x1, pl.y1, pl.x2, pl.y2, c, 2.2, `stroke-dasharray="6 4"`); }
+    else if(P.length === 1) h += L(P[0].x, P[0].y, hv.x, hv.y, COL.E, 1.5, `stroke-dasharray="4 4"`);
+    else if(P.length === 2){
+      const c = P[0], b = hyp(P[1].x - c.x, P[1].y - c.y);
+      if(b > 1){ const mx = (P[1].x - c.x)/b, my = (P[1].y - c.y)/b, a = hyp(hv.x - c.x, hv.y - c.y);
+        h += `<ellipse cx="${fmt(c.x)}" cy="${fmt(c.y)}" rx="${fmt(a)}" ry="${fmt(b)}" transform="rotate(${fmt(Math.atan2(mx, -my)*180/Math.PI)} ${fmt(c.x)} ${fmt(c.y)})" fill="none" stroke="${COL.E}" stroke-width="2" stroke-dasharray="6 4" vector-effect="non-scaling-stroke"/>`;
+        h += L(c.x, c.y, P[1].x, P[1].y, COL.E, 1.5); }
+    }
+  }
+  for(const q of P) h += `<circle cx="${fmt(q.x)}" cy="${fmt(q.y)}" r="${fmt(4*k)}" fill="#111"/>`;
+  if(hv){
+    if(hv.snap === 'pt') h += `<circle cx="${fmt(hv.x)}" cy="${fmt(hv.y)}" r="${fmt(8*k)}" fill="none" stroke="#111" stroke-width="1.5" vector-effect="non-scaling-stroke"/>`;
+    else if(hv.snap === 'line') h += `<rect x="${fmt(hv.x - 5*k)}" y="${fmt(hv.y - 5*k)}" width="${fmt(10*k)}" height="${fmt(10*k)}" fill="none" stroke="#111" stroke-width="1.2" vector-effect="non-scaling-stroke" transform="rotate(45 ${fmt(hv.x)} ${fmt(hv.y)})"/>`;
+    else h += L(hv.x - 6*k, hv.y, hv.x + 6*k, hv.y, '#111', 1) + L(hv.x, hv.y - 6*k, hv.x, hv.y + 6*k, '#111', 1);
+  }
+  g.innerHTML = h;
+}
+
+function renderStatus(){
+  if(S.tab === 'cut'){ document.getElementById('status').textContent = CE.checked ? 'Red: cutting edges you missed. Amber: object lines you made bold. Click to fix and check again, or press N for a new solid.' : 'Click a line to make it bold, click again to make it thin. Bold every cutting edge, where you see past the object.'; return; }
+  if(S.tab === 'ellipse'){ document.getElementById('status').textContent = ED.idx > 1 ? 'Press Next round (N) for another cylinder, or R to try this one again.' : 'Grab the white handle on the minor axis and swing it to aim the axis. Slide the degree knob left for thinner, right for rounder. Enter sets it.'; return; }
+  if(S.tab === 'drill'){ document.getElementById('status').textContent = D.locked.L && D.locked.W ? 'Press Next round (N) for a new view, or R to try this one again.' : 'Drag a vertical left or right until the box reads as a cube. Let go to lock it and see how close you were.'; return; }
+  const t = S.tool, n = S.pending.length, ruled = S.sc.mode === 'ruled';
+  let msg;
+  if(t === 'E') msg = S.edit ? 'Drag the center dot onto the diagonal crossing, swing the minor axis handle, slide the degree. Enter or a click on empty space finishes it. Delete removes it.' : 'Ellipse: click to drop a center. It snaps to where your diagonals cross. Click an existing ellipse center to edit it.';
+  else if(t === 'C') msg = n ? 'Construction: click the second point.' : 'Construction: click the first point. Gray lines are not graded.';
+  else if(n === 0) msg = 'Line: click the first point.';
+  else msg = ruled ? 'Line: click the second point. Click a VP to rule to it. Near-vertical lines lock vertical. The color shows where the line points.'
+                   : 'Line: click the second point. The color shows where the line points: blue to the length VP, orange to the width VP, green vertical, red for neither.';
+  document.getElementById('status').textContent = msg + (n ? '  (Esc cancels)' : '');
+}
+
+function setTool(t){
+  if(t === 'E' && !S.sc.fig.axis) return;
+  S.tool = t; S.pending = []; S.edit = null; S.edrag = null; svg.style.cursor = 'crosshair';
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === t));
+  render();
+}
+
+function changed(){ if(S.result){ S.stale = true; renderResults(); } }
+
+function place(q){
+  const t = S.tool;
+  if(t === 'E') return;
+  if(!S.pending.length){ S.pending = [{x:q.x, y:q.y}]; render(); return; }
+  const p0 = S.pending[0];
+  if(hyp(q.x - p0.x, q.y - p0.y) < 4) return;
+  const ln = {kind:'line', type:'C', x1:p0.x, y1:p0.y, x2:q.x, y2:q.y};
+  if(t === 'D') ln.type = classify(S.sc, ln).type;
+  S.items.push(ln);
+  S.pending = []; changed(); render();
+}
+
+function renderResults(){
+  if(S.tab === 'cut') return ceResults();
+  if(S.tab === 'ellipse') return renderEllResults();
+  if(S.tab === 'drill') return renderDrillResults();
+  const box = document.getElementById('resbody'), r = S.result;
+  if(!r){ box.className = 'muted'; box.innerHTML = 'Build the figure, then press Check my work.'; overlay(null); return; }
+  box.className = '';
+  const bar = (lab, v, note) => `<div class="bar"><div class="lab"><span>${lab} <span class="muted">${note}</span></span><b>${Math.round(v*100)}%</b></div><div class="track"><div class="fill" style="width:${Math.round(v*100)}%;background:${pctColor(v)}"></div></div></div>`;
+  let h = `<div class="score"><span class="big" style="color:${pctColor(r.total/100)}">${r.total}%</span><span class="att">attempt ${S.attempts}</span></div>`;
+  if(S.stale) h += `<div class="stale">You changed the drawing since this check. Press Check my work again.</div>`;
+  h += bar('Rules', r.R, '35%') + bar('Construction', r.A, '45%') + bar('Proportion', r.P, '20%');
+  h += `<ul class="msgs">${r.msgs.slice(0, 12).map(m => `<li class="${m.lvl}">${m.text}</li>`).join('')}</ul>`;
+  const rows = [];
+  S.items.forEach((it, i) => {
+    const p = r.per.get(it), sw = COL[it.kind === 'ell' ? 'E' : it.type];
+    const name = it.kind === 'ell' ? 'Ellipse' : {V:'Vertical', L:'Length', W:'Width', C:'Construction', X:'Off (no VP)'}[it.type];
+    const pct = !p ? 'short' : (p.pct == null ? (p.extra ? 'extra' : 'not graded') : Math.round(p.pct*100) + '%');
+    rows.push(`<tr><td>#${i + 1}</td><td><span style="display:inline-block;width:14px;height:4px;background:${sw};border-radius:2px;margin-right:6px;vertical-align:middle"></span>${name}</td><td class="pct" style="color:${p && p.pct != null ? pctColor(p.pct) : '#5b6573'}">${pct}</td></tr>`);
+  });
+  if(rows.length) h += `<details><summary>Line by line</summary><table class="items">${rows.join('')}</table></details>`;
+  h += `<div class="row">
+    <label class="inline"><input type="checkbox" id="optBadges" ${S.show.badges ? 'checked' : ''}> Numbers on drawing</label>
+    <label class="inline"><input type="checkbox" id="optTarget" ${S.show.target ? 'checked' : ''}> Show answer</label>
+    <label class="inline"><input type="checkbox" id="optConv" ${S.show.conv ? 'checked' : ''}> Extend my lines</label>
+    ${S.sc.mode === 'eye' ? `<label class="inline"><input type="checkbox" id="optZoom" ${S.show.zoom ? 'checked' : ''}> Zoom out to the VPs</label>` : ''}
+  </div>
+  <p class="muted" style="margin:4px 0">Show answer: black dashes use your depths, red dashes are missing pieces, purple dots are the target proportions.</p>
+  <div class="row"><input type="text" id="sname" placeholder="Your name (for the PNG)" style="flex:1;min-width:140px;width:auto"><button class="btn quiet" id="png">Download PNG</button></div>`;
+  box.innerHTML = h;
+  const bind = (id, key) => { const el = document.getElementById(id); if(el) el.onchange = () => { S.show[key] = el.checked; render(); }; };
+  bind('optBadges', 'badges'); bind('optTarget', 'target'); bind('optConv', 'conv'); bind('optZoom', 'zoom');
+  buildOverlay();
+  const nm = document.getElementById('sname'); nm.value = S.name || ''; nm.oninput = () => { S.name = nm.value; };
+  document.getElementById('png').onclick = downloadPNG;
+}
+
+function doCheck(){
+  S.pending = []; S.edit = null; S.edrag = null; refreshEllSizes();
+  S.result = assess(S.sc, S.items); S.stale = false; S.attempts++;
+  S.show.target = true;
+  renderResults(); render();
+}
+
+function howTo(){
+  document.getElementById('howtitle').textContent = S.tab === 'drill' ? 'How the drill works' : S.tab === 'ellipse' ? 'How the ellipse drill works' : S.tab === 'cut' ? 'How the cutting edges drill works' : 'How to build it';
+  if(S.tab === 'drill') return drillHowTo();
+  if(S.tab === 'ellipse') return ellHowTo();
+  if(S.tab === 'cut') return ceHowTo();
+  const s = S.sc, f = s.fig, eye = s.mode === 'eye', st = [];
+  const face = s.topVis ? 'top' : (s.botVis ? 'bottom' : null);
+  st.push(eye ? 'The green front edge is given, with short blue and orange starter lines. The vanishing points are off the page, so aim each line by eye. It turns blue or orange when it converges with the starters, green when vertical, and red when it misses.'
+              : 'The green front edge is given. Lines color themselves: blue when they run to the length VP (left), orange to the width VP (right), green when vertical, red when they miss.');
+  st.push(`Draw lines from the top and bottom of the front edge ${eye ? 'toward' : 'to'} each VP: two blue, two orange.`);
+  st.push(`Add a vertical on each side between those lines. Judge the depths by eye. Target size: ${f.L} long x ${f.W} wide x ${f.H} tall${f.H > 1 ? ' (the front edge is the full height)' : ''}.${eye ? '' : ' In ruled mode a nearly vertical line locks vertical.'}`);
+  if(f.L > 1 || f.W > 1 || f.H > 1) st.push('Tip: build one cube unit first, then step off more units with gray diagonals through the middle of a face.');
+  st.push(face ? `Close the ${face} face. You can see it because the box is ${face === 'top' ? 'below' : 'above'} the horizon. Run a blue line from the right ${face} corner and an orange line from the left ${face} corner.`
+               : 'This box straddles the horizon, so you see neither the top nor the bottom face. The two sides are all you need to close.');
+  if(f.axis){
+    const ax = {V:'vertical', L:'aimed at the length VP', W:'aimed at the width VP'}[f.axis];
+    const ends = f.axis === 'V' ? 'top and bottom faces' : 'two end faces';
+    st.push(`With gray construction lines, draw both diagonals on the ${ends}. They cross at each face's perspective center.`);
+    st.push(`Ellipse tool: click to drop a center dot and drag it onto the diagonal crossing. Swing the minor axis handle so it lines up with the cylinder axis (${ax}), then slide the degree until the ellipse touches the middle of each face edge. It sizes itself to the face you built.`);
+    st.push(`Draw the two side lines of the cylinder tangent to both ellipses, ${f.axis === 'V' ? 'vertical (green)' : f.axis === 'L' ? 'toward the length VP (blue)' : 'toward the width VP (orange)'}.`);
+  }
+  st.push('Press Check my work. You can keep editing and check again as often as you like.');
+  document.getElementById('steps').innerHTML = st.map(x => `<li>${x}</li>`).join('');
+}
+
+/* No confirm() dialogs: browsers block them inside embedded frames (Canvas, previews). Act, then offer Undo. */
+let toastTimer = null;
+function toast(msg, undo, extraHtml = ''){
+  const el = document.getElementById('toast');
+  el.innerHTML = `<span>${msg}</span>${extraHtml}${undo ? '<button type="button">Undo</button>' : ''}`;
+  el.hidden = false;
+  if(undo) el.querySelector('button').onclick = () => { undo(); el.hidden = true; };
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, undo ? 8000 : 5000);
+}
+function snapshot(){ return {figKey:S.figKey, mode:S.mode, seed:S.seed, sc:S.sc, items:S.items.slice(), result:S.result, stale:S.stale, attempts:S.attempts, show:{...S.show}}; }
+function restore(k){
+  S.edit = null; S.edrag = null;
+  Object.assign(S, {figKey:k.figKey, mode:k.mode, seed:k.seed, sc:k.sc, items:k.items, result:k.result, stale:k.stale, attempts:k.attempts, show:k.show, pending:[]});
+  document.getElementById('toolE').style.display = S.sc.fig.axis ? '' : 'none';
+  if(S.tool === 'E' && !S.sc.fig.axis) S.tool = 'D';
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === S.tool));
+  syncControls(); updateURL(); howTo(); renderResults(); render();
+}
+function loadScene(){
+  S.edit = null; S.edrag = null;
+  S.sc = buildScene(S.figKey, S.mode, S.seed);
+  S.items = []; S.pending = []; S.result = null; S.stale = false; S.attempts = 0;
+  S.show.zoom = false; S.show.target = false; S.show.conv = false;
+  if(S.tool === 'E' && !S.sc.fig.axis) S.tool = 'D';
+  document.getElementById('toolE').style.display = S.sc.fig.axis ? '' : 'none';
+  document.querySelectorAll('.tool').forEach(b => b.classList.toggle('on', b.dataset.tool === S.tool));
+  syncControls(); howTo(); renderResults(); render(); updateURL();
+}
+/* Change figure, mode or setup: snapshot first so Undo returns to exactly what was there. */
+function changeSetup(mut){
+  const snap = S.items.length ? snapshot() : null;
+  mut(); loadScene();
+  if(snap) toast('New figure loaded. Your drawing was cleared.', () => restore(snap));
+}
+function syncControls(){
+  document.getElementById('fig').value = S.figKey;
+  document.getElementById('mode').value = S.mode;
+  document.getElementById('seed').value = S.seed;
+}
+
+async function downloadPNG(){
+  const keep = {...S.show}; S.show.zoom = false; S.show.badges = true; render();
+  const clone = svg.cloneNode(true);
+  clone.setAttribute('width', PW); clone.setAttribute('height', PH); clone.setAttribute('viewBox', `0 0 ${PW} ${PH}`);
+  const pv = clone.querySelector('#pv'); if(pv) pv.remove();
+  const data = new XMLSerializer().serializeToString(clone);
+  S.show = keep; render();
+  const img = new Image();
+  img.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(data);
+  try{ await img.decode(); }catch(e){ toast('Could not build the image in this browser.'); return; }
+  const cv = document.createElement('canvas'); cv.width = PW; cv.height = PH + 90;
+  const g = cv.getContext('2d');
+  g.fillStyle = '#fff'; g.fillRect(0, 0, cv.width, cv.height);
+  g.drawImage(img, 0, 90);
+  g.fillStyle = '#1E2329'; g.fillRect(0, 0, PW, 84);
+  g.fillStyle = '#fff'; g.font = 'bold 24px Arial'; g.fillText(`${S.name || 'Name not entered'}`, 20, 34);
+  g.font = '16px Arial';
+  const r = S.result;
+  g.fillText(`${S.sc.fig.label} | ${S.mode === 'eye' ? 'By eye' : 'Ruled'} | Setup ${S.seed} | Attempt ${S.attempts} | ${new Date().toLocaleString()}`, 20, 62);
+  if(r){ g.font = 'bold 40px Arial'; g.textAlign = 'right'; g.fillText(`${r.total}%`, PW - 20, 56); g.textAlign = 'left'; }
+  if(S.stale){ g.fillStyle = '#d62828'; g.font = 'bold 14px Arial'; g.fillText('Drawing changed after the last check', PW - 300, 78); }
+  cv.toBlob(b => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `perspective_${S.figKey}_${S.mode}_${S.seed}.png`; document.body.appendChild(a); a.click(); a.remove(); });
+}
+
+
+/* =========================  BUILD-TAB ELLIPSES  ========================= */
+/* Largest ellipse of this angle and degree centered at C that fits the quad (the face the student built). */
+function fitInQuad(C, q, phi, deg){
+  const m = {x:Math.sin(phi*D2R), y:Math.cos(phi*D2R)}, M = {x:-m.y, y:m.x}, k = Math.sin(deg*D2R);
+  let sc = 1e9;
+  for(let i = 0; i < 4; i++){
+    const p0 = q[i], p1 = q[(i + 1) % 4], n = unit2(-(p1.y - p0.y), p1.x - p0.x);
+    const d = Math.abs(n.x*(p0.x - C.x) + n.y*(p0.y - C.y)), h = Math.sqrt((n.x*M.x + n.y*M.y)**2 + ((n.x*m.x + n.y*m.y)*k)**2);
+    sc = Math.min(sc, d / h);
+  }
+  return {cx:C.x, cy:C.y, m, a:sc, b:sc*k};
+}
+/* The largest ellipse of this shape inside the quad, with its center free to settle within a small radius of
+   where the student put it. (In perspective the true ellipse center sits a little off the diagonal crossing.) */
+function fitNear(P, q, phi, deg){
+  const m = {x:Math.sin(phi*D2R), y:Math.cos(phi*D2R)}, M = {x:-m.y, y:m.x}, k = Math.sin(deg*D2R);
+  const g = {x:(q[0].x + q[1].x + q[2].x + q[3].x) / 4, y:(q[0].y + q[1].y + q[2].y + q[3].y) / 4};
+  const E = q.map((p0, i) => { const p1 = q[(i + 1) % 4]; let n = unit2(-(p1.y - p0.y), p1.x - p0.x);
+    if(n.x*(g.x - p0.x) + n.y*(g.y - p0.y) < 0) n = {x:-n.x, y:-n.y};
+    return {n, c: n.x*p0.x + n.y*p0.y, h: Math.sqrt((n.x*M.x + n.y*M.y)**2 + ((n.x*m.x + n.y*m.y)*k)**2)}; });
+  // maximize s subject to n.c - s*h >= c for each edge: try every triple of tight edges
+  let best = null;
+  for(let skip = 0; skip < 4; skip++){
+    const T = E.filter((_, i) => i !== skip);
+    const A = T.map(e => [e.n.x, e.n.y, -e.h]), b = T.map(e => e.c);
+    const det = A[0][0]*(A[1][1]*A[2][2] - A[1][2]*A[2][1]) - A[0][1]*(A[1][0]*A[2][2] - A[1][2]*A[2][0]) + A[0][2]*(A[1][0]*A[2][1] - A[1][1]*A[2][0]);
+    if(Math.abs(det) < 1e-9) continue;
+    const x = solveLin(A, b), c = {x:x[0], y:x[1]}, sc = x[2];
+    if(!(sc > 0) || E.some(e => e.n.x*c.x + e.n.y*c.y - sc*e.h < e.c - 1e-6)) continue;
+    if(!best || sc > best.sc) best = {c, sc};
+  }
+  const size = Math.max(...q.map(a => Math.max(...q.map(b => hyp(a.x - b.x, a.y - b.y)))));
+  let C = P;
+  if(best){ const d = hyp(best.c.x - P.x, best.c.y - P.y), R = 0.08 * size; C = d <= R ? best.c : {x:P.x + (best.c.x - P.x)*R/d, y:P.y + (best.c.y - P.y)*R/d}; }
+  return fitInQuad(C, q, phi, deg);
+}
+/* The box the student actually built (same depth logic the grader uses). */
+function studentDims(){
+  const s = S.sc, tol = TOL[s.mode], lines = S.items.filter(it => it.kind === 'line' && hyp(it.x2 - it.x1, it.y2 - it.y1) >= 8);
+  const dL = findDepth(s, lines, 'L', tol), dW = findDepth(s, lines, 'W', tol);
+  return {A: dL ? dL.t : s.tA, B: dW ? dW.t : s.tB};
+}
+function refreshEllSizes(){
+  const s = S.sc; if(!s.fig.axis || !S.items.some(it => it.kind === 'ell')) return;
+  const d = studentDims(), faces = cylFaces(s, d.A, d.B).map(fc => ({C:fc.C, q:faceQuad(s, fc)}));
+  for(const it of S.items) if(it.kind === 'ell' && it.phi != null){
+    let best = faces[0]; for(const f of faces) if(hyp(f.C.x - it.cx, f.C.y - it.cy) < hyp(best.C.x - it.cx, best.C.y - it.cy)) best = f;
+    const e = fitNear({x:it.px, y:it.py}, best.q, it.phi, it.deg);
+    it.cx = e.cx; it.cy = e.cy; it.mx = e.m.x; it.my = e.m.y; it.a = Math.max(e.a, 4); it.b = Math.max(e.b, 1.5);
+  }
+}
+function bGeom(it){
+  const len = 240, x = Math.min(PW - len/2 - 60, Math.max(len/2 + 60, it.cx));
+  const sy = it.cy + it.a < PH - 130 ? PH - 50 : 50;
+  const hs = it.hs || -1, dx = hs*it.mx, dy = hs*it.my, ox = it.px ?? it.cx, oy = it.py ?? it.cy;
+  const room = Math.min(dx > 1e-6 ? (PW - 22 - ox) / dx : dx < -1e-6 ? (22 - ox) / dx : 1e9, dy > 1e-6 ? (PH - 22 - oy) / dy : dy < -1e-6 ? (22 - oy) / dy : 1e9);
+  const Lh = Math.max(it.b + 30, Math.min(it.b + 110, room));
+  return {sx0:x - len/2, sy, len, Lh, hx:ox + dx*Lh, hy:oy + dy*Lh};
+}
+function ellWidgetsSvg(it){
+  const g = bGeom(it), m = {x:it.mx, y:it.my}, hs = it.hs || -1;
+  let h = L(it.px - hs*m.x*(it.b + 14), it.py - hs*m.y*(it.b + 14), g.hx, g.hy, COL.E, 1.1, `stroke-dasharray="7 5" opacity="0.7"`);
+  h += L(it.cx - m.x*it.b, it.cy - m.y*it.b, it.cx + m.x*it.b, it.cy + m.y*it.b, COL.E, 2);
+  const off = 26 + 36*Math.abs(m.x);
+  h += `<circle cx="${fmt(g.hx)}" cy="${fmt(g.hy)}" r="12" fill="#fff" stroke="${COL.E}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+  h += T(g.hx + hs*m.x*off, g.hy + hs*m.y*off + 5, 'minor axis', 12.5, COL.E, `text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4"`);
+  h += `<circle cx="${fmt(it.px)}" cy="${fmt(it.py)}" r="8" fill="#fff" stroke="${COL.E}" stroke-width="1.8" vector-effect="non-scaling-stroke"/><circle cx="${fmt(it.px)}" cy="${fmt(it.py)}" r="2.2" fill="${COL.E}"/>`;
+  const x1 = g.sx0 + g.len, kx = g.sx0 + (it.deg - 3) / 86 * g.len;
+  h += L(g.sx0, g.sy, x1, g.sy, '#d3d8de', 3) + L(g.sx0, g.sy, kx, g.sy, COL.E, 3, `opacity="0.75"`);
+  for(let d = 15; d < 90; d += 15){ const tx = g.sx0 + (d - 3) / 86 * g.len; h += L(tx, g.sy - 8, tx, g.sy - 5, '#b3bac3', 1); }
+  h += `<ellipse cx="${fmt(g.sx0 - 28)}" cy="${fmt(g.sy)}" rx="14" ry="2.5" fill="none" stroke="#8a929c" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+  h += `<circle cx="${fmt(x1 + 28)}" cy="${fmt(g.sy)}" r="12" fill="none" stroke="#8a929c" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+  h += T(g.sx0, g.sy - 16, 'Degree', 12, '#8a929c');
+  h += `<circle cx="${fmt(kx)}" cy="${fmt(g.sy)}" r="12" fill="#fff" stroke="${COL.E}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+  h += T(kx, g.sy + 30, `${it.deg.toFixed(0)}°`, 13.5, COL.E, `text-anchor="middle"`);
+  return h;
+}
+function bHit(p, ptype){
+  const r = snapRadius(ptype) * 1.5, it = S.edit;
+  if(it){
+    const g = bGeom(it);
+    if(hyp(p.x - g.hx, p.y - g.hy) < r) return {kind:'axis'};
+    if(Math.abs(p.y - g.sy) < r && p.x > g.sx0 - r && p.x < g.sx0 + g.len + r) return {kind:'deg'};
+    if(hyp(p.x - it.px, p.y - it.py) < r) return {kind:'center'};
+  }
+  for(let i = S.items.length - 1; i >= 0; i--){ const e = S.items[i]; if(e.kind === 'ell' && e !== S.edit && hyp(p.x - (e.px ?? e.cx), p.y - (e.py ?? e.cy)) < r) return {kind:'select', it:e}; }
+  return null;
+}
+function bApply(p, ptype){
+  const it = S.edit, k = S.edrag; if(!it || !k) return;
+  if(k === 'center'){ const q = snap(p, null, ptype); it.px = it.cx = q.x; it.py = it.cy = q.y; S.hover = q; }
+  else if(k === 'axis'){
+    const vx = p.x - it.px, vy = p.y - it.py; if(hyp(vx, vy) < 8) return;
+    it.phi = wrap90(Math.atan2(vx, vy) / D2R);
+    const m = {x:Math.sin(it.phi*D2R), y:Math.cos(it.phi*D2R)}; it.hs = (vx*m.x + vy*m.y) >= 0 ? 1 : -1;
+  } else if(k === 'deg'){ const g = bGeom(it); it.deg = 3 + Math.min(1, Math.max(0, (p.x - g.sx0) / g.len)) * 86; }
+}
+function bEllDown(e){
+  const p = toSvg(e), hit = bHit(p, e.pointerType);
+  if(hit && hit.kind === 'select'){ S.edit = hit.it; S.edrag = 'center'; }
+  else if(hit){ S.edrag = hit.kind; }
+  else if(S.edit){ S.edit = null; S.edrag = null; S.hover = null; render(); return; }
+  else {
+    const q = snap(p, null, e.pointerType);
+    const it = {kind:'ell', px:q.x, py:q.y, cx:q.x, cy:q.y, phi:0, deg:40, hs:-1, mx:0, my:1, a:40, b:25};
+    S.items.push(it); S.edit = it; S.edrag = 'center'; changed();
+    refreshEllSizes(); if(bGeom(it).sy < PH / 2) it.hs = 1;
+  }
+  bApply(p, e.pointerType); render();
+}
+function bEllMove(e){
+  const p = toSvg(e);
+  if(S.edrag){ bApply(p, e.pointerType); render(); return; }
+  const hit = bHit(p, e.pointerType);
+  svg.style.cursor = hit ? 'grab' : 'crosshair';
+  S.hover = hit ? null : snap(p, null, e.pointerType); renderPreview();
+}
+function bEllUp(){ if(S.edrag){ S.edrag = null; changed(); render(); } }
+function endEdit(){ if(S.edit){ S.edit = null; S.edrag = null; render(); } }
+
+/* =========================  FEEDBACK OVERLAY  ========================= */
+function figTopHalf(s, A, B){
+  const ys = []; for(const a of [0, A]) for(const b of [0, B]) for(const c of [0, s.Hs]) ys.push(proj(s, a, b, c).y);
+  return (Math.min(...ys) + Math.max(...ys)) / 2 < PH / 2;
+}
+function overlay(d){
+  const el = document.getElementById('fb');
+  if(!d){ el.hidden = true; return; }
+  if(d.key !== S.fbKey){ S.fbKey = d.key; S.fbMin = !!d.min; }
+  el.hidden = false;
+  el.className = 'fb' + (d.top ? ' top' : '') + (S.fbMin ? ' min' : '');
+  const col = pctColor(d.score / 100);
+  if(S.fbMin){
+    el.innerHTML = `<button class="exp" title="Show feedback"><span style="color:${col}">${d.score}%</span> feedback ${d.top ? '▾' : '▴'}</button>`;
+    el.querySelector('.exp').onclick = () => { S.fbMin = false; overlay(d); };
+    return;
+  }
+  const li = d.items.map(m => `<li class="${m.lvl}">${m.text}${m.pct != null ? `<span class="p" style="color:${pctColor(m.pct)}">${Math.round(m.pct * 100)}%</span>` : ''}</li>`).join('');
+  el.innerHTML = `<div class="fbs"><div class="sc" style="color:${col}">${d.score}%</div><div class="lab">${d.label}</div></div>
+    <div class="fbm">${d.sub ? `<div class="sub">${d.sub}</div>` : ''}<ul>${li}</ul>${d.more ? `<a href="#results" class="more">${d.more}</a>` : ''}</div>
+    <button class="x" title="Minimize">&#8211;</button>`;
+  el.querySelector('.x').onclick = () => { S.fbMin = true; overlay(d); };
+  const mo = el.querySelector('.more'); if(mo) mo.onclick = e => { e.preventDefault(); document.getElementById('results').scrollIntoView({behavior:'smooth', block:'start'}); };
+}
+function buildOverlay(){
+  const r = S.result;
+  if(!r || S.stale){ overlay(null); return; }
+  let items = r.msgs.filter(m => m.lvl !== 'good').slice(0, 3);
+  if(!items.length) items = r.msgs.slice(0, 2);
+  overlay({key:'b' + S.attempts, score:r.total, label:'Score', top:!figTopHalf(S.sc, S.sc.tA, S.sc.tB),
+    sub:`Rules ${Math.round(r.R*100)}%  |  Construction ${Math.round(r.A*100)}%  |  Proportion ${Math.round(r.P*100)}%  |  Black dashes show the answer`,
+    items, more:`All ${r.msgs.length} notes and line-by-line scores`});
+}
+
+/* =========================  PROPORTION DRILL  ========================= */
+const D = {sc:null, seed:1, t:{L:0, W:0}, locked:{L:false, W:false}, drag:null, counted:false, stats:[]};
+const LN2 = Math.log(2);
+
+function updateURL(){
+  try{ const u = new URL(location.href);
+    u.searchParams.set('mode', S.mode);
+    if(S.tab === 'drill' || S.tab === 'ellipse' || S.tab === 'cut'){ u.searchParams.set('tab', S.tab); u.searchParams.delete('fig'); u.searchParams.delete('seed'); if(S.tab !== 'drill') u.searchParams.delete('mode'); }
+    else { u.searchParams.delete('tab'); u.searchParams.set('fig', S.figKey); u.searchParams.set('seed', S.seed); }
+    history.replaceState(null, '', u); }catch(e){}
+}
+function setTab(t){
+  S.tab = t;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
+  const show = (id, on) => { document.getElementById(id).style.display = on ? '' : 'none'; };
+  show('toolbar', t === 'build'); show('drillbar', t === 'drill'); show('ellbar', t === 'ellipse'); show('cebar', t === 'cut'); show('assigncard', t !== 'ellipse' && t !== 'cut');
+  show('figfield', t === 'build'); show('buildlegend', t === 'build'); show('seedfield', t === 'build'); show('linkrow', t === 'build');
+  svg.style.cursor = t === 'drill' ? 'ew-resize' : (t === 'ellipse' || t === 'cut') ? 'default' : 'crosshair';
+  if(t === 'drill' && !D.sc) drillNew();
+  if(t === 'ellipse' && !ED.sc) ellNew();
+  if(t === 'cut' && !CE.sc) ceNew();
+  updateURL(); howTo(); renderResults(); render();
+}
+function drillEdgeX(s, dir){ return dir === 'L' ? Math.max(25, s.mode === 'ruled' ? s.xL + 35 : 25) : Math.min(PW - 25, s.mode === 'ruled' ? s.xR - 35 : PW - 25); }
+function drillNew(seed){
+  D.seed = seed || (1 + Math.floor(Math.random() * 99999));
+  D.sc = buildScene('cube', S.mode, D.seed, 1.45);
+  for(const dir of ['L', 'W']){ D.t[dir] = 0.25 * (dir === 'L' ? D.sc.tA : D.sc.tB); D.locked[dir] = false; }
+  D.drag = null; D.counted = false;
+}
+function drillNext(){ drillNew(); render(); renderResults(); }
+function drillRetry(){ drillNew(D.seed); render(); renderResults(); }
+function drillSetX(dir, x){
+  const s = D.sc, e = drillEdgeX(s, dir);
+  x = dir === 'L' ? Math.min(Math.max(x, e), s.xf - 2) : Math.max(Math.min(x, e), s.xf + 2);
+  let t = depthFromX(s, x, dir);
+  if(t == null || !(t > 0.06 * s.Hs)) t = 0.06 * s.Hs;
+  D.t[dir] = t;
+}
+function drillDown(p){
+  const dir = p.x < D.sc.xf ? 'L' : 'W';
+  if(D.locked[dir]) return;
+  D.drag = dir; drillSetX(dir, p.x); renderDrill();
+}
+function drillMove(p){ if(!D.drag) return; drillSetX(D.drag, p.x); renderDrill(); }
+function drillUp(){
+  if(!D.drag) return;
+  D.locked[D.drag] = true; D.drag = null;
+  if(D.locked.L && D.locked.W && !D.counted){ D.counted = true; D.stats.push(drillScore()); }
+  renderDrill(); renderResults();
+}
+function sideAcc(r){ return Math.max(0, 1 - Math.abs(Math.log(r)) / LN2); }
+function drillScore(){
+  const s = D.sc, rL = D.t.L / s.tA, rW = D.t.W / s.tB;
+  return {rL, rW, accL:sideAcc(rL), accW:sideAcc(rW), acc:(sideAcc(rL) + sideAcc(rW)) / 2};
+}
+
+function renderDrill(){
+  const s = D.sc, H = s.Hs, A = D.t.L, B = D.t.W, P = (a, b, c) => proj(s, a, b, c);
+  svg.setAttribute('viewBox', `0 0 ${PW} ${PH}`);
+  const both = D.locked.L && D.locked.W;
+  let h = `<rect x="-10" y="-10" width="${PW + 20}" height="${PH + 20}" fill="#EEF0F3"/><rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff" stroke="#E3E6EA" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  if(s.mode === 'ruled'){
+    h += L(0, s.hy, PW, s.hy, COL.HZ, 1.5);
+    for(const [vp, lab, c] of [[s.VPL, 'Length VP', COL.L], [s.VPR, 'Width VP', COL.W]]){
+      h += `<circle cx="${fmt(vp.x)}" cy="${fmt(vp.y)}" r="6" fill="#fff" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>` + T(Math.min(PW - 45, Math.max(45, vp.x)), vp.y - 12, lab, 15, c, `text-anchor="middle" font-weight="bold"`);
+    }
+  }
+  // light faces
+  const face = (pts, fill, op) => `<polygon points="${pts.map(q => fmt(q.x) + ',' + fmt(q.y)).join(' ')}" fill="${fill}" opacity="${op}"/>`;
+  h += face([P(0,0,0), P(A,0,0), P(A,0,H), P(0,0,H)], COL.L, 0.07);
+  h += face([P(0,0,0), P(0,B,0), P(0,B,H), P(0,0,H)], COL.W, 0.07);
+  if(s.topVis) h += face([P(0,0,H), P(A,0,H), P(A,B,H), P(0,B,H)], '#5b6573', 0.08);
+  if(s.botVis) h += face([P(0,0,0), P(A,0,0), P(A,B,0), P(0,B,0)], '#5b6573', 0.08);
+  // given wedge lines to the VPs
+  for(const pt of [s.FT, s.FB]){ h += L(pt.x, pt.y, s.VPL.x, s.VPL.y, COL.L, 1.3, `opacity="0.75"`); h += L(pt.x, pt.y, s.VPR.x, s.VPR.y, COL.W, 1.3, `opacity="0.75"`); }
+  // closing edges of the visible face, live
+  for(const [vis, c] of [[s.topVis, H], [s.botVis, 0]]) if(vis){
+    const bk = P(A, B, c), lp = P(A, 0, c), rp = P(0, B, c);
+    h += L(lp.x, lp.y, bk.x, bk.y, COL.W, 2) + L(rp.x, rp.y, bk.x, bk.y, COL.L, 2);
+  }
+  h += L(s.xf, s.yTop, s.xf, s.yBot, COL.V, 4);
+  // true cube after both sides are locked
+  if(both) for(const e of visibleEdges(s, s.tA, s.tB)) h += L(e.P.x, e.P.y, e.Q.x, e.Q.y, COL.E, 2, `stroke-dasharray="7 5"`);
+  // verticals, ghosts, readouts
+  for(const dir of ['L', 'W']){
+    const a = dir === 'L' ? A : 0, b = dir === 'W' ? B : 0, top = P(a, b, H), bot = P(a, b, 0);
+    const locked = D.locked[dir], active = D.drag === dir;
+    const tgt = dir === 'L' ? s.tA : s.tB, r = D.t[dir] / tgt, anchor = dir === 'L' ? 'end' : 'start', dx = dir === 'L' ? -8 : 8;
+    if(locked){
+      const g1 = P(dir === 'L' ? tgt : 0, dir === 'W' ? tgt : 0, H), g0 = P(dir === 'L' ? tgt : 0, dir === 'W' ? tgt : 0, 0);
+      if(!both) h += L(g1.x, g1.y, g0.x, g0.y, COL.E, 2.5, `stroke-dasharray="7 5"`);
+      h += T(g0.x - dx, g0.y + 20, 'cube', 13, COL.E, `text-anchor="${dir === 'L' ? 'start' : 'end'}" font-weight="bold"`);
+    }
+    h += L(top.x, top.y, bot.x, bot.y, COL.V, active ? 4.5 : 3.2);
+    if(locked){
+      h += T(top.x + dx, top.y - 10, `${r.toFixed(2)}`, 18, pctColor(sideAcc(r)), `text-anchor="${anchor}" font-weight="bold"`);
+    } else {
+      const m = {x:(top.x + bot.x) / 2, y:(top.y + bot.y) / 2};
+      h += `<circle cx="${fmt(m.x)}" cy="${fmt(m.y)}" r="11" fill="#fff" stroke="${COL.V}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`;
+      h += `<path d="M${fmt(m.x - 4)} ${fmt(m.y - 4)} l-4 4 4 4 M${fmt(m.x + 4)} ${fmt(m.y - 4)} l4 4 -4 4" fill="none" stroke="${COL.V}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    }
+  }
+  svg.innerHTML = h;
+  renderStatus();
+}
+
+function drillHowTo(){
+  const s = D.sc, face = s.topVis ? 'top' : (s.botVis ? 'bottom' : null);
+  const st = [
+    'The front edge and the lines to both vanishing points are drawn for you.',
+    `Drag the left vertical along the blue lines and the right vertical along the orange lines until the box reads as a cube.${face ? ` The ${face} face closes as you drag, so use it as a check: it should read as a square lying flat.` : ''}`,
+    'Let go to lock that side. It shows the size you actually drew (1.00 is a true cube side) and a purple dashed line where the cube really ends.',
+    'Once both sides are locked you see the whole module you defined and the true cube in purple. Press Next round for a new view.',
+    'Tip: the side whose VP is closer to the front edge foreshortens more, so it should look shorter.'
+  ];
+  document.getElementById('steps').innerHTML = st.map(x => `<li>${x}</li>`).join('');
+}
+
+function renderDrillResults(){
+  const box = document.getElementById('resbody'), s = D.sc; box.className = '';
+  const both = D.locked.L && D.locked.W;
+  const line = (dir, label) => {
+    if(!D.locked[dir]) return `<li class="warn" style="opacity:.6">${label}: not set yet. Drag the ${dir === 'L' ? 'left' : 'right'} vertical and let go.</li>`;
+    const r = D.t[dir] / (dir === 'L' ? s.tA : s.tB), a = sideAcc(r), pc = Math.round((r - 1) * 100);
+    const lvl = a >= 0.9 ? 'good' : (a >= 0.6 ? 'warn' : 'bad');
+    return `<li class="${lvl}">${label}: <b>${r.toFixed(2)}</b> units, target 1.00. ${pc === 0 ? 'Spot on.' : Math.abs(pc) + '% ' + (pc > 0 ? 'too long.' : 'too short.')}</li>`;
+  };
+  let h = '';
+  if(both){
+    const sc = D.stats[D.stats.length - 1];
+    h += `<div class="score"><span class="big" style="color:${pctColor(sc.acc)}">${Math.round(sc.acc * 100)}%</span><span class="att">round ${D.stats.length}</span></div>`;
+    h += `<p style="margin:8px 0">Module you drew: <b>${sc.rL.toFixed(2)} L x ${sc.rW.toFixed(2)} W x 1.00 H</b>. A cube is 1 x 1 x 1, shown in purple.</p>`;
+  } else {
+    h += `<p class="muted" style="margin:4px 0">Set both verticals to see the module you defined.</p>`;
+  }
+  h += `<ul class="msgs">${line('L', 'Length')}${line('W', 'Width')}</ul>`;
+  if(D.stats.length){
+    const n = D.stats.length, avg = mean(D.stats.map(x => x.acc)), best = Math.max(...D.stats.map(x => x.acc));
+    const bL = Math.exp(mean(D.stats.map(x => Math.log(x.rL)))) - 1, bW = Math.exp(mean(D.stats.map(x => Math.log(x.rW)))) - 1;
+    h += `<h2 style="margin-top:12px">This session</h2><div class="stat"><span>Rounds <b>${n}</b></span><span>Average <b>${Math.round(avg * 100)}%</b></span><span>Best <b>${Math.round(best * 100)}%</b></span></div>`;
+    if(n >= 3){
+      const tend = [];
+      for(const [b, lab] of [[bL, 'length'], [bW, 'width']]) if(Math.abs(b) >= 0.08) tend.push(`you tend to draw the ${lab} about ${Math.round(Math.abs(b) * 100)}% ${b > 0 ? 'long' : 'short'}`);
+      h += `<p class="muted" style="margin:4px 0">${tend.length ? 'Pattern so far: ' + tend.join(', and ') + '.' : 'No consistent long or short bias so far.'}</p>`;
+    }
+    h += `<div style="display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:6px">${D.stats.slice(-20).map(x => `<div title="${Math.round(x.acc * 100)}%" style="flex:1;max-width:18px;height:${Math.max(4, Math.round(x.acc * 40))}px;background:${pctColor(x.acc)};border-radius:2px"></div>`).join('')}</div>`;
+  }
+  box.innerHTML = h;
+  drillOverlay();
+}
+
+function drillOverlay(){
+  const s = D.sc;
+  if(!D.locked.L && !D.locked.W){ overlay(null); return; }
+  const items = [];
+  for(const [dir, label] of [['L', 'Length'], ['W', 'Width']]){
+    if(!D.locked[dir]){ items.push({lvl:'warn', text:`${label}: drag the ${dir === 'L' ? 'left' : 'right'} vertical next.`}); continue; }
+    const r = D.t[dir] / (dir === 'L' ? s.tA : s.tB), a = sideAcc(r), pc = Math.round((r - 1) * 100);
+    const fix = pc === 0 ? 'Spot on.' : `${Math.abs(pc)}% ${pc > 0 ? 'too long' : 'too short'}. The true cube side is the purple dashed line.`;
+    items.push({lvl: a >= 0.9 ? 'good' : (a >= 0.6 ? 'warn' : 'bad'), text:`${label} ${r.toFixed(2)} units. ${fix}`, pct:a});
+  }
+  const both = D.locked.L && D.locked.W, sc = both ? D.stats[D.stats.length - 1].acc : sideAcc(D.t[D.locked.L ? 'L' : 'W'] / (D.locked.L ? s.tA : s.tB));
+  overlay({key:`d${D.seed}-${D.locked.L}${D.locked.W}-${D.stats.length}`, score:Math.round(sc * 100), label: both ? 'Round score' : (D.locked.L ? 'Length' : 'Width'),
+    top:!figTopHalf(s, s.tA, s.tB), items,
+    sub: both ? `Module you drew: ${D.stats[D.stats.length - 1].rL.toFixed(2)} L x ${D.stats[D.stats.length - 1].rW.toFixed(2)} W x 1.00 H. A cube is 1 x 1 x 1 (purple).` : null,
+    more: both && D.stats.length > 1 ? 'Session stats' : null});
+}
+
+/* =========================  ELLIPSE DRILL  ========================= */
+const ED = {sc:null, seed:0, fk:null, faces:[], idx:0, u:[], drag:null, counted:false, stats:[]};
+const EFIGS = ['dcylV', 'dcylL', 'dcylW'];
+const wrap90 = a => ((a + 90) % 180 + 180) % 180 - 90;
+const D2R = Math.PI / 180;
+
+function solveLin(M, v){
+  const n = v.length, A = M.map((row, i) => [...row, v[i]]);
+  for(let c = 0; c < n; c++){
+    let p = c; for(let r = c + 1; r < n; r++) if(Math.abs(A[r][c]) > Math.abs(A[p][c])) p = r;
+    [A[c], A[p]] = [A[p], A[c]];
+    for(let r = 0; r < n; r++) if(r !== c){ const f = A[r][c] / A[c][c]; for(let k = c; k <= n; k++) A[r][k] -= f * A[c][k]; }
+  }
+  return A.map((row, i) => row[n] / row[i]);
+}
+/* Exact ellipse through the projected circle: fit Ax^2+Bxy+Cy^2+Dx+Ey=1 about a point inside it. */
+function fitConic(pts, c){
+  const N = [...Array(5)].map(() => Array(5).fill(0)), v = Array(5).fill(0);
+  for(const p of pts){ const x = p.x - c.x, y = p.y - c.y, row = [x*x, x*y, y*y, x, y];
+    for(let i = 0; i < 5; i++){ v[i] += row[i]; for(let j = 0; j < 5; j++) N[i][j] += row[i]*row[j]; } }
+  const [A, B, C, Dd, E] = solveLin(N, v);
+  const det = 4*A*C - B*B, x0 = (B*E - 2*C*Dd) / det, y0 = (B*Dd - 2*A*E) / det;
+  const F0 = A*x0*x0 + B*x0*y0 + C*y0*y0 + Dd*x0 + E*y0 - 1;
+  const tr = A + C, df = Math.sqrt((A - C)**2 + B*B), l1 = (tr + df) / 2, l2 = (tr - df) / 2;
+  const e1 = {x:B/2, y:l1 - A}, e2 = {x:l1 - C, y:B/2};
+  let m = hyp(e1.x, e1.y) > hyp(e2.x, e2.y) ? e1 : e2;
+  if(hyp(m.x, m.y) < 1e-12) m = {x:0, y:1};
+  m = unit2(m.x, m.y); if(m.y < 0) m = {x:-m.x, y:-m.y};
+  const a = Math.sqrt(-F0 / l2), b = Math.sqrt(-F0 / l1);
+  return {cx:c.x + x0, cy:c.y + y0, a, b, m, phi:Math.atan2(m.x, m.y) / D2R, deg:Math.asin(b / a) / D2R};
+}
+function faceQuad(s, fc){
+  return [[1,1], [-1,1], [-1,-1], [1,-1]].map(([i, j]) => proj(s, fc.ctr[0] + i*fc.u[0] + j*fc.v[0], fc.ctr[1] + i*fc.u[1] + j*fc.v[1], fc.ctr[2] + i*fc.u[2] + j*fc.v[2]));
+}
+function faceMids(s, fc){
+  return [[1,0], [-1,0], [0,1], [0,-1]].map(([i, j]) => proj(s, fc.ctr[0] + i*fc.u[0] + j*fc.v[0], fc.ctr[1] + i*fc.u[1] + j*fc.v[1], fc.ctr[2] + i*fc.u[2] + j*fc.v[2]));
+}
+/* The student's ellipse: centered on the true ellipse center (a hair off the diagonal crossing in perspective), the largest one of this angle and degree that fits the face. */
+function userEll(fc, u){
+  const m = {x:Math.sin(u.phi*D2R), y:Math.cos(u.phi*D2R)}, M = {x:-m.y, y:m.x}, k = Math.sin(u.deg*D2R), C = {x:fc.fit.cx, y:fc.fit.cy}, q = fc.quad;
+  let sc = 1e9;
+  for(let i = 0; i < 4; i++){
+    const p0 = q[i], p1 = q[(i + 1) % 4], n = unit2(-(p1.y - p0.y), p1.x - p0.x);
+    const d = Math.abs(n.x*(p0.x - C.x) + n.y*(p0.y - C.y)), h = Math.sqrt((n.x*M.x + n.y*M.y)**2 + ((n.x*m.x + n.y*m.y)*k)**2);
+    sc = Math.min(sc, d / h);
+  }
+  return {cx:C.x, cy:C.y, m, a:sc, b:sc*k};
+}
+function ellCompare(fc, u){
+  const t = fc.fit, dphi = wrap90(u.phi - t.phi), dd = u.deg - t.deg;
+  const sa = lin(Math.abs(dphi), 2, 15), sd = lin(Math.abs(dd), 2, 12);
+  return {dphi, dd, sa, sd, score:(sa + sd) / 2};
+}
+function ellNew(seed, fk){
+  ED.seed = seed || (1 + Math.floor(Math.random() * 99999));
+  ED.fk = fk || EFIGS[Math.floor(Math.random() * EFIGS.length)];
+  // keep only views where both ellipses read clearly (10 to 80 degrees); deterministic so Retry repeats the view
+  for(let k = 0; k < 60; k++){
+    const s = ED.sc = buildScene(ED.fk, 'eye', ED.seed, 1.2, {near:true, vRange: ED.fk === 'dcylV' ? [200, 650] : null});
+    ED.faces = cylFaces(s, s.tA, s.tB).map(fc => { fc.quad = faceQuad(s, fc); fc.mids = faceMids(s, fc); fc.fit = fitConic(fc.pts, fc.C); return fc; });
+    if(ED.faces.every(fc => fc.fit.deg >= 10 && fc.fit.deg <= 80)){
+      const xs = [], ys = []; for(const a of [0, s.tA]) for(const b of [0, s.tB]) for(const c of [0, s.Hs]){ const q = proj(s, a, b, c); xs.push(q.x); ys.push(q.y); }
+      ED.bbox = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+      break;
+    }
+    ED.seed = ED.seed % 99999 + 1;
+  }
+  const rr = mulberry32(ED.seed * 7 + 1), phi0 = rr()*180 - 90, deg0 = 20 + rr()*50;
+  ED.u = [{phi:phi0, deg:deg0, set:false}, {phi:phi0, deg:deg0, set:false}];
+  ED.idx = 0; ED.drag = null; ED.counted = false; ellPickSide();
+}
+function ellNext(){ ellNew(); howTo(); render(); renderResults(); }
+function ellRetry(){ ellNew(ED.seed, ED.fk); howTo(); render(); renderResults(); }
+function ellSet(){
+  if(ED.idx > 1) return;
+  const u = ED.u[ED.idx]; u.set = true;
+  if(ED.idx === 0){ ED.u[1].phi = u.phi; ED.u[1].deg = u.deg; }
+  ED.drag = null;
+  ED.idx++;
+  ellPickSide();
+  if(ED.idx > 1 && !ED.counted){
+    ED.counted = true;
+    const c = ED.faces.map((fc, i) => ellCompare(fc, ED.u[i]));
+    ED.stats.push({score:mean(c.map(x => x.score)), dd:c.map(x => x.dd), dphi:c.map(x => x.dphi), axis:ED.sc.fig.axis});
+  }
+  render(); renderResults();
+}
+/* Widgets: a degree slider under the face, and a handle on a construction line through the minor axis. */
+/* Degree slider lives in the empty band below the figure (or above it if the figure sits low). */
+function ellSliderSpot(fc){
+  const s = ED.sc, len = 260, ys = [];
+  for(const a of [0, s.tA]) for(const b of [0, s.tB]) for(const c of [0, s.Hs]) ys.push(proj(s, a, b, c).y);
+  const by0 = Math.min(...ys), by1 = Math.max(...ys);
+  const x = Math.min(PW - len/2 - 70, Math.max(len/2 + 70, fc.C.x));
+  const sy = by1 + 60 <= PH - 45 ? PH - 55 : (by0 - 60 >= 45 ? 45 : PH - 45);
+  return {sx0: x - len/2, sy, len};
+}
+function ellGeom(fc, ue){
+  const sp = fc.slider || (fc.slider = ellSliderSpot(fc)), hs = ED.hs || -1, dxs = () => hs*ue.m.x, dys = () => hs*ue.m.y;
+  // long construction line so a fingertip on the handle sits well clear of the figure
+  const bb = ED.bbox, ex = (v, lo, hi, c) => v > 1e-6 ? (hi - c) / v : v < -1e-6 ? (lo - c) / v : 1e9;
+  const exit = Math.min(ex(dxs(), bb[0], bb[1], ue.cx), ex(dys(), bb[2], bb[3], ue.cy));
+  let Lh = Math.max(ue.b + 150, 210, exit + 50);
+  const dx = hs*ue.m.x, dy = hs*ue.m.y, room = Math.min(
+    dx > 1e-6 ? (PW - 22 - ue.cx) / dx : dx < -1e-6 ? (22 - ue.cx) / dx : 1e9,
+    dy > 1e-6 ? (PH - 22 - ue.cy) / dy : dy < -1e-6 ? (22 - ue.cy) / dy : 1e9);
+  Lh = Math.max(ue.b + 40, Math.min(Lh, room));
+  return {sx0:sp.sx0, sy:sp.sy, len:sp.len, Lh, hx: ue.cx + dx*Lh, hy: ue.cy + dy*Lh};
+}
+/* Point the handle away from the slider (and keep it on the page). */
+function ellPickSide(){
+  if(ED.idx > 1) return;
+  const fc = ED.faces[ED.idx], ue = userEll(fc, ED.u[ED.idx]);
+  const bb = ED.bbox;
+  const score = hs => { ED.hs = hs; const g = ellGeom(fc, ue);
+    const clr = hyp(Math.max(bb[0] - g.hx, 0, g.hx - bb[1]), Math.max(bb[2] - g.hy, 0, g.hy - bb[3]));
+    return (clr >= 25 ? 1e6 : clr * 1e3) + hyp(g.hx - (g.sx0 + g.len/2), g.hy - g.sy); };
+  ED.hs = score(1) >= score(-1) ? 1 : -1;
+}
+const degToX = (g, d) => g.sx0 + (d - 3) / 86 * g.len;
+function ellActive(){ const fc = ED.faces[ED.idx], u = ED.u[ED.idx], ue = userEll(fc, u); return {fc, u, ue, g:ellGeom(fc, ue)}; }
+function ellHit(p, ptype){
+  if(ED.idx > 1) return null;
+  const {g} = ellActive(), r = snapRadius(ptype) * 1.5;
+  if(hyp(p.x - g.hx, p.y - g.hy) < r) return 'axis';
+  if(Math.abs(p.y - g.sy) < r && p.x > g.sx0 - r && p.x < g.sx0 + g.len + r) return 'deg';
+  return null;
+}
+function ellApply(p){
+  const {u, ue, g} = ellActive();
+  if(ED.drag === 'axis'){
+    const vx = p.x - ue.cx, vy = p.y - ue.cy; if(hyp(vx, vy) < 8) return;
+    u.phi = wrap90(Math.atan2(vx, vy) / D2R);
+    const m = {x:Math.sin(u.phi*D2R), y:Math.cos(u.phi*D2R)};
+    ED.hs = (vx*m.x + vy*m.y) >= 0 ? 1 : -1;
+  } else if(ED.drag === 'deg'){
+    u.deg = 3 + Math.min(1, Math.max(0, (p.x - g.sx0) / g.len)) * 86;
+  }
+}
+function ellDown(e){
+  const p = toSvg(e); ED.drag = ellHit(p, e.pointerType);
+  if(ED.drag){ ellApply(p); renderEll(); renderEllLive(); }
+}
+function ellMove(e){
+  const p = toSvg(e);
+  if(!ED.drag){ svg.style.cursor = ellHit(p, e.pointerType) ? 'grab' : 'default'; return; }
+  svg.style.cursor = 'grabbing';
+  ellApply(p); renderEll(); renderEllLive();
+}
+function ellKey(e){
+  const k = e.key;
+  if(k === 'Enter'){ ellSet(); return; }
+  if(k.toLowerCase() === 'n'){ ellNext(); return; }
+  if(k.toLowerCase() === 'r'){ ellRetry(); return; }
+  if(ED.idx > 1) return;
+  const u = ED.u[ED.idx], st = e.shiftKey ? 2 : 0.5;
+  if(k === 'ArrowLeft') u.phi = wrap90(u.phi + st);
+  else if(k === 'ArrowRight') u.phi = wrap90(u.phi - st);
+  else if(k === 'ArrowUp') u.deg = Math.min(89, u.deg + st);
+  else if(k === 'ArrowDown') u.deg = Math.max(3, u.deg - st);
+  else return;
+  e.preventDefault(); renderEll(); renderEllLive();
+}
+function ellSvg(e, stroke, w, extra = ''){
+  const ang = Math.atan2(e.m.x, -e.m.y) / D2R;
+  return `<ellipse cx="${fmt(e.cx)}" cy="${fmt(e.cy)}" rx="${fmt(e.a)}" ry="${fmt(e.b)}" transform="rotate(${fmt(ang)} ${fmt(e.cx)} ${fmt(e.cy)})" fill="none" stroke="${stroke}" stroke-width="${w}" vector-effect="non-scaling-stroke" ${extra}/>`;
+}
+function renderEll(){
+  const s = ED.sc, A = s.tA, B = s.tB, H = s.Hs;
+  svg.setAttribute('viewBox', `0 0 ${PW} ${PH}`);
+  let h = `<rect x="-10" y="-10" width="${PW + 20}" height="${PH + 20}" fill="#EEF0F3"/><rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff" stroke="#E3E6EA" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  // faded construction: the box (hidden edges dashed), face diagonals and center lines
+  const vis = visibleEdges(s, A, B), key = (p, q) => [p.join(','), q.join(',')].sort().join('|');
+  const visKeys = new Set(vis.map(e => key(e.p, e.q))); visKeys.add(key([0,0,0], [0,0,H]));
+  let g = '';
+  const C3 = []; for(const a of [0, A]) for(const b of [0, B]) for(const c of [0, H]) C3.push([a, b, c]);
+  for(let i = 0; i < 8; i++) for(let j = i + 1; j < 8; j++){
+    const p = C3[i], q = C3[j], diff = [0, 1, 2].filter(k => p[k] !== q[k]);
+    if(diff.length !== 1) continue;
+    const type = ['L', 'W', 'V'][diff[0]], P1 = proj(s, ...p), Q1 = proj(s, ...q);
+    g += visKeys.has(key(p, q)) ? L(P1.x, P1.y, Q1.x, Q1.y, COL[type], 1.6) : L(P1.x, P1.y, Q1.x, Q1.y, '#8a8f98', 1.1, `stroke-dasharray="5 5"`);
+  }
+  for(const fc of ED.faces){
+    const q = fc.quad, m = fc.mids;
+    g += L(q[0].x, q[0].y, q[2].x, q[2].y, '#8a8f98', 1) + L(q[1].x, q[1].y, q[3].x, q[3].y, '#8a8f98', 1);
+    g += L(m[0].x, m[0].y, m[1].x, m[1].y, '#8a8f98', 1) + L(m[2].x, m[2].y, m[3].x, m[3].y, '#8a8f98', 1);
+    for(const p of m) g += `<circle cx="${fmt(p.x)}" cy="${fmt(p.y)}" r="2.5" fill="#8a8f98"/>`;
+  }
+  h += `<g opacity="0.45">${g}</g>`;
+  if(ED.idx <= 1){ const q = ED.faces[ED.idx].quad; h += `<polygon points="${q.map(p => fmt(p.x) + ',' + fmt(p.y)).join(' ')}" fill="${COL.E}" opacity="0.08"/>`; }
+  ED.faces.forEach((fc, i) => {
+    const u = ED.u[i];
+    if(i > ED.idx) return;
+    const ue = userEll(fc, u);
+    if(u.set){
+      const t = fc.fit, c = ellCompare(fc, u);
+      const ax = s.fig.axis === 'V' ? {x:0, y:1} : unit2((s.fig.axis === 'L' ? s.VPL : s.VPR).x - t.cx, (s.fig.axis === 'L' ? s.VPL : s.VPR).y - t.cy);
+      h += L(t.cx - ax.x*2000, t.cy - ax.y*2000, t.cx + ax.x*2000, t.cy + ax.y*2000, COL[s.fig.axis], 1.2, `opacity="0.5" stroke-dasharray="10 6"`);
+      h += ellSvg(ue, COL.E, 2.2);
+      h += ellSvg({cx:t.cx, cy:t.cy, a:t.a, b:t.b, m:t.m}, '#111', 1.8, `stroke-dasharray="7 5"`);
+      const top = Math.min(...fc.pts.map(p => p.y));
+      h += T(fc.C.x, top - 12, `${u.deg.toFixed(0)}° vs ${t.deg.toFixed(0)}°`, 16, pctColor(c.score), `text-anchor="middle" font-weight="bold"`);
+    } else {
+      const g = ellGeom(fc, ue), m = ue.m;
+      h += ellSvg(ue, COL.E, 2.2);
+      // construction line through the minor axis, out to its handle
+      const hs = ED.hs || -1;
+      h += L(ue.cx - hs*m.x*(ue.b + 20), ue.cy - hs*m.y*(ue.b + 20), g.hx, g.hy, COL.E, 1.1, `stroke-dasharray="7 5" opacity="0.7"`);
+      h += L(ue.cx - m.x*ue.b, ue.cy - m.y*ue.b, ue.cx + m.x*ue.b, ue.cy + m.y*ue.b, COL.E, 2);
+      h += `<circle cx="${fmt(ue.cx)}" cy="${fmt(ue.cy)}" r="3" fill="${COL.E}"/>`;
+      const off = 26 + 36*Math.abs(m.x), lx = g.hx + hs*m.x*off, ly = g.hy + hs*m.y*off + 5;
+      h += `<circle cx="${fmt(g.hx)}" cy="${fmt(g.hy)}" r="12" fill="#fff" stroke="${COL.E}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+      h += T(lx, ly, 'minor axis', 12.5, COL.E, `text-anchor="middle" paint-order="stroke" stroke="#fff" stroke-width="4"`);
+      // degree slider in the open space: thin ellipse on the left, circle on the right
+      const x1 = g.sx0 + g.len, kx = degToX(g, u.deg);
+      h += L(g.sx0, g.sy, x1, g.sy, '#d3d8de', 3);
+      h += L(g.sx0, g.sy, kx, g.sy, COL.E, 3, `opacity="0.75"`);
+      for(let d = 15; d < 90; d += 15){ const tx = degToX(g, d); h += L(tx, g.sy - 8, tx, g.sy - 5, '#b3bac3', 1); }
+      h += `<ellipse cx="${fmt(g.sx0 - 28)}" cy="${fmt(g.sy)}" rx="14" ry="2.5" fill="none" stroke="#8a929c" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+      h += `<circle cx="${fmt(x1 + 28)}" cy="${fmt(g.sy)}" r="12" fill="none" stroke="#8a929c" stroke-width="1.3" vector-effect="non-scaling-stroke"/>`;
+      h += T(g.sx0, g.sy - 16, 'Degree', 12, '#8a929c');
+      h += `<circle cx="${fmt(kx)}" cy="${fmt(g.sy)}" r="12" fill="#fff" stroke="${COL.E}" stroke-width="1.8" vector-effect="non-scaling-stroke"/>`;
+      h += T(kx, g.sy + 30, `${u.deg.toFixed(0)}°`, 13.5, COL.E, `text-anchor="middle"`);
+    }
+  });
+  if(ED.idx > 1) for(const lb of cylLimbs(s, ED.faces)) h += L(lb.P.x, lb.P.y, lb.Q.x, lb.Q.y, '#111', 2);
+  svg.innerHTML = h;
+  renderStatus();
+}
+function ellNames(){ return ED.faces.map(fc => fc.name); }
+function ellHowTo(){
+  const n = ellNames();
+  const st = [
+    'Each round is a random cylinder, vertical or horizontal. Its box and construction are drawn faded, and the vanishing points are off the page.',
+    'The ellipse stays centered in the face (essentially where the diagonals cross) and is always sized to fit inside it. You control its angle and degree.',
+    'Aim the minor axis by grabbing the white handle at the end of its construction line and swinging it in an arc. Set the degree with the slider under the face: thin on the left, round on the right. Arrow keys fine-tune (left and right rotate, up and down change degree), Shift for bigger steps.',
+    `Shape the ${n[0]} ellipse first. Line its minor axis up with the cylinder axis, then set the degree so it touches the middle of all four face edges (the gray dots). Press Set ellipse.`,
+    `The true ellipse appears in black dashes with your error. Then shape the ${n[1]} ellipse the same way. It starts from your first one.`,
+    'When both are set, the true cylinder outline is drawn. Press Next round for another cylinder.'
+  ];
+  document.getElementById('steps').innerHTML = st.map(x => `<li>${x}</li>`).join('');
+}
+function ellLine(i){
+  const fc = ED.faces[i], u = ED.u[i], nm = fc.name.charAt(0).toUpperCase() + fc.name.slice(1);
+  if(!u.set){
+    if(i === ED.idx) return `<li class="warn" style="opacity:.75">${nm} ellipse: now at <b>${u.deg.toFixed(0)}°</b>. Press Set ellipse when it fits.</li>`;
+    return `<li class="warn" style="opacity:.5">${nm} ellipse: next.</li>`;
+  }
+  const c = ellCompare(fc, u), lvl = c.score >= 0.9 ? 'good' : (c.score >= 0.6 ? 'warn' : 'bad');
+  const degTxt = Math.abs(c.dd) < 1 ? 'degree spot on' : `${Math.abs(c.dd).toFixed(0)}° ${c.dd > 0 ? 'too round' : 'too thin'}`;
+  const angTxt = Math.abs(c.dphi) < 1 ? 'axis lined up' : `axis ${Math.abs(c.dphi).toFixed(0)}° off, rotate it ${c.dphi > 0 ? 'clockwise' : 'counterclockwise'}`;
+  return `<li class="${lvl}">${nm} ellipse: <b>${u.deg.toFixed(0)}°</b>, true ${fc.fit.deg.toFixed(0)}°. ${degTxt.charAt(0).toUpperCase() + degTxt.slice(1)}, ${angTxt}.</li>`;
+}
+function ellMsg(i){
+  const fc = ED.faces[i], u = ED.u[i], nm = fc.name.charAt(0).toUpperCase() + fc.name.slice(1), c = ellCompare(fc, u);
+  const degTxt = Math.abs(c.dd) < 1 ? 'degree spot on' : `${Math.abs(c.dd).toFixed(0)}° ${c.dd > 0 ? 'too round' : 'too thin'}`;
+  const angTxt = Math.abs(c.dphi) < 1 ? 'axis lined up' : `axis ${Math.abs(c.dphi).toFixed(0)}° off, rotate it ${c.dphi > 0 ? 'clockwise' : 'counterclockwise'}`;
+  return {lvl: c.score >= 0.9 ? 'good' : (c.score >= 0.6 ? 'warn' : 'bad'), pct:c.score,
+          text:`${nm} ellipse ${u.deg.toFixed(0)}°, true ${fc.fit.deg.toFixed(0)}°: ${degTxt}, ${angTxt}.`};
+}
+function ellRelNote(){
+  const s = ED.sc, t0 = ED.faces[0].fit.deg, t1 = ED.faces[1].fit.deg, u0 = ED.u[0].deg, u1 = ED.u[1].deg, n = ellNames();
+  if(Math.abs(t1 - t0) < 2) return null;
+  if((u1 - u0) * (t1 - t0) > 0 && Math.abs(u1 - u0) >= 1) return {lvl:'good', text:`You caught the change from the ${n[0]} to the ${n[1]} ellipse.`};
+  return {lvl:'bad', text:`The ${n[1]} ellipse should be ${t1 > t0 ? 'rounder' : 'thinner'} than the ${n[0]} one (${t1.toFixed(0)}° vs ${t0.toFixed(0)}°).${s.fig.axis === 'V' ? ' Faces farther from eye level look rounder.' : ''}`};
+}
+function ellOverlay(){
+  if(ED.idx === 0){ overlay(null); return; }
+  const items = [ellMsg(0)];
+  let score, label;
+  if(ED.idx > 1){ items.push(ellMsg(1)); const rel = ellRelNote(); if(rel) items.push(rel); score = ED.stats[ED.stats.length - 1].score; label = 'Round score'; }
+  else { items.push({lvl:'warn', text:`Now shape the ${ellNames()[1]} ellipse.`}); score = items[0].pct; label = 'First ellipse'; }
+  let top = (ED.bbox[2] + ED.bbox[3]) / 2 > PH / 2, min = false;
+  if(ED.idx <= 1){
+    // still shaping: keep the panel off the active face, its handle and the slider
+    const fc = ED.faces[ED.idx], a = ellActive(), ys = fc.pts.map(p => p.y).concat([a.g.hy - 16, a.g.hy + 16, a.g.sy - 26, a.g.sy + 36]);
+    const y0 = Math.min(...ys), y1 = Math.max(...ys), Z = 175;
+    const botFree = y1 < PH - Z, topFree = y0 > Z;
+    if(botFree) top = false; else if(topFree) top = true; else { top = false; min = true; }
+  }
+  overlay({key:`e${ED.seed}-${ED.idx}-${ED.stats.length}`, score:Math.round(score * 100), label, top, min, items,
+    sub: ED.idx > 1 ? 'Black dashes show the true ellipses and outline.' : 'Black dashes show the true ellipse.', more: ED.stats.length > 1 && ED.idx > 1 ? 'Session stats' : null});
+}
+function renderEllLive(){ const ul = document.getElementById('ellList'); if(ul) ul.innerHTML = ellLine(0) + ellLine(1); }
+function renderEllResults(){
+  const box = document.getElementById('resbody'), s = ED.sc; box.className = '';
+  const kind = {V:'Vertical cylinder', L:'Horizontal cylinder, axis toward the length VP', W:'Horizontal cylinder, axis toward the width VP'}[s.fig.axis];
+  let h = `<p class="muted" style="margin:0 0 6px">${kind}</p>`;
+  if(ED.idx > 1){
+    const sc = ED.stats[ED.stats.length - 1];
+    h += `<div class="score"><span class="big" style="color:${pctColor(sc.score)}">${Math.round(sc.score * 100)}%</span><span class="att">round ${ED.stats.length}</span></div>`;
+  }
+  h += `<ul class="msgs" id="ellList">${ellLine(0)}${ellLine(1)}</ul>`;
+  if(ED.idx > 1){
+    const t0 = ED.faces[0].fit.deg, t1 = ED.faces[1].fit.deg, u0 = ED.u[0].deg, u1 = ED.u[1].deg, n = ellNames();
+    if(Math.abs(t1 - t0) >= 2 && !((u1 - u0) * (t1 - t0) > 0 && Math.abs(u1 - u0) >= 1)){
+      const why = s.fig.axis === 'V' ? ' The farther a face is from eye level, the rounder its ellipse.' : '';
+      h += `<p class="stale">The ${n[1]} ellipse should be ${t1 > t0 ? 'rounder' : 'thinner'} than the ${n[0]} one (${t1.toFixed(0)}° vs ${t0.toFixed(0)}°).${why}</p>`;
+    } else if(Math.abs(t1 - t0) >= 2) h += `<p class="muted">You caught the change between the ${n[0]} and ${n[1]} ellipses. Nice.</p>`;
+  }
+  if(ED.stats.length){
+    const N = ED.stats.length, avg = mean(ED.stats.map(x => x.score)), best = Math.max(...ED.stats.map(x => x.score));
+    const dds = ED.stats.flatMap(x => x.dd), dps = ED.stats.flatMap(x => x.dphi);
+    h += `<h2 style="margin-top:12px">This session</h2><div class="stat"><span>Rounds <b>${N}</b></span><span>Average <b>${Math.round(avg * 100)}%</b></span><span>Best <b>${Math.round(best * 100)}%</b></span></div>`;
+    if(N >= 3){
+      const md = mean(dds), ma = mean(dps.map(Math.abs)), notes = [];
+      if(Math.abs(md) >= 3) notes.push(`your ellipses run about ${Math.abs(md).toFixed(0)}° ${md > 0 ? 'too round' : 'too thin'}`);
+      if(ma >= 4) notes.push(`your axes are off by ${ma.toFixed(0)}° on average`);
+      h += `<p class="muted" style="margin:4px 0">${notes.length ? 'Pattern so far: ' + notes.join(', and ') + '.' : 'No consistent bias so far.'}</p>`;
+    }
+    h += `<div style="display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:6px">${ED.stats.slice(-20).map(x => `<div title="${Math.round(x.score * 100)}%" style="flex:1;max-width:18px;height:${Math.max(4, Math.round(x.score * 40))}px;background:${pctColor(x.score)};border-radius:2px"></div>`).join('')}</div>`;
+  }
+  box.innerHTML = h;
+  document.getElementById('eSet').disabled = ED.idx > 1;
+  ellOverlay();
+}
+
+/* =========================  CUTTING EDGES DRILL  ========================= */
+/* A random solid made of boxes added and cut away (a voxel grid), drawn in 2-point perspective with the VPs off the page.
+   Each visible edge is split where other lines meet it. A piece is a cutting edge if, just beyond it on either side,
+   you see the background or a surface clearly farther away (the same test as hd3d.py in the figure scripts). */
+const CE = {seed:0, sc:null, pieces:[], hover:-1, checked:false, res:null, stats:[], shade:true, img:null};
+
+function ceGenSolid(rnd){
+  const I = (a, b) => a + Math.floor(rnd() * (b - a + 1));
+  const Lx = I(3, 5), Ly = I(3, 5), Lz = I(1, 2);
+  const add = [[0, Lx, 0, Ly, 0, Lz]], sub = [];
+  const tx = I(1, Math.min(3, Lx - 1)), ty = I(1, Math.min(3, Ly - 1));
+  const x0 = I(rnd() < 0.3 ? -1 : 0, Lx - tx), y0 = I(rnd() < 0.3 ? -1 : 0, Ly - ty);
+  add.push([x0, x0 + tx, y0, y0 + ty, 0, Lz + I(1, 3)]);
+  if(rnd() < 0.6){
+    const h = I(1, Lz + 1);
+    if(rnd() < 0.5){ const w = I(1, 2), y1 = I(0, Ly - w); add.push([Lx - 1, Lx + I(1, 2), y1, y1 + w, 0, h]); }
+    else { const w = I(1, 2), x1 = I(0, Lx - w); add.push([x1, x1 + w, Ly - 1, Ly + I(1, 2), 0, h]); }
+  }
+  const nsub = I(1, 2);
+  for(let k = 0; k < nsub; k++){
+    const b = [], ext = [[-2, 9], [-2, 9], [-1, 9]];
+    let full = 0;
+    for(let ax = 0; ax < 3; ax++){
+      const lo = ax === 2 ? 0 : -1, hi = ax === 0 ? Lx + 2 : ax === 1 ? Ly + 2 : Lz + 4;
+      const r = rnd();
+      if(r < 0.3){ b.push(ext[ax][0], ext[ax][1]); full++; }
+      else if(r < 0.65){ b.push(ext[ax][0], I(lo + 1, hi - 1)); }
+      else { b.push(I(lo + 1, hi - 1), ext[ax][1]); }
+    }
+    if(full === 3) continue;
+    sub.push(b);
+  }
+  return {add, sub, cyl:[]};
+}
+/* Exact solid: inside the union of the add boxes, outside every cut box and every cut cylinder (axis-aligned, through-all). */
+function ceInside(p){
+  const G = CE.geo;
+  let ins = false;
+  for(const b of G.add) if(p[0] > b[0] && p[0] < b[1] && p[1] > b[2] && p[1] < b[3] && p[2] > b[4] && p[2] < b[5]){ ins = true; break; }
+  if(!ins) return false;
+  for(const b of G.sub) if(p[0] > b[0] && p[0] < b[1] && p[1] > b[2] && p[1] < b[3] && p[2] > b[4] && p[2] < b[5]) return false;
+  for(const c of G.cyl){ const d1 = p[c.a1] - c.c1, d2 = p[c.a2] - c.c2; if(d1*d1 + d2*d2 < c.r*c.r) return false; }
+  return true;
+}
+/* Sample the solid on a fine lattice: material bounds, volume and whether it is one piece. */
+function ceSample(){
+  const G = CE.geo, h = 0.25, lo = [0, 1, 2].map(a => Math.min(...G.add.map(b => b[2*a]))), hi = [0, 1, 2].map(a => Math.max(...G.add.map(b => b[2*a + 1])));
+  const n = [0, 1, 2].map(a => Math.round((hi[a] - lo[a]) / h)), id = (i, j, k) => (i*n[1] + j)*n[2] + k, occ = new Uint8Array(n[0]*n[1]*n[2]);
+  let cnt = 0, first = -1; const mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
+  for(let i = 0; i < n[0]; i++) for(let j = 0; j < n[1]; j++) for(let k = 0; k < n[2]; k++){
+    const P = [lo[0] + (i + 0.5)*h, lo[1] + (j + 0.5)*h, lo[2] + (k + 0.5)*h];
+    if(ceInside(P)){ occ[id(i, j, k)] = 1; cnt++; if(first < 0) first = id(i, j, k);
+      for(let a = 0; a < 3; a++){ mn[a] = Math.min(mn[a], P[a] - h/2); mx[a] = Math.max(mx[a], P[a] + h/2); } }
+  }
+  if(!cnt) return {ok:false, vol:0};
+  const seen = new Uint8Array(occ.length), st = [first]; seen[first] = 1; let reach = 1;
+  while(st.length){ const q = st.pop(), k = q % n[2], j = ((q - k) / n[2]) % n[1], i = (q - k - j*n[2]) / (n[1]*n[2]);
+    for(const [a, b, c] of [[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]]){
+      const ii = i + a, jj = j + b, kk = k + c;
+      if(ii < 0 || jj < 0 || kk < 0 || ii >= n[0] || jj >= n[1] || kk >= n[2]) continue;
+      const r = id(ii, jj, kk); if(occ[r] && !seen[r]){ seen[r] = 1; reach++; st.push(r); } } }
+  return {ok: reach === cnt, vol: cnt*h*h*h, mn, mx};
+}
+function ceShift(G, mn){
+  for(const b of G.add.concat(G.sub)) for(let a = 0; a < 3; a++){ b[2*a] -= mn[a]; b[2*a + 1] -= mn[a]; }
+  for(const c of G.cyl){ c.c1 -= mn[c.a1]; c.c2 -= mn[c.a2]; }
+}
+/* A cylinder cut: a through-hole (60%) or a rounded notch on an outside edge (40%). */
+function ceMakeCyl(rnd, mn, mx){
+  const ax = Math.floor(rnd()*3), a1 = (ax + 1) % 3, a2 = (ax + 2) % 3, q = v => Math.round(v*4) / 4;
+  if(rnd() < 0.6){
+    const r = q(0.35 + 0.4*rnd()), c1 = q(mn[a1] + r + 0.3 + rnd()*Math.max(0, mx[a1] - mn[a1] - 2*r - 0.6)), c2 = q(mn[a2] + r + 0.3 + rnd()*Math.max(0, mx[a2] - mn[a2] - 2*r - 0.6));
+    return {ax, a1, a2, c1, c2, r, kind:'hole'};
+  }
+  const r = [0.75, 1.25, 1.5][Math.floor(rnd()*3)], c1 = rnd() < 0.5 ? mn[a1] : mx[a1], c2 = rnd() < 0.5 ? mn[a2] : mx[a2];
+  return {ax, a1, a2, c1, c2, r, kind:'notch'};
+}
+/* A cylinder that grazes a face of a box leaves a knife-edge sliver with no crease to draw: reject it. */
+function ceTangent(G){
+  const bx = G.add.concat(G.sub);
+  for(const c of G.cyl) for(const [a, cc] of [[c.a1, c.c1], [c.a2, c.c2]])
+    for(const b of bx) for(const k of [b[2*a], b[2*a + 1]]) if(Math.abs(Math.abs(k - cc) - c.r) < 0.15) return true;
+  return false;
+}
+function ceIsEdge(P, u, v){
+  const d = 0.015, q = (a, b) => ceInside([P[0] + d*(a*u[0] + b*v[0]), P[1] + d*(a*u[1] + b*v[1]), P[2] + d*(a*u[2] + b*v[2])]);
+  const c00 = q(-1, -1), c10 = q(1, -1), c01 = q(-1, 1), c11 = q(1, 1), n = c00 + c10 + c01 + c11;
+  return n === 1 || n === 3 || (n === 2 && c00 === c11);
+}
+const ceE = a => { const e = [0, 0, 0]; e[a] = 1; return e; };
+/* Candidate curves: every box grid line, every circle where a cylinder crosses a grid plane, every line where it meets a plane along its axis. */
+function ceCandidates(ext){
+  const G = CE.geo, C = [];
+  const coords = [0, 1, 2].map(a => [...new Set(G.add.concat(G.sub).flatMap(b => [b[2*a], b[2*a + 1]]).concat([0, ext[a]]).filter(v => v >= -1e-9 && v <= ext[a] + 1e-9))].sort((x, y) => x - y));
+  for(let ax = 0; ax < 3; ax++){
+    const a1 = (ax + 1) % 3, a2 = (ax + 2) % 3;
+    for(const p of coords[a1]) for(const q of coords[a2])
+      C.push({pt:t => { const P = [0, 0, 0]; P[ax] = t; P[a1] = p; P[a2] = q; return P; }, u:() => ceE(a1), v:() => ceE(a2), t0:0, t1:ext[ax], straight:true});
+  }
+  for(const c of G.cyl){
+    for(const k of coords[c.ax])
+      C.push({pt:t => { const P = [0, 0, 0]; P[c.ax] = k; P[c.a1] = c.c1 + c.r*Math.cos(t); P[c.a2] = c.c2 + c.r*Math.sin(t); return P; },
+              u:() => ceE(c.ax), v:t => { const V = [0, 0, 0]; V[c.a1] = Math.cos(t); V[c.a2] = Math.sin(t); return V; }, t0:0, t1:2*Math.PI, straight:false, circle:true});
+    for(const [pa, oa, pc, oc] of [[c.a1, c.a2, c.c1, c.c2], [c.a2, c.a1, c.c2, c.c1]])
+      for(const k of coords[pa]){ const dd = c.r*c.r - (k - pc)**2; if(dd <= 1e-6) continue;
+        for(const sg of [1, -1]){ const w = oc + sg*Math.sqrt(dd);
+          C.push({pt:t => { const P = [0, 0, 0]; P[c.ax] = t; P[pa] = k; P[oa] = w; return P; }, u:() => ceE(pa), v:() => ceE(oa), t0:0, t1:ext[c.ax], straight:true}); } }
+  }
+  return C;
+}
+/* Runs of a candidate curve that really are edges of the solid. */
+function ceEdgeRuns(cand){
+  const N = cand.circle ? 360 : Math.max(20, Math.ceil((cand.t1 - cand.t0) / 0.04));
+  const tAt = i => cand.t0 + (cand.t1 - cand.t0) * i / N, ok = i => ceIsEdge(cand.pt(tAt(i)), cand.u(tAt(i)), cand.v(tAt(i)));
+  const refine = (te, tn) => { for(let it = 0; it < 14; it++){ const m = (te + tn) / 2; if(ceIsEdge(cand.pt(m), cand.u(m), cand.v(m))) te = m; else tn = m; } return te; };
+  const runs = [];
+  if(cand.circle){
+    const f = []; for(let i = 0; i < N; i++) f.push(ok(i));
+    if(f.every(Boolean)) return [{...cand, t0:0, t1:2*Math.PI, closed:true}];
+    const i0 = f.indexOf(false);
+    let i = 0;
+    while(i < N){
+      const k = (i0 + i) % N; if(!f[k]){ i++; continue; }
+      let j = i; while(j + 1 < N && f[(i0 + j + 1) % N]) j++;
+      const ta = tAt(i0 + i), tb = tAt(i0 + j);
+      runs.push({...cand, t0:refine(ta, ta - 2*Math.PI/N), t1:refine(tb, tb + 2*Math.PI/N)});
+      i = j + 1;
+    }
+    return runs;
+  }
+  const f = []; for(let i = 0; i <= N; i++) f.push(ok(i));
+  let i = 0;
+  while(i <= N){
+    if(!f[i]){ i++; continue; }
+    let j = i; while(j < N && f[j + 1]) j++;
+    const ta = i === 0 ? tAt(0) : refine(tAt(i), tAt(i - 1)), tb = j === N ? tAt(N) : refine(tAt(j), tAt(j + 1));
+    if(tb - ta > 0.02) runs.push({...cand, t0:ta, t1:tb});
+    i = j + 1;
+  }
+  return runs;
+}
+/* The same straight edge can come from a box grid line and a cylinder line: keep one, merging overlapping spans. */
+function ceDedupe(runs){
+  const out = [], keyOf = R => { const A = R.pt(R.t0), B = R.pt(R.t1), ax = [0, 1, 2].find(k => Math.abs(A[k] - B[k]) > 1e-9);
+    return ax + ':' + [0, 1, 2].filter(k => k !== ax).map(k => A[k].toFixed(4)).join(','); };
+  const groups = new Map();
+  for(const R of runs){ if(!R.straight){ out.push(R); continue; } const k = keyOf(R); if(!groups.has(k)) groups.set(k, []); groups.get(k).push(R); }
+  for(const g of groups.values()){
+    const ax = +[...groups.entries()].find(e => e[1] === g)[0].split(':')[0];
+    const iv = g.map(R => { const A = R.pt(R.t0)[ax], B = R.pt(R.t1)[ax]; return [Math.min(A, B), Math.max(A, B), R]; }).sort((x, y) => x[0] - y[0]);
+    let cur = iv[0].slice();
+    for(let i = 1; i <= iv.length; i++){
+      if(i < iv.length && iv[i][0] <= cur[1] + 1e-6){ cur[1] = Math.max(cur[1], iv[i][1]); continue; }
+      const R = cur[2], base = R.pt(R.t0).slice();
+      out.push({...R, pt:t => { const P = base.slice(); P[ax] = t; return P; }, t0:cur[0], t1:cur[1]});
+      if(i < iv.length) cur = iv[i].slice();
+    }
+  }
+  return out;
+}
+function ceSetupCamera(s){
+  const M = [[s.dL[0], s.dW[0]], [s.dL[2], s.dW[2]]], det = M[0][0]*M[1][1] - M[0][1]*M[1][0];
+  CE.Minv = (x, z) => [(M[1][1]*x - M[0][1]*z) / det, (-M[1][0]*x + M[0][0]*z) / det];
+  const e = CE.Minv(-s.X0, -s.f), u = s.unit; CE.eyeU = [e[0]/u, e[1]/u, s.vBot/u];
+}
+function ceSlab(o, d, b){
+  let tin = -Infinity, tout = Infinity, ai = -1, ao = -1;
+  for(let k = 0; k < 3; k++){
+    const lo = b[2*k], hi = b[2*k + 1];
+    if(Math.abs(d[k]) < 1e-12){ if(o[k] <= lo || o[k] >= hi) return null; continue; }
+    let t1 = (lo - o[k]) / d[k], t2 = (hi - o[k]) / d[k]; if(t1 > t2){ const x = t1; t1 = t2; t2 = x; }
+    if(t1 > tin){ tin = t1; ai = k; } if(t2 < tout){ tout = t2; ao = k; }
+  }
+  return tout > tin && tout > 0 ? {tin, tout, ai, ao} : null;
+}
+/* First surface along the sight line through screen point (sx, sy), by exact CSG: t is the camera depth. */
+function ceRay(sx, sy){
+  const s = CE.sc, u = s.unit, dx = (sx - s.cx) / s.f, dy = (sy - s.hy) / s.f, ab = CE.Minv(dx, 1);
+  const o = CE.eyeU, d = [ab[0]/u, ab[1]/u, -dy/u], G = CE.geo;
+  if(!ceSlab(o, d, CE.bbU)) return {t:Infinity};
+  const ev = [];
+  for(const b of G.add.concat(G.sub)){ const r = ceSlab(o, d, b); if(r){ ev.push({t:r.tin, ax:r.ai}, {t:r.tout, ax:r.ao}); } }
+  for(const c of G.cyl){
+    const ox = o[c.a1] - c.c1, oy = o[c.a2] - c.c2, ex = d[c.a1], ey = d[c.a2], A = ex*ex + ey*ey;
+    if(A < 1e-14) continue;
+    const B = 2*(ox*ex + oy*ey), Cc = ox*ox + oy*oy - c.r*c.r, D = B*B - 4*A*Cc; if(D <= 0) continue;
+    const sq = Math.sqrt(D); ev.push({t:(-B - sq)/(2*A), cyl:c}, {t:(-B + sq)/(2*A), cyl:c});
+  }
+  ev.sort((a, b) => a.t - b.t);
+  for(let i = 0; i < ev.length - 1; i++){
+    const ta = ev[i].t, tb = ev[i + 1].t; if(tb <= 0 || tb - ta < 1e-9) continue;
+    const tm = (Math.max(ta, 0) + tb) / 2;
+    if(ceInside([o[0] + tm*d[0], o[1] + tm*d[1], o[2] + tm*d[2]])){
+      const t = Math.max(ta, 0), e = ev[i], P = [o[0] + t*d[0], o[1] + t*d[1], o[2] + t*d[2]];
+      // the event at t may belong to any primitive: pick the one whose surface actually passes through P
+      let n = null;
+      for(let j = i; j >= 0 && ev[i].t - ev[j].t < 1e-7; j--) if(ev[j].cyl){ const c = ev[j].cyl, v = [0, 0, 0]; v[c.a1] = -(P[c.a1] - c.c1)/c.r; v[c.a2] = -(P[c.a2] - c.c2)/c.r; n = v; break; }
+      if(!n){ const ax = e.ax != null ? e.ax : 2; n = [0, 0, 0]; n[ax] = d[ax] > 0 ? -1 : 1; }
+      return {t, n};
+    }
+  }
+  return {t:Infinity};
+}
+function ceCam(s, a, b, c){ return {X: s.X0 + a*s.dL[0] + b*s.dW[0], Y: s.vBot - c, Z: s.f + a*s.dL[2] + b*s.dW[2]}; }
+function ceVisible(s, Pu){
+  const u = s.unit, q = proj(s, Pu[0]*u, Pu[1]*u, Pu[2]*u), z = ceCam(s, Pu[0]*u, Pu[1]*u, Pu[2]*u).Z, h = ceRay(q.x, q.y);
+  return h.t >= z - (z*2e-4 + 0.05);
+}
+function ceClassify(s, q, nrm, z){
+  const off = 4, thr = 0.22 * s.unit;
+  for(const sd of [1, -1]){
+    const d1 = ceRay(q.x + sd*off*nrm.x, q.y + sd*off*nrm.y).t;
+    if(!isFinite(d1)) return 'bg';
+    const d2 = ceRay(q.x + sd*2*off*nrm.x, q.y + sd*2*off*nrm.y).t;
+    if(isFinite(d2) && (d1 - z) - (d2 - d1) > thr) return 'depth';
+    if(!isFinite(d2) && d1 - z > thr) return 'depth';
+  }
+  return null;
+}
+/* polyline helpers */
+function plCum(P){ const c = [0]; for(let i = 1; i < P.length; i++) c.push(c[i - 1] + hyp(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y)); return c; }
+function plAt(P, c, sv){ let i = 1; while(i < P.length - 1 && c[i] < sv) i++; const a = P[i - 1], b = P[i], L = c[i] - c[i - 1] || 1, f = Math.min(1, Math.max(0, (sv - c[i - 1]) / L)); return {x:a.x + (b.x - a.x)*f, y:a.y + (b.y - a.y)*f}; }
+function plProj(P, c, p){
+  let best = {d:1e9, s:0};
+  for(let i = 1; i < P.length; i++){
+    const a = P[i - 1], b = P[i], dx = b.x - a.x, dy = b.y - a.y, L2 = dx*dx + dy*dy || 1;
+    let f = ((p.x - a.x)*dx + (p.y - a.y)*dy) / L2; f = Math.max(0, Math.min(1, f));
+    const d = hyp(p.x - (a.x + dx*f), p.y - (a.y + dy*f)); if(d < best.d) best = {d, s:c[i - 1] + f*Math.sqrt(L2)};
+  }
+  return best;
+}
+function plSlice(P, c, s0, s1){ const out = [plAt(P, c, s0)]; for(let i = 1; i < P.length - 1; i++) if(c[i] > s0 && c[i] < s1) out.push(P[i]); out.push(plAt(P, c, s1)); return out; }
+function cePieces(s, eruns){
+  const u = s.unit, vis = [];
+  const sc = P => proj(s, P[0]*u, P[1]*u, P[2]*u);
+  for(const R of eruns){
+    let Lp = 0, prev = sc(R.pt(R.t0)); for(let k = 1; k <= 16; k++){ const q = sc(R.pt(R.t0 + (R.t1 - R.t0)*k/16)); Lp += hyp(q.x - prev.x, q.y - prev.y); prev = q; }
+    if(Lp < 3) continue;
+    const n = Math.max(8, Math.min(400, Math.ceil(Lp / 3))), tAt = i => R.t0 + (R.t1 - R.t0)*i/n;
+    const vf = []; for(let i = 0; i <= n; i++) vf.push(ceVisible(s, R.pt(tAt(i === 0 ? 0.002 : i === n ? n - 0.002 : i))));
+    const refine = (tv, th) => { for(let it = 0; it < 12; it++){ const m = (tv + th)/2; if(ceVisible(s, R.pt(m))) tv = m; else th = m; } return tv; };
+    let i = 0;
+    while(i <= n){
+      if(!vf[i]){ i++; continue; }
+      let j = i; while(j < n && vf[j + 1]) j++;
+      const ta = i === 0 ? R.t0 : refine(tAt(i), tAt(i - 1)), tb = j === n ? R.t1 : refine(tAt(j), tAt(j + 1));
+      const closed = R.closed && i === 0 && j === n;
+      const m = R.straight ? 1 : Math.max(8, Math.ceil(Lp * (tb - ta) / (R.t1 - R.t0) / 4));
+      const pts = [], P3 = []; for(let k = 0; k <= m; k++){ const t = ta + (tb - ta)*k/m, P = R.pt(t); P3.push(P); pts.push(sc(P)); }
+      const cum = plCum(pts), L = cum[cum.length - 1];
+      if(L >= 4){
+        const ns = Math.max(4, Math.ceil(L / 4)), samp = [];
+        for(let k = 0; k < ns; k++){
+          const sv = (k + 0.5) / ns * L, f = sv / L, t = ta + (tb - ta)*f, P = R.pt(t), q = sc(P);
+          const q2 = sc(R.pt(Math.min(tb, t + (tb - ta)*0.01))), q1 = sc(R.pt(Math.max(ta, t - (tb - ta)*0.01)));
+          const dir = unit2(q2.x - q1.x, q2.y - q1.y), z = ceCam(s, P[0]*u, P[1]*u, P[2]*u).Z;
+          samp.push({s:sv, c:ceClassify(s, q, {x:-dir.y, y:dir.x}, z)});
+        }
+        vis.push({pts, cum, L, samp, straight:R.straight, closed});
+      }
+      i = j + 1;
+    }
+  }
+  // split points: where another line ends on this one (T-junctions), and on curves where the weight changes
+  const ends = []; for(const r of vis) if(!r.closed){ ends.push(r.pts[0], r.pts[r.pts.length - 1]); }
+  const pieces = [];
+  for(const r of vis){
+    let cuts = [];
+    for(const e of ends){ const pr = plProj(r.pts, r.cum, e); if(pr.d < 1.2 && pr.s > 6 && pr.s < r.L - 6) cuts.push(pr.s); }
+    if(!r.straight){
+      const cl = r.samp.map(q => !!q.c);
+      for(let it = 0; it < 30; it++){            // flip class runs shorter than 14 px
+        const runs = []; let a = 0; for(let k = 1; k <= cl.length; k++) if(k === cl.length || cl[k] !== cl[a]){ runs.push([a, k]); a = k; }
+        if(runs.length < 2) break;
+        const lens = runs.map(([x, y]) => (y - x) * r.L / cl.length), k0 = lens.indexOf(Math.min(...lens));
+        if(lens[k0] >= 14) break; for(let k = runs[k0][0]; k < runs[k0][1]; k++) cl[k] = !cl[k];
+      }
+      for(let k = 1; k < cl.length; k++) if(cl[k] !== cl[k - 1]) cuts.push((r.samp[k].s + r.samp[k - 1].s) / 2);
+      r.samp.forEach((q, k) => { q.cs = cl[k]; });
+    } else r.samp.forEach(q => { q.cs = !!q.c; });
+    cuts.sort((a, b) => a - b);
+    const sp = [0]; for(const v of cuts) if(v - sp[sp.length - 1] > 6) sp.push(v);
+    if(r.L - sp[sp.length - 1] < 6 && sp.length > 1) sp.pop(); sp.push(r.L);
+    const mine = [];
+    for(let k = 0; k < sp.length - 1; k++){
+      const a = sp[k], b = sp[k + 1], inside = r.samp.filter(q => q.s >= a && q.s <= b);
+      const use = inside.length ? inside : [r.samp.reduce((m, q) => Math.abs(q.s - (a + b)/2) < Math.abs(m.s - (a + b)/2) ? q : m)];
+      const nc = use.filter(q => q.cs).length, cut = nc * 2 > use.length;
+      const reason = cut ? (use.filter(q => q.c === 'bg').length * 2 >= Math.max(1, use.filter(q => q.c).length) ? 'bg' : 'depth') : null;
+      mine.push({pts:plSlice(r.pts, r.cum, a, b), len:b - a, cut, reason, bold:false, curved:!r.straight});
+    }
+    if(r.closed && mine.length > 1 && mine[0].cut === mine[mine.length - 1].cut){
+      const last = mine.pop(); mine[0] = {...mine[0], pts:last.pts.concat(mine[0].pts.slice(1)), len:last.len + mine[0].len};
+    }
+    pieces.push(...mine);
+  }
+  return pieces;
+}
+function ceShadeImage(s){
+  const W = 400, H = 267, sc = PW / W, cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const g = cv.getContext('2d'), im = g.createImageData(W, H);
+  const cA = [251, 234, 214], cB = [223, 233, 248], cT = [238, 240, 243], cBot = [226, 229, 233];
+  for(let y = 0; y < H; y++) for(let x = 0; x < W; x++){
+    const h = ceRay((x + 0.5)*sc, (y + 0.5)*sc); if(!isFinite(h.t)) continue;
+    const n = h.n, w = [n[0]*n[0], n[1]*n[1], n[2]*n[2]], top = n[2] >= 0 ? cT : cBot, lam = 0.9 + 0.1*(0.5*n[2] - 0.3*n[0] - 0.3*n[1]);
+    const o = (y*W + x)*4;
+    for(let ch = 0; ch < 3; ch++) im.data[o + ch] = Math.round(Math.min(255, (w[0]*cA[ch] + w[1]*cB[ch] + w[2]*top[ch]) * lam));
+    im.data[o + 3] = 255;
+  }
+  g.putImageData(im, 0, 0);
+  return cv.toDataURL('image/png');
+}
+function ceNew(seed){
+  CE.seed = seed || (1 + Math.floor(Math.random() * 99999));
+  const wantCyl = mulberry32(CE.seed * 977 + 3)() < 0.3;   // about 30% of solids get a cylindrical cut
+  for(let tries = 0; tries < 120; tries++){
+    const rnd = mulberry32(CE.seed * 131 + 7 + tries * 7919);
+    CE.geo = ceGenSolid(rnd);
+    let smp = ceSample();
+    if(!smp.ok){ continue; }
+    if(wantCyl){
+      const before = smp.vol; CE.geo.cyl = [ceMakeCyl(rnd, smp.mn, smp.mx)];
+      smp = ceSample();
+      if(!smp.ok || smp.vol > before*0.97 || smp.vol < before*0.6 || ceTangent(CE.geo)){ continue; }
+    }
+    const mn = smp.mn.map(v => Math.round(v*4)/4), mx = smp.mx.map(v => Math.round(v*4)/4);
+    ceShift(CE.geo, mn);
+    const ext = [mx[0] - mn[0], mx[1] - mn[1], mx[2] - mn[2]];
+    if(Math.max(...ext) > 7 || ext[2] < 2 || smp.vol > 0.78 * ext[0] * ext[1] * ext[2]){ continue; }
+    CE.bbU = [0, ext[0], 0, ext[1], 0, ext[2]];
+    FIGS.cut = {label:'drill', L:ext[0], W:ext[1], H:ext[2], axis:null, hidden:true};
+    const s = buildScene('cut', 'eye', CE.seed + tries * 100003, 1.9, {near:true, pos:'below', vRange:[60, 300]});
+    // center the solid on the sheet: a pure screen shift leaves the perspective unchanged
+    const xs = [], ys = []; for(const a of [0, s.tA]) for(const b of [0, s.tB]) for(const c of [0, s.Hs]){ const q = proj(s, a, b, c); xs.push(q.x); ys.push(q.y); }
+    const sx = PW/2 - (Math.min(...xs) + Math.max(...xs))/2, sy = PH/2 - (Math.min(...ys) + Math.max(...ys))/2;
+    s.cx += sx; s.xf += sx; s.xL += sx; s.xR += sx; s.hy += sy; s.yTop += sy; s.yBot += sy;
+    s.VPL = {x:s.xL, y:s.hy}; s.VPR = {x:s.xR, y:s.hy}; s.FT = {x:s.xf, y:s.yTop}; s.FB = {x:s.xf, y:s.yBot};
+    if(s.xL > -40 || s.xR < PW + 40){ continue; }
+    CE.sc = s; ceSetupCamera(s);
+    const eruns = ceDedupe(ceCandidates(ext).flatMap(ceEdgeRuns)), pieces = cePieces(s, eruns);
+    const nCut = pieces.filter(p => p.cut).length, nObj = pieces.length - nCut;
+    const depthLen = pieces.filter(p => p.reason === 'depth').reduce((a, p) => a + p.len, 0);
+    const curveLen = pieces.filter(p => p.curved).reduce((a, p) => a + p.len, 0);
+    if(pieces.length < 10 || pieces.length > 80 || depthLen < 90 || nObj < 3 || (wantCyl && curveLen < 80)){ continue; }
+    CE.pieces = pieces; break;
+  }
+  CE.hover = -1; CE.checked = false; CE.res = null; CE.counted = false;
+  CE.img = typeof document !== 'undefined' ? ceShadeImage(CE.sc) : null;
+}
+function ceNext(){ ceNew(); howTo(); ceRender(); renderResults(); }
+function ceRetry(){ ceNew(CE.seed); howTo(); ceRender(); renderResults(); }
+function ceDist(p, q){ return plProj(q.pts, plCum(q.pts), p).d; }
+function PL(pts, stroke, w, extra = ''){ return `<polyline points="${pts.map(q => fmt(q.x) + ',' + fmt(q.y)).join(' ')}" fill="none" stroke="${stroke}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke" ${extra}/>`; }
+function cePick(p, ptype){
+  const r = snapRadius(ptype) * 1.1; let best = -1, bd = r;
+  CE.pieces.forEach((q, i) => { const d = ceDist(p, q); if(d < bd){ bd = d; best = i; } });
+  return best;
+}
+function ceMove(e){
+  const i = cePick(toSvg(e), e.pointerType);
+  svg.style.cursor = i >= 0 ? 'pointer' : 'default';
+  if(i !== CE.hover){ CE.hover = i; ceRender(); }
+}
+function ceClick(e){
+  if(e.button > 0) return;
+  const i = cePick(toSvg(e), e.pointerType); if(i < 0) return;
+  CE.pieces[i].bold = !CE.pieces[i].bold;
+  if(CE.checked){ CE.checked = false; renderResults(); }
+  CE.hover = e.pointerType === 'touch' ? -1 : i; ceRender();
+}
+function ceKey(e){
+  const k = e.key.toLowerCase();
+  if(k === 'enter'){ e.preventDefault(); ceCheck(); }
+  else if(k === 'n') ceNext();
+  else if(k === 'r') ceRetry();
+  else if(k === 's'){ CE.shade = !CE.shade; document.getElementById('ceShade').checked = CE.shade; ceRender(); }
+}
+function ceGrade(){
+  const P = CE.pieces, tot = P.reduce((a, q) => a + q.len, 0);
+  const ok = P.filter(q => q.bold === q.cut), acc = ok.reduce((a, q) => a + q.len, 0) / tot;
+  const cnt = f => P.filter(f).length;
+  return {acc,
+    bgAll: cnt(q => q.reason === 'bg'), bgHit: cnt(q => q.reason === 'bg' && q.bold),
+    dpAll: cnt(q => q.reason === 'depth'), dpHit: cnt(q => q.reason === 'depth' && q.bold),
+    objAll: cnt(q => !q.cut), objBold: cnt(q => !q.cut && q.bold)};
+}
+function ceCheck(){
+  CE.res = ceGrade(); CE.checked = true;
+  if(!CE.counted){ CE.counted = true; CE.stats.push(CE.res.acc); }
+  ceRender(); renderResults();
+}
+function ceRender(){
+  const s = CE.sc;
+  svg.setAttribute('viewBox', `0 0 ${PW} ${PH}`);
+  let h = `<rect x="-10" y="-10" width="${PW + 20}" height="${PH + 20}" fill="#EEF0F3"/><rect x="0" y="0" width="${PW}" height="${PH}" fill="#fff" stroke="#E3E6EA" stroke-width="1" vector-effect="non-scaling-stroke"/>`;
+  if(CE.shade && CE.img) h += `<image href="${CE.img}" x="0" y="0" width="${PW}" height="${PH}" preserveAspectRatio="none"/>`;
+  const ink = '#1E2329';
+  CE.pieces.forEach((q, i) => {
+    if(i === CE.hover && !CE.checked) h += PL(q.pts, COL.E, 9, `opacity="0.22"`);
+    if(CE.checked){
+      if(q.cut && !q.bold) h += PL(q.pts, '#D33A2C', 4);
+      else if(!q.cut && q.bold) h += PL(q.pts, '#C98A00', 8, `opacity="0.35"`) + PL(q.pts, '#C98A00', 1.6);
+      else h += PL(q.pts, ink, q.cut ? 3.6 : 1.3);
+    } else h += PL(q.pts, ink, q.bold ? 3.6 : 1.3);
+  });
+  svg.innerHTML = h;
+  renderStatus();
+}
+function ceHowTo(){
+  const st = [
+    'Each round is a random solid made of boxes added together and cut away, sometimes with a cylindrical hole or a rounded notch. It is drawn in 2-point perspective with the vanishing points off the page.',
+    'Every visible edge starts as a thin object line. Click a line to make it bold, and click again to make it thin. Lines are split where other lines meet them, because the weight can change there.',
+    'Bold the cutting edges: lines where you see past the object, so right beyond the line is the background or a surface farther back. The whole outline is cutting edges, and so is any edge where a nearer part passes in front of a farther one.',
+    'Leave an edge thin when the faces on both sides of it touch along that edge. Those are object lines. On a hole, the near side of the rim is a cutting edge (you see down past it to the wall inside) and the far side is an object line.',
+    'Press Check my work. Red lines are cutting edges you missed, and amber lines are object lines you made bold.',
+    'Shade faces helps you read the form. Turn it off (S) to practice from the lines alone.'
+  ];
+  document.getElementById('steps').innerHTML = st.map(x => `<li>${x}</li>`).join('');
+}
+function ceItems(r){
+  const items = [], pc = (a, b) => b ? a / b : 1;
+  items.push({lvl: r.bgHit === r.bgAll ? 'good' : 'bad', pct:pc(r.bgHit, r.bgAll),
+    text: r.bgHit === r.bgAll ? `Outline: ${r.bgAll > 1 ? 'all ' + r.bgAll + ' cutting edges' : 'the cutting edge'} found.` : `Outline: ${r.bgHit} of ${r.bgAll} cutting edge${r.bgAll > 1 ? 's' : ''} found. The rest are red. Every line against the background is a cutting edge.`});
+  items.push({lvl: r.dpHit === r.dpAll ? 'good' : 'bad', pct:pc(r.dpHit, r.dpAll),
+    text: r.dpHit === r.dpAll ? `Inside the outline: ${r.dpAll > 1 ? 'all ' + r.dpAll + ' cutting edges' : 'the cutting edge'} found.` : `Inside the outline: ${r.dpHit} of ${r.dpAll} cutting edge${r.dpAll > 1 ? 's' : ''} found. Look where a nearer part passes in front of a farther surface.`});
+  items.push({lvl: r.objBold ? 'warn' : 'good', pct:pc(r.objAll - r.objBold, r.objAll),
+    text: r.objBold ? `${r.objBold} object line${r.objBold > 1 ? 's' : ''} made bold (amber). Faces on both sides of these touch, so keep them thin.` : 'No object lines made bold.'});
+  return items;
+}
+function ceResults(){
+  const box = document.getElementById('resbody'); box.className = '';
+  let h = '';
+  if(CE.checked && CE.res){
+    const r = CE.res;
+    h += `<div class="score"><span class="big" style="color:${pctColor(r.acc)}">${Math.round(r.acc * 100)}%</span><span class="att">line weight, by length</span></div>`;
+    h += `<ul class="msgs">${ceItems(r).map(m => `<li class="${m.lvl}">${m.text}</li>`).join('')}</ul>`;
+  } else {
+    const nb = CE.pieces.filter(q => q.bold).length;
+    h += `<p class="muted" style="margin:4px 0">${nb ? `${nb} line${nb > 1 ? 's' : ''} bold so far.` : 'No lines bold yet.'} Press Check my work when you're done.</p>`;
+  }
+  if(CE.stats.length){
+    const n = CE.stats.length, avg = mean(CE.stats), best = Math.max(...CE.stats);
+    h += `<h2 style="margin-top:12px">This session</h2><div class="stat"><span>Solids <b>${n}</b></span><span>Average <b>${Math.round(avg * 100)}%</b></span><span>Best <b>${Math.round(best * 100)}%</b></span></div>`;
+    h += `<div style="display:flex;gap:3px;align-items:flex-end;height:40px;margin-top:6px">${CE.stats.slice(-20).map(x => `<div title="${Math.round(x * 100)}%" style="flex:1;max-width:18px;height:${Math.max(4, Math.round(x * 40))}px;background:${pctColor(x)};border-radius:2px"></div>`).join('')}</div>`;
+    h += `<p class="muted" style="margin:6px 0 0">The first check on each solid counts toward these stats.</p>`;
+  }
+  box.innerHTML = h;
+  if(CE.checked && CE.res){
+    const s = CE.sc;
+    overlay({key:`c${CE.seed}-${CE.stats.length}-${CE.res.acc}`, score:Math.round(CE.res.acc * 100), label:'Line weight',
+      top:!figTopHalf(s, s.tA, s.tB), items:ceItems(CE.res), sub:'Red: missed cutting edge. Amber: object line made bold. Everything else shows the right weight.'});
+  } else overlay(null);
+}
+
+function initUI(){
+  svg = document.getElementById('svg');
+  const figSel = document.getElementById('fig');
+  figSel.innerHTML = Object.entries(FIGS).filter(([k, f]) => !f.hidden).map(([k, f]) => `<option value="${k}">${f.label}</option>`).join('');
+  const qs = new URLSearchParams(location.search);
+  if(FIGS[qs.get('fig')]) S.figKey = qs.get('fig');
+  if(['ruled', 'eye'].includes(qs.get('mode'))) S.mode = qs.get('mode');
+  S.seed = parseInt(qs.get('seed')) || (1 + Math.floor(Math.random() * 99999));
+
+  document.querySelectorAll('.tool').forEach(b => b.onclick = () => setTool(b.dataset.tool));
+  document.getElementById('undo').onclick = undo;
+  document.getElementById('clear').onclick = () => { if(!S.items.length){ S.pending = []; render(); return; } const snap = snapshot(); S.items = []; S.pending = []; S.edit = null; changed(); render(); toast('Drawing cleared.', () => restore(snap)); };
+  document.getElementById('snap').onchange = e => { S.snapOn = e.target.checked; };
+  document.getElementById('check').onclick = doCheck;
+  figSel.onchange = () => changeSetup(() => { S.figKey = figSel.value; });
+  document.getElementById('mode').onchange = e => { if(S.tab === 'drill'){ S.mode = e.target.value; drillNew(); updateURL(); render(); renderResults(); return; } changeSetup(() => { S.mode = e.target.value; }); };
+  document.getElementById('go').onclick = () => { const v = parseInt(document.getElementById('seed').value); if(v > 0) changeSetup(() => { S.seed = v; }); };
+  document.getElementById('rand').onclick = () => changeSetup(() => { S.seed = 1 + Math.floor(Math.random() * 99999); });
+  document.getElementById('copylink').onclick = async () => {
+    const btn = document.getElementById('copylink');
+    try{ await navigator.clipboard.writeText(location.href); btn.textContent = 'Link copied'; }
+    catch(e){ toast('Copy this link:', null, `<input type="text" readonly value="${location.href}" onclick="this.select()">`); }
+    setTimeout(() => btn.textContent = 'Copy link to this setup', 1500);
+  };
+
+  svg.addEventListener('pointermove', e => { if(S.tab === 'cut'){ ceMove(e); return; } if(S.tab === 'ellipse'){ ellMove(e); return; } if(S.tab === 'drill'){ drillMove(toSvg(e)); return; } if(S.tool === 'E'){ bEllMove(e); return; } const p = toSvg(e); S.hover = snap(p, lockX(p), e.pointerType); renderPreview(); });
+  svg.addEventListener('pointerdown', e => { if(S.tab === 'cut'){ e.preventDefault(); return; } if(S.tab === 'ellipse'){ try{ svg.setPointerCapture(e.pointerId); }catch(_){} ellDown(e); e.preventDefault(); return; } if(S.tab === 'drill'){ try{ svg.setPointerCapture(e.pointerId); }catch(_){} drillDown(toSvg(e)); e.preventDefault(); return; } if(S.tool === 'E'){ try{ svg.setPointerCapture(e.pointerId); }catch(_){} bEllDown(e); e.preventDefault(); return; } try{ svg.setPointerCapture(e.pointerId); }catch(_){} const p = toSvg(e); S.hover = snap(p, lockX(p), e.pointerType); renderPreview(); e.preventDefault(); });
+  svg.addEventListener('pointerup', e => { if(S.tab === 'cut'){ ceClick(e); return; } if(S.tab === 'ellipse'){ ED.drag = null; return; } if(S.tab === 'drill'){ drillUp(); return; } if(S.tool === 'E'){ bEllUp(); return; } if(e.button > 0) return; const p = toSvg(e); place(snap(p, lockX(p), e.pointerType)); S.hover = e.pointerType === 'touch' ? null : snap(p, lockX(p), e.pointerType); renderPreview(); });
+  svg.addEventListener('pointerleave', e => { if(S.tab === 'cut'){ CE.hover = -1; ceRender(); return; } if(S.tab === 'drill' || S.tab === 'ellipse') return; if(e.pointerType === 'mouse'){ S.hover = null; renderPreview(); } });
+  svg.addEventListener('contextmenu', e => { e.preventDefault(); S.pending = []; render(); });
+
+  document.addEventListener('keydown', e => {
+    if(e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+    if(S.tab === 'ellipse'){ ellKey(e); return; }
+    if(S.tab === 'cut'){ ceKey(e); return; }
+    if(S.tab === 'drill'){ const k = e.key.toLowerCase(); if(k === 'n' || (k === 'enter' && D.locked.L && D.locked.W)) drillNext(); else if(k === 'r') drillRetry(); return; }
+    if(S.edit && S.tool === 'E'){
+      const it = S.edit, st = e.shiftKey ? 2 : 0.5, k = e.key;
+      if(k === 'Enter' || k === 'Escape'){ e.preventDefault(); endEdit(); return; }
+      if(k === 'Delete' || k === 'Backspace'){ e.preventDefault(); S.items.splice(S.items.indexOf(it), 1); S.edit = null; changed(); render(); return; }
+      if(k === 'ArrowLeft'){ it.phi = wrap90(it.phi + st); } else if(k === 'ArrowRight'){ it.phi = wrap90(it.phi - st); }
+      else if(k === 'ArrowUp'){ it.deg = Math.min(89, it.deg + st); } else if(k === 'ArrowDown'){ it.deg = Math.max(3, it.deg - st); }
+      if(k.startsWith('Arrow')){ e.preventDefault(); changed(); render(); return; }
+    }
+    if((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z'){ e.preventDefault(); undo(); return; }
+    if(e.key === 'Escape'){ S.pending = []; render(); return; }
+    if(e.key === 'Enter'){ doCheck(); return; }
+    const k = e.key.toUpperCase(); if(k === 'D' || k === 'L') setTool('D'); else if(k === 'C' || k === 'E') setTool(k);
+  });
+  document.querySelectorAll('.tab').forEach(b => b.onclick = () => setTab(b.dataset.tab));
+  document.getElementById('dNext').onclick = drillNext;
+  document.getElementById('dRetry').onclick = drillRetry;
+  document.getElementById('eSet').onclick = ellSet;
+  document.getElementById('eNext').onclick = ellNext;
+  document.getElementById('eRetry').onclick = ellRetry;
+  loadScene();
+  document.getElementById('ceCheck').onclick = ceCheck;
+  document.getElementById('ceNext').onclick = ceNext;
+  document.getElementById('ceRetry').onclick = ceRetry;
+  document.getElementById('ceShade').onchange = e => { CE.shade = e.target.checked; ceRender(); };
+  setTab(['drill', 'ellipse', 'cut'].includes(qs.get('tab')) ? qs.get('tab') : 'build');
+}
+function undo(){ S.edit = null; S.edrag = null; if(S.pending.length){ S.pending = []; } else if(S.items.length){ S.items.pop(); changed(); } render(); }
+
+if(typeof document !== 'undefined' && document.getElementById('svg')) initUI();
+if(typeof globalThis !== 'undefined') globalThis.PT = {FIGS, buildScene, assess, proj, visibleEdges, cylFaces, cylLimbs};
+</script>
+</body>
+</html>

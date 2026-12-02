@@ -1,2 +1,49 @@
-# ME1670
-ME1670 2027
+# ME1670 Spring 2027 Canvas Build
+
+The master copy of every script, page source, alt text file and planning doc for the ME1670 Canvas course build. The Canvas course is output. This repo is the source of truth.
+
+## Layout
+
+| Folder | Contents |
+|---|---|
+| `src/` | Patch steps, page builders, figure scripts, page HTML, alt text, style guides and plans. Mirrors the Project's `claude/` folder exactly, so the relative paths inside the scripts still work. |
+| `src/dd_figkit/` | Dos and Don'ts figure kit (see its README) |
+| `src/mates_intro/` | Introduction to Mates page and its build step |
+| `src/qs_assembly/` | QS Coilover: Assembly build step |
+| `grading/` | Drawing Comment Register and the report annotation workflow |
+
+Start with these docs in `src/`:
+
+- `ME1670_v4_Plan.md` for the current decisions, which override the manifest
+- `ME1670_Build_Manifest_DRAFT.md` for every module and item
+- `ME1670_Canvas_IMSCC_Workflow.md` for the build order and package rules
+
+## Not in the repo
+
+These large or binary inputs stay in Dropbox under `ME1670 Spring 2027/`:
+
+- figure PNGs and the `images/` folders
+- the icon library (`swicons/`)
+- course exports and built `.imscc` packages
+
+Student work and student feedback never go in this repo.
+
+## Build order (v3)
+
+Run on one unzipped course export:
+
+1. `patch_export.py`
+2. `mates_intro/patch_mates.py`
+3. `patch_layout.py`
+4. `patch_icons.py`
+5. `qs_assembly/patch_asm.py`
+6. `patch_mastery.py`
+
+See the IMSCC Workflow doc for each step's inputs.
+
+## Rules
+
+1. Every change to the course is a commit here. Never edit the Canvas sandbox and re-export it as a new baseline.
+2. One pipeline. A change that lives only in a retired script is a lost change.
+3. Tag each package that gets built (`v3`, `v4`) and add a line to `CHANGELOG.md`.
+4. No en or em dashes in student-facing text.

@@ -1,0 +1,13 @@
+*.imscc
+*.zip
+*.png
+*.jpg
+*.gif
+*.mp4
+images/
+swicons/
+marked/
+dd/
+viz/
+__pycache__/
+.DS_Store

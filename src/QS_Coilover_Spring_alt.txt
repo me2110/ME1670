@@ -1,0 +1,27 @@
+spring_concept.png|Parametric stages in a row, Sketch and relations, Dimensions, Features, then Configurations highlighted. Below, the feature tree shows Sketch1 with D1 equal to 280. A configuration table lists Uncompressed 280, Preloaded 260 and Compressed 160 for D1, and each row points to the same spring at that length.
+spring_drawing.png|Drawing of the coil spring. Wire Ø8.5, coil ID Ø64, 10 active coils, flats 2X 140 degrees, path length A 280, 260 and 160 for Uncompressed, Preloaded and Compressed, overall length B 288.5, 268.5 and 168.5.
+spring_stages.png|Build stages. 1 Sweep the coils, a circle along a line twisted 10 turns. 2 Revolve the bottom flat, a 140 degree arc. 3 Revolve the top flat. 4 Three configurations that change only the path length, 280, 260 and 160.
+s01_material_menu.png|Right-clicking Material in the FeatureManager opens a menu. Edit Material is the first item.
+s02_material.png|Material dialog with Alloy Steel selected, Apply and Close buttons marked.
+spring_pic_1.png|Result. Ten coils swept along the blue path line.
+dwg_f1.png|Drawing crop with the Ø8.5 wire and the Ø64 coil diameter highlighted.
+f1_02_path.png|The path sketch, a horizontal line from the origin with a 280 dimension.
+f1_03_profile.png|The profile sketch, a circle with an 8.50 diameter and a 32.00 dimension from the origin.
+f1_04_leaders.png|Dimension PropertyManager Leaders tab with Min chosen under Arc Condition, next to the sketch showing the 32 dimension.
+f1_05_sweep.png|Sweep PropertyManager with Sketch3 as the profile, Sketch1 as the path, Follow Path, Specify Twist Value, Degrees and 3600 degrees.
+spring_pic_2.png|Result. The first 140 degrees of the wire at the start of the coil, shown in green.
+dwg_end140.png|Drawing crop of the end view with 2X 140 degrees highlighted.
+f2_01_sketch7.png|Sketch with the converted circle at the start of the coil and a centerline along the axis.
+f2_02_revolve1.png|Revolve PropertyManager with Line1 as the axis and 140 degrees, next to the preview at the start of the coil.
+spring_pic_3.png|Result. The 140 degree flat at the far end of the coil, shown in green.
+f3_01_sketch8.png|Sketch with the converted circle at the far end of the coil and a centerline along the axis.
+f3_02_revolve2.png|Revolve PropertyManager with Line1 as the axis and 140 degrees, next to the preview at the far end of the coil.
+spring_pic_4.png|Result. The same spring in three lengths, Uncompressed 280, Preloaded 260 and Compressed 160.
+dwg_table.png|Drawing crop of the length table with the A row highlighted.
+t01_expand_sweep.png|FeatureManager with Sweep1 expanded to show Sketch1.
+t02_configure_feature.png|Right-click menu on Sketch1 with Configure Feature highlighted.
+t03_table.png|Modify Configurations table with column D1 under Sketch1 and the Creates a new configuration row marked.
+t04_name_save.png|Modify Configurations with the table named Spring Lengths and the Save table view button marked.
+v1_compressed.png|The Compressed configuration, 160 mm path.
+v2_preloaded.png|The Preloaded configuration, 260 mm path.
+v3_uncompressed.png|The Uncompressed configuration, 280 mm path.

@@ -1,0 +1,31 @@
+from shots2 import shot
+PMC=(48,218,78,246)  # green check
+o={}
+o['nut_s01_units']=shot('nut_s01_units','mat_dialog',(1480,1004,1920,1040),[('r',1,1806,1008,1866,1036,'t')],scale=1.4)
+o['nut_s02_material']=shot('nut_s02_material','mat_dialog',(550,215,1375,815),[('r',1,648,736,732,762,'l'),('r',2,1158,778,1216,806,'b')],scale=0.8)
+o['nut_f1_01_sketch']=shot('nut_f1_01_sketch','boss1_sk',(280,170,1830,1045),[('r',1,1488,238,1592,306,'tl'),('r',2,1666,1010,1772,1036,'t')],scale=0.55)
+o['nut_f1_02_boss']=shot('nut_f1_02_boss','boss1_pm',(40,185,1560,800),[('r',1,78,338,268,366,'r'),('r',2,78,410,258,438,'r'),('r',3,*PMC,'r')],scale=0.6)
+o['nut_f2_01_sketch']=shot('nut_f2_01_sketch','bore_sk',(280,170,1830,1045),[('c',1,1096,540,241,0,-1),('r',2,1590,1010,1692,1036,'t')],scale=0.55)
+o['nut_f2_02_cut']=shot('nut_f2_02_cut','bore_pm',(40,185,1560,800),[('r',1,78,340,268,364,'r'),('r',2,78,520,268,546,'r'),('r',3,*PMC,'r')],scale=0.6)
+o['nut_f3_01_search']=shot('nut_f3_01_search','search',(1480,0,1800,360),[('r',1,1500,3,1676,30,'l'),('r',2,1500,55,1778,80,'r')],scale=1)
+o['nut_f3_02_sketch']=shot('nut_f3_02_sketch','hub_sk',(280,170,1830,1045),[('c',1,1096,540,284,0.7,-0.7),('c',2,1096,540,240,-0.7,0.7),('r',3,1488,370,1592,414,'br')],scale=0.55)
+o['nut_f3_03_boss']=shot('nut_f3_03_boss','hub_pm',(40,185,1560,800),[('r',1,78,340,268,364,'r'),('r',2,78,410,258,438,'r'),('r',3,82,437,192,464,'r'),('r',4,*PMC,'r')],scale=0.6)
+o['nut_f4_01_chamfer']=shot('nut_f4_01_chamfer','chamfer_pm',(40,185,1560,800),[('r',1,80,354,262,410,'r'),('r',2,80,604,262,632,'r'),('r',3,80,636,262,664,'r'),('r',4,*PMC,'r')],scale=0.6)
+o['nut_f5_01_sketch']=shot('nut_f5_01_sketch','slot_sk',(560,90,1700,1045),[('r',1,1058,172,1132,272,'bl'),('r',2,1084,138,1146,168,'r'),('r',3,1150,178,1218,242,'r')],scale=0.55)
+o['nut_f5_02_cut']=shot('nut_f5_02_cut','slot_pm',(40,185,1560,800),[('r',1,78,340,268,364,'r'),('r',2,*PMC,'r')],scale=0.6)
+o['nut_f6_01_fillet']=shot('nut_f6_01_fillet','fillet1_pm',(40,185,1560,800),[('r',1,78,354,242,426,'r'),('r',2,78,620,240,646,'r'),('r',3,1066,283,1162,345,'br'),('r',4,*PMC,'r')],scale=0.6)
+o['nut_f7_01_button']=shot('nut_f7_01_button','pattern_menu',(480,40,900,200),[('r',1,586,56,682,122,'bl'),('r',2,586,136,764,166,'r')],scale=1)
+o['nut_f7_02_pattern']=shot('nut_f7_02_pattern','pattern_pm',(40,185,1560,960),[('r',1,78,280,266,304,'r'),('r',2,78,336,216,358,'r'),('r',3,78,364,240,388,'r'),('r',4,78,396,240,420,'r'),('r',5,78,482,262,532,'r'),('r',6,*PMC,'r')],scale=0.6)
+o['nut_f8_01_fillet']=shot('nut_f8_01_fillet','fillet2_pm',(40,185,1560,800),[('r',1,78,354,242,410,'r'),('r',2,78,598,240,626,'r'),('r',3,*PMC,'r')],scale=0.6)
+o['nut_f9_01_thread']=shot('nut_f9_01_thread','thread_pm',(40,185,1560,800),[('r',1,78,368,246,394,'r'),('r',2,78,450,216,478,'r'),('r',3,78,546,246,606,'r'),('r',4,50,684,246,710,'r'),('r',5,50,732,246,762,'r')],scale=0.6)
+MS=(1355,150,1860,640)
+o['nut_mass_chamfer']=shot('nut_mass_chamfer','mass_chamfer',MS,[('r',1,1404,456,1565,482,'tl'),('r',2,1404,482,1650,508,'bl')],scale=0.85)
+o['nut_mass_pattern']=shot('nut_mass_pattern','mass_pattern',MS,[('r',1,1404,456,1565,482,'tl'),('r',2,1404,482,1650,508,'bl')],scale=0.85)
+o['nut_mass_fillet2']=shot('nut_mass_fillet2','mass_fillet2',MS,[('r',1,1404,456,1565,482,'tl'),('r',2,1404,482,1650,508,'bl')],scale=0.85)
+o['nut_mass_final']=shot('nut_mass_final','mass_final',MS,[('r',1,1404,456,1565,482,'tl'),('r',2,1404,482,1650,508,'bl')],scale=0.85)
+from PIL import Image
+Image.open('shots/final_iso.png').crop((700,200,1500,860)).save('fig/nut_final_iso.png')
+o['nut_f1_03_status']=shot('nut_f1_03_status','status_comp',(0,0,800,676),[('c',1,625,420,24,-1,-0.4),('r',2,200,644,432,670,'t')],scale=1)
+print(len(o))
+# Nov 28, 2026: mouse action markers (Drag on the slot rectangle). See claude/ME1670_Mouse_Action_Markers.md.
+import coilover_markers_run; coilover_markers_run.apply('fig', 'nut_')
