@@ -23,10 +23,13 @@ The v3 baseline export came from a sandbox that predates Build Notes items 25 to
 - The Proposal and Concept Sketches split (item 27) needs checking.
 - The Quick Start prerequisites on the SolidWorks modules (item 26) need checking.
 
+## Resolved Dec 2
+
+- **The coilover survey is QS Completion** (QSC, 2%, 10 pts, graded, not anonymous, 1 attempt). It holds the Pack and Go upload, the prior CAD experience questions, and the Kember reflection, with the token question first. It sits before the screener, which stays the last QS item and is due 1/29. Removed: Coilover 1 to 4 placeholder pages and checkpoints, and Submit All Files Here.
+- **Certification stays one 5% group with no partial credit.** Fun Builds Completion (a graded survey, 5 pts, released when the Fun Builds module is complete) replaces OPTIONAL CSWA Make-Up A and B. The group holds CSWA Attestation, CSWP Attestation and Fun Builds Completion, with drop lowest 2, so the best one counts. The two old make-up assignments become the Fun Builds capstones: Sculptural Form, and Mechanical Design with animation. Item 4 above ("3% and 2%") is superseded.
+
 ## Open
 
-- Does the coilover survey become QS Completion (QSC 2%), placed before the screener?
-- Fun Builds credit structure. Proposed: split Certification into two groups, Segment 1 (3%) and Segment 2 (2%). Each group's drop rule keeps the best of the exam credit and the Fun Builds capstone. A CSWP pass releases full credit in both.
 - Sandbox test: does a graded survey with a file upload question still award full points on submission and satisfy "must submit"?
 - Marty's Dec 2 message was cut off at "we are going to be rewriting all of the assignments for the".
 
