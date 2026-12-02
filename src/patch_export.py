@@ -4,12 +4,13 @@ Usage: python3 patch_export.py <unzipped export dir> <out.imscc>
 Inputs it expects next to it:
   marked/        the 14 coilover figures after coilover_markers_run.py (marked from the export's own images)
   dd/            asm_hover_axes, asm_motion_test, asm_extract_zip (dd_markers_run.py) and
-                 pm_draw_wonky, pm_drag_blue, pm_rollback_bar (figs_e.py + figs_e_markers.py)
+                 pm_draw_wonky, pm_drag_blue, pm_rollback_bar (figs_e.py + figs_e_markers.py),
+                 pm_spline_define (dd_figkit/figs_spline.py)
   viz/body.html, viz/images/   the Visualize page build (viz_make_page.py)
 What it changes:
   1. Replaces the marked images (same names, so every link still works) and adds the new figures and Visualize images.
   2. Part Dos and Don'ts: drag figure and line under item 4, new item 5 Draw it wonky on purpose, items renumbered,
-     rollback figure and text on the rollback item.
+     rollback figure and text on the rollback item, spline figure on Keep sketches stupid simple (Dec 2).
   3. Coilover pages: alt and step text for the marked figures, drag figure in the under-defined help boxes.
   4. Visualize page: body replaced with the Nov 27 build (33 figures), links pointed at web_resources/Visualize Intro/images.
   5. Manifest entries for every new file. Everything else in the export (quizzes, assignments, modules, rubrics,
@@ -34,7 +35,7 @@ for f in sorted(glob.glob(os.path.join(HERE, 'marked', '*.png'))) + sorted(glob.
     assert len(hit) == 1, f
     shutil.copy(f, hit[0])
 DD = os.path.join(WR, 'ME1670 Dos and Donts', 'images')
-for n in ('pm_draw_wonky', 'pm_drag_blue', 'pm_rollback_bar'):
+for n in ('pm_draw_wonky', 'pm_drag_blue', 'pm_rollback_bar', 'pm_spline_define'):
     shutil.copy(os.path.join(HERE, 'dd', n + '.png'), os.path.join(DD, n + '.png'))
     new_files.append(f'web_resources/ME1670 Dos and Donts/images/{n}.png')
 VZ = os.path.join(WR, 'Visualize Intro', 'images'); os.makedirs(VZ, exist_ok=True)
@@ -47,9 +48,10 @@ def fig(path, alt, w, h, margin='6px 0 18px 0'):
 ALT = {
  'pm_drag_blue': "Two panels. 1, a rectangle on the origin with a height of 20, its right, top and bottom lines blue, a dashed copy stretched to the right, and a green arrow labeled Drag on the right edge, status Under Defined. 2, the same rectangle with a width of 40 added, all black, status Fully Defined.",
  'pm_draw_wonky': "Avoid, a rectangle-like sketch whose right side snapped Vertical automatically, with a red 80 degree angle dimension and the status Over Defined. Preferred, a lopsided blue four-sided sketch marked Under Defined, then the same sketch made black and Fully Defined by Horizontal and Vertical relations and dimensions of 60, 30 and 80 degrees.",
+ 'pm_spline_define': "Avoid, a profile whose curved edge is a spline traced through five free blue points, each circled in red, labeled 10 numbers to place, status Under Defined. Preferred, the same profile with a two-point spline whose ends sit on the ends of the two flat lines, Tangent relations at both ends, status Fully Defined.",
  'pm_rollback_bar': "Avoid, a feature tree where Fillet2 and Chamfer2 are highlighted red, remade after Fillet1 and Chamfer1 were deleted to fit in Cut-Extrude2. Preferred, the same tree with the blue rollback bar dragged up just below the new Cut-Extrude2, a green arrow labeled Drag from the dashed end position, and Fillet1 and Chamfer1 greyed out below the bar.",
 }
-SZ = {'pm_drag_blue': (900, 383), 'pm_draw_wonky': (900, 430), 'pm_rollback_bar': (900, 403)}
+SZ = {'pm_drag_blue': (900, 383), 'pm_draw_wonky': (900, 430), 'pm_rollback_bar': (900, 403), 'pm_spline_define': (900, 376)}
 def ddfig(n, w=None):
     W, H = SZ[n]; w = w or W
     return fig(f'ME1670 Dos and Donts/images/{n}.png', ALT[n], w, round(H * w / W))
@@ -70,6 +72,9 @@ new_item = ('<h3>5. Draw it wonky on purpose</h3>\n<p>Sketch shapes that are cle
 s = s[:i] + new_item + s[i:]
 s = sub1(s, "<h3>26. Use the rollback bar</h3>\n<p>Drag it up to edit or insert features in the right place. Don't delete and redo.</p>\n",
          "<h3>26. Use the rollback bar</h3>\n<p>Drag it up to edit or insert features in the right place, then drag it back to the end. Don't delete and redo.</p>\n" + ddfig('pm_rollback_bar') + '\n', 'pm rollback')
+i = s.find('pm_simple_kernel.png'); assert i > 0, 'pm_simple_kernel figure'
+i = s.find('</p>', i) + len('</p>')
+s = s[:i] + '\n' + ddfig('pm_spline_define') + s[i:]
 assert s.count('<h3>') == 27
 wr(p, s)
 
