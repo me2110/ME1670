@@ -12,4 +12,4 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 
 ## v4 (in progress)
 
-- Part Modeling Dos and Don'ts: new figure `pm_spline_define` (fully defining a spline) under Keep sketches stupid simple. Script `dd_figkit/figs_spline.py`, added to the page by `patch_export.py`. The PNG goes in the `dd/` input folder with the other new Dos and Don'ts figures.
+- Part Modeling Dos and Don'ts: new figures on fully defining a spline: `pm_spline_define` under Keep sketches stupid simple, followed by `pm_spline_handles` (every point located, every dragged handle given a direction and a magnitude). Script `dd_figkit/figs_spline.py`, added to the page by `patch_export.py`. Both PNGs are made at build time into the `dd/` input folder, like the other new Dos and Don'ts figures.

@@ -1,5 +1,6 @@
-"""Fully defining a spline (Part Modeling Dos and Don'ts, item 5 'Keep sketches stupid simple').
-Run: python3 figs_spline.py   -> pm_spline_define.svg/.png"""
+"""Fully defining a spline (Part Modeling Dos and Don'ts, item 6 'Keep sketches stupid simple').
+Run: python3 figs_spline.py            -> pm_spline_define, pm_spline_handles
+     python3 figs_spline.py fig_spline_handles   (one figure)"""
 import os, sys
 os.environ.setdefault("FONTCONFIG_FILE", os.path.expanduser("~/fonts.conf"))
 from sklib import *
@@ -91,5 +92,92 @@ def fig_spline_define():
                         "spline follows, with no new numbers to manage."])
     save("pm_spline_define")
 
+HC = PURP   # handle dimensions and relations
+
+def aldim(p, q, off, label, c=INK, size=20, lab=None):
+    """Aligned dimension from p to q, offset perpendicular by off (screen px, + is left of p->q)."""
+    dx, dy = q[0]-p[0], q[1]-p[1]; L_ = math.hypot(dx, dy); ux, uy = dx/L_, dy/L_; nx, ny = uy, -ux
+    a1 = (p[0]+nx*off, p[1]+ny*off); b1 = (q[0]+nx*off, q[1]+ny*off)
+    s_ = 1 if off > 0 else -1
+    line(p[0]+nx*6*s_, p[1]+ny*6*s_, a1[0]+nx*8*s_, a1[1]+ny*8*s_, c, 1)
+    line(q[0]+nx*6*s_, q[1]+ny*6*s_, b1[0]+nx*8*s_, b1[1]+ny*8*s_, c, 1)
+    line(*a1, *b1, c, 1.2); ang = math.atan2(uy, ux)
+    arrow(*a1, ang+math.pi, c, L=12, hw=4); arrow(*b1, ang, c, L=12, hw=4)
+    mx, my = (a1[0]+b1[0])/2, (a1[1]+b1[1])/2
+    if lab: mx, my = mx+lab[0], my+lab[1]
+    text(mx, my+size/3, label, size, c, bg="white")
+
+def angdim(cx, cy, d0, d1, r, label, c=INK, size=20, lab_r=None):
+    a0 = math.atan2(d0[1], d0[0]); a1 = math.atan2(d1[1], d1[0])
+    p0 = (cx+r*math.cos(a0), cy+r*math.sin(a0)); p1 = (cx+r*math.cos(a1), cy+r*math.sin(a1))
+    sweep = 1 if ((a1-a0) % (2*math.pi)) < math.pi else 0
+    a(f'<path d="M{p0[0]:.1f},{p0[1]:.1f} A{r},{r} 0 0 {sweep} {p1[0]:.1f},{p1[1]:.1f}" fill="none" stroke="{c}" stroke-width="1.2"/>')
+    t0 = a0+(math.pi/2 if sweep else -math.pi/2); t1 = a1-(math.pi/2 if sweep else -math.pi/2)
+    arrow(*p0, t0+math.pi, c, L=12, hw=4); arrow(*p1, t1+math.pi, c, L=12, hw=4)
+    am = a0+((a1-a0) % (2*math.pi))/2 if sweep else a0-((a0-a1) % (2*math.pi))/2
+    rr = lab_r or r+26
+    text(cx+rr*math.cos(am), cy+rr*math.sin(am)+size/3, label, size, c, bg="white")
+
+def arm(p, ang_deg, Lmm, s, c=INK):
+    """Active handle arm from point p, screen angle measured CCW from +X in model space."""
+    t = math.radians(ang_deg); q = (p[0]+Lmm*s*math.cos(t), p[1]-Lmm*s*math.sin(t))
+    line(*p, *q, c, 1.8)
+    a(f'<polygon points="{q[0]:.1f},{q[1]-6:.1f} {q[0]+6:.1f},{q[1]:.1f} {q[0]:.1f},{q[1]+6:.1f} {q[0]-6:.1f},{q[1]:.1f}" fill="white" stroke="{c}" stroke-width="1.6"/>')
+    return q
+
+def fig_spline_handles():
+    start(680, div=False)
+    title("Fully defining a spline", "every point placed, every active handle set")
+    s = 6.0; ox, oy = 110, 470
+    Pm = lambda x, y: (ox+x*s, oy-y*s)
+    P0, P1, P2 = Pm(0, 0), Pm(45, 25), Pm(100, 10)
+    h0 = (35, 22); h1 = (0, 16, 20); h2 = (-25, 18)
+    def v(ang, L_): t = math.radians(ang); return (L_*s*math.cos(t), -L_*s*math.sin(t))
+    d0 = v(*h0); dL = v(180, h1[1]); dR = v(0, h1[2]); d2 = v(h2[0], h2[1])
+    k = 1.0
+    bez(P0, (P0[0]+d0[0]*k, P0[1]+d0[1]*k), (P1[0]+dL[0]*k, P1[1]+dL[1]*k), P1, INK, 3)
+    bez(P1, (P1[0]+dR[0]*k, P1[1]+dR[1]*k), (P2[0]-d2[0]*k, P2[1]-d2[1]*k), P2, INK, 3)
+    # handles
+    q0 = arm(P0, h0[0], h0[1], s); qL = arm(P1, 180, h1[1], s); qR = arm(P1, 0, h1[2], s); q2 = arm(P2, h2[0], h2[1], s)
+    origin(*P0, s=22)
+    for p in (P0, P1, P2): dot(*p, INK, 5)
+    # point locations (black)
+    hdim(P0[0], P1[0], oy+52, oy+8, P1[1]+8, "45", size=22)
+    hdim(P0[0], P2[0], oy+100, oy+8, P2[1]+8, "100", size=22)
+    vdim(P1[1], P0[1], P1[0], P1[0], P1[0], "25", size=22)
+    vdim(P2[1], P0[1], P2[0]-56, P2[0]-8, P2[0]-8, "10", size=22)
+    # handle direction (purple)
+    cline(P0[0]+30, P0[1], P2[0]+16, P0[1], c="#9aa0a6")
+    angdim(P0[0], P0[1], (1, 0), (math.cos(math.radians(35)), -math.sin(math.radians(35))), 78, "35°", HC, lab_r=104)
+    cline(P2[0], P2[1], P2[0]+120, P2[1], c="#9aa0a6")
+    angdim(P2[0], P2[1], (1, 0), (math.cos(math.radians(25)), math.sin(math.radians(25))), 92, "25°", HC, lab_r=118)
+    rel(P1[0], P1[1]-28, "H")
+    # handle magnitude (purple)
+    aldim(P0, q0, 26, "22", HC)
+    aldim(qL, P1, 60, "16", HC)
+    aldim(P1, qR, 60, "20", HC)
+    aldim(P2, q2, -30, "18", HC)
+    status(470, 640, "Fully Defined")
+    # legend
+    lx = 900
+    def head(y, t): text(lx, y, t, 21, INK, anchor="start", weight="bold")
+    head(150, "Every point")
+    dot(lx+12, 182, INK, 5); text(lx+32, 188, "Location: X and Y, or a relation", 18, INK, anchor="start")
+    text(lx+32, 212, "to existing geometry (on the origin)", 18, GREY, anchor="start")
+    head(272, "Every handle you dragged")
+    line(lx+2, 304, lx+26, 290, HC, 2); text(lx+32, 306, "Direction: an angle, or a relation", 18, INK, anchor="start")
+    text(lx+32, 330, "such as Horizontal or Tangent", 18, GREY, anchor="start")
+    line(lx+2, 364, lx+26, 364, HC, 2); arrow(lx+2, 364, math.pi, HC, L=8, hw=3); arrow(lx+26, 364, 0, HC, L=8, hw=3)
+    text(lx+32, 370, "Magnitude: a length on each arm", 18, INK, anchor="start")
+    a(f'<rect x="{lx-14}" y="408" width="420" height="120" rx="6" fill="#f3f5f7" stroke="#c4c9d0" stroke-width="1"/>')
+    text(lx, 440, "This spline", 18, INK, anchor="start", weight="bold")
+    text(lx, 468, "3 points: 4 dimensions + on the origin", 18, INK, anchor="start")
+    text(lx, 496, "3 handles: 2 angles + Horizontal + 4 lengths", 18, HC, anchor="start")
+    text(lx, 568, "A handle you never drag stays inactive and needs", 17, GREY, anchor="start", style="italic")
+    text(lx, 592, "nothing. Drag one, and it needs both.", 17, GREY, anchor="start", style="italic")
+    save("pm_spline_handles")
+
 if __name__ == "__main__":
-    fig_spline_define()
+    fns = [fig_spline_define, fig_spline_handles]
+    if len(sys.argv) > 1: fns = [globals()[n] for n in sys.argv[1:]]
+    for f in fns: f()

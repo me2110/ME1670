@@ -15,7 +15,7 @@ python3 figs_a.py; python3 figs_b.py; python3 figs_c.py; python3 figs_d.py   # p
 python3 figs_asm.py                                                           # assembly figures
 python3 dd_markers_run.py        # Hover, Drag, Double-click, Right-click on asm_hover_axes, asm_motion_test, asm_extract_zip -> out/
 python3 figs_e.py                # pm_draw_wonky, pm_drag_blue, pm_rollback_bar
-python3 figs_spline.py           # pm_spline_define (no markers)
+python3 figs_spline.py           # pm_spline_define, pm_spline_handles (no markers)
 python3 figs_e_markers.py        # Drag arrows on pm_drag_blue and pm_rollback_bar -> out/
 ```
 
@@ -34,7 +34,7 @@ The Part page still has one placeholder, `INSERT Parametric CAD Process Flowchar
 | `figs_c.py` | Rocket and elbow 3D figures (Step one, don't panic; strip the part down). |
 | `figs_d.py` | Current part-page figures, mixing 2D sketch panels and 3D solids on one canvas through `FigL`. Also holds `hatch2()`, `box()`, `mm()`, `pill()`, `show()`. |
 | `figs_e.py` | Nov 28 part figures: draw wonky on purpose, drag the blue line, rollback bar. Also `angdim()` for angle dimensions and a small rollback-bar tree. |
-| `figs_spline.py` | Dec 2: fully defining a spline (traced points vs. two points on existing geometry, tangent at both ends). Item 6, Keep sketches stupid simple. Also `bez()`, `through()` and `handle()` for spline drawing. |
+| `figs_spline.py` | Dec 2: fully defining a spline (traced points vs. two points on existing geometry, tangent at both ends). Also the active-handle figure (every point located, every dragged handle given an angle and a length). Both on item 6, Keep sketches stupid simple. Also `bez()`, `through()` and `handle()` for spline drawing. |
 | `figs_asm.py` | All assembly-page figures (imports figs_d). |
 | `tut_markers.py` | Mouse action markers (green drag arrows, orange view arrows, purple action pills). Rules in `claude/ME1670_Mouse_Action_Markers.md`. Use `R=40` on these 2x figures. |
 | `dd_markers_run.py`, `figs_e_markers.py` | Marker passes. Coordinates are 2x PNG pixels (SVG units times 2). Output goes to `out/`. |
