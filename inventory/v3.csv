@@ -1,0 +1,210 @@
+module,position,type,state,title,points,group,due,requirement
+Course Introduction,1,Link,P,Review Syllabus,,,,
+Course Introduction,2,Page,P,How SolidWorks Credit Works,,,,
+Course Introduction,3,Page,P,Course Supplies,,,,
+Course Introduction,4,Page,P,Plagiarism and Verification Note,,,,
+Course Introduction,5,Page,P,Accessing and Installing SolidWorks 2026,,,,
+Course Introduction,6,Page,P,Buy a Mouse,,,,
+Course Introduction,7,Page,P,Grade Breakdown,,,,
+Course Introduction,8,Page,P,The Dunning-Kruger Effect,,,,
+Course Introduction,9,Page,P,Class Schedule,,,,
+Course Introduction,10,Survey (ungraded),P,Course Feedback: Midterm (anonymous),,,,
+Course Introduction,11,Page,P,SolidWorks Part Modeling Dos and Don'ts,,,,
+Course Introduction,12,Page,U,Introduction to Mates,,,,
+Course Introduction,13,Page,P,SolidWorks Assembly Dos and Don'ts,,,,
+SolidWorks Quick Start: Coilover Build,1,Header,P,Setup and orientation,,,,
+SolidWorks Quick Start: Coilover Build,2,Page,U,move to a1  QS Customization & Shortcuts,,,,view
+SolidWorks Quick Start: Coilover Build,3,Page,U,delete QS Navigating in Space and Time,,,,view
+SolidWorks Quick Start: Coilover Build,4,Page,U,delete QS Quick Tip: Instant3D Is Bad,,,,
+SolidWorks Quick Start: Coilover Build,5,Header,P,Parametric philosophy,,,,
+SolidWorks Quick Start: Coilover Build,6,Page,U,delete QS Parametric CAD Process,,,,view
+SolidWorks Quick Start: Coilover Build,7,Page,P,QS Parametric Flow Chart + SW Feature Guide,,,,view
+SolidWorks Quick Start: Coilover Build,8,Page,P,Identifying the Seven Basic Features,,,,view
+SolidWorks Quick Start: Coilover Build,9,Page,U,move to a1 QS Interpreting Drawings,,,,view
+SolidWorks Quick Start: Coilover Build,10,Page,U,delete QS Selecting and Working With Sketch Relationships,,,,view
+SolidWorks Quick Start: Coilover Build,11,Page,U,delete QS Parametric CAD in 1962 (optional),,,,
+SolidWorks Quick Start: Coilover Build,12,Header,P,Coilover build,,,,
+SolidWorks Quick Start: Coilover Build,13,Quiz,U,QS Coilover 1 Checkpoint,10.0,Skill Building Practice,,score
+SolidWorks Quick Start: Coilover Build,14,Page,P,QS Coilover 1: Piston Rod,,,,view
+SolidWorks Quick Start: Coilover Build,15,Page,P,QS Coilover 2: Preload Nut,,,,
+SolidWorks Quick Start: Coilover Build,16,Quiz,U,QS Coilover 2 Checkpoint,10.0,Skill Building Practice,,score
+SolidWorks Quick Start: Coilover Build,17,Page,P,QS Coilover 3: Cylinder Body,,,,view
+SolidWorks Quick Start: Coilover Build,18,Page,P,QS Coilover: Spring Seat,,,,
+SolidWorks Quick Start: Coilover Build,19,Page,P,QS Coilover: Rod End,,,,
+SolidWorks Quick Start: Coilover Build,20,Page,U,QS Coilover: Assembly,,,,
+SolidWorks Quick Start: Coilover Build,21,Page,U,"QS Coilover 3: Seals, Spring, and Hardware",,,,view
+SolidWorks Quick Start: Coilover Build,22,Quiz,U,QS Coilover 3 Checkpoint,10.0,Skill Building Practice,,score
+SolidWorks Quick Start: Coilover Build,23,Page,U,delete QS Assembly Mates,,,,view
+SolidWorks Quick Start: Coilover Build,24,Page,U,"delete QS Bottom-Up, Top-Down, and Contexts",,,,view
+SolidWorks Quick Start: Coilover Build,25,Page,U,QS Coilover 4: Suspension Assembly,,,,view
+SolidWorks Quick Start: Coilover Build,26,Quiz,U,QS Coilover 4 Checkpoint,10.0,Skill Building Practice,,score
+SolidWorks Quick Start: Coilover Build,27,Quiz,U,QS Coilover: Submit All Files Here,0.0,Skill Building Practice,,submit
+SolidWorks Quick Start: Coilover Build,28,Header,P,Checkpoint,,,,
+SolidWorks Quick Start: Coilover Build,29,Quiz,P,QS Screener,100.0,Skill Building Practice,2027-01-29 23:59,submit
+SolidWorks Quick Start: Coilover Build,30,Page,P,QS Your Track: CSWA,,,,
+SolidWorks Quick Start: Coilover Build,31,Page,P,QS Your Track: CSWA Accelerated,,,,
+SolidWorks Quick Start: Coilover Build,32,Page,P,QS Your Track: CSWP,,,,
+SolidWorks Quick Start: Coilover Build,33,Survey,P,QS Completion,10.0,Quick Start Completion,2027-01-29 23:59,
+Rapid Hand Drawing,1,Page,P,HD Orthographic & Isometric Views,,,,
+Rapid Hand Drawing,2,Assign,P,HD: Orthographic & Isometric,3.0,Rapid Hand Drawing,2027-01-22 23:59,
+Rapid Hand Drawing,3,Page,P,HD Perspective Construction: Cubes,,,,
+Rapid Hand Drawing,4,Assign,P,HD: Cubes,6.0,Rapid Hand Drawing,2027-02-05 23:59,
+Rapid Hand Drawing,5,Page,P,HD: Cubes Solution,,,,
+Rapid Hand Drawing,6,Page,P,HD Perspective Construction: Cylinders,,,,
+Rapid Hand Drawing,7,Assign,P,HD: Cylinders,6.0,Rapid Hand Drawing,2027-02-19 23:59,
+Rapid Hand Drawing,8,Page,P,HD: Cylinders Solution,,,,
+Rapid Hand Drawing,9,Page,P,HD Perspective Construction: Booleans,,,,
+Rapid Hand Drawing,10,Page,P,HD Perspective Construction: Complex Forms,,,,
+Rapid Hand Drawing,11,Assign,P,HD: Booleans & Complex Forms,15.0,Rapid Hand Drawing,2027-03-05 23:59,
+Rapid Hand Drawing,12,Page,U,HD: Booleans & Complex Forms Solution,,,,
+A1: Making Perfect Parts (CSWA),1,Page,P,"A1 Applying Materials, Using Measure & Mass Properties",,,,view
+A1: Making Perfect Parts (CSWA),2,Quiz,P,A1 Measurement Practice,4.0,Skill Building Practice,,score
+A1: Making Perfect Parts (CSWA),3,Page,P,A1 Measurement Practice Solution,,,,
+A1: Making Perfect Parts (CSWA),4,Page,P,A1 Sketching Essentials: Using Smart Dimensions,,,,view
+A1: Making Perfect Parts (CSWA),5,Page,P,A1 Good Sketch Habits,,,,view
+A1: Making Perfect Parts (CSWA),6,Quiz,P,A1 Fully Defining Patterns,2.0,Skill Building Practice,,score
+A1: Making Perfect Parts (CSWA),7,Page,P,A1 Fully Defining Patterns Solution,,,,
+A1: Making Perfect Parts (CSWA),8,Page,P,A1 Sketch Ninja Techniques,,,,view
+A1: Making Perfect Parts (CSWA),9,Quiz,P,A1 Troubleshooting Sketches,15.0,Skill Building Practice,,score
+A1: Making Perfect Parts (CSWA),10,Page,P,A1 Troubleshooting Sketches Solution,,,,
+A1: Making Perfect Parts (CSWA),11,Page,P,A1 Using Extrude Boss/Extrude Cut,,,,view
+A1: Making Perfect Parts (CSWA),12,Page,P,"A1 Using Modifiers: Fillet, Chamfer, Shell, and Offset",,,,view
+A1: Making Perfect Parts (CSWA),13,Page,P,A1 Quick Tip: Convert Entities and Offset,,,,
+A1: Making Perfect Parts (CSWA),14,Quiz,U,A1 Creative Build 1: Free Build,0.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),15,Quiz,P,"A1 Extruded Solids (Ribbon, Tank)",40.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),16,Page,P,A1 Extruded Solids Solution,,,,
+A1: Making Perfect Parts (CSWA),17,Page,P,A1 Using Revolved Boss/Revolved Cut,,,,view
+A1: Making Perfect Parts (CSWA),18,Quiz,P,"A1 Revolved Solids (Hex Key, Screw Bit)",40.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),19,Page,P,A1 Revolved Solids Solution,,,,
+A1: Making Perfect Parts (CSWA),20,Page,P,A1 Quick Tip: Reference Images in Sketches,,,,
+A1: Making Perfect Parts (CSWA),21,Quiz,U,A1 Creative Build 2: Model From Views or Images,0.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),22,Page,P,A1 Quick Tip: Reading Multiples on Drawings (10x and TYP),,,,
+A1: Making Perfect Parts (CSWA),23,Page,P,A1 Construction Geometry,,,,view
+A1: Making Perfect Parts (CSWA),24,Page,P,A1 Working with Variables,,,,view
+A1: Making Perfect Parts (CSWA),25,Quiz,P,A1 Variables & Configurations,42.0,Skill Building Practice,,score
+A1: Making Perfect Parts (CSWA),26,Page,P,A1 Variables & Configurations Solution,,,,
+A1: Making Perfect Parts (CSWA),27,Quiz,U,A1 Creative Build 4: Configurable Product Family (optional),0.0,Skill Building Practice,,
+A1: Making Perfect Parts (CSWA),28,Page,P,A1 Hole Wizard Basics,,,,view
+A1: Making Perfect Parts (CSWA),29,Quiz,P,A1 Equations: Don't Forget the Equals Sign or the Quotation Marks,55.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),30,Page,P,A1 Equations Solution,,,,
+A1: Making Perfect Parts (CSWA),31,Page,P,A1 Quick Tip: Sensors,,,,
+A1: Making Perfect Parts (CSWA),32,Page,P,A1 Dumb vs Parametric Dimensions,,,,view
+A1: Making Perfect Parts (CSWA),33,Quiz,U,A1 Gears from McMaster-Carr,0.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),34,Page,P,A1 Boolean Operations for Complex Geometry,,,,view
+A1: Making Perfect Parts (CSWA),35,Page,P,A1 Multi-Body Thinking,,,,view
+A1: Making Perfect Parts (CSWA),36,Quiz,P,A1 Multi-Body Modeling (V-Block),30.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),37,Page,P,A1 Multi-Body Modeling Solution,,,,
+A1: Making Perfect Parts (CSWA),38,Quiz,P,A1 Assembly Practice,2.0,Skill Building Practice,,submit
+A1: Making Perfect Parts (CSWA),39,Page,P,A1 Assembly Practice Solution,,,,
+A1 Wrap-Up (CSWA track),1,Header,P,Finished the module? Your completion survey is below. Submitting it earns the module's full credit.,,,,
+A1 Wrap-Up (CSWA track),2,Header,P,Not on this track? This module will stay empty for you. Check your Your Track page for your modules.,,,,
+A1 Wrap-Up (CSWA track),3,Survey,P,A1 Completion (CSWA),10.0,First Module Completion,2027-03-05 23:59,
+A2: Putting It All Together (CSWA),1,Quiz,P,A2 Daisy Cylinders,70.0,Skill Building Practice,,submit
+A2: Putting It All Together (CSWA),2,Page,P,A2 Daisy Cylinders Solution,,,,
+A2: Putting It All Together (CSWA),3,Quiz,P,A2 Lid and Cap Challenge,30.0,Skill Building Practice,,submit
+A2: Putting It All Together (CSWA),4,Page,P,A2 Lid and Cap Solution,,,,
+A2: Putting It All Together (CSWA),5,Page,P,A2 Modifying Part History & Feature Reordering,,,,view
+A2: Putting It All Together (CSWA),6,Page,P,"A2 Advanced Measuring, Custom Material and Mass Properties",,,,view
+A2: Putting It All Together (CSWA),7,Page,P,A2 Assembly Basics,,,,view
+A2: Putting It All Together (CSWA),8,Page,P,A2 Assembly In Place,,,,view
+A2: Putting It All Together (CSWA),9,Page,P,A2 Automatic Assembly Features,,,,view
+A2: Putting It All Together (CSWA),10,Page,P,A2 Exploded Views,,,,view
+A2: Putting It All Together (CSWA),11,Page,P,A2 Power Transmission in Assembly,,,,view
+A2: Putting It All Together (CSWA),12,Page,P,A2 Introduction to Parametric Belts (optional),,,,
+A2: Putting It All Together (CSWA),13,Page,P,A2 Essential Assembly Tools,,,,view
+A2: Putting It All Together (CSWA),14,Quiz,P,A2 Refining a Mechanical Design,70.0,Skill Building Practice,,score
+A2: Putting It All Together (CSWA),15,Page,P,A2 Refining a Mechanical Design Solution,,,,
+A2: Putting It All Together (CSWA),16,Page,P,A2 Splines and 3D Sketching,,,,view
+A2: Putting It All Together (CSWA),17,Page,P,A2 Loft and Sweep,,,,view
+A2: Putting It All Together (CSWA),18,Quiz,P,A2 Loft and Sweep: Phone,30.0,Skill Building Practice,,submit
+A2: Putting It All Together (CSWA),19,Page,P,A2 Loft and Sweep: Phone Solution,,,,
+A2: Putting It All Together (CSWA),20,Quiz,U,A2 Creative Build 3: Injection Molded Part,0.0,Skill Building Practice,,submit
+A2: Putting It All Together (CSWA),21,Page,P,A2 Drawing Tools,,,,view
+A2: Putting It All Together (CSWA),22,Page,P,A2 Additional Drawing Features,,,,view
+A2: Putting It All Together (CSWA),23,Quiz,P,A2 Drawing Tools Quiz,70.0,Skill Building Practice,,score
+A2 Wrap-Up (CSWA and Accelerated tracks),1,Header,P,Finished the module? Your completion survey is below. Submitting it earns the module's full credit.,,,,
+A2 Wrap-Up (CSWA and Accelerated tracks),2,Header,P,Not on this track? This module will stay empty for you. Check your Your Track page for your modules.,,,,
+A2 Wrap-Up (CSWA and Accelerated tracks),3,Survey,P,A2 Completion (CSWA),10.0,Second Module Completion,2027-04-09 23:59,
+A2 Wrap-Up (CSWA and Accelerated tracks),4,Survey,P,A2 Completion (Accelerated),10.0,First Module Completion,2027-03-05 23:59,
+Pro: CSWP Prep,1,Header,P,CSWP Segment 1: Parametric Part Modeling,,,,
+Pro: CSWP Prep,2,Quiz,P,Pro That One Part,30.0,Skill Building Practice,,submit
+Pro: CSWP Prep,3,Page,P,Pro That One Part Solution,,,,
+Pro: CSWP Prep,4,Page,P,Pro Pattern Features,,,,view
+Pro: CSWP Prep,5,Page,P,Pro Splines and 3D Sketching,,,,view
+Pro: CSWP Prep,6,Quiz,P,Pro 3D Sketching Practice,40.0,Skill Building Practice,,score
+Pro: CSWP Prep,7,Page,U,Pro 3D Sketching Practice Solution,,,,
+Pro: CSWP Prep,8,Page,P,"Pro Scale, Multi-Part Files, and Files from Multiple Parts",,,,view
+Pro: CSWP Prep,9,Quiz,P,"Pro SW Wizard: Weird Flex, But OK",61.0,Skill Building Practice,,score
+Pro: CSWP Prep,10,Header,P,CSWP Segment 2: Direct Modeling and Design Changes,,,,
+Pro: CSWP Prep,11,Page,P,Pro Direct Modeling: Move and Delete Face,,,,view
+Pro: CSWP Prep,12,Quiz,P,Pro Direct Modeling,30.0,Skill Building Practice,,submit
+Pro: CSWP Prep,13,Page,P,Pro Direct Modeling Solution,,,,
+Pro: CSWP Prep,14,Quiz,P,Pro That Green Part,30.0,Skill Building Practice,,submit
+Pro: CSWP Prep,15,Page,P,Pro That Green Part Solution,,,,
+Pro: CSWP Prep,16,Header,P,CSWP Segment 3: Assemblies,,,,
+Pro: CSWP Prep,17,Page,P,Pro Quick Tip: Replacing Parts in Assemblies,,,,
+Pro: CSWP Prep,18,Page,P,Pro Assembly Layout Sketches and Blocks,,,,view
+Pro: CSWP Prep,19,Page,P,Pro Top-Down Complex Assemblies,,,,view
+Pro: CSWP Prep,20,Quiz,P,Pro SW Wizard: Chains in Assembly,37.0,Skill Building Practice,,submit
+Pro Wrap-Up (Accelerated and CSWP tracks),1,Header,P,Finished the module? Your completion survey is below. Submitting it earns the module's full credit.,,,,
+Pro Wrap-Up (Accelerated and CSWP tracks),2,Header,P,Not on this track? This module will stay empty for you. Check your Your Track page for your modules.,,,,
+Pro Wrap-Up (Accelerated and CSWP tracks),3,Survey,P,Pro Completion (CSWP),10.0,First Module Completion,2027-03-05 23:59,
+Pro Wrap-Up (Accelerated and CSWP tracks),4,Survey,P,Pro Completion (Accelerated),10.0,Second Module Completion,2027-04-09 23:59,
+Pro-Adv: CSWP Advanced Prep,1,Page,U,Pro-Adv Sheet Metal,,,,view
+Pro-Adv: CSWP Advanced Prep,2,Quiz,U,Pro-Adv Sheet Metal Practice,0.0,Skill Building Practice,,submit
+Pro-Adv: CSWP Advanced Prep,3,Page,U,Pro-Adv Weldments,,,,view
+Pro-Adv: CSWP Advanced Prep,4,Quiz,U,Pro-Adv Weldments Practice,0.0,Skill Building Practice,,submit
+Pro-Adv: CSWP Advanced Prep,5,Page,U,Pro-Adv Surfacing,,,,view
+Pro-Adv: CSWP Advanced Prep,6,Quiz,U,Pro-Adv Surfacing Practice,0.0,Skill Building Practice,,submit
+Pro-Adv: CSWP Advanced Prep,7,Page,U,Pro-Adv Mold Tools,,,,view
+Pro-Adv: CSWP Advanced Prep,8,Quiz,U,Pro-Adv Mold Tools Practice,0.0,Skill Building Practice,,submit
+Pro-Adv Wrap-Up (CSWP track),1,Header,P,Finished the module? Your completion survey is below. Submitting it earns the module's full credit.,,,,
+Pro-Adv Wrap-Up (CSWP track),2,Header,P,Not on this track? This module will stay empty for you. Check your Your Track page for your modules.,,,,
+Pro-Adv Wrap-Up (CSWP track),3,Survey,P,Pro-Adv Completion (CSWP),10.0,Second Module Completion,2027-04-09 23:59,
+Certification,1,Quiz,P,CSWA Certificate Upload,0.0,Skill Building Practice,2027-04-27 23:59,
+Certification,2,Quiz,P,CSWA Attestation,5.0,Certification,2027-04-27 23:59,
+Certification,3,Quiz,P,CSWP Certificate Upload,0.0,Skill Building Practice,2027-04-27 23:59,
+Certification,4,Quiz,P,CSWP Attestation,5.0,Certification,2027-04-27 23:59,
+Certification,5,Survey,P,Certificate Credit: First Module,10.0,First Module Completion,2027-04-27 23:59,
+Certification,6,Survey,P,Certificate Credit: Second Module,10.0,Second Module Completion,2027-04-27 23:59,
+Certification,7,Assign,P,OPTIONAL CSWA Make-Up Assignment: Mechanical Option A,5.0,Certification,2027-04-27 23:59,
+Certification,8,Assign,P,OPTIONAL CSWA Make-Up Assignment: Sculptural Form Option B,5.0,Certification,2027-04-27 23:59,
+Speed Exercises (Optional Practice),1,Page,P,Speed Quiz Introduction,,,,
+Speed Exercises (Optional Practice),2,Survey (ungraded),P,Speed Challenge 1,30.0,,,
+Speed Exercises (Optional Practice),3,Survey (ungraded),P,Speed Challenge 2,20.0,,,
+Speed Exercises (Optional Practice),4,Survey (ungraded),P,Speed Challenge 3,20.0,,,
+Speed Exercises (Optional Practice),5,Survey (ungraded),P,Speed Challenge 4,31.0,,,
+Speed Exercises (Optional Practice),6,Survey (ungraded),P,Speed Challenge 5,40.0,,,
+Individual 3D Printing Project,1,Page,P,Good Design Practices for Solid Modeling,,,,
+Individual 3D Printing Project,2,Page,P,Engineering Drawing Best Practices,,,,
+Individual 3D Printing Project,3,Page,U,1. fit coupon activity 2. find the problems with drawings in lecture,,,,
+Individual 3D Printing Project,4,Page,U,add notes to drawings,,,,
+Individual 3D Printing Project,5,Page,U,"Tolerance stacks, color coding, and inspection report based on drawings",,,,
+Individual 3D Printing Project,6,File,U,EngineeringDrawings_Shah.pdf,,,,
+Individual 3D Printing Project,7,Page,U,Peer Review Assignment,,,,
+Individual 3D Printing Project,8,Page,P,Mechanical Contraption Project Introduction,,,,
+Individual 3D Printing Project,9,Page,P,Design Tool: Functions Tree,,,,
+Individual 3D Printing Project,10,File,P,4a- Personal Project - Gears Intro.pptx,,,,
+Individual 3D Printing Project,11,Assign,P,Mechanical Contraption - Project Proposal and Concept Sketches,5.0,Individual Project,2027-02-05 23:59,
+Individual 3D Printing Project,12,File,P,Snap Fit Guide.pdf,,,,
+Individual 3D Printing Project,13,Assign,P,3D Printing Project - CAD Submission,10.0,Individual Project,2027-02-26 23:59,
+Individual 3D Printing Project,14,Assign,U,3D Printing Project - Engineering Drawing Package,5.0,Individual Project,2027-03-26 23:59,
+Individual 3D Printing Project,15,Assign,P,3D Printing Project - Report,10.0,Individual Project,2027-04-16 23:59,
+Individual 3D Printing Project,16,Page,U,"Standard Components (Gears, etc.)",,,,
+Individual 3D Printing Project,17,File,P,4b- 3d Printing Design Rules.pptx,,,,
+Individual 3D Printing Project,18,Page,U,Technical Report Glossary,,,,
+Team Project,1,Discussion,P,Team Project Ideas Discussion,,,,
+Team Project,2,Page,U,More structure - more defined set of projects. Cutaways.,,,,
+Team Project,3,Page,U,Team Project Schedule,,,,
+Team Project,4,Page,U,gotta work on team project - concept sketches especially,,,,
+Team Project,5,Assign,U,Team Charter,,Team Project,,
+Team Project,6,Page,P,Step-By-Step Raytraced Renderings in SolidWorks Visualize,,,,
+Team Project,7,Assign,P,Dream Internship - Brand Expansion Pitch Deck,3.0,Team Project,2027-02-12 23:59,
+Team Project,8,Assign,P,Brand DNA Analysis & Embodiment,3.0,Team Project,2027-03-19 23:59,
+Team Project,9,Assign,P,Individual Concept Sketches,4.0,Team Project,2027-03-19 23:59,
+Team Project,10,Assign,P,Team Project - Individual Part CAD & Engineering Drawings,10.0,Team Project,2027-04-23 23:59,
+Team Project,11,Assign,P,Team Project - Presentation & Final Design Documentation,10.0,Team Project,,
+Team Project,12,Assign,P,Team Project Meeting Minutes,0.0,Team Project,,
+Flexibility Tokens,1,Assign,P,Individual Token 1,0.0,Tokens,,
+Flexibility Tokens,2,Assign,P,Individual Token 2,0.0,Tokens,,
+Flexibility Tokens,3,Assign,P,Group Token,0.0,Tokens,,
