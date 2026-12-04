@@ -62,9 +62,10 @@ def screw():
 def spherical():
     cup = cyl(10, 5, (0, 0, -6)).cut(W('XY').sphere(7.4).translate((0, 0, 0))).union(box(22, 22, 4, (0, 0, -12)))
     ball = W('XY').sphere(7).union(cyl(2.5, 10, (0, 0, 12)))
+    # three rotation rings about x, y and z, like a 3D rotate widget, each in its own axis color
     return ([(cup.val(), BLUE), (ball.val(), CLAY)],
-            [('rot', (0, 0, 20), (0, 0, 1), 7, 0, 260), ('rot', (0, 0, 8), (1, 0, 0), 12, 40, 100),
-             ('rot', (0, 0, 8), (0, 1, 0), 12, 200, 100)],
+            [('ring', (0, 0, 0), (0, 0, 1), 15, (26, 158, 58)), ('ring', (0, 0, 0), (1, 0, 0), 15, (31, 111, 214)),
+             ('ring', (0, 0, 0), (0, 1, 0), 15, (239, 138, 0))],
             'Spherical (ball)', '3 DOF', 'turns about any axis', 'Let link swivel in any direction')
 
 def fixed():
@@ -89,13 +90,15 @@ def gear_pair():
             'Gear pair', '1 DOF', 'turning one turns the other', 'Transfer rotation between shafts')
 
 def cam_follower():
-    cam = W('XY').ellipse(11, 8).extrude(5).translate((0, 0, 0))
-    cam = cam.cut(W('XY').circle(1.8).extrude(5).translate((-3, 0, 0)))
-    guide = box(10, 6, 12, (0, 0, 26)).cut(cyl(2.3, 20, (0, 0, 26)))
-    follower = cyl(2, 22, (0, 0, 20)).union(cyl(4, 1, (0, 0, 9)))
-    plate = W('XZ').rect(36, 44).extrude(2).translate((0, 6, 12))
-    return ([(plate.val(), BLUE), (guide.val(), BLUE), (cam.val(), CLAY), (follower.val(), SAGE)],
-            [('rot', (-3, -3, 2.5), (0, 0, 1), 15, 200, 140), ('lin', (8, 0, 18), (8, 0, 34))],
+    # plate in the XZ plane behind the parts; the cam turns on a shaft normal to the plate (y axis)
+    plate = W('XZ').rect(44, 58).extrude(2).translate((0, 9, 14))
+    cam = W('XZ').ellipse(14, 10).extrude(2.5, both=True)
+    cam = cam.cut(W('XZ').center(-3, 0).circle(1.8).extrude(5, both=True))
+    shaft = cyl(1.7, 6, (-3, 4.5, 0), 'Y')
+    guide = box(10, 6, 8, (0, 5, 32)).cut(cyl(2.3, 20, (0, 5, 32)))
+    follower = cyl(2, 14, (0, 5, 24)).union(cyl(4, 0.6, (0, 5, 10.6)))
+    return ([(plate.val(), BLUE), (guide.val(), BLUE), (shaft.val(), GRAYHW), (cam.val(), CLAY), (follower.val(), SAGE)],
+            [('rot', (-3, -4, 0), (0, 1, 0), 18, 190, 150), ('lin', (10, 2, 20), (10, 2, 38))],
             'Cam and follower', '1 DOF', 'cam turns, follower rises and falls', 'Convert rotation into a lift')
 
 JOINTS = [revolute, prismatic, cylindrical, screw, spherical, gear_pair, cam_follower, fixed]
@@ -123,6 +126,7 @@ def _cell(fn, CW, CH, S):
 
 def _arrow_pts(a):
     if a[0] == 'lin': return [a[1], a[2]]
+    if a[0] == 'ring': return _arc(a[1], a[2], a[3], 0, 360)
     _, c, ax, r, a0, sw = a
     return _arc(c, ax, r, a0, sw)
 
@@ -131,11 +135,11 @@ def _arc(c, ax, r, a0, sw, n=40):
     u = np.cross(ax, (0, 0, 1) if abs(ax[2]) < 0.9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(ax, u)
     return [tuple(np.array(c) + r * (math.cos(math.radians(a0 + sw * k / n)) * u + math.sin(math.radians(a0 + sw * k / n)) * v)) for k in range(n + 1)]
 
-def _head(d, p, q, S):
+def _head(d, p, q, S, col=ARROW):
     p, q = np.array(p), np.array(q); v = q - p; L = np.linalg.norm(v)
     if L == 0: return
     v /= L; n = np.array([-v[1], v[0]]); hl, hw = 16 * S, 7 * S
-    d.polygon([tuple(q), tuple(q - v * hl + n * hw), tuple(q - v * hl - n * hw)], fill=ARROW)
+    d.polygon([tuple(q), tuple(q - v * hl + n * hw), tuple(q - v * hl - n * hw)], fill=col)
 
 def _draw_arrow(d, a, px, S):
     w = int(3 * S)
@@ -144,6 +148,11 @@ def _draw_arrow(d, a, px, S):
         v = np.array(q) - np.array(p); v /= np.linalg.norm(v)
         d.line([tuple(np.array(p) + v * 12 * S), tuple(np.array(q) - v * 12 * S)], fill=ARROW, width=w)
         _head(d, np.array(p) + v * 10 * S, q, S); _head(d, np.array(q) - v * 10 * S, p, S)
+    elif a[0] == 'ring':
+        _, c, ax, r, col = a
+        pts = [px(p) for p in _arc(c, ax, r, 0, 360, 80)]
+        d.line(pts, fill=col, width=w, joint='curve')
+        _head(d, pts[18], pts[24], S, col)
     else:
         pts = [px(p) for p in _arc(*a[1:])]
         d.line(pts[:-3], fill=ARROW, width=w, joint='curve')
@@ -162,16 +171,16 @@ def joints_and_dof(S=2):
         d.text((cx + 20 * S, ty), name, font=f1, fill=INK)
         d.text((cx + 20 * S, ty + 30 * S), f'{dof}: {motion}', font=f2, fill=(ARROW if dof != '0 DOF' else GREY))
         d.text((cx + 20 * S, ty + 56 * S), f'Node: {example}', font=f3, fill=GREY)
-    t = 'Purple arrows show each degree of freedom: the motion the joint allows between the blue part and the moving part.'
+    t = 'Arrows show each degree of freedom between the blue part and the moving part. The ball has one ring per axis.'
     f = font(18 * S); d.text(((out.width - d.textlength(t, font=f)) / 2, (rows * CH + 10) * S), t, font=f, fill=INK)
     return out
 
-ALT = ('Eight common joints rendered as small 3D models, each with purple arrows for the motion it allows. '
+ALT = ('Eight common joints rendered as small 3D models, each with arrows for the motion it allows. '
        'Revolute, or pin: a link turns about one pin axis, 1 degree of freedom; example node, turn crank about a fixed pivot. '
        'Prismatic, or slider: a block slides along one axis between rails, 1 degree of freedom; example node, constrain slider to one axis. '
        'Cylindrical: a shaft turns and slides in a sleeve, 2 degrees of freedom; example node, support shaft as it turns and slides. '
        'Screw, or helical: turning a nut moves it along a threaded rod, 1 degree of freedom; example node, convert rotation into linear travel. '
-       'Spherical, or ball: a ball turns about any axis in a socket, 3 degrees of freedom; example node, let link swivel in any direction. '
+       'Spherical, or ball: a ball turns about any axis in a socket, shown by three rotation rings about three perpendicular axes, like a 3D rotate widget, 3 degrees of freedom; example node, let link swivel in any direction. '
        'Gear pair: turning one gear turns the other, 1 degree of freedom; example node, transfer rotation between shafts. '
-       'Cam and follower: the cam turns and the follower rod rises and falls, 1 degree of freedom; example node, convert rotation into a lift. '
+       'Cam and follower: the cam turns on a shaft set into a vertical plate, and the follower rod above it rises and falls in a guide on the plate, 1 degree of freedom; example node, convert rotation into a lift. '
        'Fixed: a bracket screwed to a plate, 0 degrees of freedom; example node, fasten bracket to base.')
