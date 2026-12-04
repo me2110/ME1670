@@ -1,0 +1,81 @@
+<h2>Purpose</h2>
+<p>Write an engineering design report that shows the logic and evidence behind your mechanism, so a reader can trace every design decision to a function, a rule or a measurement. Most of it is already written in your earlier milestones. This step revises those sections, adds your measurements, and draws conclusions from them.</p>
+<h2>What to submit</h2>
+<p>One PDF with these sections, in this order:</p>
+<ul>
+<li><strong>Cover page</strong>: name, class and semester (ME1670, Spring 2027), project title, date.</li>
+<li><strong>1. Introduction</strong>: from your proposal, plus your best concept sketch. The terminology table becomes a labeled exploded view.</li>
+<li><strong>2. Function Tree</strong>: from your proposal, revised to match the parts you built.</li>
+<li><strong>3. Manufacturing Rules</strong>: your five SLS rules, revised.</li>
+<li><strong>4. Design Embodiment</strong>: an exploded view labeled with functions, then your embodiment table expanded with figures.</li>
+<li><strong>5. 3D Prints and Dimensional Analysis</strong>: photos and Table 1, Critical Dimensions and Fits.</li>
+<li><strong>6. Conclusions and Opportunities for Improvement</strong>.</li>
+<li><strong>7. Engineering Drawings</strong>: your final drawing package, attached at the end.</li>
+<li><strong>References</strong> in IEEE style.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li><strong>Start from your earlier work.</strong> Your proposal already has Sections 1 to 3 under the report headings. Paste them in with your embodiment table, then revise them using the feedback you received. Apply <a href="{{page:Writing Standards}}">Writing Standards</a> to every paragraph.</li>
+<li><strong>Introduction.</strong> State the mechanism, its function and where it is used, with citations. Name the tools: SolidWorks, the EOS Formiga P110 SLS printer, the calipers and gage pins, and the purchased hardware with McMaster-Carr numbers. Include your best concept sketch as a captioned figure. Replace the terminology table with a labeled exploded view of the final design that names every part with the terms from your proposal, updated if the design changed. The exploded view sheet from your drawing package works.</li>
+<li><strong>Function Tree.</strong> Update the tree so every lowest-level function names the part or feature that performs it in the final design, colored to match. Every node is a function, not a part.</li>
+{{fig:exploded_views_two_labels}}
+<li><strong>Manufacturing Rules.</strong> At least five SLS nylon rules, each with a number, a unit, a rationale tied to a function or an SLS constraint, a source, and a figure that shows the feature. Move anything specific to your design (a gear tooth module, a plate thickness) to Design Embodiment. Check that your printed parts actually followed every rule.</li>
+<li><strong>Design Embodiment.</strong> Open with one or two sentences on how functions were turned into parts. Refer back to the Function Tree (Section 2) rather than repeating it. Include an exploded view labeled with the functions each part performs, so the reader sees the Function Tree mapped onto the physical parts. Both exploded views, and every other figure, show each part in its color from the terminology table. Include the BOM, and section views showing each key clearance with its value and intent. Every figure is captioned and referenced in the text.</li>
+<li><strong>Photograph your prints</strong>, assembled and disassembled, against a plain background.</li>
+<li><strong>Measure and fill in Table 1</strong> (below). Measure every row from your Critical Dimensions and Clearances table. Measure hole diameters with gage pins, since caliper jaws read small holes poorly. Clearances usually cannot be measured directly, so measure the hole and the pin and subtract. Mark each row Pass or Fail against its acceptable range.</li>
+<li><strong>Write the conclusions.</strong> State the trends from Table 1 with their size and direction, and give an SLS reason for each. For every function that did not work as intended, use the Print column to say whether the cause was the print or the design. Then make specific recommendations with numbers.</li>
+<li><strong>Attach your drawing package</strong> as Section 7.</li>
+<li><strong>Run the self-check</strong> below before you submit.</li>
+</ol>
+<h3>Table 1: Critical Dimensions and Fits</h3>
+<p>Start from the Critical Dimensions and Clearances table you made with your CAD. Keep every row, revise it to match the final design, and add three columns: Actual, Deviation and Print.</p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Part and feature</th><th style="text-align: left;">Reference</th><th style="text-align: left;">Nominal (mm)</th><th style="text-align: left;">Acceptable range (mm)</th><th style="text-align: left;">Actual (mm)</th><th style="text-align: left;">Deviation (mm)</th><th style="text-align: left;">Print</th></tr>
+</thead>
+<tbody>
+<tr><td>Crank, pivot hole diameter</td><td>Drawing, sheet 2</td><td>3.3</td><td>3.2 to 3.4</td><td>3.18</td><td>-0.12</td><td>Fail</td></tr>
+<tr><td>Crank, thickness</td><td>Drawing, sheet 2</td><td>4</td><td>3.9 to 4.1</td><td>4.06</td><td>+0.06</td><td>Pass</td></tr>
+<tr><td>Base Plate, guide rail spacing</td><td>Drawing, sheet 1</td><td>20.4</td><td>20.3 to 20.5</td><td>20.45</td><td>+0.05</td><td>Pass</td></tr>
+<tr><td>Clearance, Crank pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.2 to 0.4</td><td>0.21 (3.18 - 2.97)</td><td>-0.09</td><td>Pass</td></tr>
+</tbody>
+</table>
+<p>* Clearance calculated from measured sizes. Deviation = Actual - Nominal, always with its sign, so trends are visible. Print is Pass when the actual value is inside the acceptable range. Put units in the column headings, not in every cell.</p>
+<p>Expect some Fail rows. Printed features often land well outside ±0.1 mm, sometimes by close to 1 mm. A Fail is not a mistake in your report. It is a finding: report its size and direction, and give an SLS reason.</p>
+<p><strong>Pass and Fail are engineering claims, and your measurements are the evidence.</strong> Each one claims that the printed part was, or was not, made as it was modeled in the perfect world of CAD. In industry, a claim like this can decide whether a product reaches market, whether it injures someone, or whether a company loses millions of dollars, so it has to rest on a measured value and a stated range. Pass and Fail judge the print, not the design. Use them to explain how the mechanism worked:</p>
+<ul>
+<li>A function failed, and a dimension it depends on failed: the print is the likely cause. Say which dimension, by how much, and in which direction.</li>
+<li>A function failed, and every dimension it depends on passed: the parts were made as drawn, so the cause is in the design. Say what you would change.</li>
+<li>A function worked even though a dimension failed: say why the design tolerated it. That margin is evidence too.</li>
+</ul>
+{{fig:print_or_design}}
+<h3>Self-check before you submit</h3>
+<p>These are the checks your report is read against. Do each one.</p>
+<ol>
+<li>Recompute every deviation and every calculated clearance in Table 1, and check each Pass or Fail against its acceptable range.</li>
+<li>Compare every number in your text against Table 1 and the drawings: nominal sizes, part numbers, hole diameters.</li>
+<li>Compare every part name and color across the text, figures, BOM, function tree, Table 1 and drawings. They must match exactly.</li>
+<li>Check each recommended value against the deviations you measured. Show the math.</li>
+<li>Check that no conclusion contradicts one of your rules or an earlier section.</li>
+<li>Check each piece of hardware against the printed hole it goes in.</li>
+</ol>
+<h2>How it's graded ({{points}} points)</h2>
+{{rubric}}
+<p>Comments on your report are color coded. Green marks what works and why. Yellow asks for support: a number, a source, a figure reference, or a fix to an inconsistency. Red marks text that is vague, hedging, or does not add to the argument.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Verdicts instead of observations.</strong> "Functioned as intended," "smoothly," "very little play" and "no issues" are not evidence. Say what you measured or saw.</li>
+<li><strong>A trend with no size.</strong> "Holes printed small" is a start. "Holes printed 0.01 to 0.28 mm small" is a finding.</li>
+<li><strong>Judging the printer instead of the design.</strong> The question is whether your design suits SLS, not whether the machine is accurate.</li>
+<li><strong>Recommendations from nowhere.</strong> If you recommend a 0.4 mm clearance, show how Table 1 leads there.</li>
+<li><strong>Deviations without a sign.</strong> Without + or -, a reader cannot see whether parts grew or shrank.</li>
+<li><strong>Clearances missing from Table 1.</strong> The gaps your mechanism depends on are the most important rows.</li>
+<li><strong>Blaming the printer when the print passed.</strong> If every dimension a function depends on passed, the parts were made as drawn. Look at the design.</li>
+<li><strong>Reading Fail as a failed design.</strong> Fail means the printed part is outside the range our printers should hold. It says nothing yet about whether the design works.</li>
+<li><strong>Terms left over from another design</strong>, such as "gear" in a mechanism with no gear.</li>
+<li><strong>Drawings that disagree with the report.</strong> A hole that is Ø3.3 on the drawing and Ø3.4 in Table 1 makes the reader doubt both.</li>
+<li><strong>Asking for more than one print can show.</strong> You printed and measured one set of parts. Report what that set shows, and label guesses as hypotheses.</li>
+</ul>
+<h2>Examples from past students</h2>
+<p>Each has strengths and weaknesses. Take what works and make it your own.</p>
+{{block:report_examples}}

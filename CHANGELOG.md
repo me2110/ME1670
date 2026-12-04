@@ -22,3 +22,7 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 - `steps/s02` to `s06`, plus `s90`, `build.sh` and `verify.py`. The full list is in each step's docstring.
 - **v4 built Dec 2** (`Canvas Exports/ME1670_Spring2027_build_v4.imscc`, 374 MB). Verify passed: every XML file parses, every link and file resolves, every image has alt text, and no new dashes. The inventory is in `builds/v4_inventory.csv`.
 - s90 found that the completion surveys and certificate claims had no Mastery Paths override, so every student would have seen, and been zeroed on, other tracks' surveys. That is fixed in the build.
+
+## v5 (in progress)
+
+- `steps/s07_individual_project.py`: Individual Project revised to scaffold students up to the report annotation workflow and the drawing comment register. Six milestones, one page pattern, rubrics generated from `individual_project/spec.py`: 1 Proposal 2.5, 2 Concept Sketches 2.5 (split out, 2/19), 3 CAD and Embodiment 10, 4a Engineering Drawings (Peer Review) 2 (draft 3/19, named review in section 3/23), 4b Engineering Drawing Package (Final) 3 (assembly sheet, exploded view with balloons and BOM, change note), 5 Report 10. Start Here replaces the introduction page, Writing Standards replaces the glossary, Engineering Drawing Best Practices gains the five fundamentals and the full checklist. Syllabus rows updated. Test build Dec 4 against the v3live baseline: verify passed.

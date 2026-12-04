@@ -1,7 +1,8 @@
 #!/bin/sh
 # Build a Spring 2027 package from the frozen baseline export (Dec 2, 2026).
 # Usage: sh build.sh <baseline .imscc> <figure dir> <out .imscc>
-#   figure dir: PNGs the steps need (pm_spline_define.png, pm_spline_handles.png), made by dd_figkit/figs_spline.py
+#   figure dir: PNGs the steps need: pm_spline_define.png and pm_spline_handles.png (dd_figkit/figs_spline.py),
+#   and the Individual Project figures (individual_project/figs.py)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
 BASE="$1"; FIGS="$2"; OUT="$(realpath -m "$3")"
@@ -10,7 +11,7 @@ WORK="$(mktemp -d)"; REF="$(mktemp -d)"
 unzip -q "$BASE" -d "$WORK"; unzip -q "$BASE" -d "$REF"
 python3 "$HERE/steps/s01_pm_splines.py" "$WORK" "$FIGS"
 for s in "$HERE"/steps/s0[2-9]_*.py "$HERE"/steps/s[1-8][0-9]_*.py; do
-  [ -f "$s" ] && python3 "$s" "$WORK"
+  [ -f "$s" ] && python3 "$s" "$WORK" "$FIGS"
 done
 python3 "$HERE/patch_mastery.py" "$WORK" "$OUT" --no-zip
 python3 "$HERE/steps/s90_mastery_visibility.py" "$WORK"

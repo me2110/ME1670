@@ -10,6 +10,7 @@ The master copy of every script, page source, alt text file and planning doc for
 | `src/dd_figkit/` | Dos and Don'ts figure kit (see its README) |
 | `src/mates_intro/` | Introduction to Mates page and its build step |
 | `src/qs_assembly/` | QS Coilover: Assembly build step |
+| `src/individual_project/` | Individual Project pages, assignments and rubrics (step s07) |
 | `grading/` | Drawing Comment Register and the report annotation workflow |
 
 Start with these docs in `src/`:
