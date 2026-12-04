@@ -96,6 +96,36 @@ def function_tree_color_coded():
                'constrain slider to one axis, Base Plate, steel blue.')
 
 
+def function_tree_poor():
+    s = SVG(1340, 510)
+    # avoid header, course style
+    s.line(42, 26, 62, 46, BAD, 4); s.line(62, 26, 42, 46, BAD, 4); s.text(72, 46, 'AVOID', 26, w='bold')
+    s.text(170, 46, 'parts, nouns and lone verbs instead of functions', 20, fill=GREY)
+    def node(x, y, w, h, ts, bad, size=18, bold=False):
+        s.rect(x - w / 2, y, w, h, fill='white', stroke=BAD if bad else INK, sw=2.4 if bad else 2, r=8)
+        y0 = y + h / 2 - (len(ts) - 1) * 12 + 6
+        for i, t in enumerate(ts): s.text(x, y0 + i * 24, t, size, anchor='middle', w='bold' if bold else 'normal')
+    def tag(x, y, t):
+        s.text(x, y, t, 15, anchor='middle', fill=BAD, italic=True)
+    node(670, 70, 360, 56, ['Slider Crank'], True, 21, True); tag(670, 146, 'names the product')
+    s.line(670, 152, 670, 168); s.line(230, 168, 1110, 168)
+    subs = [(230, 'Crank', 'a part'), (670, 'Moving parts', 'a noun, no verb'), (1110, 'Linear motion', 'a noun, no verb')]
+    for x, t, why in subs:
+        s.line(x, 168, x, 186); node(x, 186, 260, 52, [t], True); tag(x, 260, why)
+    leaves = [(120, 'Screw', 'a part'), (340, 'Rotates', 'a verb, no object'), (560, 'Link', 'a part'),
+              (780, 'Plastic piece', 'a material'), (1000, 'Smooth', 'an adjective'), (1220, 'Base', 'a part')]
+    for i, (x, t, why) in enumerate(leaves):
+        px = subs[i // 2][0]
+        s.line(px, 266, px, 290); s.line(min(px, x), 290, max(px, x), 290); s.line(x, 290, x, 314)
+        node(x, 314, 196, 52, [t], True, 17); tag(x, 388, why)
+    caption(s, 456, ['A reader learns what the parts are called, not what the mechanism has to do.',
+                     'Write every node as a verb and a noun, such as "constrain slider to one axis," then name the part beside it.'])
+    return s, ('A poor function tree for the same slider crank, marked avoid, with every node outlined in red and labeled with its problem. '
+               'The top node, Slider Crank, names the product. Sub-functions are Crank, a part, and Moving parts and Linear motion, nouns with no verb. '
+               'Lowest-level nodes are Screw, a part; Rotates, a verb with no object; Link, a part; Plastic piece, a material; Smooth, an adjective; and Base, a part. '
+               'The caption says to write every node as a verb and a noun, such as constrain slider to one axis, then name the part beside it.')
+
+
 # ---------------------------------------------------------------- exploded views
 def _exploded(s, ox, labels):
     """Slider crank exploded upward along the screw axes, drawn in panel at x offset ox.
@@ -285,7 +315,7 @@ def drawing_package_order():
                'Third, an exploded view sheet with the parts pulled apart, numbered balloons 1 to 4 on every part, and a bill of materials table.')
 
 
-FIGS = {f.__name__: f for f in (function_tree_color_coded, exploded_views_two_labels, acceptable_range,
+FIGS = {f.__name__: f for f in (function_tree_color_coded, function_tree_poor, exploded_views_two_labels, acceptable_range,
                                 print_or_design, milestone_map, drawing_package_order)}
 
 def alt(name):
