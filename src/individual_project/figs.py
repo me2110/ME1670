@@ -170,7 +170,6 @@ def manufacturing_rule_figure():
         s.lines(ox + 60, 102 if len(txt) == 2 else 114, txt, 19, lh=25)
     # avoid: 1.5 mm left wall, 8 mm base, 5 mm right wall, no boss
     x0, yb, W, H = U(0, 1.5 * S, 8 * S, 5 * S)
-    s.circle(x0 + 3, yb - H + 40, 22, 'none', BAD, 2.5)
     s.line(x0 + 1.5 * S, yb - H - 10, x0 + 1.5 * S, yb - H - 40, INK, 1.2); s.line(x0, yb - H - 10, x0, yb - H - 40, INK, 1.2)
     _sdim(s, x0, x0 + 1.5 * S, yb - H - 30, '1.5')
     s.line(x0 + W - 5 * S, yb - H - 10, x0 + W - 5 * S, yb - H - 40, INK, 1.2); s.line(x0 + W, yb - H - 10, x0 + W, yb - H - 40, INK, 1.2)
@@ -195,10 +194,10 @@ def manufacturing_rule_figure():
     s.line(x0 + 28, yb - H + 18, x0 + 84, yb - H + 18, INK, 1.2); s.circle(x0 + 28, yb - H + 18, 3, INK, INK, 1)
     s.text(x0 + 92, yb - H + 24, 'hole for heat-set insert', 16, fill=GREY)
     s.text(x0 + W / 2, yb + 36, 'SECTION A-A', 18, anchor='middle', fill=GREY)
-    s.lines(330, 500, ['The rule gives no number, so the model has none either.', 'Walls run 1.5 to 8 mm and the insert has no material.'], 19, lh=25, anchor='middle')
+    s.lines(330, 500, ['The rule gives no number, so the model has none either.', 'Different reviewers could call 1.5, 5 or 8 mm "thin."'], 19, lh=25, anchor='middle')
     s.lines(1000, 500, ['The figure shows the rule as a feature in CAD.', 'Every wall is 3 mm, and a 10 mm boss holds the insert.'], 19, lh=25, anchor='middle')
     return s, ('Avoid and preferred, each a manufacturing rule with a section view of the same U-shaped printed housing. '
-               'Avoid: the rule reads walls must be thin, and the section has a 1.5 left wall circled in red, an 8 base and a 5 right wall, with nowhere to put a heat-set insert. '
+               'Avoid: the rule reads walls must be thin, and the section has a 1.5 left wall, an 8 base and a 5 right wall. The caption notes that different reviewers could call any of these thin. '
                'Preferred: the rule reads walls are 3 mm thick, up to 10 mm at heat-set inserts, for stiffness without wasting powder, with a source, '
                'and the section shows 3 mm walls and base with a 10 mm boss at the top of the left wall holding a hole for the insert.')
 
