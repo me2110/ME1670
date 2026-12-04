@@ -100,6 +100,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Deviation column shows a sign (+ or -) so trends are visible.
 - Every dimension and clearance the mechanism depends on is present, carried over from the CAD submission's Critical Dimensions and Clearances table.
 - Acceptable range is nominal ±0.1 mm per printed feature, added for clearances (hardware counts as exact), and each Pass or Fail matches it.
+- Printed parts often deviate far more than ±0.1 mm, up to about 1 mm. Fail rows are expected and are not a problem with the report. Comment on how they are used: size, direction, an SLS reason, and the print or design call in the conclusions.
 - Arithmetic is correct (recompute each deviation and clearance).
 - Units in the column headings.
 - Terms in the table match the text and drawings.
@@ -115,7 +116,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 
 ### Drawings
 - All printed parts have a drawing, referenced in Table 1.
-- Title block correct: part name in TITLE, units note matches the dimensions.
+- Title block correct: TITLE reads "Assembly - Part" (for example "Geneva Escapement - Drive Wheel"; the assembly and exploded view sheets use "Assembly" and "Exploded View" as the part), units note matches the dimensions.
 - Drawing values match the report and Table 1 (part numbers, pitch diameters, engraving depths, hole sizes).
 - Flag notes like "dimensions not shown must be queried from the 3D model": a vendor could not make the part from the sheet.
 
