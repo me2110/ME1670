@@ -136,6 +136,7 @@ PAGES = [
     ('Individual Project: Start Here', 'Mechanical Contraption Project Introduction', '00_start_here.html', 'replace'),
     ('Writing Standards', 'Technical Report Glossary', '90_writing_standards.html', 'replace'),
     ('Engineering Drawing Best Practices', 'Engineering Drawing Best Practices', ('91_best_practices_top.html',), 'wrap'),
+    ('Design Tool: Functions Tree', 'Design Tool: Functions Tree', '94_functions_tree_top.html', 'swap:SliderCrank_2.png|</details>'),
     ('Design Tool: Functions Tree', 'Design Tool: Functions Tree', '93_functions_tree_examples.html', 'before:<h2 dir="ltr">Going forward'),
 ]
 

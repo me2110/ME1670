@@ -31,11 +31,15 @@ def due(a):
     return f'{m}/{d} at 11:59 pm'
 
 docs = []
+seen = {}
 for t, _, src, kind in spec.PAGES:
+    if kind.startswith('swap:'):
+        seen[t] = ('<div class="kept">Slider crank animation, kept.</div>' + render(source(src), resolve)
+                   + '<div class="kept">Replaces the old tree image and its text version. Steps 1 to 3 follow, unchanged.</div>')
+        continue
     if kind == 'replace': body = render(source(src), resolve)
     elif kind.startswith('before:'):
-        body = ('<div class="kept">Existing page content (the slider crank animation and tree, Steps 1 to 3) is unchanged above this section.</div>'
-                + render(source(src), resolve) + '<div class="kept">Going forward and Remember! sections follow, unchanged.</div>')
+        body = (seen.pop(t, '') + render(source(src), resolve) + '<div class="kept">Going forward and Remember! sections follow, unchanged.</div>')
     else:
         body = (render(source(src[0]), resolve) + '<h2>Detailed Practices</h2><div class="kept">The existing detailed practices '
                 '(Dimension Fully through SolidWorks Clean-Up Before You Export) follow here, unchanged.</div>'
