@@ -10,7 +10,7 @@
 <li>Annotations on your classmate's PDF, made in Canvas.</li>
 <li>One comment on their submission that answers the reviewer checklist below.</li>
 </ul>
-<p>Your reviewer is a named classmate in your own section, assigned in Canvas after the draft is due. A draft that is late cannot be reviewed, so submit on time.</p>
+<p>Your reviewer is a named classmate in your own section, assigned in Canvas after the draft is due.</p>
 <h2>Steps: the draft</h2>
 <ol>
 <li><strong>Read <a href="{{page:Engineering Drawing Best Practices}}">Engineering Drawing Best Practices</a></strong>, especially the five fundamentals. Every sheet is checked against them first. New to SolidWorks drawings? Work through <a href="{{page:A2 Drawing Tools}}">A2 Drawing Tools</a> first, whatever your track.</li>
@@ -30,7 +30,7 @@
 <li><strong>Act as the vendor.</strong> Open your classmate's PDF in Canvas (Assignments &gt; this assignment &gt; the peer review link). Do not ask them about it or look at their model. If you have to ask, the vendor would have had to call.</li>
 <li><strong>First read.</strong> Look at each whole sheet before reading a single number. What does the part do? Is the sheet clean or crowded? Where are the features that matter?</li>
 <li><strong>Annotate the PDF</strong> where you find something, using the annotation tools. Point at the exact dimension or feature.</li>
-<li><strong>Answer the checklist</strong> in one comment, using the template below. Name the sheet and the feature for every finding.</li>
+<li><strong>Answer the checklist</strong> in one comment, using the template below. For every finding, name the sheet and the feature, say what a vendor could not do from the sheet, and name the guidance it rests on.</li>
 </ol>
 <h3>Reviewer checklist</h3>
 <p>Ask each question of every sheet.</p>
@@ -42,10 +42,17 @@
 <li><strong>Function.</strong> For every pair of features that work together (two shaft holes, a pin and its slot, a hole and the part it mates with), is the relationship one dimension?</li>
 <li><strong>Precision.</strong> Can you tell which features must be held to about ±0.1 mm? Is any value finer than our printers can make, such as 12.70?</li>
 </ol>
+<h3>What good feedback looks like</h3>
+<p>Your review is graded on the quality of your feedback, by three measures.</p>
+<ul>
+<li><strong>Actionable.</strong> The author can tell exactly what to change. Name the sheet and the feature, and say what a vendor could not make, measure or check from the sheet as drawn.</li>
+<li><strong>Thorough.</strong> Every checklist question is answered for every sheet, with annotations on the PDF at the feature itself.</li>
+<li><strong>Trustworthy.</strong> Each finding points to the course guidance it rests on, such as one of the Five Fundamentals or a section of <a href="{{page:Engineering Drawing Best Practices}}">Engineering Drawing Best Practices</a>, so the author can check it rather than take your word for it.</li>
+</ul>
 <h3>Comment template</h3>
 <p>Copy this into your comment and fill it in.</p>
 <pre>First impression: (one or two sentences on the whole package)
-1. Story: (yes, or the sheet and feature that needs work)
+1. Story: ("yes," or the sheet and feature, what a vendor could not do, and the guidance it rests on)
 2. Size and location:
 3. Overall sizes:
 4. Tangent points:
@@ -56,7 +63,16 @@ a.
 b.
 c.
 </pre>
-<p>Good finding: "On Base Plate, the two guide rails are each located from the left edge, so the 20.4 mm gap the Slider runs in has to be calculated." Weak finding: "Some dimensions are missing."</p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Weak finding</th><th style="text-align: left;">Good finding</th></tr>
+</thead>
+<tbody>
+<tr><td>"Some dimensions are missing."</td><td>"Base Plate: the two guide rails are each located from the left edge, so the 20.4 mm gap the Slider runs in has to be calculated. A vendor could not check the gap from the sheet. Dimension it directly (Five Fundamentals: dimension what the function depends on)."</td></tr>
+<tr><td>"The hole looks wrong."</td><td>"Crank: the pivot hole has a diameter but no location from any edge, so the hole could be drilled anywhere. Add its location in both directions (Five Fundamentals: every feature needs a size and a location)."</td></tr>
+<tr><td>"Too many decimals."</td><td>"Connecting Link: the length reads 40.000, finer than our printers can hold. Round to 40 and put ±0.1 only where the fit needs it (Five Fundamentals: match precision to the vendor)."</td></tr>
+</tbody>
+</table>
 <h2>How it's graded ({{points}} points)</h2>
 {{rubric}}
 <p>The draft is graded for completeness, not correctness. The quality of your drawings is graded in the final package.</p>
@@ -65,6 +81,7 @@ c.
 <li><strong>A draft with views but few dimensions.</strong> Your reviewer can only find problems in what is on the sheet.</li>
 <li><strong>"Looks good."</strong> Every drawing has something a vendor would ask about. Find it.</li>
 <li><strong>Reviewing the model instead of the sheet.</strong> If you know what the part is supposed to be, you will read in what is missing.</li>
-<li><strong>Rewriting their drawing.</strong> Point at the problem and ask the question. The fix is theirs to choose.</li>
+<li><strong>Rewriting their drawing.</strong> Point at the problem and say what the vendor needs. The fix is theirs to choose.</li>
+<li><strong>Opinions without a source.</strong> "I would do it differently" gives the author nothing to check. Name the principle the finding rests on.</li>
 <li><strong>Dimensioning to tangent lines.</strong> SolidWorks draws them, so they look like edges. On the printed part there is nothing to measure to.</li>
 </ul>
