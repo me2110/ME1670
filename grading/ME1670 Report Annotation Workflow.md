@@ -15,10 +15,10 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 ## Required report structure (from the handout)
 
 1. **Cover page:** name, class and semester, project title, date.
-2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches, and a labeled exploded view that sets the functional terminology (the proposal's terminology table).
+2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches.
 3. **Function Tree:** functions, not parts, with each lowest-level function naming the part or feature that performs it. Revised from the proposal to match the built design.
 4. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
-5. **Design Embodiment (CAD):** process from functions to parts, named parts traced to the Function Tree, supplier part numbers (McMaster-Carr) for hardware, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
+5. **Design Embodiment (CAD):** a labeled exploded view that sets the functional terminology (from the proposal's terminology table), process from functions to parts, named parts traced to the Function Tree, supplier part numbers (McMaster-Carr) for hardware, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
 6. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1, Critical Dimensions and Fits, with Part and Feature, Reference, Nominal, Acceptable Range, Actual, Deviation, Print (Pass or Fail). Its rows start from the Critical Dimensions and Clearances table submitted with the CAD. Clearances are calculated from measured sizes and marked with an asterisk.
 7. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; each functional issue attributed to the print (a dimension it depends on failed) or the design (every such dimension passed); what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
 8. **Engineering Drawings:** attached at the end.
@@ -69,7 +69,6 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 ### Introduction
 - Mechanism and its function stated clearly; applications cited.
 - Tools, printer, software and hardware named; hardware has part numbers.
-- Labeled exploded view present, with every part named by function; these terms are the ones checked everywhere else.
 - Figures referenced in the text.
 - Red: restated assignment purpose, vague lines about "ensuring accuracy."
 
@@ -88,6 +87,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Do the rules conflict with the design or with Table 1 (for example a minimum feature size the design violates, a "hollow over 4 mm" rule on solid baseplates)?
 
 ### Design Embodiment
+- Labeled exploded view present, with every part named by function; these terms are the ones checked everywhere else.
 - Every part named; names consistent across text, exploded view, BOM, function tree, Table 1 and drawings.
 - Each part traces back to a function in the Function Tree.
 - Every key dimension stated with its reason (clearances, interference fits, stroke, offsets).
