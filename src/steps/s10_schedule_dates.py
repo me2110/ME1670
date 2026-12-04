@@ -5,7 +5,8 @@ Usage: python3 s10_schedule_dates.py <unzipped course dir> [figure dir, unused]
 1. HD: Booleans & Complex Forms moves from Fri 3/5 to Fri 2/12, so students practice
    Boolean construction before Individual Project Concept Sketches (2/19).
 2. Class Schedule page: the Friday DUE cells match the Canvas assignments and their titles.
-   Lectures, labs, the Gantt image and the Quick Start pacing rows are unchanged.
+   Lectures, labs and the Gantt image are unchanged. The Quick Start pacing section comes off
+   the page; each Your Track page keeps its own pacing.
 3. Syllabus grade table: the Rapid Hand Drawing dates match Canvas.
 4. Grade Breakdown page is deleted. The syllabus grade table covers it.
 """
@@ -83,6 +84,14 @@ SCHEDULE = [
 sched = c.page_file('Class Schedule')
 for old, new in SCHEDULE:
     swap(sched, old, new)
+
+# Quick Start pacing section comes off the Class Schedule (the Your Track pages keep their own pacing).
+s = rd(sched)
+start = s.find('<h2>SolidWorks Quick Start Pacing</h2>')
+end = s.find('</table>', start) + len('</table>')
+assert start > 0 and s.count('<h2>SolidWorks Quick Start Pacing</h2>') == 1, 's10: QS pacing heading'
+assert 'Suggested by' in s[start:end] and 'Suggested by' not in s[end:], 's10: QS pacing table'
+wr(sched, s[:start].rstrip('\n') + '\n' + s[end:].lstrip('\n'))
 
 # ---------- 3. Syllabus grade table ----------
 swap(os.path.join(X, 'course_settings', 'syllabus.html'),
