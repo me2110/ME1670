@@ -1,0 +1,118 @@
+DESCRIPTION
+<p>Follow the instructions to create this assembly with moving sprockets and chain.</p>
+<p>
+<img alt="Rendered chain drive on a brushed metal stand: a roller chain wrapped around four sprockets, one of them on a blue pivoting tensioner arm." src="chain1.png" width="640" height="517">
+</p>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Use the files in the attached ZIP to create the assembly as shown below.</p>
+<p>
+<a class="instructure_file_link" title="SW_Wizard_Chain.zip" href="SW_Wizard_Chain.zip" target="_blank" data-canvas-previewable="false">SW_Wizard_Chain.zip</a>
+</p>
+<p>
+<img alt="The stand on a yellow background with four sprockets and the blue tensioner arm, before the chain is added." src="sw_chain_1.png" width="640" height="535">
+</p>
+<p>
+<img alt="Side view of the sprocket stand with balloons and a bill of materials: 1 Base, 2 Link, 3 6280K641 (quantity 2), 4 6280K661, 5 6280K691, 8 Pin (quantity 3), 9 Pin_Short." src="SW_Wizard_Chain.JPG" width="1000" height="773">
+</p>
+<p>
+<img alt="Front 3D view of the same sprocket stand with the same balloons and bill of materials." src="SW_Wizard_Chain_2.JPG" width="1000" height="773">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>What is the mass of the 10 parts currently in the assembly at this stage?</p>
+<p>
+<img alt="Front 3D view of the same sprocket stand with the same balloons and bill of materials." id="13403139" src="SW_Wizard_Chain_2.JPG">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Use the assembly version of the Belt/Chain command (which you will probably have to search for or locate in the CommandManager) and select an edge on each of the three fixed-position sprockets corresponding to its engagement diameter.</p>
+<p>Use a 0.30" belt offset.</p>
+<p>
+<img alt="Close-up of one sprocket with a thin line traced around its teeth, showing the engagement diameter edge to select." src="sw_chain_3.png" width="400" height="373">
+<img alt="The stand with a blue belt path wrapped around the three fixed sprockets, skipping the tensioner." src="sw_chain_4.png" width="400" height="308">
+</p>
+<p>What is the belt length that results?</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Bring in one copy each of ChainLink and ChainLink2.</p>
+<p>&nbsp;</p>
+<p>
+<img alt="Two single chain links, one dark and one outlined, floating above the stand near two sprockets on the belt path." src="sw_chain_5.png" width="400" height="308">
+</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>See the video below for step-by-step instructions.</p>
+<p>
+<iframe style="width: 720px; height: 405px;" title="ChainPattern.mp4" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/0_hf5ocfuw/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+</p>
+<p>
+<span style="font-family: inherit; font-size: 1rem;">Insert a Chain Pattern from </span>
+<strong style="font-family: inherit; font-size: 1rem;">Insert &gt; Component Pattern &gt; Chain Pattern</strong>
+<span style="font-family: inherit; font-size: 1rem;">.</span>
+</p>
+<ul>
+<li>Under Pitch Method, choose Connected Linkage.</li>
+<li>Choose the belt using the SelectionManager to select the entire closed loop of the belt.</li>
+<li>Choose the circular pivots of each link for alignment on the belt. The centers will be used to align to the belt.</li>
+<li>&nbsp;For each link, select alignment faces and flip if necessary.&nbsp;</li>
+<li>Verify that the links are aligned, and choose the Fill Path option.</li>
+</ul>
+<p>Exactly how many complete link sets (two sub-links per set) are present in the chain?</p>
+<p>
+<em>HINT: Use the Assembly Visualization command to display a count of parts in the assembly.</em>
+</p>
+<p>
+<img alt="SolidWorks FeatureManager tree listing sprocket, ChainLink, ChainLink2, and Pin components, with the cursor on the Assembly Visualization tab." style="max-width: 320px; max-height: 320px;" src="sw_chain_10.png">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Revise the belt to include the movable sprocket as shown below.</p>
+<p>
+<img alt="Chain wrapped around all four sprockets, including the one on the blue tensioner arm, with the belt path highlighted in yellow." style="max-width: 320px; max-height: 320px;" src="sw_chain_11.png">&nbsp;</p>
+<p>&nbsp;</p>
+<p>Set the belt length to be driving, and 33.70 inches in length. How many complete link sets (consisting of two sub-links each) are present in the assembly now?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Change the length of Part #2 (the blue tensioner sprocket pivot) from 2" between centers to 2.5" between centers.</p>
+<p>
+<img alt="The stand rotated, showing the chain and the tensioner arm in sketch, with an R.50 and a 2.50 center-to-center dimension." src="sw_chain_12.png" width="400" height="392">
+</p>
+<p>Revise the belt to have the sprocket's belt direction switched, and set the belt dimension to Driving and 32.55 inches.</p>
+<p>
+<img alt="The chain rerouted so it wraps the other way around the tensioner sprocket, forming a zigzag between the four sprockets." src="sw_chain_13.png" width="400" height="327">
+</p>
+<p>What is the angle, in degrees to two decimal places, between the vertical side of the base, and the edge shown of the tensioner sprocket arm?&nbsp;</p>
+<p>
+<img alt="Close-up of the blue tensioner arm and its sprocket next to the vertical edge of the base." style="max-width: 320px; max-height: 320px;" src="sw_chain_14.png">
+</p>
+<p>(Hint: From estimating it visually, you know it to be less than 45 degrees.)</p>
+<p>&nbsp;</p>
+</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Please upload your final assembly as a ZIP file.</div>

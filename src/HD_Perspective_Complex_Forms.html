@@ -1,0 +1,61 @@
+<p>Some objects can't be built from boxes and cylinders. A computer mouse, a car body, a tool handle, a stuffed animal. Their surfaces curve in more than one direction and change shape along their length. For these, you construct the form from <strong>cross-sections</strong>, slices through the object at key points along its length, then connect them. It's the hand-drawn version of a Loft in SolidWorks, which builds a solid through a series of profiles.</p>
+<p>This page builds on <strong>HD Perspective Construction: Cubes</strong>, <strong>HD Perspective Construction: Cylinders</strong>, and <strong>HD Perspective Construction: Booleans</strong>. Every rule from those pages still applies.</p>
+
+<h3><strong>First, Think Simple</strong></h3>
+<p>Complicated-looking is not the same as complicated. The ribbon below looks like a twisted organic shape, but it's a Boolean. Start with a cube, remove two smaller cubes from opposite corners, and round the bends. Before reaching for cross-sections, ask whether boxes, cylinders, and Booleans can do the job. If they can, use them. They're faster and more accurate.</p>
+<p><span style="background-color: #f1c40f;"><strong>INSERT ribbon_think_simple_steps.svg</strong></span></p>
+<p>Use cross-sections when the shape genuinely changes along its length.</p>
+
+<h3><strong>Three Line Weights</strong></h3>
+<ol style="list-style-type: decimal;">
+<li><span style="color: #9242b4;"><strong>Construction lines</strong></span> are light. The bounding box, center plane, section planes, the sections themselves, and the contour lines connecting them.</li>
+<li><strong>Object lines</strong> are noticeably darker. Hard edges where two surfaces meet, and visible ends of the form.</li>
+<li><strong>Outlines (cutting edges)</strong> are the darkest. The silhouette of the form, and anywhere it overlaps itself.</li>
+</ol>
+<p>On a smooth form, most of what you see is surface with no hard edges, so you'll often have far more construction than object lines. That's expected. Your traced overlay keeps only object lines and outlines.</p>
+
+<h3><strong>How Cross-Sections Behave</strong></h3>
+<ol style="list-style-type: decimal;">
+<li><span style="color: #03893d;"><strong>Each section sits in a plane, and the plane is drawn in perspective.</strong></span> Draw the rectangle the section fits inside first, using the same convergence rules as any box face. Never draw a section flat to the page.</li>
+<li><span style="color: #cf4a00;"><strong>Sections are perpendicular to the spine.</strong></span> The spine is the line running through the middle of the form along its length. Sections cut straight across it, like slices of bread.</li>
+<li><span style="color: #0e68b3;"><strong>A section touches its rectangle on all four sides.</strong></span> The top of a symmetric section touches at the center of the top edge, which you find with diagonals. The sides touch at the widest point, which isn't always halfway up.</li>
+<li><span style="color: #c71f23;"><strong>Sections change degree as they recede.</strong></span> Sections farther from the viewer open up and get rounder, just like the back ellipse of a horizontal cylinder.</li>
+<li><strong>The outline is tangent to the sections.</strong> The silhouette touches the outermost point of each section with smooth tangency, the same way a cylinder's walls meet its ellipses. No corners, no cat-eye cusps.</li>
+</ol>
+
+<h3><strong>Before You Draw: Plan in Orthographic</strong></h3>
+<p>Just like a Boolean object, a complex form starts with a plan. The difference is that the plan also tells you where your sections go and what shape each one is.</p>
+<ol style="list-style-type: decimal;">
+<li><strong>Draw the orthographic multiview.</strong> Front, top, and right side views, with no isometric. Note proportions in units.</li>
+<li><strong>Choose your section locations.</strong> Mark each one on the multiview with a cutting plane line, labeled A, B, C, and so on. Put them where the shape changes the most: near each end, at the widest point, and at the tallest point. The arrows point the way you're looking at each section.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_00a_multiview.svg</strong></span></li>
+<li><strong>Draw each section as a section view</strong> on a separate page, labeled A-A, B-B, and so on. Each section view shows the true shape of the form at that cut. Box each section in a light rectangle and note its width and height. That rectangle is the section plane you'll draw in perspective. If a section doesn't reach the base, like A-A and D-D on a mouse, note how far above the base it sits.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_00b_section_views.svg</strong></span></li>
+</ol>
+<p>With the plan done, the perspective drawing is mostly a matter of placing what you've already worked out.</p>
+
+<h3><strong>Constructing a Form From Cross-Sections</strong></h3>
+<p>The example is a computer mouse. It has one spine, it's symmetric side to side, and its shape changes along its length.</p>
+<ol style="list-style-type: decimal;">
+<li><strong>Box it.</strong> Construct the overall bounding box in mild perspective. Check the proportions against your plan (length to width to height) before going further.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_01_box_it.svg</strong></span></li>
+<li><strong>Find the center plane and spine.</strong> Use diagonals on the end faces to find their centers, then connect them. That's your spine. Draw the vertical center plane through it. For a symmetric form, every section is mirrored across this plane.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_02_center_plane.svg</strong></span></li>
+<li><strong>Place the section planes.</strong> Choose stations along the spine where the shape changes the most: usually the two ends, the widest point, and the tallest point. Subdivide with diagonals to place them, and draw each plane as a rectangle in perspective, sized from your section views. Label each plane with the letter of its cutting plane. Three to five sections are enough for most objects.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_03_section_planes.svg</strong></span></li>
+<li><strong>Draw each section.</strong> Fit the cross-section shape inside each plane, touching the rectangle on all four sides. A mouse's sections are flat on the bottom, bulge out to their widest point about a third of the way up, and dome over the top. Check that the sections get rounder as they recede.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_04_sections.svg</strong></span></li>
+<li><strong>Connect the sections with contour lines.</strong> Run light lines through matching points on every section: the top centerline, the widest point on each side, and the bottom edge. These lines show how the surface flows from one section to the next. If one looks lumpy, a section is out of place, so fix the section, not the line.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_05_contour_lines.svg</strong></span></li>
+<li><strong>Find the silhouette.</strong> Sketch the outline tangent to the outermost point of each section. Where the form turns away from you, the outline follows the widest contour. Check every section for smooth tangency.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_06_silhouette.svg</strong></span></li>
+<li><strong>Add the scroll wheel.</strong> The wheel is a short horizontal cylinder whose axis runs across the mouse, toward the width vanishing point. Box it first: a small box in perspective, as wide as the wheel and as tall and long as its diameter, centered on the spine. Find the center of each end face with diagonals and draw an ellipse in each face, touching all four sides. Connect the centers with the axis line. Then draw the two walls tangent to both ellipses. The far ellipse should be slightly rounder than the near one. Only the top of the wheel shows above the surface, so this is also a check on your sections: the wheel should poke out of the slot at about the height your plan shows.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_07_scroll_wheel.svg</strong></span></li>
+<li><strong>Trace object lines and outlines.</strong> Darken the hard edges and seams as object lines: the split between the two buttons, the seam behind them, the scroll wheel slot, and the visible part of the wheel (the near ellipse, the top wall line, and whatever shows of the far ellipse). The wheel sits in front of the seams, so stop those lines where the wheel hides them. Then darken the silhouette as the outline. Sections, contour lines, and the wheel's box stay light. They're construction.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_08_object_and_outline.svg</strong></span></li>
+<li><strong>Trace the overlay.</strong> On a clean sheet or new layer, trace only the object lines and outlines.<br><span style="background-color: #f1c40f;"><strong>INSERT complex_09_final_overlay.svg</strong></span></li>
+</ol>
+
+<h3><strong>Common Pitfalls</strong></h3>
+<ul>
+<li><strong>Outline first.</strong> Drawing the silhouette and then adding sections to fit it almost never works. The sections build the outline, not the other way around.</li>
+<li><strong>Flat sections.</strong> A section drawn straight-on, ignoring perspective, makes the form look like it's twisting toward the viewer.</li>
+<li><strong>Sections not perpendicular to the spine.</strong> Tilted sections skew the whole form.</li>
+<li><strong>Too few sections.</strong> If the shape changes between two sections and there's no section there, you're guessing. Add one.</li>
+<li><strong>Inconsistent degree.</strong> Sections that don't open up as they recede flatten the depth of the drawing.</li>
+<li><strong>Corners in the outline.</strong> Wherever the silhouette meets a section, it should be tangent. A corner or cusp means the outline is guessed, not constructed.</li>
+<li><strong>Contour lines drawn dark.</strong> They help you see the form, but they aren't edges. Keep them in construction weight.</li>
+</ul>
+
+<h3><strong>Why This Matters for CAD</strong></h3>
+<p>In SolidWorks, a Loft builds a solid through a series of profiles, and a Sweep moves one profile along a path. Choosing good profile locations is the same decision you make here when you choose section stations. If you can construct a form from sections on paper, you can plan the loft before you model it.</p>

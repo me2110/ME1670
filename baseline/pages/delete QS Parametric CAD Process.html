@@ -1,0 +1,45 @@
+<p>During this stage of the class, don't worry about copying steps or building things in SolidWorks.</p>
+<p>We will be focusing on the big-picture concepts - in many ways, more important than anything you will learn about the software.</p>
+<p>These skills can be translated to any CAD package. If you think you already know them from other CAD software, don't gloss over - SW is requires a higher level of rigor in your process than other packages.</p>
+<p>SolidWorks requires a much more rigorous process than other CAD software you might have used in the past. So it's important to know the prerequisites before you get started.</p>
+<p>
+<iframe style="width: 720px; height: 480px;" title="00 Parametric Thinking 1" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_rzs6a91t/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1200x628/playerSkin/32364501/" width="1200" height="628" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+<p>Demo Part File Shown in Tutorial: <a class="instructure_file_link" title="CSWA_Biohazard.SLDPRT" href="CSWA_Biohazard.SLDPRT" target="_blank" data-canvas-previewable="false">CSWA_Biohazard.SLDPRT</a>&nbsp;</p>
+<p>Download the flow chart as a PDF here: <a class="instructure_file_link instructure_scribd_file" title="Parametric CAD Process Flowchart.pdf" href="Parametric%20CAD%20Process%20Flowchart.pdf" target="_blank" data-canvas-previewable="false">Parametric CAD Process Flowchart.pdf</a>&nbsp;</p>
+<p>
+<img alt="Parametric CAD Flowchart by Marty Jacobson, with the Systematic Sketch Simplification Strategy as a side panel. A text version follows." src="Parametric%20CAD%20Process%20Flowchart.png" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/181596/files/18650387" data-api-returntype="File">
+</p>
+<details>
+<summary>Text version of the Parametric CAD Flowchart</summary>
+<ol>
+<li>Mentally remove all fillets, chamfers, holes, drafts, and shells.</li>
+<li>Identify parameters (variables given in the problem set, or design inputs from the customer).</li>
+<li>Identify the shape type that defines the most mass or the biggest feature in the form.</li>
+<li>Decide how to make it.
+<ul>
+<li>
+<strong>Basics.</strong> If it's symmetric around an axis, make a Revolve (requires 1 enclosed region plus 1 axis of revolution): find the axis of revolution and plane, then find key dimensions. If it's rectangular, extruded, or drafted (a pyramid), make an Extrude (requires 1 enclosed region): find the plane and origin, then find width, length, and height.</li>
+<li>
+<strong>Modifiers.</strong> A rounded corner: apply a Fillet. An angled corner: apply a Chamfer. A consistent thin wall or tube: apply a Shell. Modifiers go straight to "Is it done?"</li>
+<li>
+<strong>Special purpose.</strong> If it starts as one shape and smoothly transitions to another, make a Loft (requires 2 or more enclosed sketches): find start and end planes, then start and end continuities. If it's a convoluted tube or rail, make a Sweep (requires 1 enclosed profile and one open or closed rail): find the profile, then the rail.</li>
+</ul>
+</li>
+<li>For Basics and Special purpose features, apply the Systematic Sketch Simplification Strategy to create fully defined, parametric sketches, then apply the feature using the sketches just created.</li>
+<li>Is it done? If yes, you're finished. If no, return to step 3 and repeat as many times as necessary.</li>
+</ol>
+<p>
+<strong>The Systematic Sketch Simplification Strategy</strong>
+</p>
+<ol>
+<li>Locate just enough information to make a simple shape. For example, a rectangular item needs nothing more than length, width, and height. If a sketch will take more than a few clicks to make and fully define, simplify before starting the sketch.</li>
+<li>Select or create the correct plane. Use planes in this order: default planes (Front, Side, Top), planar faces of existing solids, then newly created construction planes (rare).</li>
+<li>Draw an approximate shape. Ignore chamfers, fillets, and offsets at first. Avoid overlapping regions if possible, saving that detail for a separate sketch. Just get the shapes enclosed.</li>
+<li>Apply basic geometric relationships in this order: <img src="swi_relations__horizontal.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">horizontal/<img src="swi_relations__vertical.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">vertical, <img src="swi_relations__tangent.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">tangency, <img src="swi_relations__parallel.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">parallel/<img src="swi_relations__perpendicular.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">perpendicular, then everything else (but not dimensions yet).</li>
+<li>Relate one vertex to the origin in 2 directions, using either dimensions (two, one for each axis of the sketch coordinate system) or <img src="swi_relations__coincident.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Coincident relationships.</li>
+<li>Move to the next closest vertex and fully define it, in one of these ways: related to adjacent geometry in a way that captures the design intent, using dimensions or geometric relations (best); related to adjacent geometry using relationships such as <img src="swi_relations__parallel.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">parallel, <img src="swi_relations__perpendicular.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">perpendicular, or <img src="swi_relations__midpoint.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">midpoint (good); or related to the origin using static dimensions in two directions (not proper parametric technique, and likely to cause problems if you change anything later).</li>
+<li>Is it fully defined? If no, return to step 6. If yes, save changes and exit Edit Sketch mode. Repeat as necessary.</li>
+</ol>
+</details>

@@ -1,0 +1,8 @@
+DESCRIPTION
+<p>Congratulations on your certification. Submit this to receive full credit for your second SolidWorks module. If you've already earned that credit by finishing the module, this changes nothing, and you can submit it anyway.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<strong>Submit to claim your credit.</strong>
+</div>

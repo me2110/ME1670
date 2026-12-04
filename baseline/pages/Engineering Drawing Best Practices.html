@@ -1,0 +1,361 @@
+<p>
+<span style="color: #03893d;">
+<span>When in doubt, reference ANSI/ASME Y14.5 or the </span>
+<a class="inline_disabled external" href="https://www.gtri.gatech.edu/pdfs/MSD_Drafting_Standards_for_GTRI_9_1_2011_updated_12_16.pdf" target="_blank">
+<span>GTRI Drafting Guidelines</span>
+<span class="external_link_icon" role="presentation">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+<span>&nbsp;(which are based on ANSI Y14.5).</span>
+</span>
+</p>
+<p>Some of the practices below are course rules that are stricter than the standard. They are here because they make a drawing easier for our vendor to read.</p>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Dimension Fully:</strong>
+<ul style="list-style-type: circle;">
+<li>The drawing should allow someone to recreate the part completely in CAD, without making any assumptions or taking any measurements other than the annotations provided on the drawing. Note that the dimensions do not need to be given in a way that is easiest for CAD modeling, rather the geometry should be given in a way that best communicates the function of the part or assembly.</li>
+<li>Give the overall length, width, and height first, measured to the outer edges of the part.</li>
+<li>A fillet or round ends at a tangent line, so a dimension that stops there is not an overall size and leaves the reader to add the radius. Measure to the edge, and call out the radius separately.<br>
+<img style="max-width: 100%; height: auto;" src="fillet_tangent_vs_edge.png" alt="Two drawings of the same rounded rectangular plate. The first, marked avoid, dimensions 44 and 24 between the fillet tangent points, so the overall size is not shown. The second, marked preferred, dimensions 60 and 40 to the part's edges with the corner radius called out separately as 4X R8." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826191" data-api-returntype="File">
+</li>
+<li>Don't dimension to tangent lines on an edge view. These look like clear anchors for dimensions in SolidWorks, but tangent blends are not discernible on physical parts.<br>
+<img style="max-width: 100%; height: auto;" src="tangent_lines_edge_view.png" alt="Two drawings of a block with a rounded top, each with a front view and a right side view. The first, marked avoid, dimensions 20 on the right side view from the bottom to the thin tangent line where the fillet ends. The second, marked preferred, dimensions the 30 overall height on the front view, where the rounded shape shows, with the radius called out as 2X R10." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826223" data-api-returntype="File">
+</li>
+<li>Every feature needs both its size and its location, in each direction, from a datum edge or another feature. Tolerances on size and location stack together, requiring care in selecting the appropriate values to ensure assembly and function.<br>
+<img style="max-width: 100%; height: auto;" src="size_and_location.png" alt="Two drawings of the same plate with a hole and a rectangular window. The first, marked avoid, gives the hole a diameter and a horizontal location but no vertical location, and gives the window a location but no width or height. The second, marked preferred, gives each feature its size and a location in both directions from the left and bottom edges." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835131" data-api-returntype="File">
+</li>
+<li>Internal features such as pocket depths, floor thicknesses, and bores need dimensions just like external ones. If a feature only shows as dashed lines, add a section view so it appears as a solid edge, and dimension it there.<br>
+<img style="max-width: 100%; height: auto;" src="internal_features_in_section.png" alt="Two drawings of a block with a rectangular pocket, each with a top view above a second view. The first, marked avoid, shows the pocket as hidden lines in the front view and dimensions its 30 width and 15 depth to those dashed lines. The second, marked preferred, adds cutting plane A-A to the top view and puts the same 30 and 15 dimensions on Section A-A, where the pocket appears as solid edges." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826203" data-api-returntype="File">
+</li>
+<li>Put geometry on the views, not in text notes. A note like "13 BELOW SURFACE" leaves the reader guessing which surface you mean.</li>
+<li>Avoid implied dimensions. When features line up, draw one centerline through them and locate the centerline with a single dimension. The centerline is what tells the reader the features share that position. Without it, a dimension to one feature locates only that feature, and the others still need their own.<br>
+<img style="max-width: 100%; height: auto;" src="aligned_features_one_centerline.png" alt="Two drawings of the same plate with three holes in a row. The first, marked avoid, dimensions the first hole 20 from the bottom edge and has no centerline, so the other two holes, circled in red, have no height given. The second, marked preferred, draws one centerline through all three holes and locates it with a single 20 dimension." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826157" data-api-returntype="File">
+</li>
+<li>Define complex features with the values a vendor would need, such as pitch, number of turns, and profile for a helix.</li>
+<li>Notes describe the finished part, not how you modeled it. The vendor does not need to know you used a circular pattern. They need "37X EQUALLY SPACED" and the size.<br>
+<img style="max-width: 100%; height: auto;" src="notes_describe_finished_part.png" alt="Two drawings of the same disk with eight holes on a 30 diameter bolt circle. The first, marked avoid, calls out one hole as diameter 4 THRU with a note reading made with circular pattern, 8 instances. The second, marked preferred, uses the callout 8X diameter 4 THRU, equally spaced." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835121" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<strong>Dimension What the Function Depends On:</strong>
+<ul>
+<li>When two features have to work together, dimension the relationship directly. For example, give the center distance between two shaft holes that carry meshing gears as one dimension. Do not leave it out, and do not leave it to be calculated from a chain of other dimensions, where errors stack up.<br>
+<img style="max-width: 100%; height: auto;" src="function_center_distance.png" alt="Two drawings of the same plate with two shaft holes. The first, marked avoid, locates each hole 20 from its nearest edge on an 80 wide plate, so the gear center distance has to be calculated. The second, marked preferred, locates one hole 20 from the edge and gives the 40 center distance between the holes directly." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826193" data-api-returntype="File">
+</li>
+<li>Show how parts are held together. A clearance hole needs something to fasten into, so show or note the mating thread, nut, pin, or insert.<br>
+<img style="max-width: 100%; height: auto;" src="show_how_parts_fasten.png" alt="Two section views of a cover sitting on a base, with a 3.4 diameter clearance hole through the cover. The first, marked avoid, shows the same plain 3.4 diameter hole straight through the base, with nothing for a screw to fasten into. The second, marked preferred, shows a hex pocket for an M3 nut at the bottom of the hole in the base." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835129" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<strong>Single Dimensioning:</strong>
+<ul>
+<li>Each feature should be dimensioned only once, on one view, with one value. To a vendor, multiple identical values imply that you are communicating conflicting information, which forces the vendor to stop and call you to find out if the information matters or not. You might think that you saved time on an engineering drawing, but you're going to pay far more for a vendor to educate you on drafting standards than if you do it yourself.<br>
+<img style="max-width: 100%; height: auto;" src="one_dimension_per_feature.png" alt="Two drawings of a stepped block, each with a top view above a front view. The first, marked avoid, gives the 60 overall width on both the top view and the front view. The second, marked preferred, gives the 60 once, on the front view." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835125" data-api-returntype="File">
+</li>
+<li>If a chain of dimensions adds up to an overall, show the overall as a <strong>reference dimension</strong> in parentheses, for example (8). A reference dimension is for information only. Overall sizes are the one calculated value you always keep.<br>
+<img style="max-width: 100%; height: auto;" src="chain_with_reference_overall.png" alt="Two drawings of the same stepped block. The first, marked avoid, chains 15 and 25 across the top and repeats the 40 overall as a regular dimension on the bottom. The second, marked preferred, stacks the overall directly outside the 15 and 25 chain as a reference dimension in parentheses, (40)." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826177" data-api-returntype="File">
+</li>
+<li>Two different features that happen to share the same value are not double dimensioning. Dimension each one, ideally using NX notation as described below to group callouts of identical features.</li>
+</ul>
+</li>
+<li>
+<strong>Dimension Placement (Tell a Story):</strong>
+<ul>
+<li>Place each dimension on the view that best shows the feature's true shape, and keep the dimensions for one feature or pattern together. Dimensions placed wherever they happen to fit force the reader to hunt.<br>
+<img style="max-width: 100%; height: auto;" src="scattered_vs_grouped.png" alt="Two drawings of the same plate with two small holes and one large hole, carrying the same dimensions. The first, marked avoid, spreads dimensions over all four sides, puts a dimension and a note inside the part, and runs a leader and extension lines across it. The second, marked preferred, stacks the overall sizes outside, keeps each feature's size and location together, and keeps everything outside the part." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826215" data-api-returntype="File">
+</li>
+<li>For a complex shape, pick a clear starting point, such as an edge, a centerline, or a pivot hole, and build the dimensions out from it so the reader can follow the shape the way it was designed.<br>
+<img style="max-width: 100%; height: auto;" src="complex_shape_starting_point.png" alt="Two drawings of the same three-step block. The first, marked avoid, dimensions 20 from the left edge, 25 from the right edge, 12 down from the top, and 14 up from the bottom, so the dimensions start from four different edges. The second, marked preferred, highlights the left and bottom edges in green and stacks 20, 45, and 70 from the left edge and 14, 28, and 40 from the bottom edge." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826185" data-api-returntype="File">
+</li>
+<li>Place dimension text and notes outside the part's outline. Leaders and arrows may reach inside, but keep them short, attach them from outside the part, and do not run them across section hatching or across the part to reach a distant feature.<br>
+<img style="max-width: 100%; height: auto;" src="annotations_outside_part.png" alt="Two drawings of the same plate with one large hole. The first, marked avoid, places the 60 and 40 dimensions and the diameter 16 THRU note inside the part outline. The second, marked preferred, places the 60 and 40 dimensions outside the part and the diameter 16 THRU callout outside on a short leader." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826165" data-api-returntype="File">
+</li>
+<li>Don't allow annotations or dimensions to cross or overlap each other. Every number should stand clear of other text, arrows, and lines. Where an area is crowded, stagger the dimension lines or add a detail view.<br>
+<img style="max-width: 100%; height: auto;" src="dimension_text_readable.png" alt="Two drawings of the same plate with two narrow notches. The first, marked avoid, squeezes three dimensions of 4 into the space above the notches so the arrows and numbers pile up. The second, marked preferred, circles the notches as Detail A and shows them enlarged in a separate detail view, where the three dimensions of 4 have room." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826189" data-api-returntype="File">
+</li>
+<li>
+<strong>Stack dimensions from smallest to largest.</strong> Put the smallest dimensions closest to the part and work outward, with the overall size on the outside. The reader then moves from the overall size in to the details, and no extension line has to cross a dimension line. If two dimension lines cross, one of them is in the wrong place.<br>
+<img style="max-width: 100%; height: auto;" src="dimension_hierarchy_no_crossing.png" alt="Two drawings of the same plate with two holes. The first, marked avoid, places the 70 overall closest to the part with 45 and 15 outside it, and the 40 overall inside the 12, so extension lines cross dimension lines at four circled points. The second, marked preferred, stacks 15 closest to the part, then 45, then 70 outside, with 12 inside 40, and nothing crosses." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826187" data-api-returntype="File">
+</li>
+<li>
+<strong>Keep a dimension chain and its overall together.</strong> Stack the overall directly outside the dimensions that make it up, on the same view, with the smaller dimensions closest to the part. For example, a 3 hub width and a 5 face width belong on the same view as their (8) overall width.<br>
+<img style="max-width: 100%; height: auto;" src="chain_and_overall_same_view.png" alt="Two drawings of a stepped block, each with a top view above a front view. The first, marked avoid, puts the 3 and 5 chain on the front view and the (8) reference overall on the top view. The second, marked preferred, stacks the (8) directly outside the 3 and 5 on the front view." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826173" data-api-returntype="File">
+</li>
+<li>Group analogous features. For example, put a plate thickness and a pin length side by side on one view so the reader can compare them at a glance.<br>
+<img style="max-width: 100%; height: auto;" src="group_analogous_features.png" alt="Two drawings of the same plate with a pin standing on it. The first, marked avoid, puts the 10 plate thickness on the left and the 15 pin length on the right. The second, marked preferred, puts the 15 and 10 in one line on the right with the (25) reference overall outside them." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826197" data-api-returntype="File">
+</li>
+<li>Line up chained dimensions on one common dimension line.<br>
+<img style="max-width: 100%; height: auto;" src="chained_dimensions_one_line.png" alt="Two drawings of the same plate with three holes in a row. The first, marked avoid, places the three 15 spacing dimensions at three different heights. The second, marked preferred, lines up the three 15 dimensions on one common dimension line with the 60 overall outside." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826181" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<strong>Locating Features:</strong>
+<ul>
+<li>Locate holes, pins, bosses, and slots by their centers, not their edges.</li>
+<li>Mark the centers you dimension from. Add a center mark to every hole and to any arc whose center you dimension, and end the dimension on the mark. In SolidWorks, use the <img src="swi_annotation__center_mark.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Center Mark tool on the Annotation tab.<br>
+<img style="max-width: 100%; height: auto;" src="locate_from_centers.png" alt="Two drawings of the same plate with one hole. The first, marked avoid, locates the hole 15 from each plate edge to the edge of the hole, with no center mark. The second, marked preferred, locates the hole 20 from each plate edge to its center mark." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826205" data-api-returntype="File">
+</li>
+<li>Use design-intent values. A value like 22.01, 12.70, or R18.9 usually means it came from sketching or a unit conversion and not from a decision you made. Ask yourself, "why not 22?"</li>
+</ul>
+</li>
+<li>
+<strong>Orthographic Projections:</strong>
+<ul>
+<li>Use standard orthographic views (front, top, side) in third-angle projection: the top view directly above the front view, and the right side view directly to the right of the front view. A rear view goes to the right of the right side view.<br>
+<img style="max-width: 100%; height: auto;" src="third_angle_view_placement.png" alt="Two arrangements of the same front, top, and right side views of an L-shaped block. The first, marked avoid, places the right side view to the left of the front view and the top view below it. The second, marked preferred, places the top view above the front view and the right side view to its right, with edges lined up between views." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826147" data-api-returntype="File">
+</li>
+<li>Projected views must line up with the front view and use the <strong>same scale</strong> as the front view, so edges carry across from view to view. If a feature needs more magnification, use a detail view and label its scale.<br>
+<img style="max-width: 100%; height: auto;" src="projected_view_scale.png" alt="Two layouts of a front view and a right side view of an L-shaped block. The first, marked avoid, draws the right side view at a larger scale than the front view, so its edges do not line up with the front view. The second, marked preferred, draws both at the same scale with edges carrying straight across." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826207" data-api-returntype="File">
+</li>
+<li>Choose a view scale that fills the sheet. A part drawn small in a large empty sheet leaves its dimensions crowded against the geometry.<br>
+<img style="max-width: 100%; height: auto;" src="use_the_sheet_space.png" alt="Two drawing sheets showing the same part with the same dimensions. The first, marked avoid, draws the views small in one corner of a mostly empty sheet, with dimensions crowded together. The second, marked preferred, draws the views at a larger scale that fills the sheet, with every dimension clear of the part." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826151" data-api-returntype="File">
+</li>
+<li>Select views that best represent the part's shape and features, and remove views that add no new information. A simple cylindrical pin needs two views.</li>
+</ul>
+</li>
+<li>
+<img src="swi_drawing__section_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">
+<strong>Section Views:</strong>
+<ul>
+<li>Use section views to reveal internal features such as pockets, steps, and bores, even on simple parts.</li>
+<li>Any view with hatched cut faces is a section view. It needs a cutting plane line with arrows on the view it is cut from, and a matching label ("SECTION A-A") directly below the view.</li>
+<li>The cutting-plane arrows show the direction you are looking. Place the section where the matching projected view would go in third-angle projection, which is the side <strong>opposite</strong> where the arrows point. For example, if the arrows point left, the section goes to the right.<br>
+<img style="max-width: 100%; height: auto;" src="section_view_placement.png" alt="Two layouts of a front view with a vertical cutting plane A-A whose arrows point left. The first, marked avoid, places Section A-A to the left of the front view, on the side the arrows point to. The second, marked preferred, places Section A-A to the right of the front view, opposite the arrows." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826217" data-api-returntype="File">
+</li>
+<li>Draw the section at the same scale as its parent view when you can. A larger scale is acceptable when the features need it to be read clearly. Label the scale on the view.</li>
+<li>Don't place a section where it crowds a standard view (for example, a section above the front view next to the top view creates two adjacent "top views"). Flip the cutting-plane arrows and place the section on the open side instead.</li>
+</ul>
+</li>
+<li>
+<img src="swi_drawing__auxiliary_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">
+<strong>Auxiliary Views, <img src="swi_assembly__exploded_view.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Exploded Views, and Alternate Position Views:</strong>
+<ul>
+<li>Use auxiliary views to show inclined surfaces in their true shape.</li>
+<li>Use exploded views to show how things go together.</li>
+<li>Use alternate position views to show the range of motion of your design.</li>
+</ul>
+</li>
+<li>
+<strong>Isometric View:</strong>
+<ul>
+<li>Include one on every part sheet. It shows the reader the overall shape before they read the orthographic views.</li>
+<li>Don't put dimensions on the isometric view.</li>
+<li>Orient it to show the most informative side of the part (for example, the underside if that is where the features are).</li>
+<li>Use line display or "shaded with edges." A solid black shaded view hides the edges.</li>
+</ul>
+</li>
+<li>
+<strong>Revolved or Radial Dimensions:</strong>
+<ul>
+<li>Dimension revolved features by their diameters, across the full feature. Don't dimension from the centerline (the axis of revolution) out to an edge.<br>
+<img style="max-width: 100%; height: auto;" src="revolved_features_diameters.png" alt="Two side views of the same stepped round shaft with its centerline. The first, marked avoid, dimensions 15 and 10 from the centerline out to the edge of each step. The second, marked preferred, dimensions each step across its full width as diameter 30 and diameter 20." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835127" data-api-returntype="File">
+</li>
+<li>Use "Ø" for full circles and for arcs larger than a half circle. Holes and bores are always diameters, never radii. If SolidWorks leaves the Ø off, the dimension is probably attached to the wrong geometry. <br>Use "R" for any arc of 180° or less, such as a fillet or a rounded corner.<br>
+<img style="max-width: 100%; height: auto;" src="radius_vs_diameter.png" alt="Two drawings of the same plate with one rounded corner and one hole. The first, marked avoid, labels the corner arc diameter 28, with a dashed circle showing the full circle the reader would imagine. The second, marked preferred, labels the corner arc R14. The hole is labeled diameter 10 THRU in both." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826209" data-api-returntype="File">
+</li>
+<li>Only use Ø on features that are actually round. The width of a slot or a rectangular feature is a plain linear value.</li>
+<li>Dimension spheres and ball features with "SØ" or "SR."<br>
+<img style="max-width: 100%; height: auto;" src="spherical_diameter.png" alt="Two drawings of the same pin with a ball on its end. The first, marked avoid, calls out the ball as diameter 12. The second, marked preferred, calls it out as S diameter 12, for spherical diameter. The stem is diameter 6 in both." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835135" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<strong>Grouped Dimensions:</strong>
+<ul>
+<li>Grouped dimensions are used to indicate that a dimension applies to multiple, identical features. This reduces clutter and makes the drawing easier to read. It saves time, and reduces the chance for errors when creating, reviewing, and updating drawings.<br>
+<img style="max-width: 100%; height: auto;" src="repeated_features_nx.png" alt="Two drawings of the same plate with four identical holes. The first, marked avoid, gives each hole its own diameter 3.4 callout. The second, marked preferred, uses one callout reading 4X diameter 3.4 THRU." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826211" data-api-returntype="File">
+</li>
+<li>"NX" notation, where "N" represents the number of times the dimension repeats. The count comes first. Write "4X", not "4x" or "X4".
+<ul>
+<li>"4X Ø10" indicates that there are four holes with a diameter of 10 units.</li>
+<li>"6X 5" indicates that there are six features that are 5 units in size.</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<img src="swi_annotation__hole_callout.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">
+<strong>Hole Callouts:</strong>
+<ul>
+<li>Describe each hole with one callout. Give the diameter, then a depth using the depth symbol for a blind hole, for example "Ø2.9 ↧ 5". Add THRU when the views do not already make it clear that the hole goes through, for example "Ø3.4 THRU".</li>
+<li>Put a blind hole's depth in the callout, not as a separate dimension on a section view and never to the dashed hole bottom. Keep the section view to show the hole.<br>
+<img style="max-width: 100%; height: auto;" src="hole_depth_in_callout.png" alt="Two drawings of a block with a blind hole, each showing a top view and a front view with the hole in hidden lines. The first, marked avoid, calls out diameter 4.2 on the top view and dimensions the 9 depth to the dashed hole bottom on the front view. The second, marked preferred, gives diameter 4.2 depth 9 in one callout on the top view and has no dimension on the hidden lines." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826201" data-api-returntype="File">
+</li>
+<li>Call out a counterbored or countersunk hole as one feature, for example "4X Ø3.4 ⌴ Ø6 ↧ 3". Split across two leaders, the two diameters read as two unrelated holes. The easiest way is to make the hole with the <img src="swi_features__hole_wizard.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Hole Wizard and label it with the <img src="swi_annotation__hole_callout.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Hole Callout tool.<br>
+<img style="max-width: 100%; height: auto;" src="counterbore_one_callout.png" alt="Two drawings of the same plate with four counterbored holes. The first, marked avoid, uses one leader for 4X diameter 3.4 THRU and a second leader on a different hole for 4X diameter 6 depth 3. The second, marked preferred, uses a single callout reading 4X diameter 3.4 THRU, counterbore diameter 6, depth 3." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826111" data-api-returntype="File">
+</li>
+<li>Use the counterbore (⌴), countersink (⌵), and depth (↧) symbols instead of words like "DEEP" or "DIA." They are in the symbol options of the SolidWorks dimension text box.</li>
+<li>Turn off <img src="swi_features__hole_wizard.png" alt="" width="20" height="20" style="vertical-align: middle; margin-right: 4px;">Hole Wizard options that do not apply, such as a tiny near-side countersink. The callout should show only what the vendor needs to make.</li>
+<li>State the hole diameter, for example Ø3.4 for an M3 clearance hole. On its own, "M3" in a callout reads as a tapped hole. If you include a fastener size, make it clear whether the hole is a clearance hole, a tapped hole, or a hole for a heat-set insert.</li>
+<li>Chamfers are written as a size and an angle, "0.5 X 45°", or as two sizes measured along the two surfaces. An angle alone is not enough, and don't add a diagonal dimension.</li>
+<li>Dimension a hex pocket or nut trap by its distance across flats and its depth, not by side length, corner-to-corner size, or 60° angles. Give a rotation angle only if the flats are not square to a nearby edge.<br>
+<img style="max-width: 100%; height: auto;" src="hex_pocket_across_flats.png" alt="Two drawings of the same block with a hexagonal pocket. The first, marked avoid, dimensions the hexagon by its 5.8 side length and its 11.5 corner-to-corner size. The second, marked preferred, gives a single 10 dimension across the flats." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826199" data-api-returntype="File">
+</li>
+</ul>
+</li>
+<li>
+<strong>Units and Precision:</strong>
+<ul>
+<li>The units note in the title block must name the correct unit, spelled correctly, on every sheet, for example "UNLESS OTHERWISE SPECIFIED, ALL DIMENSIONS ARE IN MILLIMETERS."</li>
+<li>
+<strong>Metric:</strong> the number of decimal places does not state a tolerance, so 40 and 40.00 mean the same thing. Leave off trailing zeros (3.4, not 3.40), write whole numbers without a decimal (5, not 5.0), and put a zero before the decimal point below 1 (0.5, not .5). Round to values the vendor can hold, which means no finer than 0.1 mm.<br>
+<img style="max-width: 100%; height: auto;" src="clean_metric_values.png" alt="Two drawings of the same plate with a hole and a chamfered corner. The first, marked avoid, shows 70.00, 40.01, diameter 5.00 THRU, and a chamfer written .5 X 45 degrees. The second, marked preferred, shows 70, 40, diameter 5 THRU, and 0.5 X 45 degrees." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826183" data-api-returntype="File">
+</li>
+<li>
+<strong>Inch:</strong> the number of decimal places does state the tolerance. Give controlled features three places (a 1/8 in. bore is Ø.125, not Ø.13), use coarser values everywhere else, and never use four places. Write no zero before the decimal point (.25), and use decimals instead of fractions except inside a standard designation such as a 3/8-16 UNC thread.</li>
+<li>Check thin walls, floors, ribs, pins, and slots against the 0.5 mm (.020 in) minimum feature size. Work out the thinnest section from your dimensions before you finalize the design.</li>
+<li>Use one unit system per drawing. If you include a metric value on an inch drawing (common with gears), include the unit, for example "6.4 mm." Don't put it in parentheses, since parentheses mean a reference dimension.</li>
+</ul>
+</li>
+<li>
+<p dir="ltr">
+<strong>Tolerances, Clearances, and Notes</strong>
+</p>
+<p dir="ltr">No process makes a part exactly to the numbers on the drawing. Three words keep this straight:</p>
+<ul dir="ltr">
+<li>
+<strong>Nominal</strong> is the value you put on the drawing.</li>
+<li>
+<strong>Tolerance</strong> is how far the finished part may vary from nominal. It comes from the process. Our vendor holds about ±0.1 mm (±.004 in), on the size of a feature and again on its location.</li>
+<li>
+<strong>Clearance</strong> is the gap you design between two mating parts so they still go together after both have varied. It comes from you.</li>
+</ul>
+<p dir="ltr">
+<strong>Tolerances stack.</strong> Say an M3 screw passes through a Ø3.3 hole in one part and a Ø3.3 hole in the next. If both holes print 0.1 small, each is Ø3.2, which leaves 0.1 of room on each side of the screw. If each hole also lands 0.1 off its location, in opposite directions, the two holes are 0.2 out of line, and that room is used up exactly. So 0.3 of clearance is about the least that will reliably go together with this vendor. A Ø3.1 hole would look fine in CAD and bind in your hand.</p>
+<p dir="ltr">
+<strong>Decide what is controlled.</strong> Controlled features are the ones the function depends on: bores, pin holes, press or clearance fits, mating slots, and locations such as the hole spacing on a base plate that sets a gear center distance. To say how tightly a controlled feature has to be held, put a tolerance on the dimension, for example 40 ±0.1. Leave everything else as a clean value. If one tolerance applies to the whole sheet, state it once in a note. Don't repeat the same tolerance on every dimension, because then nothing stands out as important. A general tolerance block is not required this semester.</p>
+<p dir="ltr">
+<img style="max-width: 100%; height: auto;" src="tolerance_where_it_matters.png" alt="Two drawings of the same plate with two shaft holes. The first, marked avoid, puts plus or minus 0.1 on every dimension and on the hole callout. The second, marked preferred, puts plus or minus 0.1 only on the 40 center distance between the holes and leaves every other value plain." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835137" data-api-returntype="File">
+</p>
+<p dir="ltr">
+<strong>Say what each fit is for.</strong> When a screw, pin, nut, or shaft mates with a feature, tell the vendor what it mates with and whether it should press in, slip in, or spin freely (see section 5.2 of the GTRI Drafting Guidelines). A small difference in nominal values, such as a Ø3.3 hole for a 3 mm screw, does not tell the reader it was on purpose. A note does. For printed parts, clearances of about 0.1 to 0.3 mm are a reasonable starting point. For a printed part that must fit a pin precisely, a callout like "Ø3 H7 / PRINT Ø2.8 &amp; REAM TO SUIT" tells the vendor exactly what to do.</p>
+<p dir="ltr">
+<strong>Write a notes block.</strong> Put general notes in one numbered list on the sheet, in capitals, under the heading NOTES. A good note names the feature, says what it fits, and gives the clearance you planned. This example is from a student drawing in this course:</p>
+<pre>
+<code>NOTES:
+ALL DIMENSIONS IN MM.
+1. 3D PRINTED PART.
+2. PIVOT HOLES Ø3.3 FIT M3 SCREWS WITH 0.3 CLEARANCE.
+3. ⌴ Ø6.2 ↧ 3.3 COUNTERBORE FITS M3 SCREW HEAD (Ø5.5 X 3) WITH CLEARANCE.
+4. HEX POCKET FITS M3 THIN NUT (5.5 ACROSS FLATS X 1.8) WITH 0.2 CLEARANCE.
+5. HARDWARE: M3 X 16 SCREW (MCMASTER-CARR 91292A115), THIN HEX NUT (MCMASTER-CARR 90695A033)</code>
+</pre>
+<ul dir="ltr">
+<li>Name the process. "3D PRINTED PART" tells the reader what tolerance to expect.</li>
+<li>For each fit, give the mating part and its size, so the reader can check your clearance without looking anything up.</li>
+<li>List purchased hardware with its size and part number.</li>
+<li>A note explains intent. The callout on the view still defines the feature, so any value repeated in a note has to match the callout exactly.</li>
+<li>Keep it short. Notes describe the finished part, not how you modeled it.</li>
+</ul>
+<p dir="ltr">
+<img style="max-width: 100%; height: auto;" src="notes_explain_fits.png" alt="Two drawings of the same plate with two counterbored holes called out as 2X diameter 3.3 THRU, counterbore diameter 6.2, depth 3.3. The first, marked avoid, has no notes, so the reader cannot tell whether 3.3 for an M3 screw is intended. The second, marked preferred, adds a notes block: 3D printed part, 3.3 diameter holes fit M3 screws with 0.3 clearance, counterbore fits M3 screw head with clearance, and the hardware part number." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79835123" data-api-returntype="File">
+</p>
+<p dir="ltr">Industry states these requirements more exactly with limit dimensions, standard fit classes, and geometric dimensioning and tolerancing (GD&amp;T). Those are beyond this course. A ± tolerance on the dimensions that matter, plus clear notes, tells our vendor what it needs to know.</p>
+</li>
+<li>
+<p dir="ltr">
+<strong>Detailing Slots</strong>
+</p>
+<p dir="ltr">A slot with rounded ends is defined by its width and its length. Dimension the width once, as a plain value with no Ø, then either the overall length or the center-to-center distance between the end arcs. Mark the ends “2X R” with no value. The radius is always half the width, so giving it a number would double-dimension the slot. Locate the slot from a datum edge or feature to its centerline or to the center of one end arc, whichever matches how the slot works in your design. If the slot holds a fastener that slides, center-to-center is usually the better choice because it shows the actual travel.</p>
+<p dir="ltr">
+<img style="max-width: 100%; height: auto;" src="slot_dimensioning.png" alt="Two drawings of the same plate with a rounded-end slot. The first, marked avoid, gives both a 20 center-to-center length and a 26 overall length, calls the end radius 2X R3, and puts a diameter symbol on the 6 width. The second, marked preferred, gives the 6 width, the 20 center-to-center length, and 2X R with no value." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826221" data-api-returntype="File">
+</p>
+<p dir="ltr">Example for a slot 6 wide with 20 of travel:</p>
+<pre>
+<code>6         (WIDTH)
+20        (CENTER TO CENTER OF END ARCS)
+2X R      (NO VALUE, EQUALS HALF THE WIDTH)</code>
+</pre>
+<p dir="ltr">Or, using overall length:</p>
+<pre>
+<code>6         (WIDTH)
+26        (OVERALL LENGTH)
+2X R</code>
+</pre>
+<p dir="ltr">Use one or the other, never both. For identical slots, use NX notation as with holes, for example “3X 6” on the width. For a slot through only part of the thickness, add the depth with the depth symbol, for example “↧ 4”.</p>
+<p dir="ltr">The same rule applies to any rounded end: if a rounded end is formed by a full radius across a width (a rounded tab or the end of a link), dimension the width and mark the radius "R" with no value.</p>
+<p dir="ltr">Square-ended slots (like a milled keyway) are just width, length, and depth, with no radius callout. Arc-shaped slots are dimensioned by the radius of the slot’s centerline, the angle it sweeps, and the width.</p>
+</li>
+<li>
+<p dir="ltr">
+<strong>Detailing Purchased Gears (McMaster-Carr)</strong>
+</p>
+<p dir="ltr">Gear teeth are not dimensioned directly, not even in a detail view. The tooth profile is fully defined by a few standard parameters, so list those in a note instead. Tooth depths and tooth angles on the views add clutter and can conflict with the note. Start the note with “DERIVED FROM MCMASTER-CARR” and the part number (or "SELF DERIVED" if you generated the gear yourself), then give the module (metric) or diametral pitch (inch), the pressure angle, and the number of teeth. Copy these values from the McMaster-Carr listing. Then dimension every other physical feature on the views as usual. That means bore, hub diameter, hub width, face width, overall width, and any keyways or set screw holes. These are usually the features you changed, so they matter most to the vendor.</p>
+<p dir="ltr">Module or diametral pitch, pressure angle, and number of teeth <strong>define</strong> the gear. Pitch diameter and outside diameter are <strong>derived</strong> from them, so show those only as reference dimensions in parentheses. Check your numbers before you submit:</p>
+<ul dir="ltr">
+<li>Metric: pitch diameter = module × teeth. Outside diameter = module × (teeth + 2).</li>
+<li>Inch: pitch diameter = teeth ÷ diametral pitch. Outside diameter = (teeth + 2) ÷ diametral pitch.</li>
+<li>Pressure angle is usually 20° or 14.5°. A 90° value is the shaft angle of a miter gear pair, not a pressure angle.</li>
+</ul>
+<p dir="ltr">Metric example for 2664N395:</p>
+<pre>
+<code>GEAR DATA
+DERIVED FROM MCMASTER-CARR 2664N395
+MODULE 2
+PRESSURE ANGLE 20°
+NUMBER OF TEETH 24
+PITCH DIAMETER (48)</code>
+</pre>
+<p dir="ltr">Dimensions shown on the views:</p>
+<ul dir="ltr">
+<li>Ø12 bore</li>
+<li>Ø38 hub</li>
+<li>10 hub width/thickness</li>
+<li>20 face width/thickness</li>
+<li>(30) overall width/thickness, reference, stacked outside the 10 and 20 on the same view</li>
+<li>(Ø52) outside diameter, reference</li>
+</ul>
+<p dir="ltr">
+<img style="max-width: 100%; height: auto;" src="gear_reference_dimensions.png" alt="Two drawings of the same 24-tooth gear. The first, marked avoid, dimensions a 4.5 tooth depth, gives the outside diameter as a regular diameter 52 dimension, and has no gear data note. The second, marked preferred, has a gear data note listing derived from McMaster-Carr 2664N395, module 2, pressure angle 20 degrees, 24 teeth, and pitch diameter 48 as a reference, with the outside diameter shown as a reference in parentheses and the bore as diameter 12 THRU." width="900" data-api-endpoint="https://gatech.instructure.com/api/v1/courses/592452/files/79826195" data-api-returntype="File">
+</p>
+<p dir="ltr">Inch example, 20 diametral pitch with 25 teeth:</p>
+<pre>
+<code>GEAR DATA
+DERIVED FROM MCMASTER-CARR [PART NUMBER]
+DIAMETRAL PITCH 20
+PRESSURE ANGLE 20°
+NUMBER OF TEETH 25
+PITCH DIAMETER (1.25)</code>
+</pre>
+<p dir="ltr">Outside diameter (Ø1.35), reference. If your drawing is in inches but the gear is metric, keep the module and add the unit to any metric value, or give its inch equivalent.</p>
+<p dir="ltr">
+<strong>The note has to describe the part as drawn.</strong> If you scaled a catalog gear, list the scaled values, not the catalog ones, and check that the module or pitch, tooth count, and pitch diameter still agree with each other and with the geometry.</p>
+<p dir="ltr">
+<strong>Gears that mesh</strong> must share the same module or diametral pitch and the same pressure angle. In a planetary set, the ring needs as many teeth as the sun plus two planets. Check your set before printing, since a mismatch cannot be fixed at assembly. Then make sure the part that carries the gears gives their center distance as one dimension.</p>
+<p dir="ltr">If you remove teeth to make a sector gear, keep the number of teeth of the full gear and add the sector, for example “NUMBER OF TEETH 20 (7-TOOTH SECTOR)”, so the note still matches the pitch diameter.</p>
+<p dir="ltr">Racks get a similar note (module or diametral pitch, pressure angle, number of teeth). Toothed belt pulleys need at least a note describing the belt they drive. Roller chain sprockets are not gears: title the note "SPROCKET DATA" and list the chain size, the chain pitch, the number of teeth, and the pitch diameter as a reference. Chain pitch is the spacing of the chain rollers, not a diameter.</p>
+</li>
+<li>
+<strong>Going Further (good industry practice, not required):</strong>
+<ul>
+<li>
+<strong>Threads in printed parts:</strong> small threads tapped directly into printed plastic tend to strip. A heat-set insert or a nut trap is the usual solution, and the drawing calls out the insert or the trap geometry.</li>
+<li>
+<strong>Engraved or embossed text:</strong> text is a manufactured feature. Give its height, depth, and font (see section 5.3.3 of the GTRI Drafting Guidelines), and check that it is not mirrored in your model.</li>
+</ul>
+</li>
+</ol>
+<h2>SolidWorks Clean-Up Before You Export</h2>
+<ul>
+<li>
+<strong>Mustard-yellow annotations:</strong> a dimension or center mark shown in yellow is "dangling," meaning the geometry it referenced changed and it is no longer accurate. Delete it and re-apply it.</li>
+<li>
+<strong>Quartered black and white circles:</strong> the SolidWorks dowel pin symbol and the center of mass symbol look like this. Neither is part of ASME Y14.5, and they can be mistaken for a hole or hide the hole underneath. Remove them. The center of mass marker is under View &gt; Hide/Show &gt; Center of Mass. Use a fit callout to show that a hole is for a dowel pin.</li>
+<li>
+<strong>A missing Ø on a round feature:</strong> SolidWorks adds the symbol automatically when you pick a circular edge, so the dimension is probably attached to the wrong geometry. Re-pick it.</li>
+<li>
+<strong>A diameter on a short arc:</strong> if a fillet or partial arc comes in as Ø, change the dimension to a radius.</li>
+<li>
+<strong>A degree sign on a dimension that looks linear:</strong> you probably picked a slightly angled edge, so SolidWorks measured a tiny angle. Re-pick a vertex or centerline.</li>
+<li>
+<strong>Slanted extension lines:</strong> the dimension snapped to the wrong points. Re-pick it.</li>
+<li>
+<strong>Odd values:</strong> numbers like 50.01 usually mean a sketch was not fully defined. Fix the model, not just the drawing.</li>
+<li>
+<strong>Extra decimal places:</strong> set the document precision to match your units before you dimension, so you are not cleaning up trailing zeros one at a time.</li>
+</ul>

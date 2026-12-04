@@ -1,0 +1,69 @@
+DESCRIPTION
+<p>
+<img alt="Rendered green bracket: two triangular plates joined by webs, with a large hole at one corner, small holes at the others, and open pockets." src="ThatOtherPart.png">&nbsp;&nbsp;</p>
+<p>This exercise will prepare you for one of the hardest problems on the CSWP exam - The Green Part.</p>
+<p>You will not be building this part. You will be studying it, and making modifications based on the information provided.</p>
+<p>Everyone gets this part on their CSWP exam, and while this is not an exact replica of what's on the exam, it will require you to develop a method that you can then employ to solve some of the most tricky and stressful questions on the entire CSWP exam.</p>
+<p>Easier now than when you're on the clock, right?</p>
+<p>PDF's if you'd like to download them to inspect in better resolution: <a class="instructure_file_link instructure_scribd_file" title="CSWP4_That_Green_Part_All_Stages.pdf" href="CSWP4_That_Green_Part_All_Stages_accessible.pdf" target="_blank" data-canvas-previewable="false">CSWP4_That_Green_Part_All_Stages.pdf</a>&nbsp;&nbsp;</p>
+<p>&nbsp;</p>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Begin by downloading this part. <a id="22744795" class="instructure_file_link inline_disabled" href="CSWP4_That_Green_Part.SLDPRT" target="_blank">CSWP4_That_Green_Part.SLDPRT</a>&nbsp;</p>
+<p>Then, look over the dimensions in the drawing provided below, and orient yourself to the part provided by looking through the features in the part in SolidWorks.</p>
+<p>HINT: There are no sharp edges on ANY of the final conditions of any of the stages for this part.</p>
+<p>&nbsp;</p>
+<p>
+<img alt="That Green Part, Stage 1 drawing: front and side views, Section A-A at 2 to 1, and a 3D view. Dimensions include 30.00, 20.00, 12.50, 5.00, 3.00, 25.00, 42.00, 15.00, diameter 20.00 and 10.00 holes, diameter 5.00 and 10.00, R7.50, and 5.00 TYP." id="22744797" src="CSWP4_That_Green_Part_Stage%201.jpg">&nbsp;</p>
+</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Make the changes needed to make the part match the new variation of the part as described below. If information is not given, it has not changed from the previous version. Not all information given implies that a change is necessary.</p>
+<p>
+<img alt="That Green Part, Stage 2 drawing: Section D-D at 2 to 1 shows a 60 degree angle, 2.50 wall widths, 10.00, and 4.00. Front and side views include 5.00 TYP, R2.00, and 25.00." src="CSWP4_That_Green_Part_Stage%202.jpg">
+</p>
+<p>What is the surface area of the part, in square millimeters?&nbsp;&nbsp;</p>
+</div>
+
+<p>Solution Video</p>
+<p>
+<iframe style="width: 640px; height: 360px;" title="CSWP3_That Green Part" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_ge6ijjxf/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/640x360/playerSkin/32364501/" width="640" height="360" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>&nbsp;</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Further revise the part to match the state described in the drawing below.</p>
+<p>
+<img alt="That Green Part, Stage 3 drawing: Section A-A and Section C-C at 2 to 1, Detail B at 10 to 1 showing R0.50 fillets and 1.00 wall typical, and Detail D at 5 to 1 showing 1.00 and 2.00." src="CSWP4_That_Green_Part_Stage%203.jpg">&nbsp;&nbsp;</p>
+<p>What is the mass of the part, at this stage? (grams, 4 significant figures/two decimal places. 0.5% tolerance as on exam)</p>
+<p>Material: Titanium</p>
+<p>Mass Density: 4600 kg/m<sup>3</sup>
+</p>
+<p>Decimal places: 3</p>
+</div>
+
+OK, close, but your answer was off by more than <strong>double </strong>the allowable margin of error for the CSWP exam. See if you can get it a little closer.
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Finally, revise the part to match this final condition. What is the volume of this part in mm<sup>3</sup>, to two decimal places (six significant figures)?</p>
+<p>
+<img alt="That Green Part, Stage 4 (final) drawing: Section B-B at 2 to 1 with 8.00, 3.00, and 2.50, Detail C at 10 to 1 with R0.50 fillet typical, and a front view with 1.00 wall typical, 2.00, diameter 14.00 and 10.00, 10.00, and 42.00." src="CSWP4_That_Green_Part_Stage%204.jpg">&nbsp; Some additional views:</p>
+<p>
+<img alt="The final green part rendered from the front, showing the two triangular plates, holes, and pockets." src="4_1.png">
+</p>
+<p>
+<img alt="The final green part with edges highlighted in light blue around its pocket and hole outlines." src="4_2.png"> &nbsp;&nbsp;&nbsp;</p>
+<p>
+<img alt="Section view of the final green part, cut to show the thin-walled channel shape of the webs, with blue cut faces." src="4_3.png">&nbsp;&nbsp;</p>
+</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Upload your part for verification.</div>

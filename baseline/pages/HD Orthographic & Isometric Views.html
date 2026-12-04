@@ -1,0 +1,127 @@
+<p>An <strong>orthographic multiview</strong> shows an object straight on, one side at a time. Every face that's parallel to a view shows at its true size and shape, which is why engineering drawings use it. An <strong>isometric</strong> shows all three dimensions in one picture, with no vanishing points. Engineers move between the two constantly: you read a drawing and picture the part, or you look at a part and lay out its views.</p>
+<p>This page walks through both directions with one example, a guide block. The multiview is also the plan you draw before every object in <a title="HD Perspective Construction: Booleans" href="$WIKI_REFERENCE$/pages/">
+<strong>HD Perspective Construction: Booleans</strong>
+</a> and <a title="HD Perspective Construction: Complex Forms" href="$WIKI_REFERENCE$/pages/">
+<strong>HD Perspective Construction: Complex Forms</strong>
+</a>.</p>
+<p>The assignment templates have dot grids. One dot space is one unit, so count dots instead of measuring.</p>
+<h2>
+<strong>Third-Angle Projection</strong>
+</h2>
+<ol style="list-style-type: decimal;">
+<li>
+<span style="color: #03893d;">
+<strong>Choose the front view.</strong>
+</span> Pick the side that shows the most characteristic shape, usually the profile. For the guide block, that's the L-shaped side.</li>
+<li>
+<span style="color: #cf4a00;">
+<strong>Top goes directly above the front, right side directly to the right.</strong>
+</span> That's third-angle projection, the US standard. Most of the rest of the world uses first-angle, which swaps the views around, so check the projection symbol on drawings from elsewhere.<br>
+<img src="ortho_01_view_directions.svg" alt="An isometric of the guide block with three arrows showing the viewing directions: a blue arrow labeled front pointing at the L-shaped side, a green arrow labeled top pointing down, and an orange arrow labeled right pointing at the short end. Beside it, the three views in third-angle layout: the top view above the front view, and the right side view to the right of the front view, with dashed guide lines showing they line up." style="max-width: 100%;">
+</li>
+<li>
+<span style="color: #0e68b3;">
+<strong>Adjacent views share a dimension.</strong>
+</span> Front and top share length, so features line up vertically. Front and right side share height, so features line up horizontally. Top and right side share depth, but it turns 90°. The front edge of the object is the bottom edge of the top view and the left edge of the right side view.</li>
+<li>
+<span style="color: #c71f23;">
+<strong>Each line type means one thing.</strong>
+</span> Outlines are darkest. Object lines are the visible edges inside the outline. Hidden lines are short dashes for edges behind the surface you're looking at. Centerlines mark the axis of every hole and cylinder.<br>
+<img src="ortho_02_line_types.svg" alt="A key of five line types. Outline: the darkest solid line, the outside boundary of each view. Object line: a thinner solid line for visible edges inside the outline. Hidden line: short, even dashes for edges behind the surface you're looking at. Centerline: long and short dashes marking the axis of a hole or cylinder. Construction: a light colored line for boxes and projection lines, on the underlay only. A note says that where two lines fall in the same place, the visible line wins, then hidden, then centerline." style="max-width: 100%;">
+</li>
+</ol>
+<h2>
+<strong>Isometric Rules</strong>
+</h2>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Three axes, 120° apart.</strong> Vertical lines stay vertical. Length and depth lines run at 30° from horizontal.</li>
+<li>
+<strong>Parallel edges stay parallel.</strong> Nothing converges. That's the big difference from perspective.</li>
+<li>
+<strong>Measure only along the axes.</strong> An edge parallel to an axis is true length, so you can count dots along it. An edge that isn't, like the slope of an inclined face, can't be counted. Locate its two ends on axis lines, then connect them.</li>
+<li>
+<strong>Circles become ellipses inside an isometric square.</strong> A square on any face becomes a rhombus. The ellipse touches the middle of each side, with its long axis along the rhombus's long diagonal.</li>
+<li>
+<strong>No hidden lines.</strong> Draw only what you can see.</li>
+</ol>
+<p>Both directions use the same line weights as the perspective pages. The underlay keeps light construction under darker object lines and outlines. The overlay is traced with no construction.</p>
+<h2>
+<strong>From Isometric to Orthographic</strong>
+</h2>
+<p>Start from the isometric. The guide block is 12 units long, 8 deep, and 9 tall.</p>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Box the views.</strong> Draw a light rectangle for each view from the overall sizes: the front 12 by 9, the top 12 by 8 directly above it, and the right side 8 by 9 directly to its right. Leave a gap between views (2 units here). Extend the edges as projection lines so the views line up. Blue lines carry length, green carries height, and orange carries depth, the same colors as the perspective pages.<br>
+<img src="ortho_03_box_the_views.svg" alt="A dot grid laid out like the assignment template, with the given isometric of the guide block in the upper right. Three light rectangles mark the views: the front view 12 by 9 in the lower left, the top view 12 by 8 above it, and the right side view 8 by 9 to its right, separated by 2-unit gaps. Their edges extend as projection lines, blue for length, green for height, and orange for depth. The front edge of the object is labeled on the bottom edge of the top view and the left edge of the right side view." style="max-width: 100%;">
+</li>
+<li>
+<strong>Draw the profile in the front view, then project it.</strong> The front view shows the L-shaped profile at its true shape, including the true slope of the inclined face. Project each corner straight up into the top view and straight across into the right side view. The inclined face shows as a slanted edge in the front view and as a narrower face in the other two.<br>
+<img src="ortho_04_profile.svg" alt="The faded view boxes with the L-shaped profile drawn in bold purple in the front view, including the slanted edge of the inclined face. Blue projection lines carry the two corners of the slant up into the top view, where they become two purple lines across its full depth. Green projection lines carry the top of the base and the bottom of the slant across into the right side view, where they become two purple horizontal lines." style="max-width: 100%;">
+</li>
+<li>
+<strong>Add the hole.</strong> Draw the circle in the view that looks down the hole's axis, here the top view, with centerlines. Project its sides down into the front view as hidden lines, since the hole is inside the base. For the right side view, measure depth from the front edge. The hole's center is 4 units back in the top view, so it's 4 units from the left edge in the right side view.<br>
+<img src="ortho_05_hole.svg" alt="The faded boxes and profile with the hole added in bold purple. The top view shows a circle with centerlines. Blue projection lines carry its sides down into the front view as two dashed hidden lines through the base, with a centerline between them. In the right side view, two dashed hidden lines and a centerline mark the hole. Orange dimensions show the center is 4 units from the front edge in both the top view and the right side view." style="max-width: 100%;">
+</li>
+<li>
+<strong>Check every edge, then darken.</strong> Every line in one view lines up with something in the view next to it. If one doesn't, a view is wrong. Then go over the outline darkest, the visible edges inside it as object lines, hidden edges as short dashes, and centerlines through the hole.<br>
+<img src="ortho_06_underlay.svg" alt="The finished multiview underlay. Faded colored construction stays under the final lines: thick outlines around each view, thinner object lines for the inclined face in the top and right side views, the hole as a circle with centerlines in the top view, and dashed hidden lines for the hole in the front and right side views." style="max-width: 100%;">
+</li>
+<li>
+<strong>Trace the overlay.</strong> On a clean sheet or new layer, trace the outlines, object lines, hidden lines, and centerlines. No construction.<br>
+<img src="ortho_07_overlay.svg" alt="The traced multiview overlay in black on white with no construction: the top view above the front view and the right side view to the right, showing outlines, object lines, the hole's circle, dashed hidden lines, and centerlines." style="max-width: 100%;">
+</li>
+</ol>
+<h2>
+<strong>From Orthographic to Isometric</strong>
+</h2>
+<p>Start from the multiview. Read the overall length, depth, and height before drawing anything.</p>
+<ol style="list-style-type: decimal;">
+<li>
+<strong>Box it.</strong> Draw the bounding box 12 long, 8 deep, and 9 tall along the isometric axes, counting dots along each edge.<br>
+<img src="iso_01_box.svg" alt="An isometric dot grid with the guide block's bounding box drawn in colored construction lines: length edges in blue labeled 12, depth edges in orange labeled 8, and vertical edges in green labeled 9. At the lowest corner, arcs show the length and depth edges each rising at 30 degrees from a horizontal reference line." style="max-width: 100%;">
+</li>
+<li>
+<strong>Block in the main volumes.</strong> Split the box into the base (12 by 8 by 3) and the upright (4 by 8 by 9), reading the sizes from the front view. Draw each one as a complete box, hidden edges included, the same way you build primitives on the Booleans page.<br>
+<img src="iso_02_block_in.svg" alt="The faded bounding box with two complete boxes drawn in bold purple, hidden edges included: the base, 12 by 8 by 3, and the upright, 4 by 8 by 9, standing at one end." style="max-width: 100%;">
+</li>
+<li>
+<strong>Locate the inclined face by its ends.</strong> The slanted edge isn't parallel to any axis, so you can't count along it. Find its ends instead. One is 3 units up the upright's face from the top of the base. The other is 2 units in from the end of the block along the top edge. Repeat on the far end face, then connect. The two slanted edges are parallel.<br>
+<img src="iso_03_inclined_face.svg" alt="The faded boxes with the inclined face drawn in bold purple. Circles mark the ends of the slanted edge on both end faces, one located 3 units up from the top of the base, shown with a green dimension, and one located 2 units along the top edge, shown with a blue dimension. The two slanted edges are parallel and connected by lines along the depth axis." style="max-width: 100%;">
+</li>
+<li>
+<strong>Fit the hole in an isometric square.</strong> Locate the hole's center on the top of the base, 8 units along and 4 deep. Draw centerlines along both axes and box the hole in a 2 by 2 isometric square. Fit the ellipse so it touches the middle of each side. On a vertical face, the square sits in that face, so the ellipse leans with it.<br>
+<img src="iso_04_hole.svg" alt="The faded construction with the hole added in bold purple on the top of the base: centerlines along both axes, a 2 by 2 isometric square drawn as a rhombus, and an ellipse touching the middle of each side, marked with dots." style="max-width: 100%;">
+</li>
+<li>
+<strong>Darken the object lines and outline.</strong> Visible edges only, with the outline darkest. Construction stays light underneath.<br>
+<img src="iso_05_underlay.svg" alt="The finished isometric underlay. Faded construction stays under the final lines: a thick outline around the guide block and thinner object lines for the visible edges, the inclined face, and the hole's ellipse." style="max-width: 100%;">
+</li>
+<li>
+<strong>Trace the overlay.</strong> On a clean sheet or new layer, trace only the object lines and outline.<br>
+<img src="iso_06_overlay.svg" alt="The traced isometric overlay of the guide block in black on white, showing only the thick outline and the thin object lines, including the inclined face and the elliptical hole on top of the base." style="max-width: 100%;">
+</li>
+</ol>
+<h2>
+<strong>Common Pitfalls</strong>
+</h2>
+<ul>
+<li>
+<strong>Views in the wrong place.</strong> Top above front, right side to the right. A view in the wrong spot describes a different object.</li>
+<li>
+<strong>Views that don't line up.</strong> If the top view slides sideways, every feature in it reads wrong. Project, don't eyeball.</li>
+<li>
+<strong>Depth flipped in the right side view.</strong> The front edge is the bottom of the top view and the left of the right side view.</li>
+<li>
+<strong>Missing hidden lines.</strong> A hole or cut you can't see in a view still shows there, dashed.</li>
+<li>
+<strong>Counting along a slanted line in the isometric.</strong> Only lines parallel to an axis are true length. Locate the ends, then connect them.</li>
+<li>
+<strong>Converging lines in the isometric.</strong> Parallel edges stay parallel. If they converge, you've drawn perspective.</li>
+<li>
+<strong>Freehand ellipses.</strong> Box every circle in its isometric square first. An ellipse that doesn't touch all four sides is the wrong size or tilted the wrong way.</li>
+</ul>
+<h2>
+<strong>Why This Matters for CAD</strong>
+</h2>
+<p>SolidWorks drawings are third-angle multiviews built exactly this way: a front view, with the top and right side views projected from it and aligned to it. Reading a multiview quickly is how you model a part from a drawing, and the CSWA gives most of its problems as drawings.</p>

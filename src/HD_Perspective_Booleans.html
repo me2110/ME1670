@@ -1,0 +1,52 @@
+<p>Most objects you'll design aren't a single cube or cylinder. They're cubes and cylinders added together, cut out of each other, or overlapped. That combining is called a <strong>Boolean</strong> operation, and it's exactly what you do in SolidWorks with Extrude Boss and Extrude Cut. Here you do it by hand.</p>
+<p>This page builds on <strong>HD Perspective Construction: Cubes</strong> and <strong>HD Perspective Construction: Cylinders</strong>. The construction rules on those pages apply to every line you draw here, so review them first if they aren't fresh.</p>
+
+<h3><strong>Three Boolean Operations</strong></h3>
+<ol style="list-style-type: decimal;">
+<li><span style="color: #03893d;"><strong>Add (union).</strong></span> Two shapes join into one. A box with a cylinder sitting on top.</li>
+<li><span style="color: #cf4a00;"><strong>Subtract (cut).</strong></span> One shape removes material from another. A box with an arch cut through it.</li>
+<li><span style="color: #0e68b3;"><strong>Intersect.</strong></span> Only the volume the shapes share is kept. Less common by hand, but it explains some shapes that look complicated and aren't (see <strong>HD Perspective Construction: Complex Forms</strong>).</li>
+</ol>
+<p>Whatever the operation, the method is the same. Build every primitive completely in light construction, then decide which edges survive.</p>
+
+<h3><strong>Three Line Weights</strong></h3>
+<p>Line weight is how a reader tells construction from object, and object from outline. Your underlay uses all three, clearly different from each other.</p>
+<ol style="list-style-type: decimal;">
+<li><span style="color: #9242b4;"><strong>Construction lines</strong></span> are light. Every primitive, every centerline, every guide. These can be colored or light gray.</li>
+<li><strong>Object lines</strong> are noticeably darker. They're the real edges of the finished object that the viewer can see.</li>
+<li><strong>Outlines (cutting edges)</strong> are the darkest. They're the edges where the object overlaps itself or the background, so you see past the edge to something farther away.</li>
+</ol>
+<p>Your traced overlay keeps only object lines and outlines. No construction, no shading, no smudging.</p>
+
+<h3><strong>Before You Draw: Plan in Orthographic</strong></h3>
+<p>Sketch the three-view orthographic drawing of your object first. It's your plan, the same way a fully defined sketch is your plan in SolidWorks.</p>
+<ol style="list-style-type: decimal;">
+<li><strong>Draw the orthographic multiview.</strong> Front, top, and right side views, with hidden lines where a cut runs out of sight. Note proportions in units. "The tunnel is a quarter of the block's length" is something you can construct in perspective. "The tunnel is 37 mm" is not.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_00a_multiview.svg</strong></span></li>
+<li><strong>Break the object into primitives.</strong> Every volume is a box or a cylinder. Label each one as added or subtracted. The example is a block, minus a tunnel (a box with a horizontal cylinder on top), plus a boss (a vertical cylinder).<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_00b_primitives.svg</strong></span></li>
+</ol>
+
+<h3><strong>Constructing a Boolean Object</strong></h3>
+<p>Build each primitive as a complete volume in construction, one at a time, before you ink anything. Draw every edge of every volume, including the ones you expect to be hidden. You can't decide what's hidden until it's drawn.</p>
+<ol style="list-style-type: decimal;">
+<li><strong>Construct the base block.</strong> Lay out the block as a rectangular prism, with vertical lines perpendicular to the horizon and the other edges converging to their vanishing points. Every other volume is placed on or in this block, so get its proportions right before going further.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_01_base_block.svg</strong></span></li>
+<li><strong>Construct the volume you're subtracting.</strong> The tunnel is a box with a horizontal cylinder on top, running all the way through the block. Locate it on the near face, then construct its bounding prism through to the far face. On both faces, draw a square for the cylinder, find its center with diagonals, and fit the ellipse inside it. The cylinder's axis runs through both centers toward the width vanishing point.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_02_subtract_tunnel.svg</strong></span></li>
+<li><strong>Construct the volume you're adding.</strong> The boss is a vertical cylinder standing on the top face. Locate its square on the top face, construct the square prism up to its height, find the center of the top and bottom squares with diagonals, and fit an ellipse in each. Connect the ellipses with vertical lines tangent to both.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_03_add_boss.svg</strong></span></li>
+<li><strong>Ink the object lines.</strong> Now decide what survives. Go over every visible edge of the finished object in the object line weight: the block's edges, the arch on the near face, the edge of the tunnel's inner wall you can see through the opening, and the boss. Each arch is half an ellipse joined smoothly to two straight sides, with no corner where the curve meets the line.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_04_object_lines.svg</strong></span></li>
+<li><strong>Walk the edges to find the cutting edges.</strong> Put your finger on each object line and ask: if you look just past this edge, do you see background or a surface farther away? If yes, it's a cutting edge. If the surfaces on both sides of the edge face you, it stays an object line. One edge can change partway along. The near half of the boss's top ellipse is an object line, because the top and the side both face you, but the back half is a cutting edge, with background behind it. The arch changes too, at the point where you start seeing past it into the tunnel.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_05_cutting_edges.svg</strong></span></li>
+<li><strong>Darken the cutting edges.</strong> Go over the cutting edges in the darkest weight. Your underlay now has three clear weights: light construction, object lines, and cutting edges.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_06_underlay.svg</strong></span></li>
+<li><strong>Trace the overlay.</strong> On a clean sheet (or a new layer), trace only the object lines and cutting edges. The result should read clearly with no construction behind it.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_07_overlay.svg</strong></span></li>
+</ol>
+
+<h3><strong>Common Pitfalls</strong></h3>
+<ul>
+<li><strong>Eyeballing openings.</strong> An arch or boss placed by eye lands in the wrong spot or at the wrong size, and you only see it once the rest of the object is drawn. Lay out every opening from the block first. Mark its location on the block's edges using the proportions from your plan, carry the marks across the faces, then build the opening in the squares the layout makes.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_1_eyeballing_openings.svg</strong></span></li>
+<li><strong>Half-built volumes.</strong> Drawing only the visible part of a cylinder or box makes it hard to get the hidden half right, and the visible half usually comes out wrong too. Construct the whole volume, then ink what survives.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_2_half_built.svg</strong></span></li>
+<li><strong>Arches that meet in a point.</strong> Each side of an arch should be tangent to its vertical, but the two halves also have to be one curve. Drawn separately, they come out as different sizes and meet in a cusp at the top. Construct the square, find its center with diagonals, and fit one half ellipse that touches both sides and the top of the square at its center line.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_3_arch_cusp.svg</strong></span></li>
+<li><strong>Minor axis at the wrong angle.</strong> An ellipse can have the right center and the right degree and still be wrong if it's tilted. Think of the minor axis as the lead of a pencil pushed through the face. It runs along the cylinder's axis. For a tunnel, it converges to the vanishing point in the direction the tunnel runs. For a vertical boss, it's vertical.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_4_minor_axis_angle.svg</strong></span></li>
+<li><strong>Missing depth.</strong> A cut has walls. If you can see into an opening, you can see its inner wall and part of its back edge.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_5_missing_depth.svg</strong></span></li>
+<li><strong>Everything dark.</strong> If every edge is a cutting edge, nothing is. Save the darkest weight for edges where you see past the object.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_6_everything_dark.svg</strong></span></li>
+<li><strong>Construction erased or traced over.</strong> Keep construction visible on the underlay. It shows how you built the object, and it's the part of the drawing that teaches you the most.<br><span style="background-color: #f1c40f;"><strong>INSERT boolean_pitfall_7_construction_traced.svg</strong></span></li>
+</ul>
+
+<h3><strong>Why This Matters for CAD</strong></h3>
+<p>Every part you model in SolidWorks is built the same way. A base feature, then bosses and cuts, each one referencing the geometry already there. When you can break an object into primitives on paper, you already know your feature tree before you open the software.</p>

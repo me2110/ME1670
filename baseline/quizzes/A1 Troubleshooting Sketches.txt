@@ -1,0 +1,62 @@
+DESCRIPTION
+<p>This exercise will require you to go through sketches with a fine-tooth comb to fix common problems.&nbsp;</p>
+<p>Techniques needed are covered in <a title="Good Sketch Habits" href="$WIKI_REFERENCE$/pages/">Good Sketch Habits, </a>
+<a title="Sketch Ninja Techniques" href="$WIKI_REFERENCE$/pages/">Sketch Ninja Techniques.</a>
+<a title="Good Sketch Habits" href="$WIKI_REFERENCE$/pages/">
+</a>
+</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Download and open this file. &nbsp;<a class="instructure_file_link" title="extra1.SLDPRT" href="$IMS-CC-FILEBASE$/extra1-1.SLDPRT?canvas_download=1&amp;canvas_qs_wrap=1">extra1.SLDPRT</a>
+</p>
+<p>Edit Sketch 1 and inspect it.</p>
+<p>This sketch has extraneous geometry present (which is any geometry which either does not enclose a region, or which overlaps another region). What is the length of the extraneous line, in inches (one decimal place)?</p>
+<p>
+<img alt="Shaded sketch profile: a 2.00 wide bottom edge, a vertical right edge, and a 0.87 wide top edge, with the left side made of a short straight segment at 95 degrees to the top and an R1.88 arc down to the origin. A vertical line also runs up inside the shape from the bottom edge to the top edge, with a 3.00 dimension." src="$IMS-CC-FILEBASE$/extra1-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
+</div>
+
+<iframe style="width: 720px; height: 405px;" title="CSWA8_Checking Sketches (04:15)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_5tdrqv5n/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Download this file and edit Sketch 1. <a class="instructure_file_link" title="define1.SLDPRT" href="$IMS-CC-FILEBASE$/define1-1.SLDPRT?canvas_download=1&amp;canvas_qs_wrap=1">define1.SLDPRT</a>
+</p>
+<p>Fully define this sketch.</p>
+<p>
+<img alt="Shaded S-shaped sketch profile made of arcs: it rises from a vertical left edge (dimension A), curves up and over in a large arch, and comes back down to a vertical line at the right (dimension B). The arcs are blue (under defined)." src="$IMS-CC-FILEBASE$/extra2-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>The value for A must be 3 inches.</p>
+<p>The value for B must be 5 inches.</p>
+<p>The width of the entire sketch in the horizontal direction must be 8 inches.</p>
+<p>&nbsp;The height of the entire sketch in the vertical direction must be 8 inches.&nbsp;</p>
+<p>Once you have it fully defined, use the Measure tool and select the entire perimeter of the part.</p>
+<p>
+<img alt="The S-shaped sketch fully defined with its perimeter selected in green, beside the SolidWorks Measure dialog listing Arc1 through Arc4 and Line1. The Total Length value is replaced by a question mark circled in red." src="$IMS-CC-FILEBASE$/extra3-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>Click the arrow in the top right-hand side of the Measure information box to reveal the perimeter. What is the total length of the perimeter of the figure, when fully defined, in inches (to three decimal places)?</p>
+<p>&nbsp;</p>
+</div>
+
+<p>That's not correct. You will need to add a centerline or two to make this figure easy to define. Make sure all endpoints and arc centers are either fully defined in two axes, or related tangent, colinear, or perpendicular to something which is fully defined.</p>
+<p>Continue and then review the solution video for the correct answer and procedure to follow.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Download this file and edit Sketch1. <a class="instructure_file_link" title="extra2.SLDPRT" href="$IMS-CC-FILEBASE$/extra2-1.SLDPRT?canvas_download=1&amp;canvas_qs_wrap=1">extra2.SLDPRT</a>
+</p>
+<p>This sketch is fully defined, but contains extraneous geometry such that it cannot be used for an Boss or Cut without manually selecting regions. What is the length of the unnecessary line which is causing problems, in inches (two decimal places)?</p>
+<p>
+<img alt="Sketch of a regular hexagon around a dash-dot construction circle with a diameter of 3.00, centered on the origin." src="$IMS-CC-FILEBASE$/extra4-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+</div>
+
+<p>That's not correct. Sometimes, you may need to delete existing geometry to see what's going on underneath. The Check Sketch tool will be helpful to identify this, as well.</p>
+<p>Continue and then review the solution video for the correct answer and procedure to follow.</p>

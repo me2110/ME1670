@@ -1,0 +1,96 @@
+DESCRIPTION
+<p>1. Don't worry about getting every detail exactly right. You're not being graded, you're challenging yourself.</p>
+<p>2. Practice creating a positive atmosphere of challenge.&nbsp;</p>
+<p>3. The point is not to get a high score. The point is to DO the exercise.&nbsp;</p>
+<p>4. Remind yourself constantly that you need to keep every sketch as simple as possible.</p>
+<p>5. Don't use Undo.&nbsp;</p>
+<p>6. Make yourself always go Normal To a sketch, and always rotate the view to a 3/4 view (Ctrl-7) before applying a 3d feature like a Boss or Cut.</p>
+<p>7. Don't use any extraneous geometry (overlapping regions)</p>
+<p>8. Don't leave any sketches under-defined.</p>
+
+
+QUESTION: Question [text_only_question]
+<div>
+<p>Another assembly challenge. This one's the Quadralink.</p>
+<p>Files (all one PDF): <a class="instructure_file_link instructure_scribd_file" title="Quadralink Drawings.pdf" href="$IMS-CC-FILEBASE$/Quadralink_Drawings_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Quadralink Drawings.pdf</a>
+</p>
+<p>
+<iframe style="width: 640px; height: 360px;" title="Quadralink" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_y6ptukps/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/640x360/playerSkin/32364501/" width="640" height="360" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the part shown. Dimensions are in inches. Refer to the PDF file: <a class="instructure_file_link instructure_scribd_file" title="Quadralink Drawings.pdf" href="https://gatech.instructure.com/api/v1/canvadoc_session?blob=%7B%22moderated_grading_whitelist%22:null,%22enable_annotations%22:null,%22enrollment_type%22:null,%22anonymous_instructor_annotations%22:null,%22submission_id%22:null,%22user_id%22:20960000000015868,%22attachment_id%22:12375097,%22type%22:%22canvadoc%22%7D&amp;hmac=01fc4be8facb7c8e6f67083d2dcda1bf96b053bd">Quadralink Drawings.pdf</a>
+</span>
+</p>
+<p>
+<img alt="Quadralink link: a dog-bone link 16.000 long with two diameter 6.000 rings and a 10.000 slot between them, 2.000 wide, edges that must be tangential, 0.500 thick, R9.000, a 0.200 pocket depth, and section B-B with .10 chamfers at 45 degrees typical." src="$IMS-CC-FILEBASE$/link-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>
+<span>Enter the time it took to build this part.<br>(This information will only be used anonymously to help improve the course.)</span>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the part shown. Dimensions are in inches. Refer to the PDF file:&nbsp;</span>
+<a class="instructure_file_link instructure_scribd_file" title="Quadralink Drawings.pdf" href="https://gatech.instructure.com/api/v1/canvadoc_session?blob=%7B%22moderated_grading_whitelist%22:null,%22enable_annotations%22:null,%22enrollment_type%22:null,%22anonymous_instructor_annotations%22:null,%22submission_id%22:null,%22user_id%22:20960000000015868,%22attachment_id%22:12375097,%22type%22:%22canvadoc%22%7D&amp;hmac=01fc4be8facb7c8e6f67083d2dcda1bf96b053bd">Quadralink Drawings.pdf</a>
+</p>
+<p>
+<img alt="Quadralink sphere: a diameter 4.000 sphere with flats 4.200 apart, a 1.000 slot, diameter 1.000 and .500 holes, diameter 6.000, 4.000, and 3.000 bolt circle with eight diameter 0.200 holes centered on the flat at 45 degrees, and section A-A at 1 to 2. The outer surface is spherical." src="$IMS-CC-FILEBASE$/sphere.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>
+<span>Enter the time it took to build this part.</span>
+<br>
+<span>(This information will only be used anonymously to help improve the course.)</span>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>
+<span>Build the part shown. Dimensions are in inches. Refer to the PDF file: <a class="instructure_file_link instructure_scribd_file" title="Quadralink Drawings.pdf" href="https://gatech.instructure.com/api/v1/canvadoc_session?blob=%7B%22moderated_grading_whitelist%22:null,%22enable_annotations%22:null,%22enrollment_type%22:null,%22anonymous_instructor_annotations%22:null,%22submission_id%22:null,%22user_id%22:20960000000015868,%22attachment_id%22:12375097,%22type%22:%22canvadoc%22%7D&amp;hmac=01fc4be8facb7c8e6f67083d2dcda1bf96b053bd">Quadralink Drawings.pdf</a>
+</span>
+</p>
+<p>
+<img alt="Quadralink rod: a diameter 1.000 rod 24.250 long with a .250 thick rod end 3 inches tall, two diameter .500 TYP holes 2.000 apart, and R.500 ends, shown in detail at 1 to 1." src="$IMS-CC-FILEBASE$/rod.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>
+<span>Enter the time it took to build this part.</span>
+<br>
+<span>(This information will only be used anonymously to help improve the course.)</span>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Assemble the components as shown. <span>Refer to the PDF file:&nbsp;</span>
+<span>
+<a class="instructure_file_link instructure_scribd_file" title="Quadralink Drawings.pdf" href="https://gatech.instructure.com/api/v1/canvadoc_session?blob=%7B%22moderated_grading_whitelist%22:null,%22enable_annotations%22:null,%22enrollment_type%22:null,%22anonymous_instructor_annotations%22:null,%22submission_id%22:null,%22user_id%22:20960000000015868,%22attachment_id%22:12375097,%22type%22:%22canvadoc%22%7D&amp;hmac=01fc4be8facb7c8e6f67083d2dcda1bf96b053bd">Quadralink Drawings.pdf</a>
+</span>
+</p>
+<p>
+<span>
+<img alt="Speed Challenge 5: Quadralink assembly of four spheres, four links, and two rods. Links alternate mated sides on either end to produce a working mechanism. Note: the three parts are used multiple times. Tip: Ctrl and right-click a part in the assembly to create copies." src="$IMS-CC-FILEBASE$/assemb.png?canvas_download=1&amp;canvas_qs_download_frd=1">
+</span>
+</p>
+<p>
+<span>
+<iframe style="width: 720px; height: 405px;" title="Quadralink (00:18)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_y6ptukps/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+</span>
+</p>
+<p>
+<span>Enter the time it took to build this part.</span>
+<br>
+<span>(This information will only be used anonymously to help improve the course.)</span>
+</p>
+</div>

@@ -1,0 +1,24 @@
+# Changelog
+
+## v3 baseline (Dec 2, 2026)
+
+The repo starts here. Every Project doc is imported as it stood on Dec 2. `src/` mirrors the Project's `claude/` folder.
+
+The v3 package (Dec 1) was built from these scripts: `patch_export`, `patch_mates`, `patch_layout`, `patch_icons` and `patch_asm`.
+
+`patch_mastery.py` and `ME1670_v4_Plan.md` are included, but they are not in any package yet.
+
+Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 were never carried into the patch pipeline.
+
+## v4 (in progress)
+
+- Part Modeling Dos and Don'ts: new figures on fully defining a spline: `pm_spline_define` under Keep sketches stupid simple, followed by `pm_spline_handles` (every point located, every dragged handle given a direction and a magnitude). Script `dd_figkit/figs_spline.py`, added to the page by `patch_export.py`. Both PNGs are made at build time into the `dd/` input folder, like the other new Dos and Don'ts figures.
+
+## v4 (in progress)
+
+- Baseline moved to the live v3 export (`_v3live`), snapshot in `baseline/`.
+- Text snapshots and inventories (`snapshot.py`, `inventory.py`).
+- `steps/s01_pm_splines.py`: two spline figures on Part Dos and Don'ts. This was moved out of the frozen `patch_export.py`, where another chat first added it.
+- `steps/s02` to `s06`, plus `s90`, `build.sh` and `verify.py`. The full list is in each step's docstring.
+- **v4 built Dec 2** (`Canvas Exports/ME1670_Spring2027_build_v4.imscc`, 374 MB). Verify passed: every XML file parses, every link and file resolves, every image has alt text, and no new dashes. The inventory is in `builds/v4_inventory.csv`.
+- s90 found that the completion surveys and certificate claims had no Mastery Paths override, so every student would have seen, and been zeroed on, other tracks' surveys. That is fixed in the build.

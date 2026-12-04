@@ -1,0 +1,40 @@
+DESCRIPTION
+<p>In this exercise, use the files provided. Topics covered will relate primarily to the tutorials covering <a title="Navigating in Space and Time" href="$WIKI_REFERENCE$/pages/">Navigating in Time</a> and application of <a title="Sketching Essentials: Using Smart Dimensions" href="$WIKI_REFERENCE$/pages/">Smart Dimensions.</a>
+<br>
+<br>
+</p>
+<p>You will be asked to inspect files and the sketches contained within them, answer some questions about what you find, and to fully define some sketches.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Download and open this file: <a class="instructure_file_link" title="CirclePattern.SLDPRT" href="CirclePattern.SLDPRT" target="_blank" data-canvas-previewable="false">CirclePattern.SLDPRT</a>
+</p>
+<p>Right-click on the extrude boss feature and choose "Edit Sketch".</p>
+<p>Between the center point of the circle labeled A below, and the center point of the circle labeled B, a minimum of how many Smart Dimensions must be added in order to fully define all entities in the sketch?</p>
+<p>
+<img alt="Sketch of ten equal circles arranged in a ring, all blue (under defined), with a pattern count of 10 shown. The circle at the far left has a diameter of 2.00 and is centered on the origin, with label A at its center. Label B points to the center of the circle at the far right." src="2021-01-11%2016_58_22-SOLIDWORKS%20Education%20Edition%20-%20Instructional%20Use%20Only%20-%20[Sketch1%20of%20CirclePatter.png" width="320" height="291">
+</p>
+</div>
+
+<p>That's correct. It could be any combination of angles, horizontal/vertical relationships, dimensions, etc, but there must be two.</p>
+<p>(The only way to do it with only one would be if there were something else, like a vertex from another 3d solid in the part, which could be used as a reference in two degrees of freedom at the same time.)</p>
+
+<p>Hmm, there's only one way to do that. <span>The only way would be if there were something else, like a vertex from another 3d solid in the part, which could be used as a reference in two degrees of freedom at the same time.</span>
+</p>
+<p>
+<span>But that doesn't exist in this part as given.</span>
+</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Fully define the sketch such that the centers of all the circles would be aligned on a circle with a circumference of 30 inches.</p>
+<p>Pi is a variable available for all calculations in SolidWorks, simply type in PI in all caps.</p>
+<p>What's the distance indicated by <strong>?</strong> below? Report in inches, to 4 significant figures.</p>
+<p>
+<img alt="The same ring of ten circles, now fully defined, with their centers on a dash-dot construction circle and a horizontal centerline through the far left and far right circles. A horizontal dimension marked with a question mark spans from the outer edge of the far left circle to the outer edge of the far right circle." src="2.png" width="400" height="396">
+</p>
+</div>
+
+It's in the neighborhood of 11.5 inches. Start by figuring out the diameter of the circle needed (30/pi), then proceed to add the relationships needed to fully define the sketch (there are two needed, both can be obtained by using the diameter of the circle as a geometric reference).&nbsp;<br>The real trick is to add an additional centerline, just to give you something easy to measure. Or use the "Maximum Distance" mode in the Measure tool as shown in <a title="Applying Materials, Using Measure &amp; Mass Properties" href="$WIKI_REFERENCE$/pages/">Applying Materials, Using Measure &amp; Mass Properties.</a>

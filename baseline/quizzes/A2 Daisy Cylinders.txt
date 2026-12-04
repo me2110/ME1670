@@ -1,0 +1,134 @@
+DESCRIPTION
+<p>In this exercise, you will have to build four components and assemble them into a working mechanism.</p>
+<p>Complete documentation: <a class="instructure_file_link instructure_scribd_file" title="Daisy Cylinders.pdf" href="$IMS-CC-FILEBASE$/Daisy_Cylinders_accessible.pdf?canvas_download=1&amp;canvas_qs_wrap=1">Daisy Cylinders.pdf</a>
+</p>
+<p>
+<img alt="Animation of the Daisy Cylinders mechanism: five see-through cylinder capsules arranged in a star around a central crank, with blue pistons and one yellow piston sliding in and out as the crank turns." src="Untitled%20Project.gif">
+</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>In this exercise, you'll be building an assembly which has many elements based on revolved solids.&nbsp;</p>
+<p>Hints:</p>
+<p>-Start by reviewing all the drawings.</p>
+<p>-Before you start building each of the parts, write a quick strategy/plan of action sequence outlining how you will approach that part.</p>
+<p>-After building, go back and see how well you were able to anticipate the features needed.</p>
+<p>-The <strong>Shell</strong> command is not used in any portion of this exam.&nbsp;</p>
+<p>-Identify the axes of symmetry/revolution.&nbsp;</p>
+<p>-Correlate features from one view to the next to determine for sure if it's revolved or a linear extrude/cut</p>
+<p>-Pay attention to "virtual sharps" which indicate if a corner existed before the application of a fillet or chamfer</p>
+<p>-Start in the correct units and using the origin in the same place as the drawing&nbsp;</p>
+<p>-Use the Measure tool to verify that the final geometry actually matches the drawing, never assume.</p>
+<p>&nbsp;</p>
+<p>
+<strong>Anything you don't get right is explained in the solution video, available in your quiz results.</strong>
+</p>
+<p>Got it?&nbsp;</p>
+</div>
+
+<iframe style="width: 720px; height: 405px;" title="CSWA13-Daisy Cylinders Solution.mp4 (16:00)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_fvw5lp20/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+
+
+QUESTION: Court Piston [numerical_question]
+<div>
+<p>Build the Court Piston.</p>
+<p>
+<img alt="Blue rendered Court Piston: a ball end with two slots, joined by a bent flat arm to a round eye with a hole at the far end." src="$IMS-CC-FILEBASE$/Court%20Piston.png?canvas_download=1&amp;canvas_qs_wrap=1">
+<img alt="Daisy Cylinders Exercise drawing of the Court Piston, IPS, 6061-T6 aluminum: top, front, and side views, section A-A, and a 3D view. Key dimensions include a 6.00 arm length, R0.50 eye with diameter 0.5000 THRU, diameter 2.50 ball, and diameter 0.75 x3 slots centered on the edge." src="$IMS-CC-FILEBASE$/court.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>What is the mass of this part (IPS, two decimal points, 6061-T6 aluminum)?</p>
+</div>
+
+
+QUESTION: Queen Piston [numerical_question]
+<div>
+<p>Build the Queen Piston. Feel free to create a copy of the Court Piston and use it as a starting point if you like. You'll have to modify a few things, but it's the same basic geometry.</p>
+<p>
+<img alt="Yellow rendered Queen Piston: a ball end with a groove, joined by a bent flat arm to a five-sided plate with a center hole and short pins underneath." src="$IMS-CC-FILEBASE$/Queen.png?canvas_download=1&amp;canvas_qs_wrap=1">
+<img alt="Daisy Cylinders Exercise drawing of the Queen Piston, IPS, 6061-T6 aluminum: top, front, and side views, section A-A, and a 3D view. The pentagon plate has a diameter 0.50 THRU center hole, four diameter 0.50 pins at 72 degrees, and R0.50 corners. The arm and ball match the Court Piston geometry." src="$IMS-CC-FILEBASE$/queen.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>What's the surface area of this part, in square inches (two decimals)?</p>
+</div>
+
+Sorry, you're off by more than .25 in<sup>2</sup>. Check systematically to make sure your sketches are all fully defined, and use the Measure tool to make sure that the created geometry matches the drawing specs.
+
+
+QUESTION: Crank [numerical_question]
+<div>
+<p>Build the Crank.</p>
+<p>
+<img alt="Dark gray rendered Crank: a tapered flat handle on top of a vertical round post that ends in a collar and a thin shaft." src="$IMS-CC-FILEBASE$/Crank.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>&nbsp;</p>
+<p>
+<img alt="Daisy Cylinders Exercise drawing of the Crank, IPS, 6061-T6 aluminum: front, side, and top views and a 3D view. A 9.25 long tapered handle, a diameter 1.50 post 4.00 tall, a 1.00 collar, a 2.00 long shaft, and R1.00 x4 corners on the handle." id="12966011" src="$IMS-CC-FILEBASE$/crank.png?canvas_qs_wrap=1">
+</p>
+<p>&nbsp;</p>
+<p>What's the volume of this part (in<sup>3</sup>, two decimal places)?</p>
+</div>
+
+<span>Sorry, you're off by more than .25 in</span>
+<sup>2</sup>
+<span>. Check systematically to make sure your sketches are all fully defined, and use the Measure tool to make sure that the created geometry matches the drawing specs.</span>
+
+
+QUESTION: Cylinder Capsule [numerical_question]
+<div>
+<p>
+<img alt="See-through rendered Cylinder Capsule: a rounded cylinder with a flat chamfered end, a raised oval exhaust port on top, and a slot along the bottom." src="$IMS-CC-FILEBASE$/Cylinder.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>
+<img alt="Daisy Cylinders Exercise drawing of the Cylinder Capsule, IPS, 6061-T6 aluminum: top, front, and side views, section A-A at 1 to 2, and a 3D view. Overall 8.00 long, diameter 3.00 outside and 2.50 inside, R1.25 rounded end, a 36 degree x2 pointed end, and a raised exhaust port 1.50 wide." src="$IMS-CC-FILEBASE$/capsule.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>&nbsp;</p>
+<p>What's the mass of this part (pounds, three decimals, 6061-T6 aluminum)?</p>
+</div>
+
+<span>Sorry, you're off by more than .15lb</span>
+<span>. Check systematically to make sure your sketches are all fully defined, that you used all the values given in the sketch, and use the Measure tool to make sure that the created geometry matches the drawing specs.</span>
+
+
+QUESTION: Assembly [text_only_question]
+<div>
+<p>Build the assembly as shown. Make sure the cylinders all have the "exhaust" facing up, that the crank is perfectly centered on the bore which results from assembling the cylinders, and that there are no gaps beween the parts as they stack up onto the crank. There should be only one degree of freedom (rotation) on the crank when fully assembled.</p>
+<p>Assembly contains:&nbsp;</p>
+<p>5x Cylinder Capsule</p>
+<p>1x Queen Piston</p>
+<p>4x Court Pistons</p>
+<p>1x Crank</p>
+<p>NOTE: one of the default planes in the assembly (front, top, side) must pass through the center of the capsule cylinders when mated.</p>
+<p>&nbsp;</p>
+<p>
+<img alt="Top view of the assembled Daisy Cylinders: five see-through capsules in a star, each holding a piston, all linked to the crank at the center, with the crank handle sticking out to one side." src="$IMS-CC-FILEBASE$/assembly2.png?canvas_download=1&amp;canvas_qs_wrap=1">
+<img alt="Side view of the assembled Daisy Cylinders, showing the pistons inside the capsules, the yellow Queen Piston on top of the stack at the center, and the crank shaft running down through the middle." src="$IMS-CC-FILEBASE$/assembly.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>Note: You may use a tangent or concentric mate beween these two faces on each cylinder/piston pair:</p>
+<p>
+<img alt="Short animation inside one capsule, flashing the round inner face of the capsule and the ball face of the piston that are mated together." src="$IMS-CC-FILEBASE$/tangent.gif?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Mate the center of the Crank component to be in alignment with the appropriate plane of the assembly as shown in the images below.</p>
+<p>The blue lines indicate the top-level assembly plane and the corresponding plane from the crank component, once they are mated together to be coplanar with each other.</p>
+<p>
+<img alt="Side view of the Daisy Cylinders assembly with a blue vertical line through the center of the crank, showing the assembly plane and the crank plane mated together." src="image-7dfcdaa5-697a-48eb-a046-a32194691024.png">
+</p>
+<p>
+<img alt="Top view of the Daisy Cylinders assembly with a blue vertical line through the crank's center, showing the same two coplanar planes from above." src="image-7b13f2c6-7f80-4018-b03b-f869d7b1a48f.png">
+</p>
+<p>Once you have mated the components as shown, the assembly should be fully defined.&nbsp;</p>
+<p>What is the angle between the Court piston and Queen piston, as indicated below?<br>
+<img alt="Top view of the fully mated assembly. A curved arc marked with a question mark spans from one blue Court Piston arm to the orange Queen Piston arm." src="image-77578b80-d6bd-45c7-afdf-3594f009c1c1.png">
+</p>
+</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Using Pack and Go, create a ZIP file containing all your parts and the Daisy Cylinders assembly for academic verification purposes.<br>Upload the ZIP file to this question to receive credit.<br>
+<img alt="SolidWorks File menu open with Pack and Go highlighted." src="image-6d447eb3-c2eb-40ed-910f-91a5372565f2.png">
+</div>

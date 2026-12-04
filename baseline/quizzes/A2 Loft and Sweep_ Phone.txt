@@ -1,0 +1,65 @@
+DESCRIPTION
+<p>This exercise will work through the basics of loft, sweep, and the use of "flexible" 3d sketches in an assembly.</p>
+<p>
+<iframe style="width: 720px; height: 405px;" title="CSWP8phone (00:17)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_jyxpc8s1/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Build the Phone part. <a class="instructure_file_link instructure_scribd_file" title="Phone-2.PDF" href="Phone-2-1_accessible.pdf" target="_blank" data-canvas-previewable="false">Phone-2.PDF</a>
+</p>
+<p>Your mission, should you choose to accept it, is to get it as perfectly symmetrical as possible. <br>(Hint- use the Symmetry Check tool).</p>
+<p>Use IPS units, reported to three decimal places, and 6061-T6 aluminum. What is the mass of the part, in pounds?</p>
+<p>
+<img alt="Drawing of a telephone handset built from a loft, with a 3D view and top, front, and end views. Loft sketches 1, 2, and 3 are labeled along the handle. Dimensions include R0.100, R0.875 at each end, 3.00 from center to each end, 4.00, diameter 1.95 cups, and Dome Feature 0.200 inch x2." src="Phone2-5-1.JPG" width="1000" height="773">
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Build the Base part. <span style="font-size: 12pt;">
+<br>
+</span>
+<a class="instructure_file_link instructure_scribd_file" title="Base-1.PDF" href="Base-1-1_accessible.pdf" target="_blank" data-canvas-previewable="false">Base-1.PDF</a>
+<br>
+<span style="font-size: 12pt;">
+<a class="instructure_file_link instructure_scribd_file" style="font-family: inherit;" title="Base_NoFillet.PDF" href="Base_NoFillet-1_accessible.pdf" target="_blank" data-canvas-previewable="false">Base_NoFillet.PDF</a>
+</span>
+</p>
+<p>
+<span>Use IPS units, reported to three decimal places, and ABS plastic. What is the mass of the part, in pounds?</span>
+</p>
+<p>
+<img alt="Drawing of the phone base: a flared block 6.00 by 5.25 and 3.00 tall, with a cavity cut using the phone part, 0.1 inch chamfers, 1 inch fillets, and an extrude with a 45 degree draft angle. The origin is on the same plane as the handle's circle sketches. A brown 3D view is included." src="Base-1.JPG" width="640" height="495">
+</p>
+<p>
+<span>
+<img alt="The same phone base drawing with fillets and chamfers removed for clarity: 6.00 by 5.25 by 3.00, a 45 degree draft, and the cavity created using the phone part." src="base2-1.png" width="640" height="493">
+</span>
+</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Create a 3d sketch</p>
+<ul>
+<li>using a spline the ends of which are on the centers of the circular bosses</li>
+<li>tangent to the temporary axes of the cylindrical bosses</li>
+<li>using the spline handle weights shown:</li>
+</ul>
+<p>
+<img alt="The phone on its base with a cord path drawn as a spline from the handset to a boss on the base's front. The spline handles are labeled with weights of 20 at the handset end and 10 at the base end." src="cswp8_3-1-1.png" width="640" height="421">
+</p>
+<p>
+<img alt="Another angle of the same spline cord path, showing the handle weights of 20 at the handset and 10 at the base." src="cswp8_4-1.png" width="640" height="381">
+</p>
+<p>What is the length of this curve, in inches to three decimal places?</p>
+</div>
+
+
+QUESTION: Verification [file_upload_question]
+<div>Please upload your Assembly, Phone, and Base parts for verification (ZIP).</div>

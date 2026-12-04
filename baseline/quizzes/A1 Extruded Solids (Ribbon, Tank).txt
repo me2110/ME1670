@@ -1,0 +1,90 @@
+DESCRIPTION
+<p>
+<img alt="SolidWorks Extruded Forms Practice: Tank, dimensions in inches. Top, front, and right views, a section view D-D, and a blue 3D render of a rounded tank with a small round input on top and an outlet spout at the bottom. Full dimensions are in the linked Tank PDF." id="18863519" src="Tank1-2.png">
+</p>
+<p>This quiz will be an exercise in your ability to <a title="Interpreting Drawings" href="$WIKI_REFERENCE$/pages/">read a complex 2D drawing</a>, create an <a title="Using Extrude Boss/Extrude Cut" href="$WIKI_REFERENCE$/pages/">accurate extruded solid</a>, and <a title="Applying Materials, Using Measure &amp; Mass Properties" href="$WIKI_REFERENCE$/pages/">analyze and report results </a>accurately.</p>
+<p>
+<span>Unlimited attempts are available with no penalty for low scores. Hints and solutions are available in the feedback page after all submissions.</span>
+</p>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>For this question, refer to the drawing attached. <a class="instructure_file_link instructure_scribd_file" title="Ribbon.PDF" href="Ribbon.PDF" target="_blank" data-canvas-previewable="false">Ribbon.PDF</a>
+</p>
+<p>For this assignment, you may use sketches, Extrude Cut, Extrude Boss, and Fillet features.</p>
+<p>
+<span>What is the mass of the part?</span>
+</p>
+<p>Material: Brass<br>Units: grams (three significant figures)</p>
+<p>
+<img alt="SolidWorks Quiz: Ribbon, dimensions in inches. Three orthographic views and two 3D views of a closed ribbon loop with a twist. Each view shows a 1.600 by 1.600 rounded square with R.500 inside corners and R.900 outside corners, 2.000 overall, and a .400 thick wall. A note under one 3D view says Think simple!" src="15.png">
+</p>
+</div>
+
+<p>Solution video:</p>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="Ribbon Block Solution.mp4" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_evjqyvpn/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501/" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+
+<p>No, something major is wrong. Troubleshoot your part by looking at the following:</p>
+<p>-Check that all sketches are fully defined<br>-Check that all dimensions were used in the same way they were specified<br>-Check that the Brass material with a mass density of 8500kg/m<sup>3&nbsp;</sup>is applied</p>
+<p>If that doesn't help, review the solution video.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>What is the mass of the same part, with no changes, but reported in grams to two decimal places (five significant figures)?</div>
+
+<p>No, if you got the first question right, then something minor is wrong. Troubleshoot your part by looking at the following:</p>
+<p>-Check that all sketches are fully defined<br>-Check that all dimensions were used in the same way they were specified<br>-Check to make sure all fillets are applied to the correct edges<br>-Check that the Brass material with a mass density of 8500kg/m<sup>3&nbsp;</sup>is applied</p>
+<p>If that doesn't help, review the solution video.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>For this question, refer to the drawing attached. <a id="18863325" class="instructure_file_link instructure_scribd_file" href="$IMS-CC-FILEBASE$/Tank_accessible.pdf?canvas_=1&amp;canvas_qs_wrap=1" target="_blank" data-canvas-previewable="true">Tank.pdf</a>&nbsp;</p>
+<p>For this assignment, you may use sketches, Extrude Cut, Extrude Boss, Chamfer, Shell, and Fillet features.</p>
+<p>
+<span>What is the mass of the part?</span>
+</p>
+<p>Material: Nylon 6/10<br>Units: grams (four significant figures)</p>
+<p>&nbsp;</p>
+<p>
+<img alt="SolidWorks Extruded Forms Practice: Tank, dimensions in inches. Top, front, and right views, a section view D-D, and a blue 3D render of a rounded tank with a small round input on top and an outlet spout at the bottom. Full dimensions are in the linked Tank PDF." src="Tank1-2.png">
+</p>
+</div>
+
+<p>Solution Video:</p>
+<p>
+<iframe style="width: 1024px; height: 576px;" title="Tank_Solution" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_wxfrfh1k/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/1024x576/playerSkin/32364501/" width="1024" height="576" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *">
+</iframe>
+</p>
+
+<p>No, something major is wrong. Troubleshoot your part by looking at the following:</p>
+<p>-Check that all sketches are fully defined&nbsp;<br>-Check that the shell is applied<br>-Check that the correct material is applied</p>
+<p>If that doesn't help, review the solution video.</p>
+
+<p>No, something minor is wrong. Troubleshoot your part by looking at the following:</p>
+<p>-Check that all sketches are fully defined&nbsp;<br>-Check that the shell is applied at the correct thickness<br>-Check that the correct material is applied</p>
+<p>If that doesn't help, review the solution video.</p>
+
+
+QUESTION: Question [numerical_question]
+<div>What's the surface area of the Tank part, in square inches, reported to two decimal places (4 significant figures)?</div>
+
+Hint: Work on the previous question until you obtain the EXACT result as the correct answer in the multiple choice question.&nbsp;
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<p>Upload the Ribbon CAD file you created for this assignment for verification of authenticity per the Georgia Tech Honor Code.</p>
+<p>Submissions missing this attachment, or attachments not in SolidWorks 2024 format, will not receive credit.&nbsp;</p>
+</div>
+
+
+QUESTION: Question [file_upload_question]
+<div>
+<p>Upload the Tank CAD file you created for this assignment for verification of authenticity per the Georgia Tech Honor Code.</p>
+<p>Submissions missing this attachment, or attachments not in SolidWorks 2024 format, will not receive credit.&nbsp;</p>
+</div>

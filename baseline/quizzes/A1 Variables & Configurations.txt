@@ -1,0 +1,95 @@
+DESCRIPTION
+<p>Download this file and open it in SolidWorks:&nbsp; <a class="instructure_file_link" title="Configurations_and_Variables.SLDPRT" href="$IMS-CC-FILEBASE$/Configurations_and_Variables-1.SLDPRT?canvas_download=1&amp;canvas_qs_wrap=1">Configurations_and_Variables.SLDPRT</a>
+</p>
+<p>Follow the instructions to answer the questions about the part's properties using:</p>
+<p>- ConfigurationManager and the Configuration Table<br>- The Equations folder<br>- The part's material definition&nbsp;<br>- The part's File Properties/Custom Properties panel (File &gt; Properties)</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>The slot feature shown below has two smart dimensions which control its size and depth. These dimensions are linked to values in the environment. From which of the following properties does the numerical value for these two values, Slot Offset and Slot Depth, derive?</p>
+<p>
+<img alt="A lever part in SolidWorks with a slot's floor highlighted in blue. Two dimensions on the slot, 1.00 and 20.00, are each marked with a sigma symbol." src="$IMS-CC-FILEBASE$/a-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+</div>
+
+<p>Solution Video:</p>
+<p>
+<iframe style="width: 720px; height: 405px;" title="CSWA9_Solution (02:15)" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?borderless=1&amp;url=https://canvasgatechtest.kaf.kaltura.com/browseandembed/index/media/entryid/1_ynubtttk/showDescription/false/showTitle/false/showTags/false/showDuration/false/showOwner/false/showUploadDate/false/playerSize/720x405/playerSkin/32364501/" width="720" height="405" allowfullscreen="allowfullscreen" webkitallowfullscreen="webkitallowfullscreen" mozallowfullscreen="mozallowfullscreen" allow="autoplay *">
+</iframe>
+</p>
+
+<p>Make sure you check all of the following locations:</p>
+<p>- ConfigurationManager and the Configuration Table<br>- The Equations folder<br>- The part's material definition&nbsp;<br>- The part's File Properties/Custom Properties panel (File &gt; Properties)</p>
+
+<p>Make sure you check all of the following locations:</p>
+<p>- ConfigurationManager and the Configuration Table<br>- The Equations folder<br>- The part's material definition&nbsp;<br>- The part's File Properties/Custom Properties panel (File &gt; Properties)</p>
+
+<p>Make sure you check all of the following locations:</p>
+<p>- ConfigurationManager and the Configuration Table<br>- The Equations folder<br>- The part's material definition&nbsp;<br>- The part's File Properties/Custom Properties panel (File &gt; Properties)</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>What material is the part assigned in Configuration C?</div>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>Click on the ConfigurationManager tab and open the Main Table in the Modify Configurations view as shown below.</p>
+<p>Change the values in the table to match the following:</p>
+<p>
+<strong>Configuration B:<br>
+</strong>Sketch2 Lever Diameter: 11mm<br>Sketch2 Lever Length: 68mm<br>LPattern1: Active<br>LPattern1 Number of Slots: 6<br>Fillet4: Active<br>Boss-Extrude4: Active<br>Boss-Extrude4 D1: 30mm<br>Fillet1: Active<strong>
+</strong>
+</p>
+<p>
+<strong>Configuration C:<br>
+</strong>Sketch2 Lever Diameter: 11mm<br>Sketch2 Lever Length: 100mm<br>LPattern1: Suppressed<br>LPattern1 Number of Slots: 10<br>Fillet4: Active<br>Boss-Extrude4: Active<br>Boss-Extrude4 D1: 30mm<br>Fillet1: Active</p>
+<p>
+<strong>Configuration D:<br>
+</strong>Sketch2 Lever Diameter: 15mm<br>Sketch2 Lever Length: 132mm<br>LPattern1: Active<br>LPattern1 Number of Slots: 14<br>Fillet4: Suppressed<br>Boss-Extrude4: Suppressed<br>Boss-Extrude4 D1: 30mm<br>Fillet1: Suppressed</p>
+<p>
+<img alt="SolidWorks Modify Configurations table for configurations B, C, D, and Default. Columns show suppress states and values for Sketch2 lever diameter and lever length, LPattern1 number of slots, Fillet4, Boss-Extrude4 depth, and Fillet1. The question text lists the values to enter for configuration D." src="$IMS-CC-FILEBASE$/d-2.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>What is the X axis center of mass for Configuration D?</p>
+</div>
+
+
+QUESTION: Question [numerical_question]
+<div>
+<p>Switch to Configuration B.</p>
+<p>Suppress the following features: Boss-Extrude3, Fillet3, Chamfer2, Cut-Extrude3</p>
+<p>
+<img alt="SolidWorks FeatureManager tree with Boss-Extrude3, Fillet3, Chamfer2, and Cut-Extrude3 selected, beside the part with the matching boss highlighted in blue." src="$IMS-CC-FILEBASE$/e-1-1.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>What is the surface area of this configuration, in square mm?</p>
+</div>
+
+<p>Make sure your Configuration B matches this info:</p>
+<p>
+<strong>Configuration B:<br>
+</strong>
+<span>Sketch2 Lever Diameter: 11mm</span>
+<br>
+<span>Sketch2 Lever Length: 68mm</span>
+<br>
+<span>LPattern1: Active</span>
+<br>
+<span>LPattern1 Number of Slots: 6</span>
+<br>
+<span>Fillet4: Active</span>
+<br>
+<span>Boss-Extrude4: Active</span>
+<br>
+<span>Boss-Extrude4 D1: 30mm</span>
+<br>
+<span>Fillet1: Active</span>
+</p>
+
+
+QUESTION: Question [matching_question]
+<div>Match the correct mass to each configuration.</div>
+
+
+QUESTION: Question [matching_question]
+<div>Match the best word to describe each configuration.</div>

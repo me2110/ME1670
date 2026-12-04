@@ -1,0 +1,6 @@
+DESCRIPTION
+<p>Upload your official CSWP certificate (PDF or screenshot). Then complete the CSWP Attestation to receive your credit.</p>
+
+
+QUESTION: Question [file_upload_question]
+<div>Upload your CSWP certificate.</div>

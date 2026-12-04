@@ -1,0 +1,78 @@
+DESCRIPTION
+<p>
+<img alt="Rendered flip-top cap: a round base with a center hole in its top deck and a thumb notch in the side, and a lid attached by a thin living hinge, standing open." src="CapChallenge4.png">
+</p>
+<p>In this assignment, you'll be building a parametric bottle cap and lid.&nbsp;</p>
+<p>Images are provided for each question, and you may download the full PDF for all three stages here: <a class="instructure_file_link instructure_scribd_file inline_disabled" title="Lid and Cap Challenge_2021.pdf" href="Lid_and_Cap_Challenge_2021_accessible.pdf" target="_blank" data-canvas-previewable="false">Lid and Cap Challenge_2021.pdf</a>
+</p>
+
+
+QUESTION: Stage 1 [multiple_choice_question]
+<div>
+<p>
+<img alt="Lid and Cap Challenge, Part A, MMGS, polyethylene cross-linked, density 950 kilograms per cubic meter. Global variables A = 29.5, B = 1.5, C = 115 degrees. Top and front views with section D-D at 1.5 to 1, Detail E and Detail F at 3 to 1, and a 3D view. Dimensions include diameter A, wall thickness B, B times 2, hinge angle C, 11.00, 9.00, 6.00, diameter 4.00, and R3.00." src="image-7.png">
+</p>
+<p>Which of the statements about this model is true (select one)?</p>
+<p>&nbsp;</p>
+</div>
+
+The part's surface area is 5723 mm².
+
+The part's volume is 7128 mm³.
+
+Not quite! The correct part takes up quite a bit less space than this.&nbsp;<br>
+<br>
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge Solution" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=59aab6c8-5dc4-459b-96a5-218678262900" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+Not quite - the surface area is a bit less than that.<br>
+<br>
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge Solution" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=59aab6c8-5dc4-459b-96a5-218678262900" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+Correct!<br>
+<br>
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge Solution" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=59aab6c8-5dc4-459b-96a5-218678262900" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+Not quite - the volume is a bit less than that.<br>
+<br>
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge Solution" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=59aab6c8-5dc4-459b-96a5-218678262900" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+
+QUESTION: Stage 2 [numerical_question]
+<div>
+<p>
+<img alt="Lid and Cap Challenge, Part B. Add the new feature shown, update global variables to A = 32, B = 2, C = 136 degrees, and find the mass. Views include section G-G and Detail H at 5 to 1, showing a small dispensing hole through the deck with R1.25, R0.75, 1.50, 1.00, and 4.00 dimensions." src="CapChallenge2.png">
+</p>
+<p>
+<strong>What is the surface area of the part?</strong>
+<br>Report your answer to four significant figures, evaluated in mm², no decimals.</p>
+</div>
+
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge - Phase 2-3 solution.mp4" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=3dc18e37-9071-42c4-a03d-9863663ede93" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+<p>Nice try, but your answer is off by more than the CSWP exam tolerance (.5%). Please review the solution video below.</p>
+<h2>Report your answer to four significant figures, evaluated in mm², no decimals.</h2>
+
+
+QUESTION: Stage 3 [numerical_question]
+<div>
+<p>
+<img alt="Lid and Cap Challenge, Part C. Add the new feature shown, update global variables to A = 28, B = 1, C = 78 degrees, and find the mass. Views include section I-I and Detail J at 5 to 1, showing a plug inside the lid with R2.50, 5.00, and diameter 1.50 dimensions." src="CapChallenge3.png">
+</p>
+<p>
+<strong>What is the volume of the part?<br>
+</strong>Report your answer to four significant figures, no decimals, in mm³.</p>
+</div>
+
+<iframe style="width: 1152px; height: 648px;" title="Cap and Lid Challenge - Phase 2-3 solution.mp4" src="$CANVAS_COURSE_REFERENCE$/external_tools/retrieve?display=in_rce&amp;resource_link_lookup_uuid=12376a08-780b-496b-81eb-db6ae2e60d7c" allowfullscreen="allowfullscreen" allow="geolocation *; microphone *; camera *; midi *; encrypted-media *; autoplay *; clipboard-write *; display-capture *">
+</iframe>
+
+Not quite. Please review the solution video, and ensure that your answer is the<strong> volume of the part in mm³</strong>.
+
+
+QUESTION: Verification [file_upload_question]
+<div>Please upload your original file for originality verification.&nbsp;</div>

@@ -1,0 +1,144 @@
+DESCRIPTION
+<p>These questions may be on the CSWA exam. Answer to the best of your ability, and remember, you can take advantage of the entire SolidWorks forum content and help library to help you find the answer.</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>
+<img alt="Drawing of the QRMech linkage assembly with balloons 1 through 12. Some of the moving links are drawn a second time in dashed lines at a different position." src="$IMS-CC-FILEBASE$/assembly.jpg?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>This feature shows the range of motion of a mechanical assembly. The elements shown in dotted lines which represent moving elements were created using a feature called:</p>
+</div>
+
+<a href="https://help.solidworks.com/2018/English/SolidWorks/sldworks/t_insert_alternate_position_view.htm" class="external" target="_blank">
+<span>No... check this out</span>
+<span class="ui-icon ui-icon-extlink ui-icon-inline" title="Links to an external site.">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+
+<a href="https://help.solidworks.com/2018/English/SolidWorks/sldworks/t_insert_alternate_position_view.htm" class="external" target="_blank">
+<span>No... check this out</span>
+<span class="ui-icon ui-icon-extlink ui-icon-inline" title="Links to an external site.">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+
+<a href="https://help.solidworks.com/2018/English/SolidWorks/sldworks/t_insert_alternate_position_view.htm" class="external" target="_blank">
+<span>No... check this out</span>
+<span class="ui-icon ui-icon-extlink ui-icon-inline" title="Links to an external site.">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>
+<img alt="Left: front view of a gear assembly with a cutting line labeled A at each end. Right: a 3D view of the same assembly with a wedge-shaped section cut away to show the internal parts, surrounded by about 28 numbered circular labels on leader lines." src="$IMS-CC-FILEBASE$/view1.jpg?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>To create the cutaway view of this part, a tool was used called:</p>
+</div>
+
+<iframe title="Video explanation (YouTube)" src="https://www.youtube.com/embed/Ye8mB6VsUHw" width="560" height="314" allowfullscreen="allowfullscreen">
+</iframe>
+
+<p>Almost.</p>
+<p>
+<a href="https://help.solidworks.com/2019/english/solidworks/sldworks/t_assembly_cutaway_views.htm" class="external" target="_blank">
+<span>You can use this: https://help.solidworks.com/2019/english/solidworks/sldworks/t_assembly_cutaway_views.htm</span>
+<span class="ui-icon ui-icon-extlink ui-icon-inline" title="Links to an external site.">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+</p>
+<p>But the result doesn't look exactly as shown (lines with "A" to "A" indicated")</p>
+
+No, that's this: 
+https://help.solidworks.com/2019/english/solidworks/sldworks/c_broken_out_section.htm
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>
+<img alt="Left: an orange part in 3D with an irregular patch of its wall removed to show the inside. Right: a drawing view of the part where a region bounded by a jagged freehand line is cut open and hatched, showing internal geometry." src="$IMS-CC-FILEBASE$/view.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+<p>This view represents the following type of SolidWorks drawing view:</p>
+</div>
+
+<p>No, that's this:</p>
+<p>
+<a href="https://help.solidworks.com/2019/english/solidworks/sldworks/c_auxiliary_view.htm" class="external" target="_blank">SolidWorks Help: Auxiliary views</a>
+</p>
+
+<p>Hmm, no, that's more like this:</p>
+<p>
+<a href="https://help.solidworks.com/2019/english/solidworks/cworks/c_radiation.htm" class="external" target="_blank">SolidWorks Help: Radiation (Simulation)</a>
+</p>
+
+<p>That's this option:</p>
+<p>
+<a href="https://help.solidworks.com/2019/english/solidworks/sldworks/c_hidden_lines_visible.htm" class="external" target="_blank">SolidWorks Help: Hidden lines visible</a>
+</p>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>The bright orange elements in the view below indicates a region containing an area with a ______________ drawing feature applied.</p>
+<p>
+<img alt="Section B-B at scale 1 to 5 of the QRMech linkage assembly. The frame's cut faces are filled solid orange, the links are blue and gray, and balloons label parts 4, 8, 9, 10, and 11 with quantities." src="$IMS-CC-FILEBASE$/h.png?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+</div>
+
+No... <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_area_hatch_fill.htm">SolidWorks Help: Area hatch and fill</a>
+
+Well, yes. But not what we're looking for. <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_area_hatch_fill.htm">SolidWorks Help: Area hatch and fill</a>
+
+Sort of, but no... <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_area_hatch_fill.htm">SolidWorks Help: Area hatch and fill</a>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>A table which may be inserted into a drawing, and which lists various properties, quantities, and information about components in assemblies, and which may be parametrically linked to individual parts or subassemblies, is called a:</div>
+
+Bucket O'Stuff
+
+Technically, it's<em> William, Lord of Materials and Earl of Pricing</em>. But he goes by Bill of Materials, or even BOM for short.
+
+Arrrrgh. <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/hidd_add_bom.htm">SolidWorks Help: Bill of materials</a>
+
+I mean, could be...? <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/hidd_add_bom.htm">SolidWorks Help: Bill of materials</a>
+
+Mmmmhmmm? <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/hidd_add_bom.htm">SolidWorks Help: Bill of materials</a>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>This drawing depicts an orthographic view and a: _____________________________</p>
+<p>
+<img alt="A plate drawing with six holes tagged A1 to A4, B1, and B2, an X and Y origin at the lower left, and a table above it with columns Tag, X Loc, Y Loc, and Size. A1: 90.00, 12.50 millimeters. A2: 45.00, 12.50. A3: 90.00, 37.50. A4: 45.00, 37.50. All four A holes are diameter 4.200 millimeters THRU. B1: 15.00, 12.50. B2: 15.00, 37.50. Both B holes are diameter 4.800 millimeters THRU." src="$IMS-CC-FILEBASE$/ht.jpg?canvas_download=1&amp;canvas_qs_wrap=1">
+</p>
+</div>
+
+<a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_hole_tables.htm">SolidWorks Help: Hole tables</a>
+
+<a href="https://www.lincolnmachine.com/tap_drill_chart.html" class="external" target="_blank">
+<span>No, that's a lot bigger.</span>
+<span class="ui-icon ui-icon-extlink ui-icon-inline" title="Links to an external site.">
+<span class="screenreader-only">Links to an external site.</span>
+</span>
+</a>
+
+
+QUESTION: Question [multiple_choice_question]
+<div>
+<p>The numbered labels in this view were created using:</p>
+<p>
+<img alt="Left: front view of a gear assembly with a cutting line labeled A at each end. Right: a 3D view of the same assembly with a wedge-shaped section cut away to show the internal parts, surrounded by about 28 numbered circular labels on leader lines." src="$IMS-CC-FILEBASE$/view1.jpg?canvas_download=1&amp;canvas_qs_download_frd=1">
+</p>
+</div>
+
+No... <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_balloons.htm">SolidWorks Help: Balloons</a>
+
+No... <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_balloons.htm">SolidWorks Help: Balloons</a>
+
+No... <a href="http://help.solidworks.com/2020/english/solidworks/sldworks/c_balloons.htm">SolidWorks Help: Balloons</a>

@@ -1,0 +1,18 @@
+DESCRIPTION
+<p>Please take a few minutes to answer these questions about the course so far. Your responses are anonymous in Canvas, so don't put your name in your answers. You don't need to answer every question, but please answer at least one thoughtfully. Thanks for taking the time. What you write helps shape the second half of the course.</p>
+
+
+QUESTION: Question [essay_question]
+<div>At what point in the class so far did you feel that the materials were most effective at helping you learn?</div>
+
+
+QUESTION: Question [essay_question]
+<div>What aspect of the class so far makes you feel most confused or frustrated?</div>
+
+
+QUESTION: Question [essay_question]
+<div>What one thing would you change in the class structure or materials so far? (Or more than one, if you like.)</div>
+
+
+QUESTION: Question [essay_question]
+<div>What one thing about the course should definitely stay the same, or would you like to see more of?</div>
