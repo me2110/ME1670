@@ -4,6 +4,7 @@ Read by steps/s07_individual_project.py (the build) and preview.py (the review p
 A milestone page's "How it's graded" table is generated from its rubric here, so the page
 and the Canvas rubric cannot drift apart. Edit the criteria here, never in the page files.
 
+Page text and rubrics never name a date: Canvas owns due dates, so manual date changes in Canvas cannot leave the text out of sync.
 Rubric levels follow the report rubric's ratios: Proficient 100%, Approaching 65%, Developing 35%, Missing 0.
 Due dates are 11:59 pm Eastern, stored in UTC the way Canvas exports them (EDT from 3/14/2027)."""
 
@@ -70,11 +71,11 @@ ASSIGNMENTS = [
          peer_review=dict(count=1, due='2027-03-24T03:59:00', anonymous=False, automatic=False),
          rubric=[
              ('Draft', 1.0,
-              'Submitted by 3/19. One sheet per printed part, on the ME1670 template, with a complete title block, and dimensioned as a real attempt at a finished drawing.',
-              'Submitted by 3/19, but a part sheet is missing or a sheet is largely undimensioned.',
+              'Submitted on time. One sheet per printed part, on the ME1670 template, with a complete title block, and dimensioned as a real attempt at a finished drawing.',
+              'Submitted on time, but a part sheet is missing or a sheet is largely undimensioned.',
               'Submitted late, or only views with few dimensions.'),
              ('Review', 1.0,
-              'Submitted by 3/23. Every checklist question answered, each with a sheet and a feature named. Three specific questions. Annotations on the PDF.',
+              'Submitted on time. Every checklist question answered, each with a sheet and a feature named. Three specific questions. Annotations on the PDF.',
               'Checklist answered, but some answers name no sheet or feature, or fewer than three questions.',
               'A general comment only, such as "looks good."'),
          ]),

@@ -21,5 +21,6 @@ Source for the Individual Project module, applied by `steps/s07_individual_proje
 ## Rules
 
 - Student-facing text: no en or em dashes, few colons and semicolons.
+- No dates in page text or rubrics. Canvas owns due dates (set in `spec.py` for the build), so a date changed by hand in Canvas never leaves a page out of sync.
 - Shared standards live on Writing Standards and Engineering Drawing Best Practices. Milestone pages link to them and never copy them.
 - Common mistakes come from `grading/ME1670 Comment Register 2.12.md` and the cross-checks in `grading/ME1670 Report Annotation Workflow.md`. Grading criteria match those docs.
