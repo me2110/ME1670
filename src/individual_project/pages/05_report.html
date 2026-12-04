@@ -1,0 +1,66 @@
+<h2>Purpose</h2>
+<p>Write an engineering design report that shows the logic and evidence behind your mechanism, so a reader can trace every design decision to a function, a rule or a measurement. Most of it is already written in your earlier milestones. This step revises those sections, adds your measurements, and draws conclusions from them.</p>
+<h2>What to submit</h2>
+<p>One PDF with these sections, in this order:</p>
+<ul>
+<li><strong>Cover page</strong>: name, class and semester (ME1670, Spring 2027), project title, date.</li>
+<li><strong>1. Introduction</strong>: from your proposal and best concept sketch.</li>
+<li><strong>2. Manufacturing Rules</strong>: your five SLS rules, revised.</li>
+<li><strong>3. Design Embodiment</strong>: from your embodiment table, expanded with figures.</li>
+<li><strong>4. 3D Prints and Dimensional Analysis</strong>: photos and Table 1.</li>
+<li><strong>5. Conclusions and Opportunities for Improvement</strong>.</li>
+<li><strong>6. Engineering Drawings</strong>: your final drawing package, attached at the end.</li>
+<li><strong>References</strong> in IEEE style.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li><strong>Start from your earlier work.</strong> Paste in your proposal and embodiment table, then revise them using the feedback you received. Apply <a href="{{page:Writing Standards}}">Writing Standards</a> to every paragraph.</li>
+<li><strong>Introduction.</strong> State the mechanism, its function and where it is used, with citations. Name the tools: SolidWorks, the EOS Formiga P110 SLS printer, the calipers, and the purchased hardware with McMaster-Carr numbers. Include your best concept sketch as a captioned figure.</li>
+<li><strong>Manufacturing Rules.</strong> At least five SLS nylon rules, each with a number, a unit, a rationale tied to a function or an SLS constraint, and a source. Move anything specific to your design (a split for printer size, a radius at one screw) to Design Embodiment. Check that your printed parts actually followed every rule.</li>
+<li><strong>Design Embodiment.</strong> Open with one or two sentences on how functions were turned into parts. Include the function tree with each function mapped to a part, an exploded view with part names, the BOM, and section views showing each key clearance with its value and intent. Every figure is captioned and referenced in the text.</li>
+<li><strong>Photograph your prints</strong>, assembled and disassembled, against a plain background.</li>
+<li><strong>Measure and fill in Table 1</strong> (template below). Measure the features your mechanism depends on, especially every clearance. Clearances usually cannot be measured directly, so measure the hole and the pin and subtract.</li>
+<li><strong>Write the conclusions.</strong> State the trends from Table 1 with their size and direction, give an SLS reason for each, say what they mean for this design, and make specific recommendations with numbers.</li>
+<li><strong>Attach your drawing package</strong> as Section 6.</li>
+<li><strong>Run the self-check</strong> below before you submit.</li>
+</ol>
+<h3>Table 1 template</h3>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Part and feature</th><th style="text-align: left;">Reference</th><th style="text-align: left;">Nominal (mm)</th><th style="text-align: left;">Actual (mm)</th><th style="text-align: left;">Deviation (mm)</th></tr>
+</thead>
+<tbody>
+<tr><td>Drive Wheel, pivot hole diameter</td><td>Drawing, sheet 1</td><td>3.3</td><td>3.18</td><td>-0.12</td></tr>
+<tr><td>Drive Wheel, thickness</td><td>Drawing, sheet 1</td><td>4</td><td>4.21</td><td>+0.21</td></tr>
+<tr><td>Clearance, Drive Wheel pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.21 (3.18 - 2.97)</td><td>-0.09</td></tr>
+</tbody>
+</table>
+<p>* Clearance calculated from measured sizes. Deviation = Actual - Nominal, always with its sign, so trends are visible. Put units in the column headings, not in every cell.</p>
+<h3>Self-check before you submit</h3>
+<p>These are the checks your report is read against. Do each one.</p>
+<ol>
+<li>Recompute every deviation and every calculated clearance in Table 1.</li>
+<li>Compare every number in your text against Table 1 and the drawings: nominal sizes, part numbers, hole diameters.</li>
+<li>Compare every part name across the text, figures, BOM, function tree, Table 1 and drawings. They must match exactly.</li>
+<li>Check each recommended value against the deviations you measured. Show the math.</li>
+<li>Check that no conclusion contradicts one of your rules or an earlier section.</li>
+<li>Check each piece of hardware against the printed hole it goes in.</li>
+</ol>
+<h2>How it's graded ({{points}} points)</h2>
+{{rubric}}
+<p>Comments on your report are color coded. Green marks what works and why. Yellow asks for support: a number, a source, a figure reference, or a fix to an inconsistency. Red marks text that is vague, hedging, or does not add to the argument.</p>
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Verdicts instead of observations.</strong> "Functioned as intended," "smoothly," "very little play" and "no issues" are not evidence. Say what you measured or saw.</li>
+<li><strong>A trend with no size.</strong> "Holes printed small" is a start. "Holes printed 0.01 to 0.28 mm small" is a finding.</li>
+<li><strong>Judging the printer instead of the design.</strong> The question is whether your design suits SLS, not whether the machine is accurate.</li>
+<li><strong>Recommendations from nowhere.</strong> If you recommend a 0.4 mm clearance, show how Table 1 leads there.</li>
+<li><strong>Deviations without a sign.</strong> Without + or -, a reader cannot see whether parts grew or shrank.</li>
+<li><strong>Clearances missing from Table 1.</strong> The gaps your mechanism depends on are the most important rows.</li>
+<li><strong>Terms left over from another design</strong>, such as "gear" in a mechanism with no gear.</li>
+<li><strong>Drawings that disagree with the report.</strong> A hole that is Ø3.3 on the drawing and Ø3.4 in Table 1 makes the reader doubt both.</li>
+<li><strong>Asking for more than one print can show.</strong> You printed and measured one set of parts. Report what that set shows, and label guesses as hypotheses.</li>
+</ul>
+<h2>Examples from past students</h2>
+<p>Each has strengths and weaknesses. Take what works and make it your own.</p>
+{{block:report_examples}}

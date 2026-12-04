@@ -1,0 +1,74 @@
+<p>These standards apply to every written part of the Individual Project, from the proposal to the final report. Your report is read for one thing above all: can the reader trace each design decision to a function, a rule or a measurement? Every standard below serves that.</p>
+<h2>The standards</h2>
+<ol>
+<li><strong>Write about the design, not yourself.</strong> The subject of each sentence is the mechanism, a feature or a technical issue. Avoid "I" and "we."</li>
+<li><strong>Use passive voice and past tense.</strong> "The shaft was measured," not "I measured the shaft."</li>
+<li><strong>Give a reason for every claim.</strong> State why a feature was included or changed, in engineering terms.<br>Example: "A slot was added to adjust gear position, because 0.4 mm of play was observed between the gears in the first assembly."</li>
+<li><strong>Use numbers, not adjectives.</strong> Replace "better," "efficient" or "more flexible" with what changed and by how much.<br>Instead of "the fit was corrected," write "the clearance between the shaft and the housing was reduced from 0.5 mm to 0.2 mm."</li>
+<li><strong>Back every claim with evidence.</strong> A claim about fit, motion or strength needs a measurement, an observation or a source. A guess is labeled as a hypothesis.</li>
+<li><strong>Be concise.</strong> Cut filler such as "it is important to note that."</li>
+<li><strong>Don't restate the assignment.</strong> Say what was done and why.<br>Instead of "This assignment required a function tree," write "A function tree was created to define the elements needed to convert linear to rotary motion."</li>
+<li><strong>Name parts by function, and keep the names.</strong> "Drive shaft" and "support bracket," not "the round part" or "the plastic piece." A part has one name in the text, figures, BOM, function tree, Table 1 and drawings.</li>
+</ol>
+<h2>Words that signal a problem</h2>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">If you wrote</th><th style="text-align: left;">Ask yourself</th></tr>
+</thead>
+<tbody>
+<tr><td>sturdy, strong, adequate, sufficient</td><td>What thickness, and why is that enough?</td></tr>
+<tr><td>smooth, very little play, tight</td><td>What clearance did you measure?</td></tr>
+<tr><td>functioned as intended, no issues</td><td>What did you observe, and how does it compare to the function tree?</td></tr>
+<tr><td>to ensure accuracy, precise</td><td>Which dimension, held to what tolerance?</td></tr>
+<tr><td>better, improved, optimized</td><td>Better than what, by how much?</td></tr>
+<tr><td>the machine's tolerance</td><td>What does Table 1 show about your design on this process?</td></tr>
+</tbody>
+</table>
+<h2>Figures, tables and citations</h2>
+<ul>
+<li><strong>Caption every figure below it</strong> and every table above it, in <a href="https://owl.purdue.edu/owl/research_and_citation/ieee_style/tables_figures_and_equations.html">IEEE style</a>: a bold number, then one sentence saying what it shows and why it is there.<br>Example: <strong>Fig. 2.</strong> Section view of the crank and slider interface, showing the 0.3 mm clearance set by Rule 4.</li>
+<li><strong>Refer to every figure and table by number in the text.</strong> One that is never referenced does not count as included.</li>
+<li><strong>Cite every outside source</strong> in <a href="https://owl.purdue.edu/owl/research_and_citation/ieee_style/ieee_overview.html">IEEE style</a>, numbered in the order cited, for example [1]. Every reference in the list is cited in the text.</li>
+<li><strong>Identify purchased parts completely</strong>, by supplier and number (McMaster-Carr 91290A316), or for generic parts with enough detail to buy an identical one ("brass M3 heat-set insert, 5.7 mm long").</li>
+</ul>
+<h2>Glossary</h2>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Term</th><th style="text-align: left;">Definition</th><th style="text-align: left;">Example usage</th></tr>
+</thead>
+<tbody>
+<tr><td>Nominal dimension</td><td>The target dimension specified in the CAD model and on the drawing.</td><td>"The nominal diameter of the pivot shaft was 6 mm."</td></tr>
+<tr><td>Tolerance</td><td>The allowable variation from a nominal dimension. It comes from the process. A clearance you design is not a tolerance.</td><td>"A tolerance of ±0.1 mm was expected for all features printed by SLS."</td></tr>
+<tr><td>Clearance</td><td>The intentional gap between two mating parts that allows movement or assembly. It comes from you.</td><td>"A clearance of 0.2 mm was designed between the shaft and the housing to allow free rotation."</td></tr>
+<tr><td>Deviation</td><td>Actual minus nominal, with its sign.</td><td>"The pivot hole deviated -0.12 mm from nominal."</td></tr>
+<tr><td>Interference fit</td><td>A fit in which one part is intentionally larger than the space it fits into, so the parts press together.</td><td>"The gear was pressed onto the shaft with 0.05 mm of interference."</td></tr>
+<tr><td>Fit</td><td>The relationship between mating parts: clearance or interference.</td><td>"A sliding fit was used between the guide rail and the carriage."</td></tr>
+<tr><td>Play</td><td>Unintended movement between parts due to looseness.</td><td>"0.4 mm of play was measured at the pivot joint."</td></tr>
+<tr><td>Backlash</td><td>Lost motion in a mechanism caused by gaps between parts, such as gear teeth.</td><td>"Backlash in the gear train was reduced by adjusting the gear center distance."</td></tr>
+<tr><td>Alignment</td><td>The position of parts relative to each other so they function together.</td><td>"Misalignment of the shaft caused uneven rotation."</td></tr>
+<tr><td>Function tree</td><td>A breakdown of the top-level function of a design into the sub-functions needed to achieve it.</td><td>"The function tree (Fig. 1) maps each sub-function to the part that performs it."</td></tr>
+<tr><td>Embodiment</td><td>The physical parts and features that perform the functions.</td><td>"The constrain-slider function was embodied by a T-slot in the Base Plate."</td></tr>
+<tr><td>Functional requirement</td><td>A specific function the design must perform.</td><td>"A functional requirement was to keep the follower in continuous contact with the cam."</td></tr>
+<tr><td>Design objective</td><td>A desired outcome or performance goal.</td><td>"The primary design objective was smooth rotary motion from a linear input."</td></tr>
+<tr><td>Design constraint</td><td>A limit that restricts design choices.</td><td>"Each printed part had to fit within a 75 x 75 x 25 mm envelope."</td></tr>
+<tr><td>Degrees of freedom (DOF)</td><td>The number of independent directions in which a part can move when constrained by the assembly.</td><td>"The Scotch yoke slider has one translational DOF."</td></tr>
+<tr><td>Kinematic pair</td><td>Two elements that interact to produce constrained motion.</td><td>"The pin and slot formed a kinematic pair."</td></tr>
+<tr><td>Bearing surface</td><td>A surface that supports relative motion between parts.</td><td>"The bearing surface was sanded to reduce friction."</td></tr>
+<tr><td>Bearing</td><td>A component that reduces friction between moving parts.</td><td>"A 606ZZ bearing was used between the input shaft and the primary gear."</td></tr>
+<tr><td>Load path</td><td>The route through which forces travel through a structure.</td><td>"The load path from the handle to the base was reinforced with ribs."</td></tr>
+<tr><td>Stiffness</td><td>Resistance to deformation under load.</td><td>"Increasing the bracket thickness from 2 mm to 4 mm increased its stiffness."</td></tr>
+<tr><td>Compliance</td><td>The ability of a part to deform under load.</td><td>"The 1 mm arm provided the compliance needed for snap-fit assembly."</td></tr>
+<tr><td>Stress concentration</td><td>A location where stress is much higher because of the geometry.</td><td>"Sharp corners were rounded to R1 to reduce stress concentration."</td></tr>
+<tr><td>Support structure</td><td>Elements that hold or stabilize parts.</td><td>"A support bracket was added to prevent deflection under load."</td></tr>
+<tr><td>Feature</td><td>A specific geometric or functional element of a part.</td><td>"A fillet was added where the shaft meets the base plate."</td></tr>
+<tr><td>Fastener</td><td>A component that mechanically joins parts.</td><td>"Machine screws were used to fasten the base plate."</td></tr>
+<tr><td>Standard hardware</td><td>Off-the-shelf parts such as screws, nuts, washers and pins.</td><td>"M3 socket head cap screws from McMaster-Carr were used for assembly."</td></tr>
+<tr><td>Heat-set insert</td><td>A threaded metal insert pressed into plastic with heat, giving a durable thread.</td><td>"Heat-set inserts were used to attach the cover plate with M3 screws."</td></tr>
+<tr><td>Material selection</td><td>Choosing a material based on properties such as strength, stiffness or printability.</td><td>"Nylon was selected for its toughness in thin snap-fit features."</td></tr>
+<tr><td>Assembly</td><td>A group of parts joined to perform a function.</td><td>"The crank and slider were modeled as a subassembly."</td></tr>
+<tr><td>Subsystem</td><td>A distinct functional unit within a larger mechanism.</td><td>"The Geneva wheel served as the timing subsystem."</td></tr>
+<tr><td>Prototype</td><td>A physical model built to test a design concept.</td><td>"A 3D-printed prototype was made to evaluate gear engagement."</td></tr>
+<tr><td>Iteration</td><td>One cycle of design, test and refinement.</td><td>"Three iterations were completed to improve alignment."</td></tr>
+<tr><td>SolidWorks CAD</td><td>Solid modeling software used to model parts and assemblies.</td><td>"SolidWorks was used to create a parametric model of the Geneva wheel."</td></tr>
+</tbody>
+</table>

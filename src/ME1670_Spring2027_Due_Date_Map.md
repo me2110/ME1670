@@ -1,6 +1,6 @@
 # ME1670 Spring 2027: week by week submissions (draft)
 
-Drafted Nov 24, 2026. Graded due dates come from the syllabus draft and the build manifest. SolidWorks practice quizzes have no due dates; their dates are proposed pacing for the Your Track pages, using the new A1, A2, and Pro lesson plans. Fridays unless noted. The percentage is the share of the course grade with a hard deadline that week (hand drawing split by points: 1, 2, 2, 5 of 8%). Updated Nov 24: HD Cubes and Cylinders share 2/5, and the Individual Project's concept sketches are a separate assignment on 2/19 (2.5% each).
+Drafted Nov 24, 2026. Graded due dates come from the syllabus draft and the build manifest. SolidWorks practice quizzes have no due dates; their dates are proposed pacing for the Your Track pages, using the new A1, A2, and Pro lesson plans. Fridays unless noted. The percentage is the share of the course grade with a hard deadline that week (hand drawing split by points: 1, 2, 2, 5 of 8%). Updated Dec 4: the Individual Project drawings split into a peer-reviewed draft (2%: 1% draft 3/19, 1% review 3/23) and the final package (3%, 3/26). Updated Nov 24: HD Cubes and Cylinders share 2/5, and the Individual Project's concept sketches are a separate assignment on 2/19 (2.5% each).
 
 Tracks: CSWA (A1, then A2), Accelerated (A2, then Pro), CSWP (Pro, then Pro-Adv).
 
@@ -47,14 +47,14 @@ Tracks: CSWA (A1, then A2), Accelerated (A2, then Pro), CSWP (Pro, then Pro-Adv)
 
 **Week 9, 3/12: spring break**
 
-**Week 10, 3/19 (7%)**
-- Graded: Team Individual Concept Sketches; Team Brand DNA Analysis
+**Week 10, 3/19 (8%)**
+- Graded: Team Individual Concept Sketches; Team Brand DNA Analysis; Individual Engineering Drawings draft (peer review)
 - CSWA: Chain; Ball Bearing
 - Accelerated: That One Part; Brake Rotor
 - CSWP: Sheet Metal
 
-**Week 11, 3/26 (5%)**
-- Graded: Individual Engineering Drawing Package
+**Week 11, 3/26 (4%)**
+- Graded: Individual Drawings peer review (Tue 3/23); Individual Engineering Drawing Package (Final)
 - CSWA: Daisy Cylinders; Lid and Cap
 - Accelerated: 3D Sketching Practice; Weird Flex
 - CSWP: Weldments
@@ -123,12 +123,12 @@ Same dates as above, one list per track. Graded items are the same for everyone;
 
 **Week 9, 3/12: spring break**
 
-**Week 10, 3/19 (7%)**
-- Graded: Team Concept Sketches; Brand DNA
+**Week 10, 3/19 (8%)**
+- Graded: Team Concept Sketches; Brand DNA; Individual Drawings draft
 - SolidWorks: Chain; Ball Bearing
 
-**Week 11, 3/26 (5%)**
-- Graded: Individual Engineering Drawings
+**Week 11, 3/26 (4%)**
+- Graded: Individual Drawings peer review (Tue 3/23); Individual Drawing Package (Final)
 - SolidWorks: Daisy Cylinders; Lid and Cap
 
 **Week 12, 4/2 (0%)**
@@ -185,12 +185,12 @@ Same dates as above, one list per track. Graded items are the same for everyone;
 
 **Week 9, 3/12: spring break**
 
-**Week 10, 3/19 (7%)**
-- Graded: Team Concept Sketches; Brand DNA
+**Week 10, 3/19 (8%)**
+- Graded: Team Concept Sketches; Brand DNA; Individual Drawings draft
 - SolidWorks: That One Part; Brake Rotor
 
-**Week 11, 3/26 (5%)**
-- Graded: Individual Engineering Drawings
+**Week 11, 3/26 (4%)**
+- Graded: Individual Drawings peer review (Tue 3/23); Individual Drawing Package (Final)
 - SolidWorks: 3D Sketching Practice; Weird Flex
 
 **Week 12, 4/2 (0%)**
@@ -247,12 +247,12 @@ Same dates as above, one list per track. Graded items are the same for everyone;
 
 **Week 9, 3/12: spring break**
 
-**Week 10, 3/19 (7%)**
-- Graded: Team Concept Sketches; Brand DNA
+**Week 10, 3/19 (8%)**
+- Graded: Team Concept Sketches; Brand DNA; Individual Drawings draft
 - SolidWorks: Sheet Metal
 
-**Week 11, 3/26 (5%)**
-- Graded: Individual Engineering Drawings
+**Week 11, 3/26 (4%)**
+- Graded: Individual Drawings peer review (Tue 3/23); Individual Drawing Package (Final)
 - SolidWorks: Weldments
 
 **Week 12, 4/2 (0%)**
@@ -279,6 +279,6 @@ Same dates as above, one list per track. Graded items are the same for everyone;
 - Week 8 (3/5) is the heaviest graded week at 14%, one week after Design for 3D Printing (10%) and right before break.
 - Weeks 13 to 15 (4/9 to 4/23) carry 35% in three straight weeks.
 - Week 12 (4/2) is the only empty graded Friday after week 1.
-- Drawings timing: the Individual Engineering Drawing Package is due 3/26, but the CSWA track reaches the A2 Drawings lesson around 4/9, and the CSWP track never sees it. Proposed: move the Drawing Tools page into the Individual Project module.
+- Drawings timing: the Individual Project drawing draft is due 3/19 and the final package 3/26, but the CSWA track reaches the A2 Drawings lesson around 4/9, and the CSWP track never sees it. Proposed: move the Drawing Tools page into the Individual Project module.
 - U-joint and zipped subassembly walkthrough: resolved Nov 24. The gear train moves to week 6 (2/19), before the 2/26 CAD Submission. The A1 Creative Build is dropped.
 - CSWA track A2 is the densest stretch (9 submissions in 4 Fridays); the pacing puts the light warm-ups in the 3/19 and 3/26 weeks and the heavy drill in the open 4/2 week.

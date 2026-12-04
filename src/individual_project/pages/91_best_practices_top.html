@@ -1,0 +1,28 @@
+<h2>Who reads your drawing?</h2>
+<p>Write every drawing as if it is going to a vendor who has never seen your model. They will quote, make, and inspect your part using only what is on the page.</p>
+<p>Drafting conventions exist to reduce the vendor's cognitive load. When every view and dimension is where they expect it, they can read the part without stopping to figure out what you meant. If they have to stop, they have to call you, and that costs time and money. A drawing that asks for better precision than the vendor can hold or that does not say how tightly an important feature has to be held looks naive at best, or leads to you overpaying for parts to be made more precisely than your design requires.</p>
+<p>In this course the vendor is a specific one: The Woodruff School's in-house 3D printing service. But every drawing is made with a specific vendor in mind.</p>
+<p>The vendor's capabilities set the expectations for each drawing. In ME1670, the SLS printing process has specific design requirements and capabilities which should be considered for each feature:</p>
+<ul>
+<li>Smallest feature: about 0.5 mm (.020 in).</li>
+<li>Tolerance (variability, not clearance): about ±0.1 mm (±.004 in) in both size AND position (and don't forget that size and location tolerances stack).</li>
+<li>Wall thickness: 1 to 4 mm (.039 to .156 in)</li>
+</ul>
+<h2>A drawing is a design</h2>
+<p>You designed the part. Now you are designing the page that explains it. Every view you choose and every dimension you place is a decision about what the reader needs to know and what you want them to notice first. Your design intent, meaning what the part has to do and which features make it do that, should be visible on the sheet.</p>
+<p>An experienced reader picks up a drawing in a predictable way.</p>
+<ol>
+<li><strong>First impression.</strong> They take in the whole sheet. What is this part? Is the page clean or cluttered? Where are the features that matter?</li>
+<li><strong>The fundamentals.</strong> They look for the overall size, the features, and the dimensions the function depends on.</li>
+<li><strong>The details.</strong> Only then do they read individual callouts, symbols, and values.</li>
+</ol>
+<p>Most of what makes a drawing effective happens in the first two. A drawing can follow every convention and still be hard to read, because conventions do not define what matters for the part's function. You do.</p>
+<h2>The Five Fundamentals</h2>
+<p>These five ideas carry your design intent onto the page. Everything else on this page supports them.</p>
+<ol>
+<li><strong>Group dimensions so the drawing tells a story.</strong> Dimension each feature on the view that shows its shape best, keep the dimensions for one feature together, and arrange them outside the part in an order that leads the reader through the geometry. <em>Ask yourself: could a reader who has never seen the model find any feature's dimensions without hunting?</em></li>
+<li><strong>Every feature needs a size and a location.</strong> Go through the part feature by feature. Each one needs its size, and a location in each direction from a datum edge or another feature. <em>Ask yourself: could someone rebuild this part in CAD from the page alone?</em></li>
+<li><strong>Give the overall width, length, and height, measured to the part's edges.</strong> The vendor uses these first to identify the correct manufacturing process or tooling, to quote the job, and to inspect the finished part. Measure to the outer edges of the part, not to the line where a fillet ends. <em>Ask yourself: can I read all three overall sizes directly, without adding a radius to anything?</em></li>
+<li><strong>Dimension what the function depends on.</strong> When two features work together, such as two shaft holes that set a gear center distance, give that relationship directly as one dimension. <em>Ask yourself: what are the two or three values this part's job depends on, and is each one a single dimension on the sheet?</em></li>
+<li><strong>Match precision to the vendor.</strong> Decide which sizes and locations have to be controlled, and say how tightly. Everything else gets a clean, rounded value. <em>Ask yourself: does the drawing tell the vendor which features matter?</em></li>
+</ol>

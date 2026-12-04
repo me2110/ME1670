@@ -1,0 +1,25 @@
+# Individual Project (Spring 2027)
+
+Source for the Individual Project module, applied by `steps/s07_individual_project.py`. Plan and decisions: `../Individual_Project_Plan.md`.
+
+| File | What it is |
+|---|---|
+| `pages/00_start_here.html` | Individual Project: Start Here (was Mechanical Contraption Project Introduction) |
+| `pages/01` to `05` | The six milestone assignment pages, one pattern: purpose, what to submit, steps, how it's graded, common mistakes |
+| `pages/90_writing_standards.html` | Writing Standards (was Technical Report Glossary) |
+| `pages/91_best_practices_top.html`, `92_best_practices_checklist.html` | Added to the top and bottom of Engineering Drawing Best Practices. The page's detailed practices stay as they are in Canvas. |
+| `spec.py` | Assignment titles, points, due dates, file types, peer review settings, rubrics, module order |
+| `render.py` | Fills the placeholders below |
+| `preview.py` | `python3 preview.py out.html` builds one review page of every page |
+
+## Placeholders in the page files
+
+- `{{page:Title}}`, `{{assign:Title}}`, `{{file:path under web_resources}}`: links, resolved at build time.
+- `{{block:name}}`: HTML carried over from the current Canvas item (hero GIF, Inspiration list, drawing tutorial embed, past report examples). Past report links name students, so they are never copied into this repo.
+- `{{rubric}}`, `{{points}}`: the "How it's graded" table and points, from `spec.py`. Change criteria in `spec.py`, never in a page.
+
+## Rules
+
+- Student-facing text: no en or em dashes, few colons and semicolons.
+- Shared standards live on Writing Standards and Engineering Drawing Best Practices. Milestone pages link to them and never copy them.
+- Common mistakes come from `grading/ME1670 Comment Register 2.12.md` and the cross-checks in `grading/ME1670 Report Annotation Workflow.md`. Grading criteria match those docs.

@@ -36,8 +36,20 @@ Decided Dec 4 (Marty):
 - Together they replace the old 5% Engineering Drawing Package.
 - The fit coupon and other additions are out of scope for now.
 
+## Resolved Dec 4 (Marty)
+
+- Peer review: named reviewers, one classmate, within a section. Assigned by hand in Canvas after the 3/19 draft deadline (automatic assignment does not keep reviews inside a section).
+- The 2% splits into 1% for submitting the draft and 1% for giving the review. One Canvas assignment holds both, with a two-row rubric.
+- The drawing pages now speak to an individual. The team project drawing assignment is revised separately, next.
+
+## Built (Dec 4, branch `claude/individual-project`)
+
+- Page sources in `src/individual_project/pages/`, assignments and rubrics in `src/individual_project/spec.py`, applied by `src/steps/s07_individual_project.py`. See `src/individual_project/README.md`.
+- Assignment names: Individual Project 1: Proposal, 2: Concept Sketches, 3: CAD and Embodiment, 4a: Engineering Drawings (Peer Review), 4b: Engineering Drawing Package (Final), 5: Report.
+- Rubric weights inside each milestone are proposals for review (see spec.py).
+
 ## Open
 
-- Peer review setup: anonymous or named, and within a section or across both sections.
-- Whether the 2% is for submitting the draft, giving the review, or both.
-- The drawing assignment text currently speaks to teammates. The individual version needs its own wording, and the team project drawing assignment is revised separately.
+- Rubric point splits within each milestone.
+- When printed parts come back to students (Start Here says "when your parts come back").
+- Out of scope for now: the fit coupon and the other unpublished planning pages in the module.

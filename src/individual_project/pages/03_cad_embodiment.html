@@ -1,0 +1,67 @@
+<h2>Purpose</h2>
+<p>Turn your chosen concept into a SolidWorks assembly that our printer can make and that moves the way your function tree says it should. The one-page embodiment table you submit here becomes the core of the Design Embodiment section of your report.</p>
+<h2>What to submit</h2>
+<ul>
+<li>A Pack and Go .zip of your assembly: the .SLDASM, every .SLDPRT, and any McMaster-Carr hardware models.</li>
+<li>One .STL file for each printed part, uploaded as separate files. Fasteners and purchased parts get no STL. <strong>A part without an STL is not printed.</strong></li>
+<li>A one-page embodiment table (PDF), described below.</li>
+</ul>
+<h2>Steps</h2>
+<ol>
+<li><strong>Name your files with your part names</strong> from the proposal, for example DriveWheel.SLDPRT. The same names go on the drawings, the BOM and Table 1.</li>
+<li><strong>Model each part from design-intent values.</strong> Use 19, not 18.93. Follow <a href="{{page:SolidWorks Part Modeling Dos and Don'ts}}">SolidWorks Part Modeling Dos and Don'ts</a>: fully define every sketch (no blue geometry), and dimension the features your function depends on directly.</li>
+<li><strong>Apply your SLS rules.</strong> Wall thickness, minimum feature size and the clearance between mating parts come from the five rules in your proposal. If you change a rule, update it now and say why in your report.</li>
+<li><strong>Add the hardware.</strong> Download the McMaster-Carr models for every screw, nut, pin or insert and place them in the assembly. Size each hole for its hardware with your clearance rule.</li>
+<li><strong>Assemble with mates that allow the intended motion</strong>, following <a href="{{page:SolidWorks Assembly Dos and Don'ts}}">SolidWorks Assembly Dos and Don'ts</a>. Drag each moving part through its full range.</li>
+<li><strong>Check the assembly.</strong>
+<ul>
+<li>Run Interference Detection (Evaluate tab). Any interference must be intended, such as a press fit you planned.</li>
+<li>Measure each printed part's bounding box. None may exceed 75 x 75 x 25 mm.</li>
+<li>Use Mass Properties to add up the volume of the printed parts. The total must be under 50,000 mm³.</li>
+<li>Confirm every printed part has a mechanical connection to another part.</li>
+</ul></li>
+<li><strong>Fill in the embodiment table</strong> (below) on one page.</li>
+<li><strong>Export one STL per printed part.</strong> File &gt; Save As &gt; STL, units millimeters. Open each STL in a viewer to confirm it is the right part at the right size.</li>
+<li><strong>Pack and Go.</strong> File &gt; Pack and Go, include toolbox and McMaster parts, save to a .zip. Open the zip on another computer if you can, to make sure nothing is missing.</li>
+</ol>
+<h3>Embodiment table (one page)</h3>
+<p>Three short tables on one page. Use the part names from your function tree everywhere.</p>
+<p><strong>A. Parts and functions</strong></p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Part</th><th style="text-align: left;">Functions it performs (from the function tree)</th><th style="text-align: left;">Mates with</th></tr>
+</thead>
+<tbody>
+<tr><td>Drive Wheel</td><td>Accept rotary input. Advance locking slot one position per turn.</td><td>Base Plate (pivot), Locking Arm (pin and slot)</td></tr>
+</tbody>
+</table>
+<p><strong>B. Key clearances and fits</strong></p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Interface</th><th style="text-align: left;">Nominal sizes (mm)</th><th style="text-align: left;">Clearance (mm)</th><th style="text-align: left;">Intent</th></tr>
+</thead>
+<tbody>
+<tr><td>Drive Wheel pivot hole on M3 screw</td><td>Ø3.3 hole, Ø3 screw</td><td>0.3</td><td>Spins freely. Clearance from Rule 4.</td></tr>
+</tbody>
+</table>
+<p><strong>C. Bill of materials</strong></p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Item</th><th style="text-align: left;">Part</th><th style="text-align: left;">Qty</th><th style="text-align: left;">Source</th><th style="text-align: left;">Description</th></tr>
+</thead>
+<tbody>
+<tr><td>1</td><td>Drive Wheel</td><td>1</td><td>Printed</td><td>SLS nylon</td></tr>
+<tr><td>2</td><td>Pivot Screw</td><td>2</td><td>McMaster-Carr 91292A115</td><td>M3 x 16 socket head cap screw</td></tr>
+</tbody>
+</table>
+<h2>How it's graded ({{points}} points)</h2>
+{{rubric}}
+<h2>Common mistakes</h2>
+<ul>
+<li><strong>Missing STLs.</strong> No STL means no print, and no print means no Table 1 in your report.</li>
+<li><strong>Zero clearance.</strong> A pin and hole with the same nominal size look fine in CAD and fuse or bind when printed. Every mating pair needs the clearance from your rule.</li>
+<li><strong>Hardware that does not fit the hole.</strong> Check each screw, pin and insert against the hole it goes in, for example a 3 mm dowel in a 2.4 mm printed hole will not go in.</li>
+<li><strong>Leftover values.</strong> 17.52 or 12.70 usually came from sketching or a unit conversion. Round to the value you meant.</li>
+<li><strong>Clearances with no intent.</strong> "0.3 mm" alone does not say whether the part should spin, slide or press in. Say which.</li>
+<li><strong>Different names in different places.</strong> The file name, the table and the function tree must use the same part name.</li>
+</ul>

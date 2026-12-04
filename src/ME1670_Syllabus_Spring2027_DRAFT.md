@@ -88,8 +88,9 @@ Grades on Canvas at any point reflect the weighted average of all graded assignm
 | | CSWA or CSWP Certification (or untimed Make-Up Challenge) | 5 | 4/27 (Final Instructional Days) |
 | Individual Project (30%) | Mechanical Contraption Proposal | 2.5 | 2/5 |
 | | Concept Sketches | 2.5 | 2/19 |
-| | Design for 3D Printing | 10 | 2/26 |
-| | Engineering Drawings | 5 | 3/26 |
+| | CAD and Embodiment | 10 | 2/26 |
+| | Engineering Drawings (Peer Review) | 2 | 3/19 draft, 3/23 review |
+| | Engineering Drawing Package (Final) | 3 | 3/26 |
 | | Report | 10 | 4/16 |
 | Team Project (30%) | Topic Brainstorming | n/a | 1/29 |
 | | Proposal Pitch Deck | 3 | 2/12 |
