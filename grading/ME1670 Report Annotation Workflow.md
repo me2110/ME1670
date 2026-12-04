@@ -1,5 +1,7 @@
 # ME1670 Design Report Annotation Workflow
 
+Report structure and rubric revised Dec 4, 2026: Function Tree is its own section (report Section 2), matching the Spring 2027 proposal.
+
 Instructions for annotating ME1670 individual project reports (Design for Additive Manufacturing, SLS nylon) as in-line PDF comments that students review on their own.
 
 ## Context
@@ -14,11 +16,14 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 
 1. **Cover page:** name, class and semester, project title, date.
 2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches.
-3. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
-4. **Design Embodiment (CAD):** process from functions to parts, named parts, supplier part numbers (McMaster-Carr) for hardware, a function tree, clear mapping of functions to physical parts, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
-5. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1 with Component and Feature, Reference, Nominal, Actual, Deviation. Clearances are calculated from measured sizes and marked with an asterisk.
-6. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
-7. **Engineering Drawings:** attached at the end.
+3. **Function Tree:** functions, not parts, with each lowest-level function naming the part or feature that performs it. Revised from the proposal to match the built design.
+4. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
+5. **Design Embodiment (CAD):** process from functions to parts, named parts traced to the Function Tree, supplier part numbers (McMaster-Carr) for hardware, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
+6. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1 with Component and Feature, Reference, Nominal, Actual, Deviation. Clearances are calculated from measured sizes and marked with an asterisk.
+7. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
+8. **Engineering Drawings:** attached at the end.
+
+In the student handout these are numbered from the Introduction (1. Introduction to 7. Engineering Drawings). The proposal is written as report Sections 1 to 3 under the same headings.
 
 **Writing hints in the handout:** focus on the design, not "I" or "we"; give a rationale for every claim; passive voice and past tense; no vague or hedging language; evidence-based claims; concise; don't restate the assignment; name parts by function, not shape or material.
 
@@ -27,8 +32,9 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 | Criterion | Points |
 |---|---|
 | Introduction | 1 |
+| Function Tree | 1 |
 | Manufacturing Rules | 2 |
-| Design Embodiment | 3 |
+| Design Embodiment | 2 |
 | 3D Prints and Dimensional Analysis | 2 |
 | Conclusions and Opportunities for Improvement | 2 |
 
@@ -66,6 +72,12 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Figures referenced in the text.
 - Red: restated assignment purpose, vague lines about "ensuring accuracy."
 
+### Function Tree
+- Branches are functions, not parts; each lowest-level function names the physical part or feature that performs it.
+- Every motion and every connection has a branch.
+- Names match the text, exploded view, BOM, Table 1 and drawings.
+- Revised to match the mechanism that was built, not left as proposed.
+
 ### Manufacturing Rules
 - At least 5 rules, each with a number and units.
 - Each rationale tied to a function or SLS constraint, not "sturdy," "adequate," "strong."
@@ -76,7 +88,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 
 ### Design Embodiment
 - Every part named; names consistent across text, exploded view, BOM, function tree, Table 1 and drawings.
-- Function tree branches are functions, not parts; each function maps to a physical part or feature.
+- Each part traces back to a function in the Function Tree.
 - Every key dimension stated with its reason (clearances, interference fits, stroke, offsets).
 - Figures referenced in the text and captioned with their purpose.
 - BOM complete, with descriptions and quantities that match the text.

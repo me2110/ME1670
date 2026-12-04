@@ -42,6 +42,12 @@ Decided Dec 4 (Marty):
 - The 2% splits into 1% for submitting the draft and 1% for giving the review. One Canvas assignment holds both, with a two-row rubric.
 - The drawing pages now speak to an individual. The team project drawing assignment is revised separately, next.
 
+## Decided Dec 4, later (Marty)
+
+- The proposal is written as report Sections 1 to 3 under the report's own headings: 1. Introduction (now including tools), 2. Function Tree, 3. Manufacturing Rules.
+- Function Tree is its own report section. In the v3 course it sat inside Design Embodiment, so the proposal and the report did not line up. Report rubric: Introduction 1, Function Tree 1, Manufacturing Rules 2, Design Embodiment 2 (was 3), 3D Prints 2, Conclusions 2. The annotation workflow is updated to match.
+- No dates in page text or rubrics. Canvas owns due dates.
+
 ## Built (Dec 4, branch `claude/individual-project`)
 
 - Page sources in `src/individual_project/pages/`, assignments and rubrics in `src/individual_project/spec.py`, applied by `src/steps/s07_individual_project.py`. See `src/individual_project/README.md`.

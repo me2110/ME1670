@@ -1,21 +1,27 @@
 <h2>Purpose</h2>
-<p>Define the mechanism you will build, the functions it has to perform, and the SLS rules you will design to. This text becomes the Introduction and Manufacturing Rules sections of your final report, so write it as part of that report.</p>
+<p>Write the first three sections of your final report: the Introduction, the Function Tree and the Manufacturing Rules. Use the same headings and numbering as the report, because these sections carry straight into it and are revised there, not rewritten.</p>
 <h2>What to submit</h2>
-<p>One PDF or Word file, about 2 pages, containing:</p>
+<p>One PDF or Word file, about 2 to 3 pages, with these headings:</p>
 <ul>
-<li>Header: name, section, date, and a working project title that names the mechanism and its function (for example "Design for Additive Manufacturing of a Scotch Yoke Mechanism").</li>
-<li>Mechanism description: one paragraph, with the function tree referenced by figure number.</li>
-<li>Function tree: one figure, captioned.</li>
-<li>Five SLS design rules: a table with number and unit, rationale, and source for each.</li>
-<li>References in IEEE style for every outside source.</li>
+<li><strong>Cover information</strong>: name, section, date, and a working project title that names the mechanism and its function (for example "Design for Additive Manufacturing of a Scotch Yoke Mechanism").</li>
+<li><strong>1. Introduction</strong>: the mechanism, its function, where it is used, and the tools you will use.</li>
+<li><strong>2. Function Tree</strong>: one captioned figure, with a sentence or two that introduce it.</li>
+<li><strong>3. Manufacturing Rules</strong>: five SLS rules in a table, with number and unit, rationale, and source.</li>
+<li><strong>References</strong> in IEEE style.</li>
 </ul>
 <h2>Steps</h2>
 <ol>
 <li><strong>Choose a mechanism.</strong> Browse the inspiration links on <a href="{{page:Individual Project: Start Here}}">Individual Project: Start Here</a> and check your idea against the requirements table there. Pick a motion you can explain in one sentence, such as "converts continuous rotation into intermittent rotation."</li>
 <li><strong>Name the parts now.</strong> Give each part a name that says what it does (Drive Wheel, Locking Arm, Base Plate). You will use these exact names for the rest of the semester.</li>
-<li><strong>Write the mechanism description.</strong> In one paragraph, state what the mechanism does, where this kind of mechanism is used, and how many parts it will have. If the idea came from a published design, cite it and include it as a captioned figure.</li>
-<li><strong>Build the function tree.</strong> Follow <a href="{{page:Design Tool: Functions Tree}}">Design Tool: Functions Tree</a>. Start with one top-level function written as a verb and a noun. Break it into sub-functions until every motion and every connection has a branch. Every node is a function ("constrain slider to one axis"), not a part ("slider"). Part names go beside the functions they perform, so a reader can see which part does each job.</li>
-<li><strong>Write five SLS rules.</strong> Each rule tells you how to draw a feature in CAD, and each one has four pieces:
+<li><strong>Write the Introduction.</strong> In one or two paragraphs, state:
+<ul>
+<li>the mechanism and the motion it produces,</li>
+<li>where this kind of mechanism is used, with a cited source,</li>
+<li>the tools: SolidWorks, the EOS Formiga P110 SLS printer, calipers for measuring, and the hardware you plan to use with McMaster-Carr numbers.</li>
+</ul>
+If the idea came from a published design, cite it and include it as a captioned figure.</li>
+<li><strong>Build the Function Tree.</strong> Follow <a href="{{page:Design Tool: Functions Tree}}">Design Tool: Functions Tree</a>. Start with one top-level function written as a verb and a noun. Break it into sub-functions until every motion and every connection has a branch. Every node is a function ("constrain slider to one axis"), not a part ("slider"). Write the part name beside each lowest-level function, so a reader can see which part does each job. Introduce the figure in a sentence that refers to it by number.</li>
+<li><strong>Write five Manufacturing Rules.</strong> Each rule tells you how to draw a feature in CAD, and each one has four pieces:
 <ul>
 <li>a number and a unit,</li>
 <li>the feature it applies to,</li>
@@ -34,17 +40,18 @@ Include one rule for the clearance between mating parts. Your parts have to move
 <tbody>
 <tr><td>"Walls are held at 3 mm, with local areas up to 10 mm where heat-set inserts are placed. 3 mm gives enough stiffness for a demonstration model without wasting powder [2]."</td><td>Good. Number, unit, feature, rationale and source.</td></tr>
 <tr><td>"Designs for SLS printing must be thin."</td><td>Says neither how thin nor why.</td></tr>
-<tr><td>"Provide a 3:1 gear ratio to increase mechanical advantage."</td><td>A function requirement of the mechanism, not a manufacturing rule. It belongs in the mechanism description.</td></tr>
+<tr><td>"Provide a 3:1 gear ratio to increase mechanical advantage."</td><td>A function requirement of the mechanism, not a manufacturing rule. It belongs in the Introduction or the Function Tree.</td></tr>
 </tbody>
 </table>
 <h2>How it's graded ({{points}} points)</h2>
 {{rubric}}
 <h2>Common mistakes</h2>
 <ul>
-<li><strong>Parts in the function tree.</strong> A branch labeled "Crank" says what the part is, not what it does. Write the function, then map the part to it.</li>
+<li><strong>Parts in the function tree.</strong> A branch labeled "Crank" says what the part is, not what it does. Write the function, then write the part beside it.</li>
 <li><strong>Rules without a number or a reason.</strong> "Walls should be sturdy" and "adequate clearance" cannot be checked in CAD. Give the number, the unit and why.</li>
 <li><strong>No source for the number.</strong> Say where each value came from, so a reader can trust it.</li>
-<li><strong>Design-specific items listed as rules.</strong> The 75 mm part limit, a split you made to fit the printer, or a corner radius at one fastener belong in Design Embodiment, not in the SLS rules.</li>
+<li><strong>Design-specific items listed as rules.</strong> The 75 mm part limit, a split you made to fit the printer, or a corner radius at one fastener belong in Design Embodiment, not in the Manufacturing Rules.</li>
+<li><strong>Tools left out of the Introduction.</strong> Name the software, the printer, the measuring tools and the hardware, with part numbers.</li>
 <li><strong>A figure nobody points to.</strong> A figure that is not referenced in the text does not count as included.</li>
 <li><strong>Restating the assignment.</strong> "This proposal will define a mechanism" adds nothing. Start with the mechanism itself.</li>
 </ul>
