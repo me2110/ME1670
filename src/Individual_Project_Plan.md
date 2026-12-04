@@ -34,11 +34,10 @@ Decided Dec 4 (Marty):
 - The peer review covers part sheets only, and it is worth 2%.
 - The final package requires the assembly drawing and the exploded view, and it is worth 3%.
 - Together they replace the old 5% Engineering Drawing Package.
+- The fit coupon and other additions are out of scope for now.
 
 ## Open
 
 - Peer review setup: anonymous or named, and within a section or across both sections.
 - Whether the 2% is for submitting the draft, giving the review, or both.
-- Fit coupon as a Milestone 0.5, so the SLS rules can cite the students' own measurements.
-- Marty's "a few other things".
 - The drawing assignment text currently speaks to teammates. The individual version needs its own wording, and the team project drawing assignment is revised separately.
