@@ -13,6 +13,8 @@ Source for the Individual Project module, applied by `steps/s07_individual_proje
 | `render.py` | Fills the placeholders below |
 | `figs.py` | The page figures, one slider crank example throughout, part colors in `PART_COLORS`. `python3 figs.py <dir>` writes SVG and 2x PNG. PNGs go to Dropbox `Canvas Build/individual-project/` and the build's figure dir, never the repo. |
 | Example sketches | `example_concept_generation.png` and `example_final_concept.png` are cropped from a past student report, used with permission, with no name or caption. They live only in Dropbox and the build's figure dir. Alt text is in `figs.EXTERNAL`. |
+| `figs_cq.py`, `crender.py` | CadQuery isometric exploded views of the slider crank (PNG only), rendered with the coilover figures' renderer, copied from `asm_figs_cadquery_bundle.py`. Needs `cadquery` and `numba`. |
+| `figs_joints.py` | `joints_and_dof.png`: eight common joints as CadQuery isometrics with purple DOF arrows (revolute, prismatic, cylindrical, screw, spherical, gear pair, cam and follower, fixed). PNG only. |
 | `preview.py` | `python3 preview.py out.html <figure dir>` builds one review page of every page |
 
 ## Placeholders in the page files
