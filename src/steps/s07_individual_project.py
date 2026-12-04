@@ -15,7 +15,7 @@ Sources: src/individual_project/ (page files, spec.py for assignments and rubric
      Checklist moves to the 4b assignment page.
    - Design Tool: Functions Tree: the color-coded slider crank tree replaces the old tree image and its text
      version (the figure's alt text carries the text), and a "Good and poor function trees" section with the
-     poor tree goes before "Going forward".
+     poor tree, then a "Common joints and their degrees of freedom" figure, goes before "Going forward".
    - Peer Review Assignment (empty, unpublished) is deleted.
 2. Assignments, all in the Individual Project group (30 points = 30%), each with a rewritten page
    (purpose, what to submit, steps, how it's graded, common mistakes) and a matching rubric:

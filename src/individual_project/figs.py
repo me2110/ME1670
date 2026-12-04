@@ -411,13 +411,21 @@ def width(name): return WIDTH.get(name, 900)
 
 def alt(name):
     if name in EXTERNAL: return EXTERNAL[name]
+    if name == 'joints_and_dof':
+        import ast, os
+        src = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'figs_joints.py')).read()
+        return ast.literal_eval(src[src.index('ALT = (') + 6:].split('\n\n')[0].strip())
     return FIGS[name]()[1]
 
 def _cq_exploded():
     import figs_cq
     return figs_cq.exploded_views_two_labels(dict(base=BASE, crank=CRANK, link=LINK, slider=SLIDER, screws=HW))
 
-RASTER = {'exploded_views_two_labels': _cq_exploded}   # PNG only, no SVG
+def _cq_joints():
+    import figs_joints
+    return figs_joints.joints_and_dof()
+
+RASTER = {'exploded_views_two_labels': _cq_exploded, 'joints_and_dof': _cq_joints}   # PNG only, no SVG
 
 if __name__ == '__main__':
     import cairosvg
