@@ -66,7 +66,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 
 ## Color coding
 
-Each printed part keeps one color (blue, orange, green, purple, magenta, in the order on the Start Here page) and hardware is gray, in the function tree, the exploded views and every figure. Check that a part never changes color and that every colored part is also labeled. Function trees will have colored nodes, so use outlines there (see Annotation scheme).
+Each printed part keeps one color of the student's choosing and hardware is gray, in the function tree, the exploded views and every figure. Check that a part never changes color and that every colored part is also labeled. Function trees will have colored nodes, so use outlines there (see Annotation scheme).
 
 ## What to check, section by section
 

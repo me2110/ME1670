@@ -6,17 +6,17 @@ Needs cairosvg and static Roboto (dd_figkit/setup_fonts.sh). Outputs are binarie
 Dropbox ME1670 Spring 2027/Canvas Build/individual-project/ and the build's figure dir, never the repo.
 
 One example mechanism everywhere, a slider crank, so the color coding reads the same on every page.
-Part colors are the course subject colors (Teaching App Style Guide), listed in PART_COLORS, which
-the Start Here page also prints. Color never carries meaning alone: every colored part is named."""
+Part colors are a muted suggested palette, listed in PART_COLORS, which the Start Here page also
+prints. Students may choose their own; only the matching is required. Color never carries meaning alone: every colored part is named."""
 import os, sys
 os.environ.setdefault('FONTCONFIG_FILE', os.path.expanduser('~/fonts.conf'))
 
 INK, GREY, LIGHT, RULE = '#1a1a1a', '#555555', '#f3f5f7', '#cfcfcf'
 GOOD, BAD = '#03893d', '#b3261e'
 # name, hex, RGB for SolidWorks appearances. Order = suggested order of assignment.
-PART_COLORS = [('Blue', '#1F6FD6'), ('Orange', '#EF8A00'), ('Green', '#1A9E3A'),
-               ('Purple', '#7B3FBF'), ('Magenta', '#D0218F')]
-HARDWARE = ('Gray', '#9AA0A8')
+PART_COLORS = [('Steel blue', '#5B7FA6'), ('Clay', '#B9785A'), ('Sage', '#7E9F7A'),
+               ('Plum', '#8E7CA3'), ('Sand', '#C4A55E')]
+HARDWARE = ('Gray', '#A3A7AB')
 BASE, CRANK, LINK, SLIDER = (c for _, c in PART_COLORS[:4])
 HW = HARDWARE[1]
 
@@ -52,8 +52,8 @@ class SVG:
         s.a(f'<polygon points="{" ".join(f"{x:.1f},{y:.1f}" for x, y in p)}" fill="{c}"/>')
     def pill(s, cx, y, t, color, size=16):
         w = len(t) * size * 0.56 + 28
-        s.rect(cx - w / 2, y, w, size + 14, fill=color, stroke=color, sw=1, r=(size + 14) / 2)
-        s.text(cx, y + size + 3, t, size, fill='white', w='bold', anchor='middle')
+        s.rect(cx - w / 2, y, w, size + 14, fill=tint(color, 0.35), stroke=color, sw=1.6, r=(size + 14) / 2)
+        s.text(cx, y + size + 3, t, size, fill=INK, w='bold', anchor='middle')
     def svg(s):
         return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{s.w}" height="{s.h}" viewBox="0 0 {s.w} {s.h}">'
                 f'<rect width="{s.w}" height="{s.h}" fill="white"/>' + ''.join(s.o) + '</svg>')
@@ -86,14 +86,14 @@ def function_tree_color_coded():
         s.lines(x, 312, t, 17, lh=23, anchor='middle')
         s.pill(x, 370, part, c, 15)
     s.text(670, 448, 'Every node is a function. The colored tag names the part that performs it, in that part\'s color.', 17, fill=GREY, anchor='middle')
-    caption(s, 500, ['Base Plate performs two functions, so both of its nodes are blue.',
+    caption(s, 500, ['Base Plate performs two functions, so both of its nodes share its color.',
                      'The same colors mark these parts in the sketches, the CAD assembly and every exploded view.'])
     return s, ('Function tree for a slider crank. The top function, convert rotation into straight-line motion, '
                'branches into accept rotary input, transfer motion to the slider, and produce linear motion. '
-               'Six lowest-level functions are each tinted and tagged with the part that performs them: turn about a fixed pivot, Crank, orange; '
-               'support the crank pivot, Base Plate, blue; connect crank to slider, Connecting Link, green; '
-               'allow rotation at both joints, Pivot Screw, gray hardware; slide along one axis, Slider, purple; '
-               'constrain slider to one axis, Base Plate, blue.')
+               'Six lowest-level functions are each tinted and tagged with the part that performs them: turn about a fixed pivot, Crank, clay; '
+               'support the crank pivot, Base Plate, steel blue; connect crank to slider, Connecting Link, sage; '
+               'allow rotation at both joints, Pivot Screw, gray hardware; slide along one axis, Slider, plum; '
+               'constrain slider to one axis, Base Plate, steel blue.')
 
 
 # ---------------------------------------------------------------- exploded views
@@ -145,7 +145,7 @@ def exploded_views_two_labels():
     caption(s, 572, ['Same parts, same colors, two jobs. The Introduction view sets the names every other section uses.',
                      'The Design Embodiment view shows which function each part performs, matching the function tree.'])
     return s, ('Two exploded views of the same slider crank, side by side, with parts pulled apart along dashed lines through three pivot screws. '
-               'Parts are colored the same in both: Pivot Screws gray, Crank orange, Connecting Link green, Slider purple, Base Plate blue. '
+               'Parts are colored the same in both: Pivot Screws gray, Crank clay, Connecting Link sage, Slider plum, Base Plate steel blue. '
                'The left view, for the Introduction, labels each part by name. The right view, for Design Embodiment, labels each part with its functions: '
                'allow rotation at both joints, turn about a fixed pivot, connect crank to slider, slide along one axis, and support the crank pivot and constrain the slider.')
 
