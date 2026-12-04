@@ -32,21 +32,21 @@ def revolute():
     pin = cyl(2, 20, (-15, 8, 18), 'Y')
     return ([(base.val(), BLUE), (link.val(), CLAY), (pin.val(), GRAYHW)],
             [('rot', (-15, 26, 18), (0, 1, 0), 12, 20, 260)],
-            'Revolute (pin)', '1 DOF', 'turns about one axis', 'Crank on its pivot screw')
+            'Revolute (pin)', '1 DOF', 'turns about one axis', 'Turn crank about a fixed pivot')
 
 def prismatic():
     base = box(60, 26, 6, (0, 0, 3)).union(box(60, 4, 6, (0, -9, 9))).union(box(60, 4, 6, (0, 9, 9)))
     slider = box(16, 13.6, 8, (4, 0, 10))
     return ([(base.val(), BLUE), (slider.val(), CLAY)],
             [('lin', (-14, 0, 19), (26, 0, 19))],
-            'Prismatic (slider)', '1 DOF', 'slides along one axis', 'Slider between guide rails')
+            'Prismatic (slider)', '1 DOF', 'slides along one axis', 'Constrain slider to one axis')
 
 def cylindrical():
     sleeve = cyl(8, 9, (0, 0, 0), 'X').cut(cyl(4.3, 20, (0, 0, 0), 'X')).union(box(18, 16, 4, (0, 0, -9)))
     shaft = cyl(4, 26, (4, 0, 0), 'X')
     return ([(sleeve.val(), BLUE), (shaft.val(), CLAY)],
             [('rot', (26, 0, 0), (1, 0, 0), 8, 30, 260), ('lin', (-10, 0, 12), (22, 0, 12))],
-            'Cylindrical', '2 DOF', 'turns and slides on one axis', 'Shaft free in a plain bore')
+            'Cylindrical', '2 DOF', 'turns and slides on one axis', 'Support shaft as it turns and slides')
 
 def screw():
     rod = cyl(4, 28, (0, 0, 0), 'X')
@@ -57,7 +57,7 @@ def screw():
     base = box(10, 14, 22, (-26, 0, -2)).cut(cyl(4.2, 20, (-26, 0, 0), 'X'))
     return ([(base.val(), BLUE), (th.val(), GRAYHW), (nut.val(), CLAY)],
             [('rot', (6, 0, 0), (1, 0, 0), 12, 200, 250), ('lin', (-6, 0, 20), (24, 0, 20))],
-            'Screw (helical)', '1 DOF', 'turning moves it along the axis', 'Leadscrew and nut')
+            'Screw (helical)', '1 DOF', 'turning moves it along the axis', 'Convert rotation into linear travel')
 
 def spherical():
     cup = cyl(10, 5, (0, 0, -6)).cut(W('XY').sphere(7.4).translate((0, 0, 0))).union(box(22, 22, 4, (0, 0, -12)))
@@ -65,14 +65,14 @@ def spherical():
     return ([(cup.val(), BLUE), (ball.val(), CLAY)],
             [('rot', (0, 0, 20), (0, 0, 1), 7, 0, 260), ('rot', (0, 0, 8), (1, 0, 0), 12, 40, 100),
              ('rot', (0, 0, 8), (0, 1, 0), 12, 200, 100)],
-            'Spherical (ball)', '3 DOF', 'turns about any axis', 'Ball joint in a linkage')
+            'Spherical (ball)', '3 DOF', 'turns about any axis', 'Let link swivel in any direction')
 
 def fixed():
     plate = box(40, 24, 5, (0, 0, 2.5))
     bracket = box(14, 24, 4, (-6, 0, 7)).union(box(4, 24, 20, (-11, 0, 17)))
     screws = cyl(2.8, 1.5, (-6, -6, 10.5)).union(cyl(2.8, 1.5, (-6, 6, 10.5)))
     return ([(plate.val(), BLUE), (bracket.val(), CLAY), (screws.val(), GRAYHW)], [],
-            'Fixed', '0 DOF', 'no relative motion', 'Bracket screwed to a plate')
+            'Fixed', '0 DOF', 'no relative motion', 'Fasten bracket to base')
 
 def gear_shape(r, n, t, h, c):
     g = W('XY').circle(r - 1.4).extrude(h)
@@ -86,7 +86,7 @@ def gear_pair():
     plate = box(46, 26, 3, (7, 0, -1.5))
     return ([(plate.val(), BLUE), (a.val(), CLAY), (b.val(), SAGE)],
             [('rot', (0, 0, 7), (0, 0, 1), 14, 110, 120), ('rot', (17.6, 0, 7), (0, 0, 1), 10, 300, -120)],
-            'Gear pair', '1 DOF', 'turning one turns the other', 'Spur gears on two shafts')
+            'Gear pair', '1 DOF', 'turning one turns the other', 'Transfer rotation between shafts')
 
 def cam_follower():
     cam = W('XY').ellipse(11, 8).extrude(5).translate((0, 0, 0))
@@ -96,7 +96,7 @@ def cam_follower():
     plate = W('XZ').rect(36, 44).extrude(2).translate((0, 6, 12))
     return ([(plate.val(), BLUE), (guide.val(), BLUE), (cam.val(), CLAY), (follower.val(), SAGE)],
             [('rot', (-3, -3, 2.5), (0, 0, 1), 15, 200, 140), ('lin', (8, 0, 18), (8, 0, 34))],
-            'Cam and follower', '1 DOF', 'cam turns, follower rises and falls', 'Cam lifting a follower rod')
+            'Cam and follower', '1 DOF', 'cam turns, follower rises and falls', 'Convert rotation into a lift')
 
 JOINTS = [revolute, prismatic, cylindrical, screw, spherical, gear_pair, cam_follower, fixed]
 
@@ -161,17 +161,17 @@ def joints_and_dof(S=2):
         f1, f2, f3 = font(20 * S, True), font(17 * S), font(16 * S)
         d.text((cx + 20 * S, ty), name, font=f1, fill=INK)
         d.text((cx + 20 * S, ty + 30 * S), f'{dof}: {motion}', font=f2, fill=(ARROW if dof != '0 DOF' else GREY))
-        d.text((cx + 20 * S, ty + 56 * S), f'Example: {example}', font=f3, fill=GREY)
+        d.text((cx + 20 * S, ty + 56 * S), f'Node: {example}', font=f3, fill=GREY)
     t = 'Purple arrows show each degree of freedom: the motion the joint allows between the blue part and the moving part.'
     f = font(18 * S); d.text(((out.width - d.textlength(t, font=f)) / 2, (rows * CH + 10) * S), t, font=f, fill=INK)
     return out
 
 ALT = ('Eight common joints rendered as small 3D models, each with purple arrows for the motion it allows. '
-       'Revolute, or pin: a link turns about one pin axis, 1 degree of freedom, like a crank on its pivot screw. '
-       'Prismatic, or slider: a block slides along one axis between rails, 1 degree of freedom. '
-       'Cylindrical: a shaft turns and slides in a sleeve, 2 degrees of freedom. '
-       'Screw, or helical: turning a nut moves it along a threaded rod, 1 degree of freedom, like a leadscrew. '
-       'Spherical, or ball: a ball turns about any axis in a socket, 3 degrees of freedom. '
-       'Gear pair: turning one gear turns the other, 1 degree of freedom. '
-       'Cam and follower: the cam turns and the follower rod rises and falls, 1 degree of freedom. '
-       'Fixed: a bracket screwed to a plate, 0 degrees of freedom.')
+       'Revolute, or pin: a link turns about one pin axis, 1 degree of freedom; example node, turn crank about a fixed pivot. '
+       'Prismatic, or slider: a block slides along one axis between rails, 1 degree of freedom; example node, constrain slider to one axis. '
+       'Cylindrical: a shaft turns and slides in a sleeve, 2 degrees of freedom; example node, support shaft as it turns and slides. '
+       'Screw, or helical: turning a nut moves it along a threaded rod, 1 degree of freedom; example node, convert rotation into linear travel. '
+       'Spherical, or ball: a ball turns about any axis in a socket, 3 degrees of freedom; example node, let link swivel in any direction. '
+       'Gear pair: turning one gear turns the other, 1 degree of freedom; example node, transfer rotation between shafts. '
+       'Cam and follower: the cam turns and the follower rod rises and falls, 1 degree of freedom; example node, convert rotation into a lift. '
+       'Fixed: a bracket screwed to a plate, 0 degrees of freedom; example node, fasten bracket to base.')
