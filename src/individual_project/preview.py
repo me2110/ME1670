@@ -24,7 +24,7 @@ def resolve(kind, arg):
     if kind == 'block': return f'<div class="kept">{html.escape(KEPT[arg])}</div>'
     if kind == 'fig':
         b = base64.b64encode(open(os.path.join(FIGDIR, arg + '.png'), 'rb').read()).decode()
-        return f'<p><img src="data:image/png;base64,{b}" alt="{html.escape(figs.alt(arg))}" style="max-width:100%;height:auto" width="900"></p>'
+        return f'<p><img src="data:image/png;base64,{b}" alt="{html.escape(figs.alt(arg))}" style="max-width:100%;height:auto" width="{figs.width(arg)}"></p>'
 
 def due(a):
     m, d = int(a['day'][5:7]), int(a['day'][8:10])

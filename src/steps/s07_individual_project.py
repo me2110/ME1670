@@ -170,7 +170,7 @@ def resolve(kind, arg):
             shutil.copy(src, os.path.join(X, 'web_resources', rel))
             c.add_file('web_resources/' + rel); added_figs.add(rel)
         return (f'<p><img style="max-width: 100%; height: auto;" src="$IMS-CC-FILEBASE$/{quote(rel)}" '
-                f'alt="{html.escape(figs.alt(arg))}" width="900"></p>')
+                f'alt="{html.escape(figs.alt(arg))}" width="{figs.width(arg)}"></p>')
     raise AssertionError(kind)
 added_figs = set()
 

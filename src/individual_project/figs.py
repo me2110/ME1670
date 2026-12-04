@@ -329,6 +329,10 @@ EXTERNAL = {
                               'clear object lines, and labels point to the grooved cylinder, the crank and the path follower.'),
 }
 
+# Display width in Canvas, px. Default 900. The scanned examples are low resolution, so they show smaller.
+WIDTH = {'example_concept_generation': 600, 'example_final_concept': 560}
+def width(name): return WIDTH.get(name, 900)
+
 def alt(name):
     if name in EXTERNAL: return EXTERNAL[name]
     return FIGS[name]()[1]
