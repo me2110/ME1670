@@ -131,20 +131,8 @@ def _exploded(s, ox, labels):
         s.lines(tx + 22, ty + 4, ts, 16, lh=20)
 
 def exploded_views_two_labels():
-    s = SVG(1340, 640)
-    s.line(670, 30, 670, 560, RULE, 1.5)
-    s.text(40, 52, 'Introduction', 24, w='bold'); s.text(196, 52, 'parts named', 20, fill=GREY)
-    s.text(700, 52, 'Design Embodiment', 24, w='bold'); s.text(926, 52, 'functions mapped', 20, fill=GREY)
-    X1, X2, X3 = 110, 190, 330
-    pts = [(104, X3 + 15), (185, X2 + 26), (263, X3 + 22), (346, X3 + 50), (469, 440)]
-    names = [(['Pivot Screw (3)'], HW), (['Crank'], CRANK), (['Connecting Link'], LINK), (['Slider'], SLIDER), (['Base Plate'], BASE)]
-    funcs = [(['Allow rotation at', 'both joints'], HW), (['Turn about a', 'fixed pivot'], CRANK), (['Connect crank', 'to slider'], LINK),
-             (['Slide along', 'one axis'], SLIDER), (['Support crank pivot,', 'guide slider'], BASE)]
-    _exploded(s, 0, [(y, px, t, c) for (y, px), (t, c) in zip(pts, names)])
-    _exploded(s, 670, [(y, px + 670, t, c) for (y, px), (t, c) in zip(pts, funcs)])
-    caption(s, 572, ['Same parts, same colors, two jobs. The Introduction view sets the names every other section uses.',
-                     'The Design Embodiment view shows which function each part performs, matching the function tree.'])
-    return s, ('Two exploded views of the same slider crank, side by side, with parts pulled apart along dashed lines through three pivot screws. '
+    """CadQuery isometrics, rendered by figs_cq (raster only, see RASTER)."""
+    return None, ('Two isometric exploded views of the same slider crank, side by side, with parts pulled straight up along dashed lines through three pivot screws. '
                'Parts are colored the same in both: Pivot Screws gray, Crank clay, Connecting Link sage, Slider plum, Base Plate steel blue. '
                'The left view, for the Introduction, labels each part by name. The right view, for Design Embodiment, labels each part with its functions: '
                'allow rotation at both joints, turn about a fixed pivot, connect crank to slider, slide along one axis, and support the crank pivot and constrain the slider.')
@@ -303,10 +291,18 @@ FIGS = {f.__name__: f for f in (function_tree_color_coded, exploded_views_two_la
 def alt(name):
     return FIGS[name]()[1]
 
+def _cq_exploded():
+    import figs_cq
+    return figs_cq.exploded_views_two_labels(dict(base=BASE, crank=CRANK, link=LINK, slider=SLIDER, screws=HW))
+
+RASTER = {'exploded_views_two_labels': _cq_exploded}   # PNG only, no SVG
+
 if __name__ == '__main__':
     import cairosvg
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for name in (sys.argv[2:] or FIGS):
+        if name in RASTER:
+            RASTER[name]().save(os.path.join(out, name + '.png')); print('wrote', name); continue
         s, _ = FIGS[name]()
         svg = s.svg()
         open(os.path.join(out, name + '.svg'), 'w').write(svg)
