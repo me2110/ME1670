@@ -33,6 +33,9 @@ def due(a):
 docs = []
 for t, _, src, kind in spec.PAGES:
     if kind == 'replace': body = render(source(src), resolve)
+    elif kind.startswith('before:'):
+        body = ('<div class="kept">Existing page content (the slider crank animation and tree, Steps 1 to 3) is unchanged above this section.</div>'
+                + render(source(src), resolve) + '<div class="kept">Going forward and Remember! sections follow, unchanged.</div>')
     else:
         body = (render(source(src[0]), resolve) + '<h2>Detailed Practices</h2><div class="kept">The existing detailed practices '
                 '(Dimension Fully through SolidWorks Clean-Up Before You Export) follow here, unchanged.</div>'

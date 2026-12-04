@@ -13,6 +13,8 @@ Sources: src/individual_project/ (page files, spec.py for assignments and rubric
    - Engineering Drawing Best Practices gets the vendor, reading-order and Five Fundamentals sections on top,
      moved here from the drawing assignment. Its detailed practices are unchanged. The Self-Review
      Checklist moves to the 4b assignment page.
+   - Design Tool: Functions Tree gets a "Good and poor function trees" section (the color-coded and the
+     poor slider crank trees) before "Going forward".
    - Peer Review Assignment (empty, unpublished) is deleted.
 2. Assignments, all in the Individual Project group (30 points = 30%), each with a rewritten page
    (purpose, what to submit, steps, how it's graded, common mistakes) and a matching rubric:
@@ -175,6 +177,10 @@ for new, old, src, kind in spec.PAGES:
     f = c.page_file(new)
     if kind == 'replace':
         set_body(f, render(source(src), resolve))
+    elif kind.startswith('before:'):
+        b = body_of(rd(f)); marker = kind[len('before:'):]
+        assert b.count(marker) == 1 and 'Good and poor function trees' not in b, new
+        set_body(f, b.replace(marker, render(source(src), resolve) + '\n' + marker))
     else:
         top = render(source(src[0]), resolve)
         tail = ''.join(render(source(t), resolve) for t in src[1:])
