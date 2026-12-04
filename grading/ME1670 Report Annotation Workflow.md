@@ -9,7 +9,7 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 - **Course:** ME1670, freshman introduction to engineering graphics and design.
 - **Assignment:** Individual design report on a mechanism designed in SolidWorks, printed by SLS in nylon, and measured with calipers.
 - **Purpose of the report:** Communicate the logic and evidence that led to the design. Credibility comes from showing the reasoning so it is traceable and backed by evidence.
-- **Not in scope:** Verification and validation testing, success criteria, repeat trials, or statistics. Students printed one set of parts and measured them once. Do not ask for more than that.
+- **Not in scope:** Verification and validation testing, success criteria, repeat trials, or statistics. Students printed one set of parts and measured them once. Do not ask for more than that. The Pass and Fail column in Table 1 is not a success criterion for the design: it records whether each printed feature landed inside the range the printer should hold (nominal ±0.1 mm per printed feature).
 - **Audience for comments:** The student. Write to them directly.
 
 ## Required report structure (from the handout)
@@ -19,8 +19,8 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 3. **Function Tree:** functions, not parts, with each lowest-level function naming the part or feature that performs it. Revised from the proposal to match the built design.
 4. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
 5. **Design Embodiment (CAD):** process from functions to parts, named parts traced to the Function Tree, supplier part numbers (McMaster-Carr) for hardware, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
-6. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1 with Component and Feature, Reference, Nominal, Actual, Deviation. Clearances are calculated from measured sizes and marked with an asterisk.
-7. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
+6. **3D Prints and Dimensional Analysis:** photos assembled and disassembled; Table 1, Critical Dimensions and Fits, with Part and Feature, Reference, Nominal, Acceptable Range, Actual, Deviation, Print (Pass or Fail). Its rows start from the Critical Dimensions and Clearances table submitted with the CAD. Clearances are calculated from measured sizes and marked with an asterisk.
+7. **Conclusions and Opportunities for Improvement:** trends and discrepancies between CAD and prints; each functional issue attributed to the print (a dimension it depends on failed) or the design (every such dimension passed); what they mean for the design's suitability for SLS (not the reliability of the process); specific, quantitative recommendations with McMaster-Carr parts where relevant.
 8. **Engineering Drawings:** attached at the end.
 
 In the student handout these are numbered from the Introduction (1. Introduction to 7. Engineering Drawings). The proposal is written as report Sections 1 to 3 under the same headings.
@@ -98,7 +98,8 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Photos of assembled and disassembled parts.
 - Reference column filled in and pointing to the right figure or drawing.
 - Deviation column shows a sign (+ or -) so trends are visible.
-- The clearances that matter to the mechanism are present as calculated rows.
+- Every dimension and clearance the mechanism depends on is present, carried over from the CAD submission's Critical Dimensions and Clearances table.
+- Acceptable range is nominal ±0.1 mm per printed feature, added for clearances (hardware counts as exact), and each Pass or Fail matches it.
 - Arithmetic is correct (recompute each deviation and clearance).
 - Units in the column headings.
 - Terms in the table match the text and drawings.
@@ -110,6 +111,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Every recommended number traceable to Table 1 or a stated basis. Show the math where possible.
 - Recommendations don't contradict the student's own rules or earlier sections.
 - Guesses are labeled as hypotheses and checked against the data available.
+- Each functional issue is attributed using the Pass and Fail column: a failed dependent dimension points to the print, all passing points to the design. Flag blame on the printer when the dimensions passed.
 
 ### Drawings
 - All printed parts have a drawing, referenced in Table 1.
@@ -124,7 +126,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 
 These have caught the most useful issues:
 
-1. Recompute every deviation and calculated clearance in Table 1.
+1. Recompute every deviation and calculated clearance in Table 1, and check each Pass or Fail against its acceptable range.
 2. Compare numbers in the text against Table 1 and the drawings (nominal vs. printed, part numbers, diameters).
 3. Compare part names across text, figures, BOM, function tree, table and drawings.
 4. Check each recommended value against the measured deviations.

@@ -8,7 +8,7 @@
 <li><strong>2. Function Tree</strong>: from your proposal, revised to match the parts you built.</li>
 <li><strong>3. Manufacturing Rules</strong>: your five SLS rules, revised.</li>
 <li><strong>4. Design Embodiment</strong>: from your embodiment table, expanded with figures.</li>
-<li><strong>5. 3D Prints and Dimensional Analysis</strong>: photos and Table 1.</li>
+<li><strong>5. 3D Prints and Dimensional Analysis</strong>: photos and Table 1, Critical Dimensions and Fits.</li>
 <li><strong>6. Conclusions and Opportunities for Improvement</strong>.</li>
 <li><strong>7. Engineering Drawings</strong>: your final drawing package, attached at the end.</li>
 <li><strong>References</strong> in IEEE style.</li>
@@ -21,27 +21,35 @@
 <li><strong>Manufacturing Rules.</strong> At least five SLS nylon rules, each with a number, a unit, a rationale tied to a function or an SLS constraint, and a source. Move anything specific to your design (a split for printer size, a radius at one screw) to Design Embodiment. Check that your printed parts actually followed every rule.</li>
 <li><strong>Design Embodiment.</strong> Open with one or two sentences on how functions were turned into parts. Refer back to the Function Tree (Section 2) rather than repeating it. Include an exploded view with part names, the BOM, and section views showing each key clearance with its value and intent. Every figure is captioned and referenced in the text.</li>
 <li><strong>Photograph your prints</strong>, assembled and disassembled, against a plain background.</li>
-<li><strong>Measure and fill in Table 1</strong> (template below). Measure the features your mechanism depends on, especially every clearance. Clearances usually cannot be measured directly, so measure the hole and the pin and subtract.</li>
-<li><strong>Write the conclusions.</strong> State the trends from Table 1 with their size and direction, give an SLS reason for each, say what they mean for this design, and make specific recommendations with numbers.</li>
+<li><strong>Measure and fill in Table 1</strong> (below). Measure every row from your Critical Dimensions and Clearances table. Clearances usually cannot be measured directly, so measure the hole and the pin and subtract. Mark each row Pass or Fail against its acceptable range.</li>
+<li><strong>Write the conclusions.</strong> State the trends from Table 1 with their size and direction, and give an SLS reason for each. For every function that did not work as intended, use the Print column to say whether the cause was the print or the design. Then make specific recommendations with numbers.</li>
 <li><strong>Attach your drawing package</strong> as Section 7.</li>
 <li><strong>Run the self-check</strong> below before you submit.</li>
 </ol>
-<h3>Table 1 template</h3>
+<h3>Table 1: Critical Dimensions and Fits</h3>
+<p>Start from the Critical Dimensions and Clearances table you made with your CAD. Keep every row, revise it to match the final design, and add three columns: Actual, Deviation and Print.</p>
 <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
 <thead>
-<tr><th style="text-align: left;">Part and feature</th><th style="text-align: left;">Reference</th><th style="text-align: left;">Nominal (mm)</th><th style="text-align: left;">Actual (mm)</th><th style="text-align: left;">Deviation (mm)</th></tr>
+<tr><th style="text-align: left;">Part and feature</th><th style="text-align: left;">Reference</th><th style="text-align: left;">Nominal (mm)</th><th style="text-align: left;">Acceptable range (mm)</th><th style="text-align: left;">Actual (mm)</th><th style="text-align: left;">Deviation (mm)</th><th style="text-align: left;">Print</th></tr>
 </thead>
 <tbody>
-<tr><td>Drive Wheel, pivot hole diameter</td><td>Drawing, sheet 1</td><td>3.3</td><td>3.18</td><td>-0.12</td></tr>
-<tr><td>Drive Wheel, thickness</td><td>Drawing, sheet 1</td><td>4</td><td>4.21</td><td>+0.21</td></tr>
-<tr><td>Clearance, Drive Wheel pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.21 (3.18 - 2.97)</td><td>-0.09</td></tr>
+<tr><td>Drive Wheel, pivot hole diameter</td><td>Drawing, sheet 1</td><td>3.3</td><td>3.2 to 3.4</td><td>3.18</td><td>-0.12</td><td>Fail</td></tr>
+<tr><td>Drive Wheel, thickness</td><td>Drawing, sheet 1</td><td>4</td><td>3.9 to 4.1</td><td>4.06</td><td>+0.06</td><td>Pass</td></tr>
+<tr><td>Base Plate, pivot center distance</td><td>Drawing, sheet 3</td><td>40</td><td>39.9 to 40.1</td><td>40.05</td><td>+0.05</td><td>Pass</td></tr>
+<tr><td>Clearance, Drive Wheel pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.2 to 0.4</td><td>0.21 (3.18 - 2.97)</td><td>-0.09</td><td>Pass</td></tr>
 </tbody>
 </table>
-<p>* Clearance calculated from measured sizes. Deviation = Actual - Nominal, always with its sign, so trends are visible. Put units in the column headings, not in every cell.</p>
+<p>* Clearance calculated from measured sizes. Deviation = Actual - Nominal, always with its sign, so trends are visible. Print is Pass when the actual value is inside the acceptable range. Put units in the column headings, not in every cell.</p>
+<p><strong>Pass and Fail judge the print, not the design.</strong> They tell you whether our printers made the part you drew. Use them to explain how the mechanism worked:</p>
+<ul>
+<li>A function failed, and a dimension it depends on failed: the print is the likely cause. Say which dimension, by how much, and in which direction.</li>
+<li>A function failed, and every dimension it depends on passed: the parts were made as drawn, so the cause is in the design. Say what you would change.</li>
+<li>A function worked even though a dimension failed: say why the design tolerated it. That margin is evidence too.</li>
+</ul>
 <h3>Self-check before you submit</h3>
 <p>These are the checks your report is read against. Do each one.</p>
 <ol>
-<li>Recompute every deviation and every calculated clearance in Table 1.</li>
+<li>Recompute every deviation and every calculated clearance in Table 1, and check each Pass or Fail against its acceptable range.</li>
 <li>Compare every number in your text against Table 1 and the drawings: nominal sizes, part numbers, hole diameters.</li>
 <li>Compare every part name across the text, figures, BOM, function tree, Table 1 and drawings. They must match exactly.</li>
 <li>Check each recommended value against the deviations you measured. Show the math.</li>
@@ -59,6 +67,8 @@
 <li><strong>Recommendations from nowhere.</strong> If you recommend a 0.4 mm clearance, show how Table 1 leads there.</li>
 <li><strong>Deviations without a sign.</strong> Without + or -, a reader cannot see whether parts grew or shrank.</li>
 <li><strong>Clearances missing from Table 1.</strong> The gaps your mechanism depends on are the most important rows.</li>
+<li><strong>Blaming the printer when the print passed.</strong> If every dimension a function depends on passed, the parts were made as drawn. Look at the design.</li>
+<li><strong>Reading Fail as a failed design.</strong> Fail means the printed part is outside the range our printers should hold. It says nothing yet about whether the design works.</li>
 <li><strong>Terms left over from another design</strong>, such as "gear" in a mechanism with no gear.</li>
 <li><strong>Drawings that disagree with the report.</strong> A hole that is Ø3.3 on the drawing and Ø3.4 in Table 1 makes the reader doubt both.</li>
 <li><strong>Asking for more than one print can show.</strong> You printed and measured one set of parts. Report what that set shows, and label guesses as hypotheses.</li>

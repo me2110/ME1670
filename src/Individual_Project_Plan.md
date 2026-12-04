@@ -47,6 +47,7 @@ Decided Dec 4 (Marty):
 - The proposal is written as report Sections 1 to 3 under the report's own headings: 1. Introduction (now including tools), 2. Function Tree, 3. Manufacturing Rules.
 - Function Tree is its own report section. In the v3 course it sat inside Design Embodiment, so the proposal and the report did not line up. Report rubric: Introduction 1, Function Tree 1, Manufacturing Rules 2, Design Embodiment 2 (was 3), 3D Prints 2, Conclusions 2. The annotation workflow is updated to match.
 - No dates in page text or rubrics. Canvas owns due dates.
+- The CAD embodiment table's clearance table becomes "Critical Dimensions and Clearances" (part and feature, reference, nominal, acceptable range, intent). In the report it becomes Table 1, "Critical Dimensions and Fits", adding actual, deviation and Pass or Fail. Pass and Fail judge the print against what the printer should hold (±0.1 mm per printed feature), not the design, so students can say whether a functional issue came from the print or the design.
 
 ## Built (Dec 4, branch `claude/individual-project`)
 
