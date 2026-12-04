@@ -157,11 +157,12 @@ From the earlier plan:
 
 ### 11. CSWP Advanced Prep
 
-Placeholder sections, each with an unpublished lesson page and quiz:
-- CA Sheet Metal
-- CA Weldments
-- CA Surfacing
-- CA Mold Tools
+Built Dec 4 (step s11, sources in `src/pro_adv/pages/`). Each required section is a short page and a 0 pt upload quiz for the final files from the MySolidWorks CSWPA sample exams, plus one reflection question. Students have MySolidWorks access through their SolidWorks student accounts (confirmed by Marty, Dec 4).
+- Drawing Tools (path 18), first, so CSWP students meet it the week the 4a drawing draft is due
+- Sheet Metal (path 20)
+- Weldments (path 22)
+- Surfacing (path 21, one sample exam)
+- Going Further page, optional: Mold Making (path 19) and the CSWE course (path 16)
 
 ### 13. Certification
 
