@@ -61,6 +61,19 @@
 </ul>
 <h2>The rule that matters most: traceability</h2>
 <p>A reader should be able to trace every design decision to a function in your function tree, a rule in your Manufacturing Rules, or a measurement in Table 1. Every milestone is graded with this in mind. When you write a number, give the reason. When you make a claim, point to the figure, table or source that backs it.</p>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Not traceable</th><th style="text-align: left;">Traceable</th><th style="text-align: left;">Traces to</th></tr>
+</thead>
+<tbody>
+<tr><td>"Adequate clearance was added so the Crank turns smoothly."</td><td>"A 0.3 mm clearance was designed between the Ø3.3 Crank pivot hole and the M3 Pivot Screw, per Rule 4, so the Crank turns freely (Fig. 4)."</td><td>Rule 4, Fig. 4, and the function "turn about a fixed pivot"</td></tr>
+<tr><td>"Guide rails were added to the base."</td><td>"Two guide rails 20.4 mm apart were added to the Base Plate to constrain the 20 mm wide Slider to one axis (Fig. 2)."</td><td>The function "constrain slider to one axis" in the Function Tree</td></tr>
+<tr><td>"Walls were made thick enough to be strong."</td><td>"Walls were held at 3 mm, which gives enough stiffness for a demonstration model without wasting powder (Rule 1, [2])."</td><td>Rule 1 and its source</td></tr>
+<tr><td>"The parts printed accurately and functioned as intended."</td><td>"The Crank pivot hole printed 0.12 mm undersize (Table 1, Fail), yet the Crank turned freely because the measured clearance of 0.21 mm stayed within its 0.2 to 0.4 mm range."</td><td>Two rows of Table 1</td></tr>
+<tr><td>"Holes should be made bigger next time."</td><td>"The Crank pivot hole should be enlarged from Ø3.3 to Ø3.4. At the measured -0.12 mm deviation it would print near Ø3.28, restoring a 0.31 mm clearance on the 2.97 mm screw."</td><td>The deviation and screw size in Table 1, with the math shown</td></tr>
+</tbody>
+</table>
+<p>Each sentence on the left asks the reader to trust you. Each one on the right lets the reader check you.</p>
 <p>Consistent names make the trace possible. Refer to every part by its function (Crank, Slider, Base Plate) in the terminology table in your proposal, and use exactly that name in the function tree, the sketches, the SolidWorks file names, the drawing titles, the BOM, Table 1 and the report text. Mismatched names are the most common reason a reader loses track of a report.</p>
 <h2>Learning objectives</h2>
 <ul>
