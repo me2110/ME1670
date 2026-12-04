@@ -87,6 +87,7 @@ Each printed part keeps one color of the student's choosing and hardware is gray
 - At least 5 rules, each with a number and units.
 - Each rationale tied to a function or SLS constraint, not "sturdy," "adequate," "strong."
 - Source of each number (printer or vendor guidance, prior prints, a test).
+- A figure for each rule (sketch or CAD section) showing the feature with its number.
 - Design-specific items (corner radii at fasteners, split-part decisions, project size limits) should move to Design Embodiment.
 - Is there a rule for fits and clearances between mating parts?
 - Do the rules conflict with the design or with Table 1 (for example a minimum feature size the design violates, a "hollow over 4 mm" rule on solid baseplates)?

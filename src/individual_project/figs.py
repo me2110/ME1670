@@ -126,6 +126,83 @@ def function_tree_poor():
                'The caption says to write every node as a verb and a noun, such as constrain slider to one axis, then name the part beside it.')
 
 
+def _hdr(s, ox, good, title, sub):
+    x = ox + 40
+    if good:
+        s.path(f'M{x},{36} L{x+8},{46} L{x+22},{26}', stroke=GOOD, sw=4)
+    else:
+        s.line(x, 26, x + 20, 46, BAD, 4); s.line(x + 20, 26, x, 46, BAD, 4)
+    s.text(x + 32, 46, title, 26, w='bold')
+    s.text(x + 32 + (88 if not good else 158), 46, sub, 20, fill=GREY)
+
+def _sdim(s, x1, x2, y, t, c=INK, vertical=False):
+    """short dimension: arrows outside pointing in, value beside. Horizontal: x1..x2 at height y."""
+    if not vertical:
+        for x in (x1, x2): s.line(x, y - 40 if y < 0 else y + 6, x, y - 6, c, 1.2) if False else None
+        s.arrow(x1 - 28, y, x1, y, c, 1.2); s.arrow(x2 + 28, y, x2, y, c, 1.2); s.line(x1, y, x2, y, c, 1.2)
+        s.text(x2 + 34, y + 8, t, 22, fill=c)
+    else:
+        s.arrow(y - 0, x1 - 28, y, x1, c, 1.2) if False else None
+
+def manufacturing_rule_figure():
+    s = SVG(1340, 600)
+    s.a('<defs><pattern id="hatch" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">'
+        '<line x1="0" y1="0" x2="0" y2="10" stroke="#1a1a1a" stroke-width="0.9"/></pattern></defs>')
+    s.line(670, 30, 670, 570, RULE, 1.5)
+    _hdr(s, 0, False, 'AVOID', 'a rule with no number'); _hdr(s, 670, True, 'PREFERRED', 'a number, a reason, a source')
+    S = 4.0   # px per mm
+    def U(ox, tl, tb, tr, boss=None, bad=False):
+        x0, yb, W, H = ox + 180, 420, 75 * S, 45 * S
+        pts = [(x0, yb - H)]
+        if boss:
+            bw, bh = boss
+            pts += [(x0 + bw, yb - H), (x0 + bw, yb - H + bh), (x0 + tl, yb - H + bh + (bw - tl))]
+        else:
+            pts += [(x0 + tl, yb - H)]
+        pts += [(x0 + tl, yb - tb), (x0 + W - tr, yb - tb), (x0 + W - tr, yb - H), (x0 + W, yb - H), (x0 + W, yb), (x0, yb)]
+        d = 'M' + ' L'.join(f'{x:.1f},{y:.1f}' for x, y in pts) + ' Z'
+        s.path(d, fill=LIGHT, stroke='none'); s.path(d, fill='url(#hatch)', stroke=INK, sw=3.2)
+        return x0, yb, W, H
+    # rule boxes
+    for ox, txt, bad in ((0, ['Rule 1: "Walls must be thin."'], True),
+                         (670, ['Rule 1: Walls are 3 mm thick, up to 10 mm at heat-set', 'inserts, for stiffness without wasting powder [2].'], False)):
+        s.rect(ox + 40, 72, 590, 70, fill='white', stroke=BAD if bad else INK, sw=2 if bad else 1.6, r=6)
+        s.lines(ox + 60, 102 if len(txt) == 2 else 114, txt, 19, lh=25)
+    # avoid: 1.5 mm left wall, 8 mm base, 5 mm right wall, no boss
+    x0, yb, W, H = U(0, 1.5 * S, 8 * S, 5 * S)
+    s.circle(x0 + 3, yb - H + 40, 22, 'none', BAD, 2.5)
+    s.line(x0 + 1.5 * S, yb - H - 10, x0 + 1.5 * S, yb - H - 40, INK, 1.2); s.line(x0, yb - H - 10, x0, yb - H - 40, INK, 1.2)
+    _sdim(s, x0, x0 + 1.5 * S, yb - H - 30, '1.5')
+    s.line(x0 + W - 5 * S, yb - H - 10, x0 + W - 5 * S, yb - H - 40, INK, 1.2); s.line(x0 + W, yb - H - 10, x0 + W, yb - H - 40, INK, 1.2)
+    _sdim(s, x0 + W - 5 * S, x0 + W, yb - H - 30, '5')
+    s.line(x0 + W + 10, yb - 8 * S, x0 + W + 60, yb - 8 * S, INK, 1.2); s.line(x0 + W + 10, yb, x0 + W + 60, yb, INK, 1.2)
+    s.arrow(x0 + W + 46, yb - 8 * S - 28, x0 + W + 46, yb - 8 * S, INK, 1.2); s.arrow(x0 + W + 46, yb + 28, x0 + W + 46, yb, INK, 1.2)
+    s.line(x0 + W + 46, yb - 8 * S, x0 + W + 46, yb, INK, 1.2); s.text(x0 + W + 56, yb - 10, '8', 22)
+    s.text(x0 + W / 2, yb + 36, 'SECTION A-A', 18, anchor='middle', fill=GREY)
+    # preferred: 3 mm walls, 10 mm boss with insert hole
+    x0, yb, W, H = U(670, 3 * S, 3 * S, 3 * S, boss=(10 * S, 14 * S))
+    s.rect(x0 + 20 - 8, yb - H, 16, 36, fill='white', stroke=INK, sw=2.6)
+    s.line(x0 + 20, yb - H - 6, x0 + 20, yb - H + 44, INK, 1.0)
+    for x in (x0, x0 + 10 * S): s.line(x, yb - H - 10, x, yb - H - 36, INK, 1.2)
+    s.line(x0, yb - H - 30, x0 + 10 * S, yb - H - 30, INK, 1.2)
+    s.arrow(x0 + 20, yb - H - 30, x0, yb - H - 30, INK, 1.2); s.arrow(x0 + 20, yb - H - 30, x0 + 10 * S, yb - H - 30, INK, 1.2)
+    s.text(x0 + 20, yb - H - 44, '10', 22, anchor='middle')
+    for x in (x0 + W - 3 * S, x0 + W): s.line(x, yb - H - 10, x, yb - H - 40, INK, 1.2)
+    _sdim(s, x0 + W - 3 * S, x0 + W, yb - H - 30, '3')
+    s.line(x0 + W + 10, yb - 3 * S, x0 + W + 60, yb - 3 * S, INK, 1.2); s.line(x0 + W + 10, yb, x0 + W + 60, yb, INK, 1.2)
+    s.arrow(x0 + W + 46, yb - 3 * S - 28, x0 + W + 46, yb - 3 * S, INK, 1.2); s.arrow(x0 + W + 46, yb + 28, x0 + W + 46, yb, INK, 1.2)
+    s.line(x0 + W + 46, yb - 3 * S, x0 + W + 46, yb, INK, 1.2); s.text(x0 + W + 66, yb + 2, '3', 22)
+    s.line(x0 + 28, yb - H + 18, x0 + 84, yb - H + 18, INK, 1.2); s.circle(x0 + 28, yb - H + 18, 3, INK, INK, 1)
+    s.text(x0 + 92, yb - H + 24, 'hole for heat-set insert', 16, fill=GREY)
+    s.text(x0 + W / 2, yb + 36, 'SECTION A-A', 18, anchor='middle', fill=GREY)
+    s.lines(330, 500, ['The rule gives no number, so the model has none either.', 'Walls run 1.5 to 8 mm and the insert has no material.'], 19, lh=25, anchor='middle')
+    s.lines(1000, 500, ['The figure shows the rule as a feature in CAD.', 'Every wall is 3 mm, and a 10 mm boss holds the insert.'], 19, lh=25, anchor='middle')
+    return s, ('Avoid and preferred, each a manufacturing rule with a section view of the same U-shaped printed housing. '
+               'Avoid: the rule reads walls must be thin, and the section has a 1.5 left wall circled in red, an 8 base and a 5 right wall, with nowhere to put a heat-set insert. '
+               'Preferred: the rule reads walls are 3 mm thick, up to 10 mm at heat-set inserts, for stiffness without wasting powder, with a source, '
+               'and the section shows 3 mm walls and base with a 10 mm boss at the top of the left wall holding a hole for the insert.')
+
+
 # ---------------------------------------------------------------- exploded views
 def _exploded(s, ox, labels):
     """Slider crank exploded upward along the screw axes, drawn in panel at x offset ox.
@@ -315,7 +392,7 @@ def drawing_package_order():
                'Third, an exploded view sheet with the parts pulled apart, numbered balloons 1 to 4 on every part, and a bill of materials table.')
 
 
-FIGS = {f.__name__: f for f in (function_tree_color_coded, function_tree_poor, exploded_views_two_labels, acceptable_range,
+FIGS = {f.__name__: f for f in (function_tree_color_coded, function_tree_poor, manufacturing_rule_figure, exploded_views_two_labels, acceptable_range,
                                 print_or_design, milestone_map, drawing_package_order)}
 
 # Figures not drawn here: cropped from past student work, used with permission (Dec 4). The PNGs live
