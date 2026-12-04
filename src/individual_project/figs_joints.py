@@ -10,7 +10,8 @@ from crender import Scene, camera
 from figs_cq import font, hexrgb
 
 BLUE, CLAY, SAGE, GRAYHW = '#5B7FA6', '#B9785A', '#7E9F7A', '#A3A7AB'
-ARROW = (123, 63, 191)        # course purple for motion
+ARROW = (123, 63, 191)        # course purple: function words
+MOTION = (239, 138, 0)        # course orange: DOF arrows (purple lacked contrast on blue and clay)
 INK, GREY = (26, 26, 26), (85, 85, 85)
 VDIR = (1.0, -1.2, 0.9)
 W = cq.Workplane
@@ -135,7 +136,7 @@ def _arc(c, ax, r, a0, sw, n=40):
     u = np.cross(ax, (0, 0, 1) if abs(ax[2]) < 0.9 else (1, 0, 0)); u /= np.linalg.norm(u); v = np.cross(ax, u)
     return [tuple(np.array(c) + r * (math.cos(math.radians(a0 + sw * k / n)) * u + math.sin(math.radians(a0 + sw * k / n)) * v)) for k in range(n + 1)]
 
-def _head(d, p, q, S, col=ARROW):
+def _head(d, p, q, S, col=MOTION):
     p, q = np.array(p), np.array(q); v = q - p; L = np.linalg.norm(v)
     if L == 0: return
     v /= L; n = np.array([-v[1], v[0]]); hl, hw = 16 * S, 7 * S
@@ -146,7 +147,7 @@ def _draw_arrow(d, a, px, S):
     if a[0] == 'lin':
         p, q = px(a[1]), px(a[2])
         v = np.array(q) - np.array(p); v /= np.linalg.norm(v)
-        d.line([tuple(np.array(p) + v * 12 * S), tuple(np.array(q) - v * 12 * S)], fill=ARROW, width=w)
+        d.line([tuple(np.array(p) + v * 12 * S), tuple(np.array(q) - v * 12 * S)], fill=MOTION, width=w)
         _head(d, np.array(p) + v * 10 * S, q, S); _head(d, np.array(q) - v * 10 * S, p, S)
     elif a[0] == 'ring':
         _, c, ax, r, col = a
@@ -155,7 +156,7 @@ def _draw_arrow(d, a, px, S):
         _head(d, pts[18], pts[24], S, col)
     else:
         pts = [px(p) for p in _arc(*a[1:])]
-        d.line(pts[:-3], fill=ARROW, width=w, joint='curve')
+        d.line(pts[:-3], fill=MOTION, width=w, joint='curve')
         _head(d, pts[-6], pts[-1], S)
 
 def joints_and_dof(S=2):
@@ -178,11 +179,11 @@ def joints_and_dof(S=2):
         for k, l_ in enumerate(lines):
             d.text((cx + 20 * S, ty + k * 25 * S), l_, font=f1, fill=ARROW)
         d.text((cx + 20 * S, ty + (len(lines) * 25 + 6) * S), f'{dof_name}, {dof}', font=f2, fill=GREY)
-    t = 'Purple: words to use in a function tree. Gray: the joint\'s engineering name. Arrows show each degree of freedom.'
+    t = 'Purple: words to use in a function tree. Gray: the joint\'s engineering name. Orange arrows: each degree of freedom.'
     f = font(18 * S); d.text(((out.width - d.textlength(t, font=f)) / 2, (rows * CH + 10) * S), t, font=f, fill=INK)
     return out
 
-ALT = ('Eight common joints rendered as small 3D models, each with arrows for the motion it allows, labeled first with words to use in a function tree and then with the joint name. '
+ALT = ('Eight common joints rendered as small 3D models, each with orange arrows for the motion it allows, labeled first with words to use in a function tree and then with the joint name. '
        'Turn, rotate or pivot: a revolute joint, or pin, 1 degree of freedom. '
        'Slide, constrain to one axis or translate: a prismatic joint, or slider, 1 degree of freedom. '
        'Permit axial and rotational motion, or support: a cylindrical joint, a shaft that turns and slides in a sleeve, 2 degrees of freedom. '
