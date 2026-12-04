@@ -35,6 +35,8 @@ Student work and student feedback never go in this repo.
 
 The v1 to v3 steps (`patch_export`, `patch_mates`, `patch_layout`, `patch_icons`, `patch_asm`) are **frozen**. Their output is already in the baseline, so never edit them. Any new change to the course is a new numbered step in `src/steps/` (`s01_...`, `s02_...`). Steps run in number order on an unzipped copy of the baseline. `patch_mastery.py` runs after them.
 
+**Build:** `sh src/build.sh <baseline .imscc> <figure dir> <out .imscc>`. The figure dir is `Canvas Build/build-figures/` in Dropbox. It holds every PNG a step needs (the two spline figures and the Individual Project figures). After regenerating a figure, copy it there.
+
 When the baseline changes, because Marty edited Canvas and exported again:
 
 1. Run `python3 src/snapshot.py <export dir> baseline` and commit, so the diff records his edits.
