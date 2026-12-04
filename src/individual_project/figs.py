@@ -213,30 +213,39 @@ def print_or_design():
 # ---------------------------------------------------------------- milestone map
 def milestone_map():
     s = SVG(1340, 590)
-    s.text(150, 46, 'Milestones', 22, w='bold', anchor='middle'); s.text(1050, 46, 'Final report sections', 22, w='bold', anchor='middle')
-    ms = ['1  Proposal', '2  Concept Sketches', '3  CAD and Embodiment', '4a  Drawings (Peer Review)', '4b  Drawing Package (Final)', 'Print and measure', '5  Report']
+    s.text(150, 46, 'Milestones', 22, w='bold', anchor='middle'); s.text(1090, 46, 'Final report sections', 22, w='bold', anchor='middle')
+    ms = ['1  Proposal', '2  Concept Sketches', '3  CAD and Embodiment', '4a  Drawings (Peer Review)', '4b  Drawing Package (Final)', '5  Report']
     rs = ['1  Introduction', '2  Function Tree', '3  Manufacturing Rules', '4  Design Embodiment', '5  3D Prints and Dimensional Analysis',
           '6  Conclusions', '7  Engineering Drawings']
-    MY = [80 + i * 66 for i in range(7)]; RY = MY
+    MY = [80 + i * 77 for i in range(6)]; RY = [80 + i * 66 for i in range(7)]
     for i, t in enumerate(ms):
-        fill = LIGHT if i != 5 else 'white'
-        s.rect(20, MY[i], 300, 48, fill=fill, sw=2, r=8, dash=None if i != 5 else '7 5')
-        s.text(38, MY[i] + 31, t, 18, w='bold' if i != 5 else 'normal')
+        s.rect(20, MY[i], 300, 48, fill=LIGHT, sw=2, r=8)
+        s.text(38, MY[i] + 31, t, 18, w='bold')
     for i, t in enumerate(rs):
-        s.rect(860, RY[i], 460, 48, fill='white', sw=2, r=8)
-        s.text(878, RY[i] + 31, t, 18)
-    links = [(0, 0), (0, 1), (0, 2), (1, 0), (2, 3), (2, 4), (5, 4), (4, 6), (6, 5)]
-    for m, r in links:
-        y1, y2 = MY[m] + 24, RY[r] + 24
-        s.path(f'M320,{y1} C590,{y1} 590,{y2} 856,{y2}', stroke=INK, sw=1.6)
-        s.circle(856, y2, 3.5, INK, INK, 1)
-    s.path(f'M170,{MY[3]+48} L170,{MY[4]}', stroke=INK, sw=1.6); s.arrow(170, MY[3] + 48, 170, MY[4] - 2)
-    s.text(184, MY[3] + 62, 'review feeds the final', 15, fill=GREY)
+        s.rect(900, RY[i], 420, 48, fill='white', sw=2, r=8)
+        s.text(918, RY[i] + 31, t, 18)
+    # Print and measure sits beside CAD, on the same row
+    PX, PY = 380, MY[2] + 6
+    s.rect(PX, PY, 200, 36, fill='white', sw=2, r=8, dash='7 5')
+    s.text(PX + 100, PY + 24, 'Print and measure', 17, anchor='middle')
+    s.arrow(320, PY + 18, PX - 2, PY + 18)
+    def link(x1, y1, y2, x0=None):
+        mid = (x1 + 896) / 2
+        pre = f'M{x0},{y1} L{x1},{y1} ' if x0 else f'M{x1},{y1} '
+        s.path(pre + f'C{mid},{y1} {mid},{y2} 896,{y2}', stroke=INK, sw=1.6)
+        s.circle(896, y2, 3.5, INK, INK, 1)
+    for m, r in [(0, 0), (0, 1), (0, 2), (1, 0), (4, 6), (5, 5)]:
+        link(320, MY[m] + 24, RY[r] + 24)
+    link(600, MY[2] + 44, RY[3] + 24, x0=320)          # CAD to Design Embodiment, under the print box
+    link(600, MY[2] + 44, RY[4] + 24, x0=320)          # CAD to section 5: the rows of Table 1
+    link(PX + 200, PY + 18, RY[4] + 24)                 # measurements to section 5
+    s.arrow(170, MY[3] + 48, 170, MY[4] - 2)
+    s.text(184, MY[3] + 64, 'review feeds the final', 15, fill=GREY)
     caption(s, 566, ['Each milestone is a draft of a report section. Work done well early is revised in the report, not rewritten.'])
     return s, ('Map from milestones on the left to final report sections on the right. Proposal feeds sections 1 Introduction, 2 Function Tree and 3 Manufacturing Rules. '
-               'Concept Sketches feed 1 Introduction. CAD and Embodiment feeds 4 Design Embodiment and the rows of 5 3D Prints and Dimensional Analysis. '
-               'Print and measure also feeds section 5. Drawings Peer Review feeds the Drawing Package Final, which becomes 7 Engineering Drawings. '
-               'The Report milestone adds 6 Conclusions.')
+               'Concept Sketches feed 1 Introduction. CAD and Embodiment feeds 4 Design Embodiment and the rows of 5 3D Prints and Dimensional Analysis, '
+               'and leads to Print and measure, shown beside it on the same row, which also feeds section 5. '
+               'Drawings Peer Review feeds the Drawing Package Final, which becomes 7 Engineering Drawings. The Report milestone adds 6 Conclusions.')
 
 
 # ---------------------------------------------------------------- drawing package order
