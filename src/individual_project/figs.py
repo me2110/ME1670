@@ -318,7 +318,19 @@ def drawing_package_order():
 FIGS = {f.__name__: f for f in (function_tree_color_coded, function_tree_poor, exploded_views_two_labels, acceptable_range,
                                 print_or_design, milestone_map, drawing_package_order)}
 
+# Figures not drawn here: cropped from past student work, used with permission (Dec 4). The PNGs live
+# only in Dropbox Canvas Build/individual-project/ and the build's figure dir, never in this repo.
+EXTERNAL = {
+    'example_concept_generation': ('Three pencil concept sketches, drawn in light blue, of the same mechanism: a crank turns a grooved cylinder that drives a path follower. '
+                                   'One concept stands the cylinder upright on a base, one lays it horizontally between two triangular supports, and one is a smaller horizontal variant. '
+                                   'Each concept labels the crank, the grooved cylinder and the path follower.'),
+    'example_final_concept': ('Final concept sketch in isometric: a base plate with two triangular supports carrying a horizontal shaft with a grooved cylinder, '
+                              'a crank handle on the right end, and a path follower riding on two guide rods below. Light construction lines remain visible behind '
+                              'clear object lines, and labels point to the grooved cylinder, the crank and the path follower.'),
+}
+
 def alt(name):
+    if name in EXTERNAL: return EXTERNAL[name]
     return FIGS[name]()[1]
 
 def _cq_exploded():
