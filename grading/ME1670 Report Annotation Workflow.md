@@ -15,7 +15,7 @@ Instructions for annotating ME1670 individual project reports (Design for Additi
 ## Required report structure (from the handout)
 
 1. **Cover page:** name, class and semester, project title, date.
-2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches.
+2. **Introduction:** purpose, chosen mechanism and its common applications, tools (software, printer, measuring tools, sourced hardware), IEEE-cited sources, best hand sketches, and a labeled exploded view that sets the functional terminology (the proposal's terminology table).
 3. **Function Tree:** functions, not parts, with each lowest-level function naming the part or feature that performs it. Revised from the proposal to match the built design.
 4. **Manufacturing Rules:** at least 5 quantitative SLS nylon rules, each with a number, units and a rationale tied to a functional need or an SLS constraint. Design-specific requirements belong in Design Embodiment, not here.
 5. **Design Embodiment (CAD):** process from functions to parts, named parts traced to the Function Tree, supplier part numbers (McMaster-Carr) for hardware, captioned and referenced figures, and the dimension and intent for every design decision (clearances, contacts).
@@ -69,6 +69,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 ### Introduction
 - Mechanism and its function stated clearly; applications cited.
 - Tools, printer, software and hardware named; hardware has part numbers.
+- Labeled exploded view present, with every part named by function; these terms are the ones checked everywhere else.
 - Figures referenced in the text.
 - Red: restated assignment purpose, vague lines about "ensuring accuracy."
 

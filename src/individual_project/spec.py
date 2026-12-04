@@ -17,8 +17,8 @@ ASSIGNMENTS = [
          points=2.5, due='2027-02-06T04:59:00', day='2027-02-05', ext='pdf,doc,docx',
          rubric=[  # criteria named and judged as report Sections 1 to 3
              ('Introduction', 0.5,
-              'The mechanism, its motion and its common applications are stated in specific terms, with IEEE citations. Tools are named: software, printer, measuring tools, and planned hardware with McMaster-Carr numbers.',
-              'The mechanism is clear, but applications, citations or tools are missing or vague.',
+              'The mechanism, its motion and its common applications are stated in specific terms, with IEEE citations. Tools are named: software, printer, measuring tools, and planned hardware with McMaster-Carr numbers. The terminology table names every part by its function.',
+              'The mechanism is clear, but applications, citations, tools or the terminology table are missing or vague.',
               'The mechanism or its function is hard to identify.'),
              ('Function Tree', 1.0,
               'Every node is a function. Every motion and every connection has a branch. Each lowest-level function names the part that performs it, with the names used in the Introduction. The figure is captioned and referenced.',
@@ -105,8 +105,8 @@ ASSIGNMENTS = [
          points=10.0, due='2027-04-17T03:59:00', day='2027-04-16', ext='pdf',
          rubric=[
              ('Introduction', 1.0,
-              'Mechanism, function and applications stated and cited. Tools, printer, software and hardware named, hardware with part numbers. Best concept sketch included. Figures referenced in the text.',
-              'Purpose and mechanism are clear, but tools, citations, the sketch or figure references are missing.',
+              'Mechanism, function and applications stated and cited. Tools, printer, software and hardware named, hardware with part numbers. Best concept sketch and a labeled exploded view using the functional terminology. Figures referenced in the text.',
+              'Purpose and mechanism are clear, but tools, citations, the sketch, the labeled exploded view or figure references are missing.',
               'Vague, restates the assignment, or omits the mechanism or its purpose.'),
              ('Function Tree', 1.0,
               'Every node is a function. Every motion and every connection has a branch. Each lowest-level function names the part or feature that performs it in the final design, with names that match the rest of the report.',
@@ -117,7 +117,7 @@ ASSIGNMENTS = [
               'Five quantitative rules, but some rationales or sources are vague, or a rule is design-specific or conflicts with the design.',
               'Fewer than five rules, or mostly qualitative.'),
              ('Design Embodiment', 2.0,
-              'Every part named consistently and traced to the Function Tree. Every key dimension stated with its intent. Exploded view, captioned and referenced figures, complete BOM.',
+              'Every part named consistently and traced to the Function Tree. Every key dimension stated with its intent. Captioned and referenced figures, complete BOM.',
               'Parts are identified, but some names differ, some key dimensions lack an intent, or figures are not referenced.',
               'Process unclear, parts incompletely identified, and few captioned figures.'),
              ('3D Prints and Dimensional Analysis', 2.0,
@@ -135,7 +135,7 @@ PAGES = [
     # (canvas title, old title or None, source file, kind)
     ('Individual Project: Start Here', 'Mechanical Contraption Project Introduction', '00_start_here.html', 'replace'),
     ('Writing Standards', 'Technical Report Glossary', '90_writing_standards.html', 'replace'),
-    ('Engineering Drawing Best Practices', 'Engineering Drawing Best Practices', ('91_best_practices_top.html', '92_best_practices_checklist.html'), 'wrap'),
+    ('Engineering Drawing Best Practices', 'Engineering Drawing Best Practices', ('91_best_practices_top.html',), 'wrap'),
 ]
 
 # Module order after the step. Items not listed keep their relative order after these.

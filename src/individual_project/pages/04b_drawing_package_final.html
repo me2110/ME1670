@@ -13,7 +13,7 @@
 </ol>
 <h2>Steps</h2>
 <ol>
-<li><strong>Revise your part sheets.</strong> Work through your reviewer's annotations and comment, then run the Self-Review Checklist on <a href="{{page:Engineering Drawing Best Practices}}">Engineering Drawing Best Practices</a> again.</li>
+<li><strong>Revise your part sheets.</strong> Work through your reviewer's annotations and comment, then run the Self-Review Checklist below again. <a href="{{page:Engineering Drawing Best Practices}}">Engineering Drawing Best Practices</a> explains each item.</li>
 <li><strong>Make an exploded view in the assembly.</strong> In the assembly, use Exploded View (Assembly tab) to pull the parts apart along the directions they assemble. Add explode lines (Exploded Line Sketch) so the reader can see where each part goes.</li>
 <li><strong>Add the assembly sheet.</strong> Add a sheet titled with the assembly name and "Assembly", for example "Geneva Escapement - Assembly". Place the assembled mechanism in the views that show how it works, usually a front view and an isometric. Give the overall width, length and height of the assembly as reference dimensions in parentheses. Do not repeat part dimensions here.</li>
 <li><strong>Add the exploded view sheet.</strong> Add a sheet titled the same way with "Exploded View", for example "Geneva Escapement - Exploded View". Place an isometric view of the assembly, and in the view's PropertyManager check Show in exploded state.</li>
@@ -25,6 +25,72 @@
 <h3>What changed after review</h3>
 <p>Half a page, as a short list. For each item, name the sheet and feature, what your reviewer found or what you found yourself, and what you changed. Include at least one thing you decided not to change, and why. Close with one line on what you found on your classmate's drawings that you then checked on your own.</p>
 <p>Example item: "Base Plate: the two pivot holes were each located from the left edge. Added the 40 mm center distance as one dimension, with ±0.1, since it sets the gear mesh."</p>
+<h2>Self-Review Checklist</h2>
+<p>Use this on your own drawings before the peer review draft and again before this final package, in the order a reader would: first impression, then the fundamentals, then the details. Read each sheet as a vendor who has never seen your model.</p>
+<p><strong>1. First impression.</strong> Print the sheet or view the full page, and take it in as a whole before you read a single number.</p>
+<ul>
+<li>The sheet looks clean, not cluttered.</li>
+<li>The views fill the sheet, and the part is not drawn small in a large empty area.</li>
+<li>The chosen views show the part clearly, and no view repeats what another already shows.</li>
+<li>Dimensions are grouped by feature and placed outside the part, not scattered across the interior.</li>
+<li>No leaders cross the part or each other, and no text overlaps.</li>
+<li>You can tell what the part does, point to the features that matter most, and find their dimensions right away.</li>
+</ul>
+<p><strong>2. The five fundamentals.</strong> Ask each question of every sheet.</p>
+<ul>
+<li><strong>Story:</strong> is each feature dimensioned on the view that shows it best, with its dimensions together and built out from a clear starting point?</li>
+<li><strong>Size and location:</strong> going feature by feature, does every one have a size and a location in each direction?</li>
+<li><strong>Overalls:</strong> are the overall length, width, and height on the sheet, measured to the part's edges and not to a fillet tangent line?</li>
+<li><strong>Function:</strong> is every relationship between features that work together, on this part or with a part it mates with, given directly as one dimension?</li>
+<li><strong>Precision:</strong> can our printers tell which features are controlled and how tightly, and is every other value a clean number they can hold?</li>
+</ul>
+<p><strong>3. The details.</strong> These follow the three drawing criteria: dimensioning, communication of design details, and legibility and layout.</p>
+<p><em>Adherence to Dimensioning Best Practices</em></p>
+<ul>
+<li>No feature is dimensioned or called out twice, and no two dimensions conflict.</li>
+<li>Each dimension chain sits with its overall (as a reference in parentheses) on the same view.</li>
+<li>Stacked dimensions run from smallest (closest to the part) to largest, chained dimensions share one line, and no dimension lines cross.</li>
+<li>Holes, pins, and bosses are located from their centers, and those centers have center marks.</li>
+<li>No dimension is attached to a hidden line.</li>
+<li>Each hole has one callout with standard symbols. Blind holes carry their depth in the callout, and counterbores are called out as one feature.</li>
+<li>Repeated features use "NX" notation with the count first.</li>
+<li>Ø is on every full circle, R is on every arc of 180° or less, and no Ø is on a slot width.</li>
+<li>Slots and rounded ends use "2X R" with no value.</li>
+<li>Values reflect design intent. Metric: no trailing zeros, a leading zero below 1, nothing finer than 0.1. Inch: no leading zero, three places on controlled features, no fractions as dimension values.</li>
+<li>The same tolerance is not repeated on every dimension.</li>
+<li>The isometric view has no dimensions.</li>
+<li>Gear teeth are not dimensioned, and the gear outside diameter is a reference.</li>
+</ul>
+<p><em>Creativity and Communication of Design Details</em></p>
+<ul>
+<li>The drawing stands on its own, with no reference to the model and no feature left undefined.</li>
+<li>Internal features are shown and dimensioned in a section view.</li>
+<li>Gear notes describe the part as drawn, and the pitch and outside diameters check out with the formulas on Engineering Drawing Best Practices.</li>
+<li>Gears that mesh share a module or pitch and a pressure angle.</li>
+<li>Matching or mirrored parts use the same values.</li>
+<li>Every clearance hole has something to fasten into.</li>
+<li>No wall, floor, rib, pin, or slot is thinner than about 0.5 mm (.020 in).</li>
+<li>Notes describe the finished part, not the modeling steps.</li>
+</ul>
+<p><em>Legibility and Layout</em></p>
+<ul>
+<li>The submission is one PDF, exported from one .SLDDRW document: every printed part, then the assembly sheet, then the exploded view with balloons and a BOM.</li>
+<li>Every sheet uses the ME1670 template with the title, your name, course and section, date, scale, units, and sheet number.</li>
+<li>Each sheet's title reads "Assembly - Component" (for example, "Geneva Escapement - Base"), and no two sheets share a title.</li>
+<li>The units note names the correct unit, spelled correctly, and matches the part on every sheet.</li>
+<li>Each part is on its own sheet, with one isometric view. Assembly and exploded views are on their own sheets, after the part sheets.</li>
+<li>Views follow third-angle projection: top above front, right side to the right, all projected views at the same scale.</li>
+<li>Every hatched view has a cutting plane line and a label, and sits opposite the direction of the arrows. Its scale matches the parent view or is labeled.</li>
+<li>No dimension text or notes sit inside the part outline, cross section hatching, or run off the page.</li>
+<li>No yellow (dangling) annotations, dowel pin symbols, or center of mass symbols remain.</li>
+</ul>
+<p><strong>Before you export, reflect.</strong> You do not need to submit these, but you should be able to answer them.</p>
+<ul>
+<li>What does this part have to do, and what two or three dimensions does that depend on? Where are they on the sheet?</li>
+<li>Which view and dimension choices did you make on purpose, and which did you accept because SolidWorks put them there?</li>
+<li>Where on this sheet would the vendor most likely have to stop and call you?</li>
+<li>What did you change after your peer review, and what did you find on the drawings you reviewed?</li>
+</ul>
 <h2>How it's graded ({{points}} points)</h2>
 <p>Feedback is written from the course drawing comment list, starting with the five fundamentals.</p>
 {{rubric}}

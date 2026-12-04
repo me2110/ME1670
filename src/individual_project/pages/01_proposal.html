@@ -4,7 +4,7 @@
 <p>One PDF or Word file, about 2 to 3 pages, with these headings:</p>
 <ul>
 <li><strong>Cover information</strong>: name, section, date, and a working project title that names the mechanism and its function (for example "Design for Additive Manufacturing of a Scotch Yoke Mechanism").</li>
-<li><strong>1. Introduction</strong>: the mechanism, its function, where it is used, and the tools you will use.</li>
+<li><strong>1. Introduction</strong>: the mechanism, its function, where it is used, the tools you will use, and a terminology table.</li>
 <li><strong>2. Function Tree</strong>: one captioned figure, with a sentence or two that introduce it.</li>
 <li><strong>3. Manufacturing Rules</strong>: five SLS rules in a table, with number and unit, rationale, and source.</li>
 <li><strong>References</strong> in IEEE style.</li>
@@ -12,7 +12,7 @@
 <h2>Steps</h2>
 <ol>
 <li><strong>Choose a mechanism.</strong> Browse the inspiration links on <a href="{{page:Individual Project: Start Here}}">Individual Project: Start Here</a> and check your idea against the requirements table there. Pick a motion you can explain in one sentence, such as "converts continuous rotation into intermittent rotation."</li>
-<li><strong>Name the parts now.</strong> Give each part a name that says what it does (Drive Wheel, Locking Arm, Base Plate). You will use these exact names for the rest of the semester.</li>
+<li><strong>Establish functional terminology.</strong> Give each part, printed or purchased, a name that says what it does (Drive Wheel, Locking Arm, Base Plate, Pivot Screw), not what it looks like or what it is made of. Put the names in a terminology table at the end of your Introduction (format below). You will use these exact names for the rest of the semester, and in the final report this table becomes a labeled exploded view.</li>
 <li><strong>Write the Introduction.</strong> In one or two paragraphs, state:
 <ul>
 <li>the mechanism and the motion it produces,</li>
@@ -32,6 +32,18 @@ Include one rule for the clearance between mating parts. Your parts have to move
 <li><strong>Caption and reference every figure.</strong> Bold figure number, then one sentence saying what the figure shows and why it is there. Refer to every figure by number in your text.</li>
 <li><strong>Check it against <a href="{{page:Writing Standards}}">Writing Standards</a></strong> before you submit.</li>
 </ol>
+<h3>Terminology table format</h3>
+<table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
+<thead>
+<tr><th style="text-align: left;">Term</th><th style="text-align: left;">What it does</th><th style="text-align: left;">Made by</th></tr>
+</thead>
+<tbody>
+<tr><td>Drive Wheel</td><td>Accepts rotary input and advances the Locking Arm one position per turn</td><td>Printed</td></tr>
+<tr><td>Locking Arm</td><td>Holds the output in place between steps</td><td>Printed</td></tr>
+<tr><td>Base Plate</td><td>Locates both pivots and sets their center distance</td><td>Printed</td></tr>
+<tr><td>Pivot Screw</td><td>Axle for the Drive Wheel</td><td>Purchased, M3 socket head cap screw</td></tr>
+</tbody>
+</table>
 <h3>Rule examples</h3>
 <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
 <thead>
@@ -51,6 +63,7 @@ Include one rule for the clearance between mating parts. Your parts have to move
 <li><strong>Rules without a number or a reason.</strong> "Walls should be sturdy" and "adequate clearance" cannot be checked in CAD. Give the number, the unit and why.</li>
 <li><strong>No source for the number.</strong> Say where each value came from, so a reader can trust it.</li>
 <li><strong>Design-specific items listed as rules.</strong> The 75 mm part limit, a split you made to fit the printer, or a corner radius at one fastener belong in Design Embodiment, not in the Manufacturing Rules.</li>
+<li><strong>Names by shape or material.</strong> "Round part," "the plastic piece" and "Part 2" tell the reader nothing about the job. Name what the part does.</li>
 <li><strong>Tools left out of the Introduction.</strong> Name the software, the printer, the measuring tools and the hardware, with part numbers.</li>
 <li><strong>A figure nobody points to.</strong> A figure that is not referenced in the text does not count as included.</li>
 <li><strong>Restating the assignment.</strong> "This proposal will define a mechanism" adds nothing. Start with the mechanism itself.</li>

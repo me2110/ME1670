@@ -9,9 +9,9 @@ Sources: src/individual_project/ (page files, spec.py for assignments and rubric
      (requirements table, timeline, which milestone becomes which report section). The hero GIF and
      the Inspiration list are carried over from the current page.
    - Technical Report Glossary becomes "Writing Standards" (writing hints merged with the glossary), published.
-   - Engineering Drawing Best Practices gets the vendor, reading-order and Five Fundamentals sections on top
-     and the Self-Review Checklist at the end, moved here from the drawing assignment. Its detailed
-     practices are unchanged.
+   - Engineering Drawing Best Practices gets the vendor, reading-order and Five Fundamentals sections on top,
+     moved here from the drawing assignment. Its detailed practices are unchanged. The Self-Review
+     Checklist moves to the 4b assignment page.
    - Peer Review Assignment (empty, unpublished) is deleted.
 2. Assignments, all in the Individual Project group (30 points = 30%), each with a rewritten page
    (purpose, what to submit, steps, how it's graded, common mistakes) and a matching rubric:
@@ -162,7 +162,8 @@ for new, old, src, kind in spec.PAGES:
     if kind == 'replace':
         set_body(f, render(source(src), resolve))
     else:
-        top, tail = (render(source(s), resolve) for s in src)
+        top = render(source(src[0]), resolve)
+        tail = ''.join(render(source(t), resolve) for t in src[1:])
         b = body_of(rd(f))
         assert 'The Five Fundamentals' not in b, 'already applied'
         set_body(f, top + '\n<h2>Detailed Practices</h2>\n' + b.strip() + '\n' + tail)

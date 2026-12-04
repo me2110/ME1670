@@ -31,7 +31,8 @@ for t, _, src, kind in spec.PAGES:
     if kind == 'replace': body = render(source(src), resolve)
     else:
         body = (render(source(src[0]), resolve) + '<h2>Detailed Practices</h2><div class="kept">The existing detailed practices '
-                '(Dimension Fully through SolidWorks Clean-Up Before You Export) follow here, unchanged.</div>' + render(source(src[1]), resolve))
+                '(Dimension Fully through SolidWorks Clean-Up Before You Export) follow here, unchanged.</div>'
+                + ''.join(render(source(t), resolve) for t in src[1:]))
     docs.append((t, 'Page', '', body))
 order = ['Individual Project: Start Here']
 for a in spec.ASSIGNMENTS:
