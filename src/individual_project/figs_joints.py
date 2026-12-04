@@ -32,21 +32,21 @@ def revolute():
     pin = cyl(2, 20, (-15, 8, 18), 'Y')
     return ([(base.val(), BLUE), (link.val(), CLAY), (pin.val(), GRAYHW)],
             [('rot', (-15, 26, 18), (0, 1, 0), 12, 20, 260)],
-            'Revolute (pin)', '1 DOF', 'turns about one axis', 'Turn crank about a fixed pivot')
+            'Turn / Rotate / Pivot', 'Revolute joint (pin)', '1 DOF', '')
 
 def prismatic():
     base = box(60, 26, 6, (0, 0, 3)).union(box(60, 4, 6, (0, -9, 9))).union(box(60, 4, 6, (0, 9, 9)))
     slider = box(16, 13.6, 8, (4, 0, 10))
     return ([(base.val(), BLUE), (slider.val(), CLAY)],
             [('lin', (-14, 0, 19), (26, 0, 19))],
-            'Prismatic (slider)', '1 DOF', 'slides along one axis', 'Constrain slider to one axis')
+            'Slide / Constrain to one axis / Translate', 'Prismatic joint (slider)', '1 DOF', '')
 
 def cylindrical():
     sleeve = cyl(8, 9, (0, 0, 0), 'X').cut(cyl(4.3, 20, (0, 0, 0), 'X')).union(box(18, 16, 4, (0, 0, -9)))
     shaft = cyl(4, 26, (4, 0, 0), 'X')
     return ([(sleeve.val(), BLUE), (shaft.val(), CLAY)],
             [('rot', (26, 0, 0), (1, 0, 0), 8, 30, 260), ('lin', (-10, 0, 12), (22, 0, 12))],
-            'Cylindrical', '2 DOF', 'turns and slides on one axis', 'Support shaft as it turns and slides')
+            'Permit axial and rotational motion / Support', 'Cylindrical joint', '2 DOF', '')
 
 def screw():
     rod = cyl(4, 28, (0, 0, 0), 'X')
@@ -57,7 +57,7 @@ def screw():
     base = box(10, 14, 22, (-26, 0, -2)).cut(cyl(4.2, 20, (-26, 0, 0), 'X'))
     return ([(base.val(), BLUE), (th.val(), GRAYHW), (nut.val(), CLAY)],
             [('rot', (6, 0, 0), (1, 0, 0), 12, 200, 250), ('lin', (-6, 0, 20), (24, 0, 20))],
-            'Screw (helical)', '1 DOF', 'turning moves it along the axis', 'Convert rotation into linear travel')
+            'Convert rotation to translation / Advance / Drive', 'Screw joint (helical)', '1 DOF', '')
 
 def spherical():
     cup = cyl(10, 5, (0, 0, -6)).cut(W('XY').sphere(7.4).translate((0, 0, 0))).union(box(22, 22, 4, (0, 0, -12)))
@@ -66,14 +66,14 @@ def spherical():
     return ([(cup.val(), BLUE), (ball.val(), CLAY)],
             [('ring', (0, 0, 0), (0, 0, 1), 15, (26, 158, 58)), ('ring', (0, 0, 0), (1, 0, 0), 15, (31, 111, 214)),
              ('ring', (0, 0, 0), (0, 1, 0), 15, (239, 138, 0))],
-            'Spherical (ball)', '3 DOF', 'turns about any axis', 'Let link swivel in any direction')
+            'Swivel / Tilt / Orient in any direction', 'Spherical joint (ball)', '3 DOF', '')
 
 def fixed():
     plate = box(40, 24, 5, (0, 0, 2.5))
     bracket = box(14, 24, 4, (-6, 0, 7)).union(box(4, 24, 20, (-11, 0, 17)))
     screws = cyl(2.8, 1.5, (-6, -6, 10.5)).union(cyl(2.8, 1.5, (-6, 6, 10.5)))
     return ([(plate.val(), BLUE), (bracket.val(), CLAY), (screws.val(), GRAYHW)], [],
-            'Fixed', '0 DOF', 'no relative motion', 'Fasten bracket to base')
+            'Fasten / Hold / Locate', 'Fixed joint', '0 DOF', '')
 
 def gear_shape(r, n, t, h, c):
     g = W('XY').circle(r - 1.4).extrude(h)
@@ -87,7 +87,7 @@ def gear_pair():
     plate = box(46, 26, 3, (7, 0, -1.5))
     return ([(plate.val(), BLUE), (a.val(), CLAY), (b.val(), SAGE)],
             [('rot', (0, 0, 7), (0, 0, 1), 14, 110, 120), ('rot', (17.6, 0, 7), (0, 0, 1), 10, 300, -120)],
-            'Gear pair', '1 DOF', 'turning one turns the other', 'Transfer rotation between shafts')
+            'Transmit rotation / Change speed or torque / Reverse direction', 'Gear pair', '1 DOF', '')
 
 def cam_follower():
     # plate in the XZ plane behind the parts; the cam turns on a shaft normal to the plate (y axis)
@@ -99,12 +99,12 @@ def cam_follower():
     follower = cyl(2, 14, (0, 5, 24)).union(cyl(4, 0.6, (0, 5, 10.6)))
     return ([(plate.val(), BLUE), (guide.val(), BLUE), (shaft.val(), GRAYHW), (cam.val(), CLAY), (follower.val(), SAGE)],
             [('rot', (-3, -4, 0), (0, 1, 0), 18, 190, 150), ('lin', (10, 2, 20), (10, 2, 38))],
-            'Cam and follower', '1 DOF', 'cam turns, follower rises and falls', 'Convert rotation into a lift')
+            'Convert rotation to reciprocation / Lift / Time a motion', 'Cam and follower', '1 DOF', '')
 
 JOINTS = [revolute, prismatic, cylindrical, screw, spherical, gear_pair, cam_follower, fixed]
 
 def _cell(fn, CW, CH, S):
-    parts, arrows, name, dof, motion, example = fn()
+    parts, arrows, name, dof_name, dof, _x = fn()
     s = Scene(); s.R, s.U, s.V = camera(VDIR, up0=(0, 0, 1))
     for shp, col in parts: s.add(shp, hexrgb(col), tol=0.02)
     lo, hi = s.extent()
@@ -122,7 +122,7 @@ def _cell(fn, CW, CH, S):
         q = s.project(np.array(p, float)); return ((q[0] - cen[0]) * scale + RW / 2, RH / 2 - (q[1] - cen[1]) * scale)
     for a in arrows:
         _draw_arrow(d, a, px, S)
-    return img, (name, dof, motion, example)
+    return img, (name, dof_name, dof, None)
 
 def _arrow_pts(a):
     if a[0] == 'lin': return [a[1], a[2]]
@@ -164,23 +164,30 @@ def joints_and_dof(S=2):
     out = Image.new('RGB', (cols * CW * S, (rows * CH + 50) * S), 'white'); d = ImageDraw.Draw(out)
     for i, fn in enumerate(JOINTS):
         cx, cy = (i % cols) * CW * S, (i // cols) * CH * S
-        img, (name, dof, motion, example) = _cell(fn, CW, CH, S)
+        img, (name, dof_name, dof, _) = _cell(fn, CW, CH, S)
         out.paste(img, (cx, cy + 6 * S))
-        ty = cy + int(CH * 0.62) * S + 14 * S
-        f1, f2, f3 = font(20 * S, True), font(17 * S), font(16 * S)
-        d.text((cx + 20 * S, ty), name, font=f1, fill=INK)
-        d.text((cx + 20 * S, ty + 30 * S), f'{dof}: {motion}', font=f2, fill=(ARROW if dof != '0 DOF' else GREY))
-        d.text((cx + 20 * S, ty + 56 * S), f'Node: {example}', font=f3, fill=GREY)
-    t = 'Arrows show each degree of freedom between the blue part and the moving part. The ball has one ring per axis.'
+        ty = cy + int(CH * 0.62) * S + 10 * S
+        f1, f2 = font(19 * S, True), font(16 * S)
+        # function words first (what to write in a function tree), then the joint's engineering name
+        words, line, lines = name.split(' / '), '', []
+        for k, w_ in enumerate(words):
+            cand = w_ if not line else line + ' / ' + w_
+            if d.textlength(cand, font=f1) > (CW - 36) * S and line: lines.append(line + ' /'); line = w_
+            else: line = cand
+        lines.append(line)
+        for k, l_ in enumerate(lines):
+            d.text((cx + 20 * S, ty + k * 25 * S), l_, font=f1, fill=ARROW)
+        d.text((cx + 20 * S, ty + (len(lines) * 25 + 6) * S), f'{dof_name}, {dof}', font=f2, fill=GREY)
+    t = 'Purple: words to use in a function tree. Gray: the joint\'s engineering name. Arrows show each degree of freedom.'
     f = font(18 * S); d.text(((out.width - d.textlength(t, font=f)) / 2, (rows * CH + 10) * S), t, font=f, fill=INK)
     return out
 
-ALT = ('Eight common joints rendered as small 3D models, each with arrows for the motion it allows. '
-       'Revolute, or pin: a link turns about one pin axis, 1 degree of freedom; example node, turn crank about a fixed pivot. '
-       'Prismatic, or slider: a block slides along one axis between rails, 1 degree of freedom; example node, constrain slider to one axis. '
-       'Cylindrical: a shaft turns and slides in a sleeve, 2 degrees of freedom; example node, support shaft as it turns and slides. '
-       'Screw, or helical: turning a nut moves it along a threaded rod, 1 degree of freedom; example node, convert rotation into linear travel. '
-       'Spherical, or ball: a ball turns about any axis in a socket, shown by three rotation rings about three perpendicular axes, like a 3D rotate widget, 3 degrees of freedom; example node, let link swivel in any direction. '
-       'Gear pair: turning one gear turns the other, 1 degree of freedom; example node, transfer rotation between shafts. '
-       'Cam and follower: the cam turns on a shaft set into a vertical plate, and the follower rod above it rises and falls in a guide on the plate, 1 degree of freedom; example node, convert rotation into a lift. '
-       'Fixed: a bracket screwed to a plate, 0 degrees of freedom; example node, fasten bracket to base.')
+ALT = ('Eight common joints rendered as small 3D models, each with arrows for the motion it allows, labeled first with words to use in a function tree and then with the joint name. '
+       'Turn, rotate or pivot: a revolute joint, or pin, 1 degree of freedom. '
+       'Slide, constrain to one axis or translate: a prismatic joint, or slider, 1 degree of freedom. '
+       'Permit axial and rotational motion, or support: a cylindrical joint, a shaft that turns and slides in a sleeve, 2 degrees of freedom. '
+       'Convert rotation to translation, advance or drive: a screw joint, or helical, a nut on a threaded rod, 1 degree of freedom. '
+       'Swivel, tilt or orient in any direction: a spherical joint, or ball, shown with three rotation rings about three perpendicular axes, 3 degrees of freedom. '
+       'Transmit rotation, change speed or torque, or reverse direction: a gear pair, 1 degree of freedom. '
+       'Convert rotation to reciprocation, lift or time a motion: a cam turning on a shaft set into a vertical plate and a follower rod rising and falling in a guide, 1 degree of freedom. '
+       'Fasten, hold or locate: a fixed joint, a bracket screwed to a plate, 0 degrees of freedom.')
