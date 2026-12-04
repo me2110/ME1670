@@ -23,6 +23,10 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 - **v4 built Dec 2** (`Canvas Exports/ME1670_Spring2027_build_v4.imscc`, 374 MB). Verify passed: every XML file parses, every link and file resolves, every image has alt text, and no new dashes. The inventory is in `builds/v4_inventory.csv`.
 - s90 found that the completion surveys and certificate claims had no Mastery Paths override, so every student would have seen, and been zeroed on, other tracks' surveys. That is fixed in the build.
 
-## v5 (in progress)
+## v5 (Dec 4, 2026)
+
+Package: `Canvas Exports/ME1670_Spring2027_build_v5.imscc` (394 MB, sha256 f63626487ca59c68...), built from main at cba798f against `mj151-sandbox-20261118-export_v3live.imscc`. Figure dir: `Canvas Build/build-figures/` (13 PNGs: the two spline figures, taken unchanged from the v4 package, and the 11 Individual Project figures). Verify passed. Not yet imported.
+
+- `steps/s07_individual_project.py`, extended after the first entry below: Function Tree as its own report section, Critical Dimensions and Fits with Pass or Fail for the print, required part color coding, eleven figures (CadQuery isometrics included), Concept Sketches example (student work used with permission, images in Dropbox only), and on Design Tool: Functions Tree the color-coded tree, a poor tree and a common joints and degrees of freedom figure.
 
 - `steps/s07_individual_project.py`: Individual Project revised to scaffold students up to the report annotation workflow and the drawing comment register. Six milestones, one page pattern, rubrics generated from `individual_project/spec.py`: 1 Proposal 2.5, 2 Concept Sketches 2.5 (split out, 2/19), 3 CAD and Embodiment 10, 4a Engineering Drawings (Peer Review) 2 (draft 3/19, named review in section 3/23), 4b Engineering Drawing Package (Final) 3 (assembly sheet, exploded view with balloons and BOM, change note), 5 Report 10. Start Here replaces the introduction page, Writing Standards replaces the glossary, Engineering Drawing Best Practices gains the five fundamentals and the full checklist. Syllabus rows updated. Test build Dec 4 against the v3live baseline: verify passed.
