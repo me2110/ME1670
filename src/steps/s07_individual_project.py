@@ -1,6 +1,7 @@
 """v4 step: Individual Project revision for Spring 2027 (Dec 4, 2026).
 
-Usage: python3 s07_individual_project.py <unzipped course dir>
+Usage: python3 s07_individual_project.py <unzipped course dir> <figure dir>
+   figure dir: the PNGs made by individual_project/figs.py (one per figure in figs.FIGS)
 
 Sources: src/individual_project/ (page files, spec.py for assignments and rubrics). See its README.
 
@@ -28,10 +29,12 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'individual_project'))
 from cclib import Course, rd, wr, gid, esc
-import spec
+import spec, figs
 from render import render, source
 
 X = sys.argv[1]
+FIGS = sys.argv[2] if len(sys.argv) > 2 else None
+FIGDIR = 'Uploaded Media/individual_project'
 c = Course(X)
 WC = os.path.join(X, 'wiki_content')
 RUB = os.path.join(X, 'course_settings', 'rubrics.xml')
@@ -155,7 +158,18 @@ def resolve(kind, arg):
         assert os.path.exists(os.path.join(X, 'web_resources', arg)), arg
         return '$IMS-CC-FILEBASE$/' + quote(arg)
     if kind == 'block': return blocks[arg]
+    if kind == 'fig':
+        rel = f'{FIGDIR}/{arg}.png'
+        if rel not in added_figs:
+            src = os.path.join(FIGS or '', arg + '.png')
+            assert FIGS and os.path.exists(src), f'figure {arg}.png missing from the figure dir'
+            os.makedirs(os.path.join(X, 'web_resources', FIGDIR), exist_ok=True)
+            shutil.copy(src, os.path.join(X, 'web_resources', rel))
+            c.add_file('web_resources/' + rel); added_figs.add(rel)
+        return (f'<p><img style="max-width: 100%; height: auto;" src="$IMS-CC-FILEBASE$/{quote(rel)}" '
+                f'alt="{html.escape(figs.alt(arg))}" width="900"></p>')
     raise AssertionError(kind)
+added_figs = set()
 
 for new, old, src, kind in spec.PAGES:
     f = c.page_file(new)

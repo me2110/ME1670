@@ -10,17 +10,20 @@ Source for the Individual Project module, applied by `steps/s07_individual_proje
 | `pages/91_best_practices_top.html` | Added to the top of Engineering Drawing Best Practices. The page's detailed practices stay as they are in Canvas. The Self-Review Checklist lives on the 4b page. |
 | `spec.py` | Assignment titles, points, due dates, file types, peer review settings, rubrics, module order |
 | `render.py` | Fills the placeholders below |
-| `preview.py` | `python3 preview.py out.html` builds one review page of every page |
+| `figs.py` | The page figures, one slider crank example throughout, part colors in `PART_COLORS`. `python3 figs.py <dir>` writes SVG and 2x PNG. PNGs go to Dropbox `Canvas Build/individual-project/` and the build's figure dir, never the repo. |
+| `preview.py` | `python3 preview.py out.html <figure dir>` builds one review page of every page |
 
 ## Placeholders in the page files
 
 - `{{page:Title}}`, `{{assign:Title}}`, `{{file:path under web_resources}}`: links, resolved at build time.
 - `{{block:name}}`: HTML carried over from the current Canvas item (hero GIF, Inspiration list, drawing tutorial embed, past report examples). Past report links name students, so they are never copied into this repo.
+- `{{fig:name}}`: a figure from `figs.py` with its alt text, copied into the package by s07 from the build's figure dir.
 - `{{rubric}}`, `{{points}}`: the "How it's graded" table and points, from `spec.py`. Change criteria in `spec.py`, never in a page.
 
 ## Rules
 
 - Student-facing text: no en or em dashes, few colons and semicolons.
+- Color code: each printed part keeps one color from the Start Here palette (blue, orange, green, purple, magenta in that order), hardware gray, in the function tree, terminology table, CAD and every figure. Color never replaces a name.
 - No dates in page text or rubrics. Canvas owns due dates (set in `spec.py` for the build), so a date changed by hand in Canvas never leaves a page out of sync.
 - Shared standards live on Writing Standards and Engineering Drawing Best Practices. Milestone pages link to them and never copy them.
 - Common mistakes come from `grading/ME1670 Comment Register 2.12.md` and the cross-checks in `grading/ME1670 Report Annotation Workflow.md`. Grading criteria match those docs.

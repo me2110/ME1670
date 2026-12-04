@@ -8,9 +8,10 @@
 </ul>
 <h2>Steps</h2>
 <ol>
-<li><strong>Name your files with your part names</strong> from the proposal, for example DriveWheel.SLDPRT. The same names go on the drawings, the BOM and Table 1.</li>
+<li><strong>Name your files with your part names</strong> from the proposal, for example Crank.SLDPRT. The same names go on the drawings, the BOM and Table 1.</li>
 <li><strong>Model each part from design-intent values.</strong> Use 19, not 18.93. Follow <a href="{{page:SolidWorks Part Modeling Dos and Don'ts}}">SolidWorks Part Modeling Dos and Don'ts</a>: fully define every sketch (no blue geometry), and dimension the features your function depends on directly.</li>
 <li><strong>Apply your SLS rules.</strong> Wall thickness, minimum feature size and the clearance between mating parts come from the five rules in your proposal. If you change a rule, update it now and say why in your report.</li>
+<li><strong>Color each part.</strong> Set each printed part's appearance to its color from the terminology table (Appearances, then Color, then the RGB value from Start Here), and set the hardware to gray. Screenshots and exploded views from your assembly then match your function tree with no extra work.</li>
 <li><strong>Add the hardware.</strong> Download the McMaster-Carr models for every screw, nut, pin or insert and place them in the assembly. Size each hole for its hardware with your clearance rule.</li>
 <li><strong>Assemble with mates that allow the intended motion</strong>, following <a href="{{page:SolidWorks Assembly Dos and Don'ts}}">SolidWorks Assembly Dos and Don'ts</a>. Drag each moving part through its full range.</li>
 <li><strong>Check the assembly.</strong>
@@ -29,10 +30,11 @@
 <p><strong>A. Parts and functions</strong></p>
 <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
 <thead>
-<tr><th style="text-align: left;">Part</th><th style="text-align: left;">Functions it performs (from the function tree)</th><th style="text-align: left;">Mates with</th></tr>
+<tr><th style="text-align: left;">Color</th><th style="text-align: left;">Part</th><th style="text-align: left;">Functions it performs (from the function tree)</th><th style="text-align: left;">Mates with</th></tr>
 </thead>
 <tbody>
-<tr><td>Drive Wheel</td><td>Accept rotary input. Advance locking slot one position per turn.</td><td>Base Plate (pivot), Locking Arm (pin and slot)</td></tr>
+<tr><td style="background-color: #EF8A00;">&nbsp;</td><td>Crank</td><td>Turn about a fixed pivot</td><td>Base Plate (pivot), Connecting Link (crank pin)</td></tr>
+<tr><td style="background-color: #1F6FD6;">&nbsp;</td><td>Base Plate</td><td>Support the crank pivot. Constrain slider to one axis.</td><td>Crank (pivot), Slider (guide rails)</td></tr>
 </tbody>
 </table>
 <p><strong>B. Critical Dimensions and Clearances</strong></p>
@@ -42,12 +44,13 @@
 <tr><th style="text-align: left;">Part and feature</th><th style="text-align: left;">Reference</th><th style="text-align: left;">Nominal (mm)</th><th style="text-align: left;">Acceptable range (mm)</th><th style="text-align: left;">Intent</th></tr>
 </thead>
 <tbody>
-<tr><td>Drive Wheel, pivot hole diameter</td><td>Drawing, Drive Wheel</td><td>3.3</td><td>3.2 to 3.4</td><td>Spins freely on the M3 pivot screw</td></tr>
-<tr><td>Base Plate, pivot center distance</td><td>Drawing, Base Plate</td><td>40</td><td>39.9 to 40.1</td><td>Sets engagement between Drive Wheel and Locking Arm</td></tr>
-<tr><td>Clearance, Drive Wheel pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.2 to 0.4</td><td>Spins freely. Clearance from Rule 4.</td></tr>
+<tr><td>Crank, pivot hole diameter</td><td>Drawing, Crank</td><td>3.3</td><td>3.2 to 3.4</td><td>Spins freely on the M3 pivot screw</td></tr>
+<tr><td>Base Plate, guide rail spacing</td><td>Drawing, Base Plate</td><td>20.4</td><td>20.3 to 20.5</td><td>Guides the 20 mm wide Slider along one axis</td></tr>
+<tr><td>Clearance, Crank pivot hole on M3 screw*</td><td>Fig. 4</td><td>0.3 (3.3 - 3.0)</td><td>0.2 to 0.4</td><td>Spins freely. Clearance from Rule 4.</td></tr>
 </tbody>
 </table>
 <p>The acceptable range is what our printers can hold: nominal ±0.1 mm for a printed feature. For a clearance, add ±0.1 for each printed feature it comes from, and treat purchased hardware as exact. * A clearance row is calculated, not measured.</p>
+{{fig:acceptable_range}}
 <p>Real prints often vary more than this, sometimes by close to 1 mm. The range is still the right yardstick: it is what you asked the printer for, so a feature outside it tells you the print, not your design, moved. Keep that in mind when you choose clearances.</p>
 <p><strong>C. Bill of materials</strong></p>
 <table style="border-collapse: collapse; width: 100%;" border="1" cellpadding="6">
@@ -55,8 +58,9 @@
 <tr><th style="text-align: left;">Item</th><th style="text-align: left;">Part</th><th style="text-align: left;">Qty</th><th style="text-align: left;">Source</th><th style="text-align: left;">Description</th></tr>
 </thead>
 <tbody>
-<tr><td>1</td><td>Drive Wheel</td><td>1</td><td>Printed</td><td>SLS nylon</td></tr>
-<tr><td>2</td><td>Pivot Screw</td><td>2</td><td>McMaster-Carr 91292A115</td><td>M3 x 16 socket head cap screw</td></tr>
+<tr><td>1</td><td>Base Plate</td><td>1</td><td>Printed</td><td>SLS nylon</td></tr>
+<tr><td>2</td><td>Crank</td><td>1</td><td>Printed</td><td>SLS nylon</td></tr>
+<tr><td>3</td><td>Pivot Screw</td><td>3</td><td>McMaster-Carr 91292A115</td><td>M3 x 16 socket head cap screw</td></tr>
 </tbody>
 </table>
 <h2>How it's graded ({{points}} points)</h2>
@@ -69,5 +73,6 @@
 <li><strong>Leftover values.</strong> 17.52 or 12.70 usually came from sketching or a unit conversion. Round to the value you meant.</li>
 <li><strong>Clearances with no intent.</strong> "0.3 mm" alone does not say whether the part should spin, slide or press in. Say which.</li>
 <li><strong>A short critical list.</strong> If a dimension your mechanism depends on is not in the table, you cannot tell later whether it printed correctly.</li>
+<li><strong>Default gray parts.</strong> An assembly left in SolidWorks gray hides which part does which job. Color it to match your terminology table.</li>
 <li><strong>Different names in different places.</strong> The file name, the table and the function tree must use the same part name.</li>
 </ul>

@@ -1,13 +1,14 @@
 """Build a single review page showing every Individual Project page as students will see it (Dec 4, 2026).
 
-Usage: python3 preview.py <out.html>
+Usage: python3 preview.py <out.html> <figure dir from figs.py>
 Links between the pages jump within the preview. Content carried over from Canvas
 (hero GIFs, the Inspiration list, the drawing tutorial embed, past report examples, the existing
 detailed drawing practices) shows as a gray note, since it is unchanged."""
 import os, sys, re, html
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import spec
+import spec, figs, base64
 from render import render, source
+FIGDIR = sys.argv[2]
 
 KEPT = {
     'intro_hero': 'Latch mechanism GIF and its Printables credit, kept from the current page.',
@@ -21,6 +22,9 @@ def resolve(kind, arg):
     if kind in ('page', 'assign'): return '#' + slug(arg)
     if kind == 'file': return '#file'
     if kind == 'block': return f'<div class="kept">{html.escape(KEPT[arg])}</div>'
+    if kind == 'fig':
+        b = base64.b64encode(open(os.path.join(FIGDIR, arg + '.png'), 'rb').read()).decode()
+        return f'<p><img src="data:image/png;base64,{b}" alt="{html.escape(figs.alt(arg))}" style="max-width:100%;height:auto" width="900"></p>'
 
 def due(a):
     m, d = int(a['day'][5:7]), int(a['day'][8:10])

@@ -6,7 +6,8 @@ Placeholders, resolved by a callback so the build and the preview share one rend
   {{file:path}}     link target of a course file, path under web_resources/
   {{block:name}}    HTML carried over from the current Canvas item (images, embeds, links)
   {{rubric}}        "How it's graded" table, from spec.py
-  {{points}}        the assignment's points, from spec.py"""
+  {{points}}        the assignment's points, from spec.py
+  {{fig:name}}      a figure from figs.py, as an image with its alt text"""
 import os, re
 from spec import rubric_table
 
@@ -20,7 +21,7 @@ def source(name):
 def render(body, resolve, assignment=None):
     if assignment:
         body = body.replace('{{rubric}}', rubric_table(assignment)).replace('{{points}}', f"{assignment['points']:g}")
-    out = re.sub(r'\{\{(page|assign|file|block):([^}]+)\}\}', lambda m: resolve(m.group(1), m.group(2)), body)
+    out = re.sub(r'\{\{(page|assign|file|block|fig):([^}]+)\}\}', lambda m: resolve(m.group(1), m.group(2)), body)
     left = re.findall(r'\{\{[^}]*\}\}', out)
     assert not left, f'unresolved placeholders: {left}'
     return out

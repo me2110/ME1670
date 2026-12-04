@@ -64,6 +64,10 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Keep it at freshman level. Stick to the fundamentals: traceability, evidence, specific numbers, consistent terminology.
 - Supportive but not soft. A strong report still gets yellow comments on its gaps.
 
+## Color coding
+
+Each printed part keeps one color (blue, orange, green, purple, magenta, in the order on the Start Here page) and hardware is gray, in the function tree, the exploded views and every figure. Check that a part never changes color and that every colored part is also labeled. Function trees will have colored nodes, so use outlines there (see Annotation scheme).
+
 ## What to check, section by section
 
 ### Introduction
@@ -74,7 +78,7 @@ Use the rubric to decide where comments matter most. Never put scores, rubric le
 - Red: restated assignment purpose, vague lines about "ensuring accuracy."
 
 ### Function Tree
-- Branches are functions, not parts; each lowest-level function names the physical part or feature that performs it.
+- Branches are functions, not parts; each lowest-level function names the physical part or feature that performs it, colored to match the part.
 - Every motion and every connection has a branch.
 - Names match the text, exploded view, BOM, Table 1 and drawings.
 - Revised to match the mechanism that was built, not left as proposed.

@@ -11,12 +11,14 @@
 </ul></li>
 <li><strong>What changed after review</strong>: a half-page PDF, described below.</li>
 </ol>
+{{fig:drawing_package_order}}
+<p>Part sheets stay in black lines, the way a vendor expects them. The exploded view sheet may show the parts shaded in their colors from your terminology table, as long as every part also has its balloon.</p>
 <h2>Steps</h2>
 <ol>
 <li><strong>Revise your part sheets.</strong> Work through your reviewer's annotations and comment, then run the Self-Review Checklist below again. <a href="{{page:Engineering Drawing Best Practices}}">Engineering Drawing Best Practices</a> explains each item.</li>
 <li><strong>Make an exploded view in the assembly.</strong> In the assembly, use Exploded View (Assembly tab) to pull the parts apart along the directions they assemble. Add explode lines (Exploded Line Sketch) so the reader can see where each part goes.</li>
-<li><strong>Add the assembly sheet.</strong> Add a sheet titled with the assembly name and "Assembly", for example "Geneva Escapement - Assembly". Place the assembled mechanism in the views that show how it works, usually a front view and an isometric. Give the overall width, length and height of the assembly as reference dimensions in parentheses. Do not repeat part dimensions here.</li>
-<li><strong>Add the exploded view sheet.</strong> Add a sheet titled the same way with "Exploded View", for example "Geneva Escapement - Exploded View". Place an isometric view of the assembly, and in the view's PropertyManager check Show in exploded state.</li>
+<li><strong>Add the assembly sheet.</strong> Add a sheet titled with the assembly name and "Assembly", for example "Slider Crank - Assembly". Place the assembled mechanism in the views that show how it works, usually a front view and an isometric. Give the overall width, length and height of the assembly as reference dimensions in parentheses. Do not repeat part dimensions here.</li>
+<li><strong>Add the exploded view sheet.</strong> Add a sheet titled the same way with "Exploded View", for example "Slider Crank - Exploded View". Place an isometric view of the assembly, and in the view's PropertyManager check Show in exploded state.</li>
 <li><strong>Balloon every part.</strong> Use Auto Balloon on the exploded view. Every printed part and every piece of hardware gets one balloon. Identical hardware gets one balloon, and the quantity goes in the BOM.</li>
 <li><strong>Insert the BOM.</strong> Insert &gt; Tables &gt; Bill of Materials, attached to the exploded view. Columns: ITEM NO., PART NAME, DESCRIPTION, QTY. Part names match your function tree, part sheet titles and file names. Hardware descriptions include size and McMaster-Carr number, for example "M3 X 16 SOCKET HEAD CAP SCREW, MCMASTER-CARR 91292A115".</li>
 <li><strong>Write the change note</strong> (below).</li>
@@ -24,7 +26,7 @@
 </ol>
 <h3>What changed after review</h3>
 <p>Half a page, as a short list. For each item, name the sheet and feature, what your reviewer found or what you found yourself, and what you changed. Include at least one thing you decided not to change, and why. Close with one line on what you found on your classmate's drawings that you then checked on your own.</p>
-<p>Example item: "Base Plate: the two pivot holes were each located from the left edge. Added the 40 mm center distance as one dimension, with ±0.1, since it sets the gear mesh."</p>
+<p>Example item: "Base Plate: the two guide rails were each located from the left edge. Added the 20.4 mm gap between them as one dimension, with ±0.1, since it guides the Slider."</p>
 <h2>Self-Review Checklist</h2>
 <p>Use this on your own drawings before the peer review draft and again before this final package, in the order a reader would: first impression, then the fundamentals, then the details. Read each sheet as a vendor who has never seen your model.</p>
 <p><strong>1. First impression.</strong> Print the sheet or view the full page, and take it in as a whole before you read a single number.</p>
@@ -76,7 +78,7 @@
 <ul>
 <li>The submission is one PDF, exported from one .SLDDRW document: every printed part, then the assembly sheet, then the exploded view with balloons and a BOM.</li>
 <li>Every sheet uses the ME1670 template with the title, your name, course and section, date, scale, units, and sheet number.</li>
-<li>Each sheet's title reads "Assembly - Component" (for example, "Geneva Escapement - Base"), and no two sheets share a title.</li>
+<li>Each sheet's title reads "Assembly - Component" (for example, "Slider Crank - Base Plate"), and no two sheets share a title.</li>
 <li>The units note names the correct unit, spelled correctly, and matches the part on every sheet.</li>
 <li>Each part is on its own sheet, with one isometric view. Assembly and exploded views are on their own sheets, after the part sheets.</li>
 <li>Views follow third-angle projection: top above front, right side to the right, all projected views at the same scale.</li>
