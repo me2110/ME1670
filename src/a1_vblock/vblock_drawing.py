@@ -5,15 +5,16 @@ Writes VBlock_Multiview.svg, .pdf and .png. Needs CadQuery (isometric), cairosvg
 Roboto via FONTCONFIG_FILE=~/fonts.conf.
 
 Geometry is the block from the CSWA V-Block and Yoke sample (Vblock-1_accessible.pdf), drawn by
-itself: 60 x 60 section, 100 long, identical V-grooves top and bottom (40 wide at the face, 50
-degree flanks, flats 20 apart), side slots 6 deep and 12 tall centered on mid-height, origin at the
+itself: 60 x 60 section, 100 long, identical V-grooves top and bottom (40 wide at the face, 80
+degrees between the flanks, 20 deep), side slots 6 deep and 12 tall centered on mid-height, origin at the
 center of the part.
 
 Drawing conventions (ASME Y14.5-2018 dimensioning, Y14.3 views, Y14.2 lines and lettering):
 third-angle projection; front, top and right side views at 1:1 on ANSI B; thick 0.6 visible lines,
 thin 0.3 hidden, center, dimension and extension lines; unidirectional 3.5 mm lettering; millimeter
 values without trailing zeros; each dimension stated once, in the view that shows the feature's true
-shape; no dimension to a hidden line. Centerlines in all three directions show the part is symmetric
+shape; no dimension to a hidden line. Each V is dimensioned by what matters functionally: its
+opening, the 80 degree included angle between the flanks, and its depth from the face. Centerlines in all three directions show the part is symmetric
 and locate the origin, so symmetric features carry no location dimensions.
 """
 import os, sys, math, base64, io
@@ -26,7 +27,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(HERE), 'individual_project'))
 # ---------- geometry (part coordinates, mm, origin at the center) ----------
 W = H = 60.0; L = 100.0
 VO = 20.0                      # half opening of each V at the face (40 wide)
-ANG = 50.0                     # flank angle to the face
+ANG = 50.0                     # flank angle to the face (80 degrees included)
 WEB = 20.0                     # distance between the two V flats
 VD = H / 2 - WEB / 2           # V depth, 20
 VF = VO - VD / math.tan(math.radians(ANG))   # half width of the V flat, 3.218
@@ -38,9 +39,9 @@ PROFILE = [(-30, -30), (-VO, -30), (-VF, -10), (VF, -10), (VO, -30), (30, -30), 
 
 # ---------- sheet: ANSI B landscape, 1:1 ----------
 SW, SH_ = 431.8, 279.4
-F = (120.0, 180.0)             # front view center
-T = (120.0, 70.0)              # top view center (third angle: above the front view)
-R = (245.0, 180.0)             # right side view center (right of the front view)
+F = (120.0, 174.0)             # front view center
+T = (120.0, 68.0)              # top view center (third angle: above the front view)
+R = (245.0, 174.0)             # right side view center (right of the front view)
 THICK, THIN = 0.6, 0.3
 TXT = 3.5
 CENTER = '14 2 3 2'
@@ -111,28 +112,30 @@ ln(rv(0, H / 2 + 4), rv(0, -H / 2 - 4), dash=CENTER)          # Z = 0
 ln(rv(L / 2 + 4, 0), rv(-L / 2 - 4, 0), dash=CENTER)          # Y = 0
 
 # ---------- dimensions ----------
-hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 12, '60')                  # width
-vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 14, '60')                  # height
-hdim(fv(-VO, H / 2), fv(VO, H / 2), F[1] - H / 2 - 11, '2X 40')                       # V opening
-hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 12, '100')                 # length
+hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X 40')                     # V opening, at the bottom face
+hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20, '60')                  # width
+vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18, '60')                  # height
+hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 10, '100')                 # length
 
-# web between the V flats, on the face of the part
-xw = F[0] - VF - 6.5
-for y in (WEB / 2, -WEB / 2):
-    a = fv(-VF, y); ln((a[0] - 0.8, a[1]), (xw - 2, a[1]))
-ln((xw, fv(0, WEB / 2)[1]), (xw, fv(0, -WEB / 2)[1]))
-arrow((xw, fv(0, WEB / 2)[1]), (xw, F[1])); arrow((xw, fv(0, -WEB / 2)[1]), (xw, F[1]))
-text(xw - 1.6, F[1] + TXT / 2 - 0.3 - 4.5, '20', anchor='end')
+# V depth: from the top face down to the flat, outside the left face
+xd = F[0] - W / 2 - 8
+a, b = fv(-W / 2, H / 2), fv(-VF, H / 2 - VD)
+ln((b[0] - GAP, b[1]), (xd - OVER, b[1]))                                             # from the flat, across the block
+ln((xd, a[1]), (xd, b[1]))
+arrow((xd, a[1]), (xd, b[1])); arrow((xd, b[1]), (xd, a[1]))
+text(xd, (a[1] + b[1]) / 2 + TXT / 2 - 0.3, '2X 20', bg=True)
 
-# flank angle at the top right corner of the upper V, shown as the equal opposite angle above the
-# corner: between the top face and the flank extended upward, so the arc and text sit in open space
-c = fv(VO, H / 2); r = 9.0
-u = (math.cos(math.radians(ANG)), -math.sin(math.radians(ANG)))                    # flank direction, up and right
-ln((c[0] + GAP * u[0], c[1] + GAP * u[1]), (c[0] + (r + 3) * u[0], c[1] + (r + 3) * u[1]))
-p0 = (c[0] + r, c[1]); p1 = (c[0] + r * u[0], c[1] + r * u[1])
-svg.append(f'<path d="M {p0[0]:.3f} {p0[1]:.3f} A {r} {r} 0 0 0 {p1[0]:.3f} {p1[1]:.3f}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
-arrow(p0, (p0[0] + 0.3, p0[1] - 3)); arrow(p1, (p1[0] + 3 * math.sin(math.radians(ANG)), p1[1] + 3 * math.cos(math.radians(ANG))))
-text(c[0] + r + 1.8, c[1] - 3.4, '2X 50°', anchor='start')
+# included angle between the flanks, arc centered where the flanks meet when extended
+apex_y = H / 2 - VO * math.tan(math.radians(ANG))                                     # 6.16 above center
+ra = 17.0
+ang_r = math.radians(90 - (180 - 2 * ANG) / 2); ang_l = math.radians(90 + (180 - 2 * ANG) / 2)
+pr = fv(ra * math.cos(ang_r), apex_y + ra * math.sin(ang_r)); pl = fv(ra * math.cos(ang_l), apex_y + ra * math.sin(ang_l))
+svg.append(f'<path d="M {pl[0]:.3f} {pl[1]:.3f} A {ra} {ra} 0 0 1 {pr[0]:.3f} {pr[1]:.3f}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
+def tangent_tail(p, sgn):                                                             # a point 3 mm back along the arc
+    cx, cy = fv(0, apex_y); vx, vy = p[0] - cx, p[1] - cy; n = math.hypot(vx, vy)
+    return (p[0] + sgn * (-vy) / n * 3, p[1] + sgn * vx / n * 3)
+arrow(pl, tangent_tail(pl, 1)); arrow(pr, tangent_tail(pr, -1))
+text(F[0], fv(0, apex_y + ra + 4.6)[1] + TXT / 2 - 0.3, '2X 80°', bg=True)
 
 # side slots: height outside the right face, depth across the slot mouth
 vdim(fv(W / 2, SH / 2), fv(W / 2, -SH / 2), F[0] + W / 2 + 27, '2X 12')
@@ -184,15 +187,15 @@ cell(tbx + 50, tby + 16, 'SCALE', '1:1')
 cell(tbx + 100, tby + 16, 'SIZE / SHEET', 'B   1 OF 1')
 cell(tbx, tby + 28, 'UNLESS OTHERWISE SPECIFIED', '±0.1   ANGLES ±0.5°', vs=3.0)
 cell(tbx + 50, tby + 28, 'DRAWN', 'DEC 2026', vs=3.0)
-text(tbx + 101.5, tby + 31.2, 'PROJECTION', size=2.2, anchor='start')
+text(tbx + 101.5, tby + 30.6, 'PROJECTION', size=2.2, anchor='start')
 # third-angle symbol: frustum with its large end left, end view (two circles) on its small-end side
-px, py = tbx + 112, tby + 34
+px, py = tbx + 112, tby + 35.3
 svg.append(f'<polygon points="{px - 6},{py - 3.2} {px + 1},{py - 1.6} {px + 1},{py + 1.6} {px - 6},{py + 3.2}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
 ln((px - 7.5, py), (px + 2.5, py), THIN, '2 0.8 0.6 0.8')
 cx = px + 11
 for rr in (3.2, 1.6):
     svg.append(f'<circle cx="{cx}" cy="{py}" r="{rr}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
-ln((cx - 4.5, py), (cx + 4.5, py), THIN, '2 0.8 0.6 0.8'); ln((cx, py - 4), (cx, py + 4), THIN, '2 0.8 0.6 0.8')
+ln((cx - 4.5, py), (cx + 4.5, py), THIN, '2 0.8 0.6 0.8'); ln((cx, py - 3.6), (cx, py + 3.6), THIN, '2 0.8 0.6 0.8')
 text(tbx + tbw - 2, tby + 39, 'THIRD ANGLE', size=2.2, anchor='end')
 
 doc = (f'<svg xmlns="http://www.w3.org/2000/svg" width="{SW}mm" height="{SH_}mm" viewBox="0 0 {SW} {SH_}">'
