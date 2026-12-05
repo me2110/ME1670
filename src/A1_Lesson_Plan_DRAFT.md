@@ -15,6 +15,36 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 7 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate. Universal joint (Nov 24): Marty premodels a U-joint that students add to the assembly, which gives more practice mating planes at angles. It arrives as a zipped subassembly, because many students struggle with zipped files on the exam: download, extract before opening, insert the subassembly, and make it flexible so the joint articulates. Essential prep for the individual project. This part is a walkthrough page, not a submission. Moved ahead of the stepper (Nov 24) so the U-joint walkthrough lands before the individual project's 2/26 CAD submission. The shaft runs in the lesson 6 pillow blocks and collars. The motor that mounts through the slots (slot mate sets the center distance) is now a downloaded NEMA 17 model, since students haven't built their own yet. |
 | 8 | NEMA 17 Stepper Motor, configured to NEMA 23 and 34 (A1 capstone, Nov 24) | Guided for global variables and equations; lighter on configurations (first taught on the yoke); terse for the modeling | First configuration family driven by variables. Global variables drive face size, bolt pattern, pilot, shaft, and body length; the Modify Configurations table switches sizes. Linear Sketch Pattern: the four face mounting holes as a 2 by 2 sketch pattern, with the spacing tied to the bolt spacing variable so each configuration updates it, and fully defining the pattern (spacing dimensioned, instance counts set). Optional last step: swap the downloaded motor in the gear train for their own configured NEMA 17 with Replace Components. |
 
+## V-Block and Adjuster series (Dec 4, replaces lessons 1 and 2)
+
+Marty redesigns the V-block and adjuster (his own dimensions, not the CSWA sample) and models every part and the assembly. Claude writes the walkthroughs and quizzes around his files. The series replaces A1 Multi-Body Modeling (V-Block), A1 Measurement Practice and its solution, and the extrude warm-up (already removed earlier). The parts are separate files joined in an assembly, not one multi-body part, so Combine and Merge Result leave lesson 2.
+
+Each part is its own quiz, and the walkthrough lives inside the quiz: text-only items carry the steps and figures, and numeric checkpoints sit after key features, as in the QS coilover checkpoints. Each quiz ends with a file upload for the Honor Code check. Unlimited attempts.
+
+| Quiz | Scaffolding | Modeling | Measurement (from Measurement Practice) |
+|---|---|---|---|
+| V-Block | Full step by step, illustrated | Decompose the drawing into primitives, origin where the drawing puts it, fully defined sketches and relations, Trim Entities for the V profile, end conditions, Extrude Cut | Why to measure after every feature; Measure a distance to confirm the model matches the drawing; total length of several selected edges; mass with an assigned material |
+| Yoke | Guided | Arch and legs, fillets, the threaded hole for the thumbscrew. Configurations: Nominal and As Built (print clearance) | Surface area; maximum thickness with Measure's maximum distance option |
+| Thumbscrew | Guided, lighter | Revolve or extrude the shank, Ellipse for the thumb grip, chamfer, cosmetic thread | Mass with a custom density (the printed material, for example PLA), reported to stated significant figures |
+| Assembly | Guided | Fixed V-block, mates (coincident, concentric, width), thumbscrew position, Interference Detection, swap the yoke to its As Built configuration | Longest overall dimension (maximum distance across parts); assembly mass; center of mass about a custom coordinate system |
+
+What Marty's models need so the measurement questions work:
+- V-Block: a chain of edges worth totaling (the V-groove or a slot).
+- Yoke: a wall whose thickness varies, so minimum and maximum thickness differ.
+- Thumbscrew: the ellipse grip and a cosmetic thread.
+- Assembly: a custom coordinate system, and the yoke's two configurations.
+- Every part: material and units stated on the drawing.
+
+Answers come from Marty's files: Claude reads them with mass properties once the files arrive.
+
+## Global Variables exercise (Dec 4)
+
+Based on SolidWorks Practice Problem 16.6 (Global Variables, Link Values, and Equations), with permission. Students open 16.6_START.sldprt, create three global variables that group the fillets (Fillet Set 1 = 4 mm, Set 2 = 7 mm, Set 3 = 11 mm), link each fillet's radius to its set, then update the sets to 3, 6 and 14 mm. One quiz with the walkthrough inside it:
+- The practice sheet prints the updated volume (1331331 mm³), so students use it as a self-check, not a graded answer.
+- The graded checks are values the sheet doesn't give: the volume at the original radii and after a second update Marty picks.
+- Upload the part.
+Placement: just before the NEMA 17 Stepper, which builds its configuration family on global variables. It replaces the Equations (CSWA6) question in Open questions, item 1.
+
 ## Proposed CSWA gap fixes (Nov 24, not yet decided)
 
 Checked against the official CSWA skill list. Each is a small addition to an existing lesson.
