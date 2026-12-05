@@ -14,9 +14,9 @@ third-angle projection; front, top and right side views at 1:1 on ANSI B; thick 
 thin 0.3 hidden, center, dimension and extension lines; unidirectional 3.5 mm lettering; millimeter
 values without trailing zeros; each dimension stated once, in the view that shows the feature's true
 shape; no dimension to a hidden line; every feature located from an edge, and the centerlines tied to
-the edges with reference dimensions so the origin is located in all three directions. Each V is dimensioned by what matters functionally: the 80
+the edges with dimensions so the origin is located in all three directions. Each V is dimensioned by what matters functionally: the 80
 degree included angle between the flanks and its depth from the face, located by the 4X 10 land
-from each side face; the 40 opening follows and is shown as a reference. Extension lines may cross
+from each side face, with the 40 opening. Extension lines may cross
 the part but not each other. Centerlines in all three directions show the part is symmetric
 and mark the origin; they show symmetry but do not stand in for location dimensions.
 """
@@ -115,7 +115,7 @@ ln(rv(0, H / 2 + 4), rv(0, -H / 2 - 4), dash=CENTER)          # Z = 0
 ln(rv(L / 2 + 4, 0), rv(-L / 2 - 4, 0), dash=CENTER)          # Y = 0
 
 # ---------- dimensions ----------
-hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X (40)')                   # V opening, reference: set by 4X 10 and the 60
+hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X 40')                     # V opening
 hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20, '60')                  # width
 vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18, '60')                  # height
 hdim(fv(-W / 2, H / 2), fv(-VO, H / 2), F[1] - H / 2 - 8, '')                         # V location: the 10 land at all four groove corners
@@ -123,7 +123,7 @@ text(fv(-VO, 0)[0] + 1.6, F[1] - H / 2 - 8 + TXT / 2 - 0.3, '4X 10', anchor='sta
 hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 20, '100')                 # length
 
 def cl_ref(axis, frm, cl_pt, at, label):
-    """Reference dimension from an edge to a centerline. The centerline carries on as the extension line."""
+    """Dimension from an edge to a centerline. The centerline carries on as the extension line."""
     if axis == 'h':                       # horizontal dimension; cl_pt is a point on a vertical centerline
         ln((cl_pt[0], cl_pt[1]), (cl_pt[0], at - OVER), dash=CENTER)
         s_ = -1 if at < frm[1] else 1
@@ -136,10 +136,10 @@ def cl_ref(axis, frm, cl_pt, at, label):
         ln((at, frm[1]), (at, cl_pt[1])); arrow((at, frm[1]), (at, cl_pt[1])); arrow((at, cl_pt[1]), (at, frm[1]))
         text(at, (frm[1] + cl_pt[1]) / 2 + TXT / 2 - 0.3, label, bg=True)
 
-# centerlines tied to the part's edges (reference dimensions), so the origin is located in all three directions
-cl_ref('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 16, '(30)')
-cl_ref('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8, '(30)')
-cl_ref('h', rv(L / 2, -H / 2), rv(0, -H / 2 - 4), R[1] + H / 2 + 10, '(50)')
+# centerlines tied to the part's edges, so the origin is located in all three directions
+cl_ref('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 16, '30')
+cl_ref('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8, '30')
+cl_ref('h', rv(L / 2, -H / 2), rv(0, -H / 2 - 4), R[1] + H / 2 + 10, '50')
 
 # V depth: 20 down from the face to the flat, outside the left face. The extension line from the flat
 # crosses the block, which is allowed; it crosses no other extension line. In line with the (30) below it.
