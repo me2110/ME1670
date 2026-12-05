@@ -48,6 +48,7 @@ Locked in Dec 5, 2026 from the V-Block drawing (`src/a1_vblock/vblock_drawing.py
   - Extension lines may cross the part but not each other, where that can be avoided.
   - No line ever crosses dimension text. A centerline gets a break where text sits on it.
 - **Never dimension to a hidden line** (register D23) or to a tangent point (D21).
+- **Thread callouts carry the tolerance class,** for example M10 X 1.25 - 6H THRU, with any countersink or counterbore in the same callout (Marty, Dec 5).
 
 **Title block.**
 - Title, course and module, scale, size and sheet.

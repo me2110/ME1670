@@ -4,7 +4,7 @@ Usage: FONTCONFIG_FILE=~/fonts.conf python3 yoke_drawing.py <out dir>
 Built on src/drawings/drawkit.py; process and rulings in src/drawings/README.md.
 
 Geometry is the yoke from the CSWA V-Block and Yoke sample (Vblock-1_accessible.pdf), measured at 400 dpi
-and checked against every printed value, with Marty's Dec 5 change: a centered M10 X 1.25 tapped hole
+and checked against every printed value, with Marty's Dec 5 change: a centered M10 X 1.25 - 6H tapped hole
 through the boss from the top, with an 11 X 90 degree near side countersink, for the thumbscrew.
 - Arches R36 outside and R24 inside, both centered on the origin (the sample's diameters become radii,
   register D22, since each arc is 180 degrees or less).
@@ -35,7 +35,8 @@ XO, XI, XF = 40.0, 30.0, 24.0  # leg outer face, leg inner face, foot tip (half 
 YB, YF = -36.0, -24.0          # bottom of the legs, top of the feet
 D = 20.0                       # depth
 RF = 4.0                       # fillets
-TAP = 'M10 X 1.25'; MINOR = 8.647; MAJOR = 10.0; CSK = 11.0
+TAP = 'M10 X 1.25 - 6H'        # thread class per Y14.6 (Marty, Dec 5)
+MINOR = 8.647; MAJOR = 10.0; CSK = 11.0
 
 # fillet between the boss side (x = BW/2) and the outer arch: center 4 off the side, 40 from the origin
 c1 = (BW / 2 + RF, math.sqrt((RO + RF) ** 2 - (BW / 2 + RF) ** 2))
