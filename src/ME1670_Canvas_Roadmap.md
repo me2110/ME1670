@@ -410,6 +410,7 @@ In rough priority order.
 Dropped from the Spring 2027 A2 for time. Full scope notes are in the A2 lesson plan's history.
 - **Drill Housing** (A2): an injection moldable housing that bridges CSWA and CSWP part modeling. Shell, draft, ribs, screw bosses, lip and groove, grip curves. Then an assembly around sourced internals with limit mates, width mates, an exploded view, a motion study, and interference and collision detection. Open: which vendors for the internals and how much interior to model.
 - **Retractable Tape Measure** (A2 capstone): draft, sweep, lip and groove, and configurations for extended and retracted with the tape held at the correct length. Also the natural subject for the A2 Drawings lesson.
+- **SolidWorks Practice Problem 18.6a and 18.6b** (dropped from A1 for time, Dec 4): a lever arm covering Mirror and Hole Wizard. Hole Wizard moved into the A1 Gear Train; Mirror has no home yet.
 - **Zipped files and flexible subassemblies** (dropped with the A1 U-joint, Dec 4): download, extract before opening, insert a subassembly and make it flexible. Students struggle with zipped files on the exam.
 
 ### Done since Nov 16

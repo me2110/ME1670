@@ -10,10 +10,10 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 2 | Yoke | Guided | Fillets, the threaded hole, first configurations (Nominal and As Built print clearance). Surface area, maximum thickness |
 | 3 | Thumbscrew | Guided, lighter | Ellipse thumb grip, chamfer, cosmetic thread. Mass with a custom density |
 | 4 | V-Block Assembly | Guided | First mates (coincident, concentric, width), Interference Detection, switching the yoke to As Built. Longest overall dimension, assembly mass, center of mass about a custom coordinate system |
-| 5 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
-| 6 | Tank | Drawing only | Draft and Shell |
-| 7 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
-| 8 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. The U-joint is dropped (Dec 4) |
+| 5 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. Hole Wizard (Dec 4): the motor and bearing mounting holes in the plate, since the Pillow Block and 18.6a/b that taught it are gone. Moved up to follow the V-Block Assembly (Dec 4), so it lands before the 2/26 CAD submission it supports. The U-joint is dropped (Dec 4) |
+| 6 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
+| 7 | Tank | Drawing only | Draft and Shell |
+| 8 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
 
 Changes Dec 4:
 - The V-Block and Adjuster series replaces lessons 1 and 2, Multi-Body Modeling (V-Block) and Measurement Practice (see below).
@@ -23,6 +23,7 @@ Changes Dec 4:
 - The NEMA 17 Stepper moves to A2 as its first exercise.
 - The Chain Assembly and the Bearing Chase move to the start of A2 (Dec 4, second pass), so Accelerated students, who skip A1, get them too.
 - The Global Variables quiz closes the A1 modeling, ahead of the Stepper and Bearing Chase that open A2.
+- The Gear Train moves up to follow the V-Block Assembly and picks up Hole Wizard. SolidWorks Practice Problem 18.6a/b is dropped for now (Fall 2027 backlog), so Mirror has no A1 home.
 - Width mate is first taught on the V-Block Assembly.
 - The Bearing Chase answers the open circular pattern question for A1.
 
@@ -95,5 +96,5 @@ Creative build dropped Nov 24 (no room in the schedule). Order changed Nov 24: P
 3. Gear train scope: reuse the stepper, pillow blocks, and collars as proposed, or keep it a standalone gear plate? (Settled Nov 24: McMaster gears modified, plus the U-joint walkthrough; the gear train now comes before the stepper and uses a downloaded motor.)
 4. U-joint walkthrough placement: settled Nov 24. The gear train moves to pacing week 6, so the walkthrough lands before the 2/26 CAD submission. It could still be linked from the Individual Project module.
 5. Gear Train support: settled Dec 4. Marty makes a starting point assembly that students build the gear train into.
-6. Hole Wizard and Mirror: Marty's answer Dec 4 is SolidWorks Practice Problem 18.6a and 18.6b (a lever arm with mirrored features and Hole Wizard holes). It goes in A2 unless it fits A1 pacing week 8, which is open now that the Stepper moved. Not yet placed.
+6. Hole Wizard and Mirror: settled Dec 4. Hole Wizard goes in the Gear Train. 18.6a/b is dropped for now (Fall 2027 backlog). Mirror is still uncovered: add a mirrored feature to one of Marty's models (the yoke's legs, or the gear train starting assembly's plate), or leave it out.
 7. Zipped files and flexible subassemblies: dropped for now (Dec 4), since the U-joint is gone.

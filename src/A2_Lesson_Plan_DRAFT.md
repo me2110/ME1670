@@ -14,19 +14,18 @@ Drafted Nov 23, 2026 with Marty. Same fading scaffolding as A1 (`claude/A1_Lesso
 | 6 | Lid and Cap | Drawing only (kept) | Warm-up on A1 skills |
 | 7 | Phone | Full step by step (new page; the quiz is kept) | Splines, 3D sketch, Loft, Sweep, Cavity |
 | 8 | CSWA Assembly Practice (new, Nov 24) | Exam format, no instructions | One practice quiz with two or three CSWA style assembly problems. Students download provided parts, mate them, set a given angle or distance, and report the assembly's center of mass about a given coordinate system (numeric answers with tolerance, baseline CSWA checklist feedback). Original problems, not copies of the published CSWA samples. Candidate subjects (to be picked): a toggle clamp linkage set to a given angle, a slider crank at a given crank angle, a small vise or pulley bracket with a distance mate. |
-| 9 | Drawings | To be planned | Drawing Tools page and a reworked Drawing Tools Quiz (backlog) |
 
 Scope (Marty, Nov 24): A2 deliberately blurs CSWA and CSWP topics so the proficiency level is right, so it stays largely as planned. Streamlining effort goes to due date stacking instead.
 
 Order history (Nov 23 and 24, partly superseded Dec 4 when the chain, drill and tape measure left A2): the Phone moved ahead of the drill so the housing can use splines and lofts. The ball bearing goes right after the chain, before Daisy Cylinders (Marty, Nov 24). CSWA Assembly Practice sits after the drill, once all the CSWA mates have been taught, and before the capstone (Nov 24). The brake rotor proposal moved to CSWP Prep (Marty, Nov 23).
 
-Changes Dec 4: the NEMA 17 Stepper opens A2, followed by the Chain Assembly and the Bearing Chase, which every A2 student needs (Accelerated students skip A1) and which the Ball Bearing builds on. The Drill Housing and the Retractable Tape Measure are dropped for now and sit in the Fall 2027 backlog (Canvas Roadmap). With them go A2's limit mates, exploded view, motion study and the extended and retracted configurations, and lesson 7 (Drawings) needs a new subject, since the tape measure was the planned one.
+Changes Dec 4: the NEMA 17 Stepper opens A2, followed by the Chain Assembly and the Bearing Chase, which every A2 student needs (Accelerated students skip A1) and which the Ball Bearing builds on. The Drill Housing and the Retractable Tape Measure are dropped for now and sit in the Fall 2027 backlog (Canvas Roadmap). With them go A2's limit mates, exploded view, motion study and the extended and retracted configurations, and the Drawings lesson is dropped (Dec 4): students have done Individual Project 4a and 4b by then. The A2 Drawing Tools page stays, since 4a links it for every track.
 
 ## Open questions
 
 1. (Fall 2027 backlog) Drill housing sourced internals: which vendors (McMaster for motor and fasteners; a chuck and battery may need other sources) and how much of the interior to model.
 2. The old lesson pages (Modifying Part History, Advanced Measuring, Assembly Basics, Assembly In Place, Automatic Assembly Features, Exploded Views, Power Transmission, Parametric Belts, Essential Assembly Tools, Splines and 3D Sketching, Loft and Sweep, Drawing Tools, Additional Drawing Features): drop them like A1, keeping only what a lesson needs? Editing part history now gets a first pass in A1 (the yoke clearance revision); feature reordering may still need a home.
-3. Drawings: what should the Drawings lesson be built around, now that the tape measure is in the backlog (Dec 4)?
+3. Drawings: settled Dec 4, the lesson is dropped. The Drawing Tools Quiz rework stays in the backlog.
 4. Circular pattern: first taught on the A2 ball bearing (Nov 24). If it should come earlier for CSWA, the A1 gear train is the natural spot.
 5. CSWA Assembly Practice: which two or three subjects, and two or three problems? Each needs Marty's premade parts and a known center of mass answer.
 6. Ball Bearing with Cage: settled Dec 4. Students reuse their A1 Bearing Chase as the cage and build the rest of the bearing (races, balls, mates, circular component pattern of the balls).
