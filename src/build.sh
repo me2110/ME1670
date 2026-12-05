@@ -2,7 +2,8 @@
 # Build a Spring 2027 package from the frozen baseline export (Dec 2, 2026).
 # Usage: sh build.sh <baseline .imscc> <figure dir> <out .imscc>
 #   figure dir: PNGs the steps need: pm_spline_define.png and pm_spline_handles.png (dd_figkit/figs_spline.py),
-#   and the Individual Project figures (individual_project/figs.py)
+#   and the Individual Project figures (individual_project/figs.py),
+#   and Multiview_-_Bracket_Orthographic_accessible.pdf (s12, Marty's Dec 4 bracket template)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
 BASE="$1"; FIGS="$2"; OUT="$(realpath -m "$3")"
