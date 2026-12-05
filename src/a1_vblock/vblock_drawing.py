@@ -13,9 +13,10 @@ Drawing conventions (ASME Y14.5-2018 dimensioning, Y14.3 views, Y14.2 lines and 
 third-angle projection; front, top and right side views at 1:1 on ANSI B; thick 0.6 visible lines,
 thin 0.3 hidden, center, dimension and extension lines; unidirectional 3.5 mm lettering; millimeter
 values without trailing zeros; each dimension stated once, in the view that shows the feature's true
-shape; no dimension to a hidden line. Each V is dimensioned by what matters functionally: its
+shape; no dimension to a hidden line; every feature located from an edge, and the centerlines tied to
+the edges with reference dimensions so the origin is located in all three directions. Each V is dimensioned by what matters functionally: its
 opening, the 80 degree included angle between the flanks, and its depth from the face. Centerlines in all three directions show the part is symmetric
-and locate the origin, so symmetric features carry no location dimensions.
+and mark the origin; they show symmetry but do not stand in for location dimensions.
 """
 import os, sys, math, base64, io
 import numpy as np
@@ -115,30 +116,53 @@ ln(rv(L / 2 + 4, 0), rv(-L / 2 - 4, 0), dash=CENTER)          # Y = 0
 hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X 40')                     # V opening, at the bottom face
 hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20, '60')                  # width
 vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18, '60')                  # height
-hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 10, '100')                 # length
+hdim(fv(-W / 2, H / 2), fv(-VO, H / 2), F[1] - H / 2 - 8, '')                         # V location from the side face
+text(fv(-VO, 0)[0] + 1.6, F[1] - H / 2 - 8 + TXT / 2 - 0.3, '2X 10', anchor='start')   # text clear of the narrow gap
+hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 20, '100')                 # length
 
-# V depth: from the top face down to the flat, outside the left face
-xd = F[0] - W / 2 - 8
-a, b = fv(-W / 2, H / 2), fv(-VF, H / 2 - VD)
-ln((b[0] - GAP, b[1]), (xd - OVER, b[1]))                                             # from the flat, across the block
-ln((xd, a[1]), (xd, b[1]))
-arrow((xd, a[1]), (xd, b[1])); arrow((xd, b[1]), (xd, a[1]))
-text(xd, (a[1] + b[1]) / 2 + TXT / 2 - 0.3, '2X 20', bg=True)
+def cl_ref(axis, frm, cl_pt, at, label):
+    """Reference dimension from an edge to a centerline. The centerline carries on as the extension line."""
+    if axis == 'h':                       # horizontal dimension; cl_pt is a point on a vertical centerline
+        ln((cl_pt[0], cl_pt[1]), (cl_pt[0], at - OVER), dash=CENTER)
+        s_ = -1 if at < frm[1] else 1
+        ln((frm[0], frm[1] + s_ * GAP), (frm[0], at + s_ * OVER))
+        ln((frm[0], at), (cl_pt[0], at)); arrow((frm[0], at), (cl_pt[0], at)); arrow((cl_pt[0], at), (frm[0], at))
+        text((frm[0] + cl_pt[0]) / 2, at - 1.2, label)
+    else:                                 # vertical dimension; cl_pt is a point on a horizontal centerline
+        ln((cl_pt[0], cl_pt[1]), (at - OVER, cl_pt[1]), dash=CENTER)
+        ln((frm[0] - GAP, frm[1]), (at - OVER, frm[1]))
+        ln((at, frm[1]), (at, cl_pt[1])); arrow((at, frm[1]), (at, cl_pt[1])); arrow((at, cl_pt[1]), (at, frm[1]))
+        text(at, (frm[1] + cl_pt[1]) / 2 + TXT / 2 - 0.3, label, bg=True)
 
-# included angle between the flanks, arc centered where the flanks meet when extended
-apex_y = H / 2 - VO * math.tan(math.radians(ANG))                                     # 6.16 above center
-ra = 17.0
-ang_r = math.radians(90 - (180 - 2 * ANG) / 2); ang_l = math.radians(90 + (180 - 2 * ANG) / 2)
-pr = fv(ra * math.cos(ang_r), apex_y + ra * math.sin(ang_r)); pl = fv(ra * math.cos(ang_l), apex_y + ra * math.sin(ang_l))
-svg.append(f'<path d="M {pl[0]:.3f} {pl[1]:.3f} A {ra} {ra} 0 0 1 {pr[0]:.3f} {pr[1]:.3f}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
-def tangent_tail(p, sgn):                                                             # a point 3 mm back along the arc
+# centerlines tied to the part's edges (reference dimensions), so the origin is located in all three directions
+cl_ref('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 16, '(30)')
+cl_ref('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8, '(30)')
+cl_ref('h', rv(L / 2, -H / 2), rv(0, -H / 2 - 4), R[1] + H / 2 + 10, '(50)')
+
+# V depth: 20 down from the face to the flat, inside the upper groove
+xd = F[0] + 2.4
+ln((fv(VO, H / 2)[0] - GAP, fv(0, H / 2)[1]), (xd - 1.2, fv(0, H / 2)[1]))          # face carried across the opening
+ln((xd, fv(0, H / 2)[1]), (xd, fv(0, H / 2 - VD)[1]))
+arrow((xd, fv(0, H / 2)[1]), (xd, F[1])); arrow((xd, fv(0, H / 2 - VD)[1]), (xd, fv(0, H)[1]))
+text(xd + 1.4, fv(0, H / 2 - 5.2)[1], '2X 20', anchor='start')
+
+# included angle between the flanks, in the lower groove, arc centered where the flanks meet when extended
+apex_y = -(H / 2 - VO * math.tan(math.radians(ANG)))                                  # 6.16 below center
+ra = 14.0
+half = math.radians((180 - 2 * ANG) / 2)
+pl = fv(-ra * math.sin(half), apex_y - ra * math.cos(half)); pr = fv(ra * math.sin(half), apex_y - ra * math.cos(half))
+svg.append(f'<path d="M {pl[0]:.3f} {pl[1]:.3f} A {ra} {ra} 0 0 0 {pr[0]:.3f} {pr[1]:.3f}" fill="none" stroke="#000" stroke-width="{THIN}"/>')
+def back_along_arc(p):                                                                # a point 3 mm back toward the arc's middle
     cx, cy = fv(0, apex_y); vx, vy = p[0] - cx, p[1] - cy; n = math.hypot(vx, vy)
-    return (p[0] + sgn * (-vy) / n * 3, p[1] + sgn * vx / n * 3)
-arrow(pl, tangent_tail(pl, 1)); arrow(pr, tangent_tail(pr, -1))
-text(F[0], fv(0, apex_y + ra + 4.6)[1] + TXT / 2 - 0.3, '2X 80°', bg=True)
+    tx, ty = -vy / n, vx / n
+    if (tx * (F[0] - p[0])) < 0: tx, ty = -tx, -ty
+    return (p[0] + tx * 3, p[1] + ty * 3)
+arrow(pl, back_along_arc(pl)); arrow(pr, back_along_arc(pr))
+text(F[0], fv(0, apex_y - ra - 3.4)[1] + TXT / 2 - 0.3, '2X 80°', bg=True)
 
 # side slots: height outside the right face, depth across the slot mouth
 vdim(fv(W / 2, SH / 2), fv(W / 2, -SH / 2), F[0] + W / 2 + 27, '2X 12')
+vdim(fv(W / 2, -SH / 2), fv(W / 2, -H / 2), F[0] + W / 2 + 27, '24')                   # slot location from the bottom face, in line with 2X 12
 ys = fv(0, SH / 2 - 3.2)[1]
 ln((fv(X1, 0)[0] - 5, ys), (fv(W / 2, 0)[0] + 5, ys))
 arrow((fv(X1, 0)[0], ys), (fv(X1, 0)[0] - 5, ys)); arrow((fv(W / 2, 0)[0], ys), (fv(W / 2, 0)[0] + 5, ys))
@@ -162,8 +186,7 @@ NOTES = ['NOTES:',
          '1. DIMENSIONS ARE IN MILLIMETERS.',
          '2. INTERPRET PER ASME Y14.5-2018.',
          '3. PART IS SYMMETRIC ABOUT ALL THREE',
-         '    CENTERLINES. FEATURES DRAWN SYMMETRIC',
-         '    ABOUT A CENTERLINE ARE CENTERED ON IT.',
+         '    CENTERLINES.',
          '4. PART ORIGIN IS AT THE INTERSECTION OF',
          '    THE CENTERLINES, THE CENTER OF THE PART.',
          '5. BOTH V-GROOVES AND BOTH SLOTS RUN THE',
@@ -186,7 +209,7 @@ cell(tbx, tby + 16, 'UNITS', 'MILLIMETERS')
 cell(tbx + 50, tby + 16, 'SCALE', '1:1')
 cell(tbx + 100, tby + 16, 'SIZE / SHEET', 'B   1 OF 1')
 cell(tbx, tby + 28, 'UNLESS OTHERWISE SPECIFIED', '±0.1   ANGLES ±0.5°', vs=3.0)
-cell(tbx + 50, tby + 28, 'DRAWN', 'DEC 2026', vs=3.0)
+cell(tbx + 50, tby + 28, 'DRAWN', 'M. JACOBSON  DEC 2026', vs=3.0)
 text(tbx + 101.5, tby + 30.6, 'PROJECTION', size=2.2, anchor='start')
 # third-angle symbol: frustum with its large end left, end view (two circles) on its small-end side
 px, py = tbx + 112, tby + 35.3
