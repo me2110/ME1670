@@ -11,10 +11,11 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 3 | Thumbscrew | Guided, lighter | Ellipse thumb grip, chamfer, cosmetic thread. Mass with a custom density |
 | 4 | V-Block Assembly | Guided | First mates (coincident, concentric, width), Interference Detection, switching the yoke to As Built. Longest overall dimension, assembly mass, center of mass about a custom coordinate system |
 | 5 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
-| 6 | Tank | Drawing only | Draft and Shell |
-| 7 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
-| 8 | Bearing Chase (Dec 4, replaces the Pillow Block) | Drawing only, solution video (Marty has both; the drawing needs a cleanup pass) | A ball cage driven by three global variables: ball diameter A, pitch diameter B, number of rings C. Circular pattern with the instance count tied to C. Mass for three sets of values (Parts A, B and C). Chrome stainless steel, 7800 kg/m³. Buildable in four features |
-| 9 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. The U-joint is dropped (Dec 4) |
+| 6 | Chain Assembly (moved from A2, Dec 4) | Walkthrough | A change of pace mid-module: links and pins with angle and parallel mates, changing a key value in the assembly and re-measuring |
+| 7 | Tank | Drawing only | Draft and Shell |
+| 8 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
+| 9 | Bearing Chase (Dec 4, replaces the Pillow Block) | Drawing only, solution video (Marty has both; the drawing needs a cleanup pass) | A ball cage driven by three global variables: ball diameter A, pitch diameter B, number of rings C. Circular pattern with the instance count tied to C. Mass for three sets of values (Parts A, B and C). Chrome stainless steel, 7800 kg/m³. Buildable in four features |
+| 10 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. The U-joint is dropped (Dec 4) |
 
 Changes Dec 4:
 - The V-Block and Adjuster series replaces lessons 1 and 2, Multi-Body Modeling (V-Block) and Measurement Practice (see below).
@@ -22,6 +23,7 @@ Changes Dec 4:
 - The Shaft Collar is removed.
 - The Gear Train loses the U-joint, and with it the zipped flexible subassembly step.
 - The NEMA 17 Stepper moves to A2 as its first exercise.
+- The Chain Assembly moves from A2 into the middle of A1, right after the Hex Key and Screw Bit, as a change of pace between part quizzes.
 - The Global Variables quiz goes right before the Bearing Chase, so students meet global variables guided and then apply them on a drawing-only part.
 - Width mate is first taught on the V-Block Assembly.
 - The Bearing Chase answers the open circular pattern question for A1.
@@ -80,7 +82,7 @@ Checked against the official CSWA skill list. Each is a small addition to an exi
 ## CSWA coverage
 
 - Trim (lesson 1) and Ellipse (lesson 2) must be in A1 (Marty, Nov 23). Both are first taught on guided pages, per the fading rule that new tools get guided treatment.
-- Angle and parallel mates: the chain walkthrough in A2.
+- Angle and parallel mates: the Chain Assembly, mid A1 (Dec 4).
 - Linear Sketch Pattern: the stepper's 2 by 2 bolt pattern, now in A2 (Dec 4).
 - Configurations: first on the yoke (Nominal, As Built), then the stepper at the start of A2 (Dec 4).
 - Fill pattern: not covered, on purpose (Marty, Nov 23: hardly essential).

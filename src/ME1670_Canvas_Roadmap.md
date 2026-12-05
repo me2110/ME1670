@@ -405,6 +405,13 @@ In rough priority order.
 - **Team project:** more structure with a defined project set and cutaways, intermediate assignments, team schedule, concept sketches
 - **Hand-drawn exemplars (optional):** scans of real student or instructor drawings showing the three line weights on paper, to sit beside the generated camera and wine glass examples
 
+### Fall 2027 (added Dec 4)
+
+Dropped from the Spring 2027 A2 for time. Full scope notes are in the A2 lesson plan's history.
+- **Drill Housing** (A2): an injection moldable housing that bridges CSWA and CSWP part modeling. Shell, draft, ribs, screw bosses, lip and groove, grip curves. Then an assembly around sourced internals with limit mates, width mates, an exploded view, a motion study, and interference and collision detection. Open: which vendors for the internals and how much interior to model.
+- **Retractable Tape Measure** (A2 capstone): draft, sweep, lip and groove, and configurations for extended and retracted with the tape held at the correct length. Also the natural subject for the A2 Drawings lesson.
+- **Zipped files and flexible subassemblies** (dropped with the A1 U-joint, Dec 4): download, extract before opening, insert a subassembly and make it flexible. Students struggle with zipped files on the exam.
+
 ### Done since Nov 16
 
 - Rapid Hand Drawing orthographic and isometric: new lesson page, assignment rewrite, three-level rubric, Creating Orthographic Drawings retired (Nov 17, in the build)
