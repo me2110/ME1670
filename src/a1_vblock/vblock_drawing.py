@@ -15,8 +15,8 @@ thin 0.3 hidden, center, dimension and extension lines; unidirectional 3.5 mm le
 values without trailing zeros; each dimension stated once, in the view that shows the feature's true
 shape; no dimension to a hidden line; every feature located from an edge, and the centerlines tied to
 the edges with dimensions so the origin is located in all three directions. Each V is dimensioned by what matters functionally: the 80
-degree included angle between the flanks and its depth from the face, located by the 4X 10 land
-from each side face, with the 40 opening. Extension lines may cross
+degree included angle between the flanks and its depth from the face, with the 40 opening, centered on
+the vertical centerline, which the 30 ties to the side face. Extension lines may cross
 the part but not each other. Centerlines in all three directions show the part is symmetric
 and mark the origin; they show symmetry but do not stand in for location dimensions.
 """
@@ -118,8 +118,6 @@ ln(rv(L / 2 + 4, 0), rv(-L / 2 - 4, 0), dash=CENTER)          # Y = 0
 hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X 40')                     # V opening
 hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20, '60')                  # width
 vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18, '60')                  # height
-hdim(fv(-W / 2, H / 2), fv(-VO, H / 2), F[1] - H / 2 - 8, '')                         # V location: the 10 land at all four groove corners
-text(fv(-VO, 0)[0] + 1.6, F[1] - H / 2 - 8 + TXT / 2 - 0.3, '4X 10', anchor='start')   # the land at each corner of both grooves
 hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 20, '100')                 # length
 
 def cl_ref(axis, frm, cl_pt, at, label):
@@ -137,7 +135,7 @@ def cl_ref(axis, frm, cl_pt, at, label):
         text(at, (frm[1] + cl_pt[1]) / 2 + TXT / 2 - 0.3, label, bg=True)
 
 # centerlines tied to the part's edges, so the origin is located in all three directions
-cl_ref('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 16, '30')
+cl_ref('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 9, '30')
 cl_ref('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8, '30')
 cl_ref('h', rv(L / 2, -H / 2), rv(0, -H / 2 - 4), R[1] + H / 2 + 10, '50')
 
