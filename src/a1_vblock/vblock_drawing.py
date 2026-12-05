@@ -85,13 +85,12 @@ s.hdim_small(fv(X1, 0)[0], fv(W / 2, 0)[0], fv(0, SH / 2 - 3.2)[1], '2X 6')
 # ---------- isometric, notes, title block ----------
 import cadquery as cq
 s.iso(cq.Workplane('XY').polyline(PROFILE).close().extrude(L).translate((0, 0, -L / 2)).val(), (318, 22, 99, 90))
-s.notes(312, 146, ['1. DIMENSIONS ARE IN MILLIMETERS.',
-                   '2. INTERPRET PER ASME Y14.5-2018.',
-                   '3. PART IS SYMMETRIC ABOUT ALL THREE',
+s.notes(312, 146, ['1. INTERPRET PER ASME Y14.5-2018.',
+                   '2. PART IS SYMMETRIC ABOUT ALL THREE',
                    '    CENTERLINES.',
-                   '4. PART ORIGIN IS AT THE INTERSECTION OF',
+                   '3. PART ORIGIN IS AT THE INTERSECTION OF',
                    '    THE CENTERLINES, THE CENTER OF THE PART.',
-                   '5. BOTH V-GROOVES AND BOTH SLOTS RUN THE',
+                   '4. BOTH V-GROOVES AND BOTH SLOTS RUN THE',
                    '    FULL LENGTH OF THE PART.'])
 s.title_block('V-BLOCK', 'ME1670 A1', 'M. JACOBSON  DEC 2026')
 s.save(OUT, 'VBlock_Multiview', 'V-Block multiview drawing')

@@ -50,16 +50,17 @@ Locked in Dec 5, 2026 from the V-Block drawing (`src/a1_vblock/vblock_drawing.py
 - **Never dimension to a hidden line** (register D23) or to a tangent point (D21).
 
 **Title block.**
-- Title, course and module, units (MILLIMETERS), scale, size and sheet.
-- General tolerance: ±0.1, angles ±0.5°, which matches our printers and the Individual Project's acceptable range.
+- Title, course and module, scale, size and sheet.
+- General note, in the form the ANSI templates use, with labeled values (not a slash):
+  UNLESS OTHERWISE SPECIFIED: / DIMENSIONS ARE IN MILLIMETERS / TOLERANCES: / LINEAR ±0.1 / ANGULAR ±0.5°.
+  One linear value is right for metric, because metric decimal places don't state a tolerance (Y14.5 5.3.1). ±0.1 matches our printers and the Individual Project's acceptable range. Since the units are in the title block, the NOTES don't repeat them (Marty, Dec 5).
 - DRAWN: M. JACOBSON and the date (Marty is responsible for course drawings).
 - Third-angle symbol.
 
 **Notes.**
-1. Units.
-2. Interpret per ASME Y14.5-2018.
-3. What the centerlines mark (symmetry, origin).
-4. Anything the views cannot show, such as a feature running the full length.
+1. Interpret per ASME Y14.5-2018.
+2. What the centerlines mark (symmetry, origin).
+3. Anything the views cannot show, such as a feature running the full length.
 
 Notes describe the finished part, never the modeling steps.
 

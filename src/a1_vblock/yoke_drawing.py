@@ -106,11 +106,10 @@ body = cq.Workplane('XY').polyline(PROFILE).close().extrude(D).translate((0, 0, 
 body = body.cut(cq.Workplane('XZ').workplane(offset=-BT).circle(MINOR / 2).extrude(-(BT - RI + 1)))
 body = body.cut(cq.Solid.makeCone(CSK / 2, 0, CSK / 2, cq.Vector(0, BT, 0), cq.Vector(0, -1, 0)))
 s.iso(body.val(), (318, 18, 99, 92))
-s.notes(312, 146, ['1. DIMENSIONS ARE IN MILLIMETERS.',
-                   '2. INTERPRET PER ASME Y14.5-2018.',
-                   '3. PART IS SYMMETRIC ABOUT THE VERTICAL',
+s.notes(312, 146, ['1. INTERPRET PER ASME Y14.5-2018.',
+                   '2. PART IS SYMMETRIC ABOUT THE VERTICAL',
                    '    CENTERLINE AND ITS MIDPLANE.',
-                   '4. PART ORIGIN IS AT THE CENTER OF R24 AND',
+                   '3. PART ORIGIN IS AT THE CENTER OF R24 AND',
                    '    R36, ON THE MIDPLANE.'])
 s.title_block('YOKE', 'ME1670 A1', 'M. JACOBSON  DEC 2026', scale='1.5:1')
 s.save(OUT, 'Yoke_Multiview', 'Yoke multiview drawing')

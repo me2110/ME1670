@@ -142,22 +142,29 @@ class Sheet:
     def notes(s, x, y, lines, size=3.2, pitch=6.2):
         for i, t in enumerate(['NOTES:'] + lines):
             s.text(x, y + i * pitch, t, size=size, anchor='start', weight='bold' if i == 0 else 'normal')
-    def title_block(s, title, course, drawn, scale='1:1', units='MILLIMETERS', tol='±0.1   ANGLES ±0.5°'):  # noqa
+    def title_block(s, title, course, drawn, scale='1:1', units='MILLIMETERS', linear='±0.1', angular='±0.5°'):
+        """Title block with the general note in the form the ANSI templates use: UNLESS OTHERWISE SPECIFIED,
+        the units, then TOLERANCES with LINEAR and ANGULAR values labeled. Metric drawings state one linear
+        tolerance, since metric decimal places do not state a tolerance (Y14.5 5.3.1)."""
         s.svg.append(f'<rect x="10" y="10" width="{s.W - 20}" height="{s.H - 20}" fill="none" stroke="#000" stroke-width="{THICK}"/>')
         x, y, w, h = s.W - 10 - 150, s.H - 10 - 40, 150, 40
+        c2, c3 = x + 62, x + 106
         s.svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#000" stroke-width="{THICK}"/>')
-        for yy in (y + 16, y + 28): s.line((x, yy), (x + w, yy))
-        for xx in (x + 50, x + 100): s.line((xx, y + 16), (xx, y + h))
+        s.line((x, y + 16), (x + w, y + 16)); s.line((c2, y + 28), (x + w, y + 28))
+        for xx in (c2, c3): s.line((xx, y + 16), (xx, y + h))
         def cell(cx, cy, lab, val, vs=3.5):
             s.text(cx + 1.5, cy + 3.2, lab, size=2.2, anchor='start'); s.text(cx + 1.5, cy + 9.4, val, size=vs, anchor='start')
-        cell(x, y, 'TITLE', '')
+        s.text(x + 1.5, y + 3.2, 'TITLE', size=2.2, anchor='start')
         s.text(x + 4, y + 12.5, title, size=7, anchor='start', weight='bold')
         s.text(x + w - 2, y + 12.5, course, size=3.5, anchor='end')
-        cell(x, y + 16, 'UNITS', units); cell(x + 50, y + 16, 'SCALE', scale); cell(x + 100, y + 16, 'SIZE / SHEET', f'{s.size}   1 OF 1')
-        cell(x, y + 28, 'UNLESS OTHERWISE SPECIFIED', tol, vs=3.0); cell(x + 50, y + 28, 'DRAWN', drawn, vs=3.0)
-        s.text(x + 101.5, y + 30.6, 'PROJECTION', size=2.2, anchor='start')
+        for i, (t, b) in enumerate([('UNLESS OTHERWISE SPECIFIED:', True), (f'DIMENSIONS ARE IN {units}', False),
+                                    ('TOLERANCES:', True), (f'LINEAR {linear}', False), (f'ANGULAR {angular}', False)]):
+            s.text(x + 1.5, y + 20.2 + i * 4.4, t, size=2.6, anchor='start', weight='bold' if b else 'normal')
+        cell(c2, y + 16, 'SCALE', scale); cell(c3, y + 16, 'SIZE / SHEET', f'{s.size}   1 OF 1')
+        cell(c2, y + 28, 'DRAWN', drawn, vs=3.0)
+        s.text(c3 + 1.5, y + 30.6, 'PROJECTION', size=2.2, anchor='start')
         # third-angle symbol: frustum with its large end left, end view (two circles) on its small-end side
-        px, py = x + 112, y + 35.3
+        px, py = c3 + 12, y + 35.3
         s.svg.append(f'<polygon points="{px - 6},{py - 3.2} {px + 1},{py - 1.6} {px + 1},{py + 1.6} {px - 6},{py + 3.2}" '
                      f'fill="none" stroke="#000" stroke-width="{THIN}"/>')
         s.line((px - 7.5, py), (px + 2.5, py), THIN, '2 0.8 0.6 0.8')
