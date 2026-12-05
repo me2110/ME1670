@@ -14,7 +14,7 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 6 | Tank | Drawing only | Draft and Shell |
 | 7 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
 | 8 | Bearing Chase (Dec 4, replaces the Pillow Block) | Drawing only, solution video (Marty has both; the drawing needs a cleanup pass) | A ball cage driven by three global variables: ball diameter A, pitch diameter B, number of rings C. Circular pattern with the instance count tied to C. Mass for three sets of values (Parts A, B and C). Chrome stainless steel, 7800 kg/m³. Buildable in four features |
-| 9 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots. The U-joint is dropped (Dec 4) |
+| 9 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. The U-joint is dropped (Dec 4) |
 
 Changes Dec 4:
 - The V-Block and Adjuster series replaces lessons 1 and 2, Multi-Body Modeling (V-Block) and Measurement Practice (see below).
@@ -94,5 +94,6 @@ Creative build dropped Nov 24 (no room in the schedule). Order changed Nov 24: P
 2. Fully Defining Patterns and Troubleshooting Sketches: cut, or fold a short "find what's under defined" check into lesson 1?
 3. Gear train scope: reuse the stepper, pillow blocks, and collars as proposed, or keep it a standalone gear plate? (Settled Nov 24: McMaster gears modified, plus the U-joint walkthrough; the gear train now comes before the stepper and uses a downloaded motor.)
 4. U-joint walkthrough placement: settled Nov 24. The gear train moves to pacing week 6, so the walkthrough lands before the 2/26 CAD submission. It could still be linked from the Individual Project module.
-5. Gear Train support (Dec 4): the shaft ran in the Pillow Blocks with Shaft Collars, and both are removed. What holds the shafts now: a simple plate, McMaster pillow blocks downloaded like the gears, or the gear plate alone?
-6. Hole Wizard and Mirror (Dec 4): both left A1 with the Pillow Block. Add them to the Tank or the V-Block Assembly, or leave them to A2?
+5. Gear Train support: settled Dec 4. Marty makes a starting point assembly that students build the gear train into.
+6. Hole Wizard and Mirror: Marty's answer Dec 4 is SolidWorks Practice Problem 18.6a and 18.6b (a lever arm with mirrored features and Hole Wizard holes). It goes in A2 unless it fits A1 pacing week 8, which is open now that the Stepper moved. Not yet placed.
+7. Zipped files and flexible subassemblies: dropped for now (Dec 4), since the U-joint is gone.
