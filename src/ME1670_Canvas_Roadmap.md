@@ -54,7 +54,7 @@ The build manifest (`claude/ME1670_Build_Manifest_DRAFT.md`) is the source of tr
 
 ### 1. Course Introduction
 
-Keep: Review Syllabus, How SolidWorks Credit Works, Course Supplies, Accessing and Installing SolidWorks 2026, Grade Breakdown, Class Schedule, Midterm survey. Buy a Mouse and The Dunning-Kruger Effect are removed (Nov 18, queued for the next build).
+Keep: Review Syllabus, How SolidWorks Credit Works, Course Supplies, Accessing and Installing SolidWorks 2026, Class Schedule (Grade Breakdown deleted Dec 4: the syllabus grade table covers it), Midterm survey. Buy a Mouse and The Dunning-Kruger Effect are removed (Nov 18, queued for the next build).
 
 Remove: Class Schedule Copy, Implement auto-grading, Roll Call (Nov 17, attendance is on paper sign-in sheets), Plagiarism and Verification Note (Nov 18, covered in the syllabus, to cut pages to read).
 
@@ -108,7 +108,7 @@ Grade group "Rapid Hand Drawing," 8%. Points are 3/6/6/15, the same 1:2:2:5 rati
 - HD Perspective Construction: Cylinders (lesson page), HD: Cylinders (6 pts), HD: Cylinders Solution video
 - HD Perspective Construction: Booleans (lesson page). Seven Common Pitfalls figures, Avoid vs Preferred, drafted Nov 18.
 - HD Perspective Construction: Complex Forms / Construction from Cross-Sections (lesson page, mouse example with a scroll wheel step, Nov 17). The First, Think Simple ribbon is now a generated three-step figure (cube, two corner cubes removed, bends rounded), drafted Nov 18.
-- HD: Booleans & Complex Forms (15 pts, due with the first modules). New example deliverables drafted Nov 18: a simple SLR camera for the Boolean set (multiview, construction, overlay) and a wine glass for the Complex Forms set (multiview with cutting planes, section views, construction, overlay). Construction in the examples is one light blue. Solution video placeholder.
+- HD: Booleans & Complex Forms (15 pts, due 2/12, before Concept Sketches). New example deliverables drafted Nov 18: a simple SLR camera for the Boolean set (multiview, construction, overlay) and a wine glass for the Complex Forms set (multiview with cutting planes, section views, construction, overlay). Construction in the examples is one light blue. Solution video placeholder.
 - The old Perspective Drawing rubric is split across the three assignments, and the solution videos page is split per assignment
 - 2-Point Perspective Trainer (prototype Nov 24, built in a separate chat; file in the Project as `claude/Perspective_Trainer_index.html`). An ungraded practice app for the Cubes and Cylinders lessons: students construct an assigned figure (cube, three rectangular prisms, a vertical cylinder, two horizontal cylinders) from click-placed lines, then check it and get a percent score with a numbered per-line breakdown. Two modes: Ruled (VPs on the page, lines snap) and By eye (VPs off the page, lines graded on angle). Tools follow the course color code (green verticals, blue to the left VP, orange to the right VP, gray construction that isn't graded, plus an ellipse tool). Score weights: rules 35%, construction 45%, proportion 20%. After checking, students can show the answer, extend their lines to see where they converge, or zoom out to the real VPs in By eye mode. Setup numbers in the URL let Marty give the whole class the same figure, and a PNG download carries the name, setup, score, and attempts if submissions are ever wanted. See the backlog item for hosting and next steps.
 
@@ -237,7 +237,7 @@ Every item gets a due date for pacing. The existing Class Schedule page is the s
 Defaults agreed Nov 15:
 - Foundations runs weeks 1 to 3. Screener due 1/29. Phase 1 starts week 3 as now.
 - First modules due 3/5 (Phase 1 for CSWA, Phase 2 for Accelerated, CSWP Prep for CSWP). Second modules due 4/9 (Phase 2 for CSWA, CSWP Prep for Accelerated, CSWP Advanced for CSWP).
-- Rapid Hand Drawing: Ortho/Iso 1/22, Cubes and Cylinders 2/5 (same date, Nov 24), Booleans & Complex Forms 3/5.
+- Rapid Hand Drawing: Ortho/Iso 1/22, Cubes and Cylinders 2/5 (same date, Nov 24), Booleans & Complex Forms 2/12 (moved Dec 4 to prepare students for Concept Sketches).
 - Individual Project (Nov 24): Proposal & Concepts splits into Proposal (2/5) and a separate Concept Sketches assignment (2/19), 2.5% each (Marty: the proposal is the first real writing assignment).
 - Certificate quizzes and make-ups due 4/27, the last final instructional day (the syllabus accepts nothing after that except the final presentation). Exams can be taken any time, proctored in any lab period or office hours session, week 15 at the latest. Passing early exempts students from remaining module content with full credit (decided Nov 16).
 - Final Presentation and Team Meeting Minutes have no Canvas due date in the package. Every schedule and doc says they're due during the final exam period per the Registrar's final exam matrix. Marty sets section due dates after the sections merge (Nov 17).
