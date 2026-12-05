@@ -1,6 +1,6 @@
 # ME1670 Spring 2027: week by week submissions (draft)
 
-Drafted Nov 24, 2026. Graded due dates come from the syllabus draft and the build manifest. SolidWorks practice quizzes have no due dates; their dates are proposed pacing for the Your Track pages, using the new A1, A2, and Pro lesson plans. Fridays unless noted. Updated Dec 4 (later): HD Booleans & Complex Forms moves from 3/5 to 2/12. The percentage is the share of the course grade with a hard deadline that week (hand drawing split by points: 1, 2, 2, 5 of 8%). Updated Dec 4: the Individual Project drawings split into a peer-reviewed draft (2%: 1% draft 3/19, 1% review 3/23) and the final package (3%, 3/26). Updated Nov 24: HD Cubes and Cylinders share 2/5, and the Individual Project's concept sketches are a separate assignment on 2/19 (2.5% each).
+Drafted Nov 24, 2026. Graded due dates come from the syllabus draft and the build manifest. SolidWorks practice quizzes have no due dates; their dates are proposed pacing for the Your Track pages, using the new A1, A2, and Pro lesson plans. Fridays unless noted. Updated Dec 4 (later): HD Booleans & Complex Forms moves from 3/5 to 2/12. Updated Dec 4: Pro-Adv pacing follows the CSWPA sample exams (Drawing Tools, Sheet Metal, Weldments, Surfacing). The percentage is the share of the course grade with a hard deadline that week (hand drawing split by points: 1, 2, 2, 5 of 8%). Updated Dec 4: the Individual Project drawings split into a peer-reviewed draft (2%: 1% draft 3/19, 1% review 3/23) and the final package (3%, 3/26). Updated Nov 24: HD Cubes and Cylinders share 2/5, and the Individual Project's concept sketches are a separate assignment on 2/19 (2.5% each).
 
 Tracks: CSWA (A1, then A2), Accelerated (A2, then Pro), CSWP (Pro, then Pro-Adv).
 
@@ -51,24 +51,24 @@ Tracks: CSWA (A1, then A2), Accelerated (A2, then Pro), CSWP (Pro, then Pro-Adv)
 - Graded: Team Individual Concept Sketches; Team Brand DNA Analysis; Individual Engineering Drawings draft (peer review)
 - CSWA: Chain; Ball Bearing
 - Accelerated: That One Part; Brake Rotor
-- CSWP: Sheet Metal
+- CSWP: Drawing Tools sample exams
 
 **Week 11, 3/26 (4%)**
 - Graded: Individual Drawings peer review (Tue 3/23); Individual Engineering Drawing Package (Final)
 - CSWA: Daisy Cylinders; Lid and Cap
 - Accelerated: 3D Sketching Practice; Weird Flex
-- CSWP: Weldments
+- CSWP: Sheet Metal sample exams
 
 **Week 12, 4/2 (0%)**
 - CSWA: Phone; Drill Housing
 - Accelerated: Direct Modeling; That Green Part; Chains in Assembly
-- CSWP: Surfacing
+- CSWP: Weldments sample exams
 
 **Week 13, 4/9 (15%)**
 - Graded: second SW module completion survey
 - CSWA: CSWA Assembly Practice; Tape Measure; Drawings quiz
 - Accelerated: TolAnalyst study; Optimization study
-- CSWP: Mold Tools
+- CSWP: Surfacing sample exam
 
 **Week 14, 4/16 (10%)**
 - Graded: Individual Report
@@ -249,18 +249,18 @@ Same dates as above, one list per track. Graded items are the same for everyone;
 
 **Week 10, 3/19 (8%)**
 - Graded: Team Concept Sketches; Brand DNA; Individual Drawings draft
-- SolidWorks: Sheet Metal
+- SolidWorks: Drawing Tools sample exams
 
 **Week 11, 3/26 (4%)**
 - Graded: Individual Drawings peer review (Tue 3/23); Individual Drawing Package (Final)
-- SolidWorks: Weldments
+- SolidWorks: Sheet Metal sample exams
 
 **Week 12, 4/2 (0%)**
-- SolidWorks: Surfacing
+- SolidWorks: Weldments sample exams
 
 **Week 13, 4/9 (15%)**
 - Graded: second SW module survey
-- SolidWorks: Mold Tools
+- SolidWorks: Surfacing sample exam
 
 **Week 14, 4/16 (10%)**
 - Graded: Individual Report
