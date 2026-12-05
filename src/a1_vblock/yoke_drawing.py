@@ -13,6 +13,7 @@ through the boss from the top, with an 11 X 90 degree near side countersink, for
   into the block's slots, so the foot tips are 48 apart.
 - 4X R4 at the boss-to-arch and arch-to-shoulder corners.
 Origin: the center of R24 and R36 (the yoke's seat on the block), on the midplane of the 20 depth.
+Marty models the yoke from this origin (confirmed Dec 5).
 
 Dimensioning choices: the functional widths are the 60 between the legs (fits over the block) and the 48
 between the foot tips (fits the slot floors), so the 6 foot depth and 10 leg thickness are left off. The
