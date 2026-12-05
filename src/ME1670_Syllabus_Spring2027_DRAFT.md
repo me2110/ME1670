@@ -81,7 +81,7 @@ Grades on Canvas at any point reflect the weighted average of all graded assignm
 
 | Category | Assignment | Weight | Due Date |
 |---|---|---|---|
-| Skill Building (40%) | Rapid Hand Drawing | 8 | Ortho & Iso 1/22, Cubes and Cylinders 2/5, Booleans & Complex Forms 3/5 |
+| Skill Building (40%) | Rapid Hand Drawing | 8 | Ortho & Iso 1/22, Cubes and Cylinders 2/5, Booleans & Complex Forms 2/12 |
 | | SolidWorks Quick Start | 2 | 1/29 |
 | | First SolidWorks module (depends on your track) | 10 | 3/5 |
 | | Second SolidWorks module (depends on your track) | 15 | 4/9 |
