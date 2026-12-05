@@ -2,18 +2,29 @@
 
 Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding used in the QS coilover series (see `claude/ME1670_SW_Tutorial_Style_Guide.md`): full step by step first, then guided, then drawing only, with a guided refresh only where a concept is new. Each lesson is one page plus one quiz with a mass check. Marty premakes each model before its page is built.
 
-## Lessons
+## Lessons (current sequence, Dec 4)
 
-| # | Lesson | Scaffolding | Teaches |
+| # | Quiz | Scaffolding | Teaches |
 |---|---|---|---|
-| 1 | V-Block: Decompose, Then Build | Full step by step, illustrated | Reading the drawing into primitives before modeling, simple fully defined sketches, sketch relations, Trim Entities (the V-groove profile drawn as overlapping lines and trimmed back), end conditions (Up To Surface, Offset From Surface), mass properties about a custom coordinate system |
-| 2 | Yoke and Adjustable Screw: Multi-Body Parts | Guided, lighter | The yoke and the screw as separate bodies in the V-block part (Merge Result off), then Combine (Subtract) to cut the screw's threads out of the yoke. Mass of one body vs the whole part. Ellipse: the screw's oval thumb grip (approved Nov 23, needs to be in Marty's model). Final revision (Nov 23): add clearance between the screw and the yoke's threads so the pair prints and turns. Students go back into the part history to make the change and watch the Combine rebuild, which is the module's first design revision and its first link to the course's 3D printing design rules. Configurations (Nov 23): the clearance lives in its own configuration, so the part keeps a Nominal config (no clearance) and an As Built config (printing clearance). Stretch: LMC and MMC configs (least and most material condition), which introduces tolerance limits and sets up TolAnalyst later. This is the first configuration lesson. |
-| 3 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
-| 4 | Shaft Collar | Drawing only, quick | A small real part: split slot and a clamp screw hole across the split |
-| 5 | Tank | Drawing only | Draft and Shell |
-| 6 | Pillow Block | Drawing only for the part, guided for the assembly | Part: base extrude, bearing boss from another plane, counterbored mounting holes with Hole Wizard, Mirror, the bore and a groove for an internal retaining ring. Assembly: download a ball bearing and its snap ring from McMaster-Carr, mount them in the pillow block with standard mates, add a shaft and the lesson 4 shaft collar. Width mate (Nov 23): first taught here, for example centering the bearing in the housing or the pillow block on its base. The A2 drill reuses it. |
-| 7 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate. Universal joint (Nov 24): Marty premodels a U-joint that students add to the assembly, which gives more practice mating planes at angles. It arrives as a zipped subassembly, because many students struggle with zipped files on the exam: download, extract before opening, insert the subassembly, and make it flexible so the joint articulates. Essential prep for the individual project. This part is a walkthrough page, not a submission. Moved ahead of the stepper (Nov 24) so the U-joint walkthrough lands before the individual project's 2/26 CAD submission. The shaft runs in the lesson 6 pillow blocks and collars. The motor that mounts through the slots (slot mate sets the center distance) is now a downloaded NEMA 17 model, since students haven't built their own yet. |
-| 8 | NEMA 17 Stepper Motor, configured to NEMA 23 and 34 (A1 capstone, Nov 24) | Guided for global variables and equations; lighter on configurations (first taught on the yoke); terse for the modeling | First configuration family driven by variables. Global variables drive face size, bolt pattern, pilot, shaft, and body length; the Modify Configurations table switches sizes. Linear Sketch Pattern: the four face mounting holes as a 2 by 2 sketch pattern, with the spacing tied to the bolt spacing variable so each configuration updates it, and fully defining the pattern (spacing dimensioned, instance counts set). Optional last step: swap the downloaded motor in the gear train for their own configured NEMA 17 with Replace Components. |
+| 1 | V-Block | Full step by step, inside the quiz | Decompose the drawing into primitives, fully defined sketches and relations, Trim Entities, end conditions, Extrude Cut. Measure after every feature, total length of selected edges, mass with an assigned material |
+| 2 | Yoke | Guided | Fillets, the threaded hole, first configurations (Nominal and As Built print clearance). Surface area, maximum thickness |
+| 3 | Thumbscrew | Guided, lighter | Ellipse thumb grip, chamfer, cosmetic thread. Mass with a custom density |
+| 4 | V-Block Assembly | Guided | First mates (coincident, concentric, width), Interference Detection, switching the yoke to As Built. Longest overall dimension, assembly mass, center of mass about a custom coordinate system |
+| 5 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
+| 6 | Tank | Drawing only | Draft and Shell |
+| 7 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
+| 8 | Bearing Chase (Dec 4, replaces the Pillow Block) | Drawing only, solution video (Marty has both; the drawing needs a cleanup pass) | A ball cage driven by three global variables: ball diameter A, pitch diameter B, number of rings C. Circular pattern with the instance count tied to C. Mass for three sets of values (Parts A, B and C). Chrome stainless steel, 7800 kg/m³. Buildable in four features |
+| 9 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots. The U-joint is dropped (Dec 4) |
+
+Changes Dec 4:
+- The V-Block and Adjuster series replaces lessons 1 and 2, Multi-Body Modeling (V-Block) and Measurement Practice (see below).
+- The Bearing Chase replaces the Pillow Block, which takes its Hole Wizard, Mirror, retaining ring groove and McMaster bearing out of A1.
+- The Shaft Collar is removed.
+- The Gear Train loses the U-joint, and with it the zipped flexible subassembly step.
+- The NEMA 17 Stepper moves to A2 as its first exercise.
+- The Global Variables quiz goes right before the Bearing Chase, so students meet global variables guided and then apply them on a drawing-only part.
+- Width mate is first taught on the V-Block Assembly.
+- The Bearing Chase answers the open circular pattern question for A1.
 
 ## V-Block and Adjuster series (Dec 4, replaces lessons 1 and 2)
 
@@ -43,15 +54,15 @@ Based on SolidWorks Practice Problem 16.6 (Global Variables, Link Values, and Eq
 - The practice sheet prints the updated volume (1331331 mm³), so students use it as a self-check, not a graded answer.
 - The graded checks are values the sheet doesn't give: the volume at the original radii and after a second update Marty picks.
 - Upload the part.
-Placement: just before the NEMA 17 Stepper, which builds its configuration family on global variables. It replaces the Equations (CSWA6) question in Open questions, item 1.
+Placement: right before the Bearing Chase, which applies global variables on a drawing-only part. It replaces the Equations (CSWA6) question in Open questions, item 1.
 
 ## Proposed CSWA gap fixes (Nov 24, not yet decided)
 
 Checked against the official CSWA skill list. Each is a small addition to an existing lesson.
 - Offset and Convert Entities: on the Tank (offset the outline for a rim, convert an edge).
-- Circular pattern in A1: the screw bit in lesson 3 (a Phillips tip is four cuts in a circular pattern). Today it first appears on the A2 bearing.
-- Linear feature pattern: the pillow block's mounting holes (A1 only has the linear sketch pattern).
-- Reference geometry: an axis on a lesson that needs one (planes are already on the pillow block).
+- Circular pattern in A1: settled Dec 4, the Bearing Chase.
+- Linear feature pattern: was the pillow block's mounting holes. The Pillow Block is gone (Dec 4), so this needs a new home.
+- Reference geometry: an axis and a plane on a lesson that needs them (the Pillow Block that had the planes is gone, Dec 4).
 - Fill pattern stays out (Marty's call, Nov 23), though it is on the CSWA list.
 
 ## Moved to A2
@@ -70,8 +81,8 @@ Checked against the official CSWA skill list. Each is a small addition to an exi
 
 - Trim (lesson 1) and Ellipse (lesson 2) must be in A1 (Marty, Nov 23). Both are first taught on guided pages, per the fading rule that new tools get guided treatment.
 - Angle and parallel mates: the chain walkthrough in A2.
-- Linear Sketch Pattern: lesson 8, the stepper's 2 by 2 bolt pattern (Nov 23).
-- Configurations: first on the yoke (Nominal, As Built, and LMC and MMC), then the stepper (Nov 23).
+- Linear Sketch Pattern: the stepper's 2 by 2 bolt pattern, now in A2 (Dec 4).
+- Configurations: first on the yoke (Nominal, As Built), then the stepper at the start of A2 (Dec 4).
 - Fill pattern: not covered, on purpose (Marty, Nov 23: hardly essential).
 - Sweep and loft: A2 (tape measure, phone).
 
@@ -83,3 +94,5 @@ Creative build dropped Nov 24 (no room in the schedule). Order changed Nov 24: P
 2. Fully Defining Patterns and Troubleshooting Sketches: cut, or fold a short "find what's under defined" check into lesson 1?
 3. Gear train scope: reuse the stepper, pillow blocks, and collars as proposed, or keep it a standalone gear plate? (Settled Nov 24: McMaster gears modified, plus the U-joint walkthrough; the gear train now comes before the stepper and uses a downloaded motor.)
 4. U-joint walkthrough placement: settled Nov 24. The gear train moves to pacing week 6, so the walkthrough lands before the 2/26 CAD submission. It could still be linked from the Individual Project module.
+5. Gear Train support (Dec 4): the shaft ran in the Pillow Blocks with Shaft Collars, and both are removed. What holds the shafts now: a simple plate, McMaster pillow blocks downloaded like the gears, or the gear plate alone?
+6. Hole Wizard and Mirror (Dec 4): both left A1 with the Pillow Block. Add them to the Tank or the V-Block Assembly, or leave them to A2?
