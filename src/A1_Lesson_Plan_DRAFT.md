@@ -15,6 +15,10 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 7 | Tank | Drawing only | Draft and Shell |
 | 8 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
 
+Planning (Dec 5): the V-Block, Yoke and Thumbscrew are all quick and count as one exercise for pacing, though each keeps its own quiz. Proposed CSWA pacing: week 4 V-Block, Yoke and Thumbscrew; week 5 V-Block Assembly; week 6 Gear Train; week 7 Hex Key and Screw Bit (CAD and Embodiment week); week 8 Tank, then the A1 survey.
+
+New V-Block drawing (Dec 5): `src/a1_vblock/vblock_drawing.py` draws the block by itself to ASME Y14.5 (ANSI B, 1:1, third angle), with centerlines in all three directions marking the origin at the center of the part. Output VBlock_Multiview.pdf lives in Dropbox `Canvas Build/build-figures/`. It replaces the block views on the crowded CSWA sample sheet (Vblock-1_accessible.pdf), which still serves the yoke and adjuster until Marty's redesigned drawings arrive.
+
 Changes Dec 4:
 - The V-Block and Adjuster series replaces lessons 1 and 2, Multi-Body Modeling (V-Block) and Measurement Practice (see below).
 - The Bearing Chase replaces the Pillow Block, which takes its Hole Wizard, Mirror, retaining ring groove and McMaster bearing out of A1.
