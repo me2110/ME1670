@@ -50,12 +50,23 @@ class Sheet:
         s.svg.append(f'<polygon points="{tip[0]:.3f},{tip[1]:.3f} {bx + px:.3f},{by + py:.3f} {bx - px:.3f},{by - py:.3f}" fill="#000"/>')
 
     # ---------- views (third angle) ----------
+    # k is the view scale (1.5 for 1.5:1). Dimension offsets and text stay in sheet mm.
     @staticmethod
-    def front(cx, cy): return lambda x, y: (cx + x, cy - y)        # X right, Y up
+    def front(cx, cy, k=1.0): return lambda x, y: (cx + k * x, cy - k * y)        # X right, Y up
     @staticmethod
-    def top(cx, cy): return lambda x, z: (cx + x, cy + z)          # above the front view; +Z toward it
+    def top(cx, cy, k=1.0): return lambda x, z: (cx + k * x, cy + k * z)          # above the front view; +Z toward it
     @staticmethod
-    def right(cx, cy): return lambda z, y: (cx - z, cy - y)        # right of the front view; +Z toward it
+    def right(cx, cy, k=1.0): return lambda z, y: (cx - k * z, cy - k * y)        # right of the front view; +Z toward it
+
+    def circle(s, c, r, kind='visible'):
+        w, d = {'visible': (THICK, None), 'hidden': (THIN, HIDDEN), 'thin': (THIN, None)}[kind]
+        dd = f' stroke-dasharray="{d}"' if d else ''
+        s.svg.append(f'<circle cx="{c[0]:.3f}" cy="{c[1]:.3f}" r="{r:.3f}" fill="none" stroke="#000" stroke-width="{w}"{dd}/>')
+    @staticmethod
+    def arc_pts(c, r, a0, a1, n=48):
+        """Points on an arc in part coordinates (degrees, counterclockwise, y up), for outlines."""
+        return [(c[0] + r * math.cos(math.radians(a0 + (a1 - a0) * i / n)), c[1] + r * math.sin(math.radians(a0 + (a1 - a0) * i / n)))
+                for i in range(n + 1)]
 
     # ---------- dimensions ----------
     def hdim(s, p1, p2, y, label, ext=(True, True), text_at=None):
@@ -109,11 +120,29 @@ class Sheet:
         s.arrow(p0, p(a_from + d * step)); s.arrow(p1, p(a_to - d * step))
         s.text(label_xy[0], label_xy[1] + TXT / 2 - 0.3, label, bg=True)
 
+    def leader(s, tip, knee, lines, side='right', size=TXT):
+        """Leader from an arrow at tip to a knee, then a short horizontal shoulder and the note.
+        lines: note text, one string per line; a line may start with 'CSK ' to draw the countersink
+        symbol (Roboto has no glyph for it)."""
+        sh = 3.0 if side == 'right' else -3.0
+        s.line(tip, knee); s.line(knee, (knee[0] + sh, knee[1])); s.arrow(tip, knee)
+        x = knee[0] + sh + (1.0 if side == 'right' else -1.0); anchor = 'start' if side == 'right' else 'end'
+        for i, t in enumerate(lines):
+            y = knee[1] + size / 2 - 0.3 + i * (size + 1.8)
+            if t.startswith('CSK '):
+                t = t[4:]; wsym = 0.75 * size
+                tw = 0.6 * size * len(t)
+                x0 = x if anchor == 'start' else x - tw - wsym - 0.8
+                s.line((x0, y - size * 0.75), (x0 + wsym / 2, y), THIN); s.line((x0 + wsym / 2, y), (x0 + wsym, y - size * 0.75), THIN)
+                s.text(x0 + wsym + 0.8, y, t, size=size, anchor='start')
+            else:
+                s.text(x, y, t, size=size, anchor=anchor)
+
     # ---------- sheet furniture ----------
     def notes(s, x, y, lines, size=3.2, pitch=6.2):
         for i, t in enumerate(['NOTES:'] + lines):
             s.text(x, y + i * pitch, t, size=size, anchor='start', weight='bold' if i == 0 else 'normal')
-    def title_block(s, title, course, drawn, scale='1:1', units='MILLIMETERS', tol='±0.1   ANGLES ±0.5°'):
+    def title_block(s, title, course, drawn, scale='1:1', units='MILLIMETERS', tol='±0.1   ANGLES ±0.5°'):  # noqa
         s.svg.append(f'<rect x="10" y="10" width="{s.W - 20}" height="{s.H - 20}" fill="none" stroke="#000" stroke-width="{THICK}"/>')
         x, y, w, h = s.W - 10 - 150, s.H - 10 - 40, 150, 40
         s.svg.append(f'<rect x="{x}" y="{y}" width="{w}" height="{h}" fill="none" stroke="#000" stroke-width="{THICK}"/>')
