@@ -51,7 +51,7 @@ def fig_global_link():
             line(X + 430, 410, X + 470, 372, PURP, 1.2); text(X + 474, 366, "Σ on the", 16, PURP, anchor="start", weight="bold"); text(X + 474, 386, "dimension", 16, PURP, anchor="start", weight="bold")
         else:
             plate(X + 110, 520, 25, 20, "Σ 25", "20", PURP, RED, bad=True)
-    caps(330, 588, ["The typed 20 never hears about the change. The tab", "stays 20 while the ring grows, and nothing warns you."])
+    caps(330, 588, ["The typed 20 never reflects the change. The tab", "stays 20 while the ring grows, and nothing warns you."])
     caps(DIV + 330, 588, ["Every feature that shares the value carries the link.", "No Σ on the dimension means it is not linked."])
     save("pm_global_link")
 
