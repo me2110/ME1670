@@ -3,7 +3,8 @@
 # Usage: sh build.sh <baseline .imscc> <figure dir> <out .imscc>
 #   figure dir: PNGs the steps need: pm_spline_define.png and pm_spline_handles.png (dd_figkit/figs_spline.py),
 #   and the Individual Project figures (individual_project/figs.py),
-#   and Multiview_-_Bracket_Orthographic_accessible.pdf (s12, Marty's Dec 4 bracket template)
+#   and Multiview_-_Bracket_Orthographic_accessible.pdf (s12, Marty's Dec 4 bracket template),
+#   and pm_global_link.png (s15, dd_figkit/figs_vars.py), pm_one_region.png (s16, dd_figkit/figs_regions.py)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
 BASE="$1"; FIGS="$2"; OUT="$(realpath -m "$3")"
