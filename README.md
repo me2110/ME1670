@@ -8,6 +8,7 @@ The master copy of every script, page source, alt text file and planning doc for
 |---|---|
 | `src/` | Patch steps, page builders, figure scripts, page HTML, alt text, style guides and plans. Mirrors the Project's `claude/` folder exactly, so the relative paths inside the scripts still work. |
 | `src/dd_figkit/` | Dos and Don'ts figure kit (see its README) |
+| `src/tutorial_kit/` | Callout kit for tutorial screenshots: markers, entered-text pills, zoomed insets (see its README) |
 | `src/mates_intro/` | Introduction to Mates page and its build step |
 | `src/qs_assembly/` | QS Coilover: Assembly build step |
 | `src/individual_project/` | Individual Project pages, assignments and rubrics (step s07) |
