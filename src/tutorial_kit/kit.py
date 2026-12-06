@@ -77,7 +77,7 @@ def shot(name,src,box,items,scale=1.0,R=None):
             fp,fx,fy,fr,fs=it[13]; fw,fh=Image.open(fp).size
             zi=shot(None,fp,(0,0,fw,fh),[('c',n,fx,fy,fr,dx,dy,1.2)],fs,R=R)
         else:
-            zi=shot(None,it[12] if len(it)>12 and it[12] else src,zb,[('c',n,tx,ty,rz,dx,dy,1.2)],zs,R=R)   # optional source: inset taken from another capture
+            zi=shot(None,it[12] if len(it)>12 and it[12] else src,zb,[('c',n,tx,ty,rz,dx,dy,1.2)] if rz>0 else [],zs,R=R)   # r = 0: plain inset, no circle   # optional source: inset taken from another capture
         d2=ImageDraw.Draw(out); a0=((zb[0]-box[0])*scale,(zb[1]-box[1])*scale); a1=((zb[2]-box[0])*scale,(zb[3]-box[1])*scale)
         cx0,cy0=(a0[0]+a1[0])/2,(a0[1]+a1[1])/2; cx1,cy1=ox+zi.width/2,oy+zi.height/2
         vx,vy=cx1-cx0,cy1-cy0; t=min(((a1[0]-a0[0])/2)/abs(vx) if vx else 1e9,((a1[1]-a0[1])/2)/abs(vy) if vy else 1e9); cx0,cy0=cx0+vx*t,cy0+vy*t
