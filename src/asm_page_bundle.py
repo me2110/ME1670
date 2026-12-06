@@ -123,7 +123,9 @@ def shot(name,src,box,items,scale=1.0,R=None):
         d2=ImageDraw.Draw(out); a0=((zb[0]-box[0])*scale,(zb[1]-box[1])*scale); a1=((zb[2]-box[0])*scale,(zb[3]-box[1])*scale)
         cx0,cy0=(a0[0]+a1[0])/2,(a0[1]+a1[1])/2; cx1,cy1=ox+zi.width/2,oy+zi.height/2
         vx,vy=cx1-cx0,cy1-cy0; t=min(((a1[0]-a0[0])/2)/abs(vx) if vx else 1e9,((a1[1]-a0[1])/2)/abs(vy) if vy else 1e9); cx0,cy0=cx0+vx*t,cy0+vy*t
-        d2.line([(cx0,cy0),(cx1,cy1)],fill=WHITE,width=lw+3); d2.line([(cx0,cy0),(cx1,cy1)],fill=RED,width=max(2,lw-1))
+        lo=Image.new('RGBA',(out.width*SS,out.height*SS),(0,0,0,0)); ld=ImageDraw.Draw(lo); q=[(cx0*SS,cy0*SS),(cx1*SS,cy1*SS)]   # Dec 6: leader antialiased
+        ld.line(q,fill=WHITE,width=(lw+3)*SS); ld.line(q,fill=RED,width=max(2,lw-1)*SS)
+        out=Image.alpha_composite(out.convert('RGBA'),lo.resize(out.size,Image.LANCZOS)).convert('RGB'); d2=ImageDraw.Draw(out)
         d2.rectangle([a0,a1],outline=RED,width=max(2,lw-1))
         d2.rectangle([ox-5,oy-5,ox+zi.width+4,oy+zi.height+4],fill=WHITE); d2.rectangle([ox-3,oy-3,ox+zi.width+2,oy+zi.height+2],fill=RED)
         out.paste(zi,(int(ox),int(oy)))
