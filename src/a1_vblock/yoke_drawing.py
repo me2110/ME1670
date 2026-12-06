@@ -90,8 +90,13 @@ s.vdim(fv(BW / 2, BT), fv(XO, YB), F[0] + K * XO + 26, '80')                    
 s.vdim(fv(XI, YF), fv(XO, YB), F[0] + K * XO + 13, '2X 12', ext=(True, False))   # feet; bottom line is the 80's
 s.to_centerline('h', fv(-XI, 0), fv(0, BT + 4), F[1] - K * BT - 9, '30')         # hole axis from the leg's inner face, which seats on the block
 s.to_centerline('v', fv(-XO, YB), fv(-XO - 4, 0), F[0] - K * XO - 11, '36')       # horizontal centerline from the bottom
-a = math.radians(30); s.leader(fv(RO * math.cos(a), RO * math.sin(a)), (F[0] + K * XO + 4, F[1] - K * 34), ['R36'])
-a = math.radians(64); s.leader(fv(RI * math.cos(a), RI * math.sin(a)), fv(8, 9), ['R24'])
+# R36 above R24, together outside on the right: radial leaders (pointing at the shared center), so they
+# read as one story and never cross. R24's leader crosses the arch wall, which a leader may do.
+def radial(r, deg, xk):                                                          # tip on the arc, knee at x = xk
+    a = math.radians(deg); rk = xk / math.cos(a)
+    return fv(r * math.cos(a), r * math.sin(a)), fv(rk * math.cos(a), rk * math.sin(a))
+s.leader(*radial(RO, 40, XO + 6), ['R36'])
+s.leader(*radial(RI, 30, XO + 6), ['R24'])
 f2 = (c2[0] - RF * math.cos(math.radians(45)), c2[1] - RF * math.sin(math.radians(45)))
 s.leader(fv(*f2), (F[0] + K * XO + 4, F[1] - K * 10), ['4X R4'])
 
