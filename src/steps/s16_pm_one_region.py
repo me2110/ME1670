@@ -1,7 +1,7 @@
 """v4 step: pm_one_region on SolidWorks Part Modeling Dos and Don'ts (Dec 6, 2026).
 
-Adds the avoid/preferred figure for One enclosed region per sketch (regions picked by number vs. one
-trimmed outline) right after the pm_overlap_combos figure, so the item shows that picking regions is
+Adds the avoid/acceptable/preferred figure for One enclosed region per sketch (regions picked by number,
+one trimmed outline, separate features) right after the pm_overlap_combos figure, so the item shows that picking regions is
 wrong, not just possible. The figure comes from dd_figkit/figs_regions.py. The same figure sits in
 the trim tip of the A1 Lesson 1 V-Block tutorial.
 
@@ -11,10 +11,8 @@ X, FIGS = sys.argv[1], sys.argv[2]
 WR = os.path.join(X, 'web_resources'); WC = os.path.join(X, 'wiki_content')
 FOLDER = 'ME1670 Dos and Donts/images'
 N = 'pm_one_region'
-ALT = ("Avoid, a square and a circle that overlap into three regions, with A and B shaded and picked in a Selected Contours box "
-       "as Sketch1-Region 1 and Sketch1-Region 2, labeled picked by number. Preferred, the same shape trimmed to one closed outline, "
-       "the overlap kept as dashed construction lines, labeled 1 region, with nothing to pick in Selected Contours.")
-W, H = 900, 430
+ALT = ("Three panels. Avoid, a square and a circle that overlap into three regions, with A and B shaded and picked in a Selected Contours box as Sketch1-Region 1 and Sketch1-Region 2, labeled picked by number. Acceptable, the same shape trimmed to one closed outline with the overlap kept as dashed construction, and nothing to pick in Selected Contours. Preferred, the square and the circle split into separate features, Boss-Extrude1 from Sketch1, the square, and Boss-Extrude2 from Sketch2, the circle, which overshoots into the block.")
+W, H = 900, 443
 
 page = next(os.path.join(WC, f) for f in os.listdir(WC)
             if "<title>SolidWorks Part Modeling Dos and Don&#39;ts</title>" in open(os.path.join(WC, f), encoding='utf-8').read()

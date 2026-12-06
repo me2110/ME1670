@@ -17,7 +17,7 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 ## v4 (in progress)
 
 - Part Modeling Dos and Don'ts: new section 6, Variables and Configurations, with item 28, Link every use of a global variable: a warning that a dimension typed to match a variable never updates, and the `pm_global_link` figure (=, the name in quotes, Σ on the dimension). Script `dd_figkit/figs_vars.py`, added by step `s15_pm_global_variables.py`.
-- Part Modeling Dos and Don'ts, One enclosed region per sketch: new avoid/preferred figure `pm_one_region` under the seven-combos figure, so the item shows that picking regions from overlapping shapes is wrong, not just possible. Script `dd_figkit/figs_regions.py`, added by step `s16_pm_one_region.py`.
+- Part Modeling Dos and Don'ts, One enclosed region per sketch: new avoid, acceptable and preferred figure `pm_one_region` (picked regions, one trimmed outline, separate features) under the seven-combos figure, so the item shows that picking regions from overlapping shapes is wrong, not just possible. Script `dd_figkit/figs_regions.py`, added by step `s16_pm_one_region.py`.
 - Baseline moved to the live v3 export (`_v3live`), snapshot in `baseline/`.
 - Text snapshots and inventories (`snapshot.py`, `inventory.py`).
 - `steps/s01_pm_splines.py`: two spline figures on Part Dos and Don'ts. This was moved out of the frozen `patch_export.py`, where another chat first added it.
