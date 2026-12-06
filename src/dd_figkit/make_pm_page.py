@@ -2,7 +2,9 @@
 Nov 28, 2026: items are numbered automatically (the number passed to item() is ignored). Added item 5, Draw it wonky
 on purpose (pm_draw_wonky), pm_drag_blue under item 4, pm_rollback_bar under the rollback bar item, and
 nut_overlap_regions as a real image (copy it into images/ from the Preload Nut page). The three new figures come from
-figs_e.py then figs_e_markers.py (use the PNGs in out/)."""
+figs_e.py then figs_e_markers.py (use the PNGs in out/).
+Dec 6, 2026: section 6, Variables and Configurations, with Link every use of a global variable (pm_global_link from
+figs_vars.py). In the Canvas course it is added by src/steps/s15_pm_global_variables.py."""
 import html
 ALT={
 "pm_dont_panic_rocket":"Two views of a rocket. Left, the whole part with nose cone, band, fins and nozzle. Right, only the plain cylinder of the body is solid, labeled Feature 1, Extruded Boss, with the other features faded behind it.",
@@ -23,6 +25,7 @@ ALT={
 "pm_smart_dimension":"Avoid, the Circle PropertyManager with radius 10 typed into the Parameters box, beside a blue circle with no dimension, Under Defined. Preferred, a black circle with a diameter 20 Smart Dimension, Fully Defined.",
 "pm_dimension_function":"Two valid options for a 60 by 30 plate with two holes, each shown as modeled and after widening to 80. Option A locates each hole 10 from its own edge, so the spacing grows to 60. Option B dimensions the 40 spacing directly, so it stays 40.",
 "pm_dim_meaning":"Avoid, a 60 by 40 plate with a diameter 10 hole located by a 25 diagonal and a 37 degree angle from the corner, in red. Preferred, the same hole located 20 from the left edge and 15 from the bottom.",
+"pm_global_link":"Avoid, a Modify box holding the plain number 20, typed to match YokeThickness. After YokeThickness changes from 20 to 25, the ring dimension shows sigma 25 but the tab still reads 20 in red and stops short of the ring, circled. Preferred, the Modify box holds equals, YokeThickness in quotes, with the equals sign and the quoted name called out. After the change both the ring and the tab show sigma 25 and finish flush, with the sigma on the dimension called out.",
 "pm_link_values":"Avoid, a U channel with three wall dimensions typed separately, one changed to 4 and circled in red. Preferred, all three walls show sigma 3, driven by the global variable Wall equal to 3.",
 "pm_overshoot_boss":"Avoid, a block sketched on the Front Plane so its bottom edge just touches the top of a cylinder, circled in red, labeled 2 bodies. Preferred, the block sketch runs down to the cylinder's axis with the overlap shaded blue, labeled 1 body, filleted where they join.",
 "pm_overshoot_cut":"Avoid, a red cut tool drawn exactly to a block's corner. After widening the block from 60 to 70, a 10 mm chunk is left standing, circled in red. Preferred, a cut tool located 20 from the right edge that runs past the part, which still clears the corner after widening.",
@@ -97,6 +100,10 @@ item(23,"Keep the default feature names","A well-built tree reads clearly as Bos
 item(24,"No unused sketches","Delete leftovers. Hide (don't delete) layout or reference sketches that drive other features.")
 item(25,"Use the rollback bar","Drag it up to edit or insert features in the right place, then drag it back to the end. Don't delete and redo.",["pm_rollback_bar"])
 item(26,"Assign the material and check mass","A wrong mass is the fastest way to catch a missing or wrong feature.")
+
+h2("6. Variables and Configurations")
+item(27,"Link every use of a global variable","Global variables hold the values a part is built around, such as a thickness, a clearance or a hole size. To use one, type <strong>=</strong> in the Modify box and pick the variable, so the box reads <strong>=\"YokeThickness\"</strong>. Then look for the <strong>&Sigma;</strong> in front of the dimension in the graphics area. No &Sigma; means no link.",["pm_global_link"],
+     hint("A variable is only as reliable as its links.","Every dimension that carries the variable's design intent must be linked to it: an equals sign, the name in quotes, and a visible &Sigma; on the dimension. A dimension typed to the same number fails to update, and nothing warns you."))
 
 body="\n".join(out)
 open("canvas_body.html","w").write(body)
