@@ -29,7 +29,8 @@ Locked in Dec 5, 2026 from the V-Block drawing (`src/a1_vblock/vblock_drawing.py
 - Lines: visible 0.6, everything else 0.3. Centerline dash 14 2 3 2, hidden 3 1.5.
 - Extension lines start 1.5 from the part and run 3 past the dimension line.
 - Arrowheads are filled, 3 long and 1 wide.
-- Lettering is Roboto, 3.5 mm, unidirectional.
+- Lettering is Roboto, unidirectional. Tutorial, quiz and lesson sheets use 6.5 mm (`lettering(6.5)` at the top of the script), about double the 3.5 mm default, so the text still reads when a view is cropped onto a Canvas page (Marty, Dec 5). Arrowheads and dimension offsets scale with it: multiply offsets by the factor `lettering` returns. Notes use about 4.6 mm. Choose the scale with this lettering in mind; the yoke went from 1.5:1 to 1:1 to make room.
+- Where a span is too short for the arrows and the text together, set the text beside the dimension line (`side='right'` or `'left'` on `vdim` and `to_centerline`).
 - Metric values have no trailing zeros, and values under 1 get a leading zero.
 
 **Dimensioning rules** (Marty's rulings, Dec 5, 2026):
@@ -69,10 +70,11 @@ Notes describe the finished part, never the modeling steps.
 
 | Call | Use |
 |---|---|
+| `lettering(h)` | Set the lettering height for the sheet (6.5 for tutorials); returns the factor for dimension offsets |
 | `Sheet('B')` | New sheet, ANSI A, B or C |
 | `Sheet.front / top / right(cx, cy)` | Third-angle view mappers from part to sheet coordinates |
 | `outline, visible, hidden, centerline` | Geometry and lines |
-| `hdim, vdim` | Linear dimensions. `ext=(False, True)` shares an extension line another dimension already draws; `text_at` moves text out of a narrow gap |
+| `hdim, vdim` | Linear dimensions. `ext=(False, True)` shares an extension line another dimension already draws; `text_at` moves text out of a narrow gap; `side` sets vdim text beside the line |
 | `hdim_small` | A gap too small for text: arrows point in from outside, text after the right arrow |
 | `to_centerline` | Locate a centerline from an edge; the centerline carries on as the extension line |
 | `angle` | Angle arc with arrows on both lines, text knocked out |

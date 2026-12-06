@@ -12,11 +12,19 @@ src/individual_project/crender.py.
 import os, sys, math, io, base64
 
 THICK, THIN = 0.6, 0.3          # Y14.2: visible lines thick; hidden, center, dimension, extension thin
-TXT = 3.5                       # lettering height, mm
+TXT = 3.5                       # lettering height, mm (lettering() changes it for a whole sheet)
 CENTER = '14 2 3 2'             # long dash, gap, short dash, gap
 HIDDEN = '3 1.5'
 GAP, OVER = 1.5, 3.0            # extension line: gap from the part, overrun past the dimension line
 ARROW_L, ARROW_W = 3.0, 1.0     # filled arrowheads, 3:1
+def lettering(h):
+    """Set the lettering height for every drawing call that follows, with the arrowheads kept in
+    proportion (3:1, about 0.86 of the text height). Tutorial sheets use 6.5 so the text still reads
+    when a view is cropped onto a page (Marty, Dec 5). Returns the factor over the 3.5 default, for
+    scaling dimension offsets in the drawing script."""
+    global TXT, ARROW_L, ARROW_W
+    TXT = h; ARROW_L = 3.0 * h / 3.5; ARROW_W = ARROW_L / 3
+    return h / 3.5
 SHEETS = {'A': (279.4, 215.9), 'B': (431.8, 279.4), 'C': (558.8, 431.8)}   # ANSI, landscape
 
 
@@ -35,9 +43,10 @@ class Sheet:
     def outline(s, pts, w=THICK):
         p = ' '.join(f'{x:.3f},{y:.3f}' for x, y in pts)
         s.svg.append(f'<polygon points="{p}" fill="none" stroke="#000" stroke-width="{w}" stroke-linejoin="miter"/>')
-    def text(s, x, y, t, size=TXT, anchor='middle', weight='normal', bg=False):
+    def text(s, x, y, t, size=None, anchor='middle', weight='normal', bg=False):
         """Unidirectional text, baseline at y. bg=True knocks out lines behind it (a break in a dimension
         line or centerline), so no line ever crosses dimension text."""
+        size = TXT if size is None else size
         if bg:
             w = 0.6 * size * len(t) + 1.2
             x0 = x - w / 2 if anchor == 'middle' else (x - w if anchor == 'end' else x - 0.6)
@@ -79,21 +88,27 @@ class Sheet:
         s.line((p1[0], y), (p2[0], y)); s.arrow((p1[0], y), (p2[0], y)); s.arrow((p2[0], y), (p1[0], y))
         if label:
             if text_at: s.text(text_at[0], y + TXT / 2 - 0.3, label, anchor=text_at[1])
-            else: s.text((p1[0] + p2[0]) / 2, y - 1.2, label)
-    def vdim(s, p1, p2, x, label, ext=(True, True)):
-        """Vertical dimension, dimension line at sheet x, text set in a break of the line."""
+            else: s.text((p1[0] + p2[0]) / 2, y - 1.2 * TXT / 3.5, label)
+    def vdim(s, p1, p2, x, label, ext=(True, True), side=None):
+        """Vertical dimension, dimension line at sheet x, text set in a break of the line.
+        side='right' or 'left' sets the text beside the line instead, for a span too short to hold the
+        arrows and the text together."""
         for p, e in zip((p1, p2), ext):
             if e:
                 k = 1 if x > p[0] else -1
                 s.line((p[0] + k * GAP, p[1]), (x + k * OVER, p[1]))
         s.line((x, p1[1]), (x, p2[1])); s.arrow((x, p1[1]), (x, p2[1])); s.arrow((x, p2[1]), (x, p1[1]))
-        s.text(x, (p1[1] + p2[1]) / 2 + TXT / 2 - 0.3, label, bg=True)
-    def hdim_small(s, x1, x2, y, label, tail=5.0):
+        ym = (p1[1] + p2[1]) / 2 + TXT / 2 - 0.3
+        if side == 'right': s.text(x + 1.5, ym, label, anchor='start')
+        elif side == 'left': s.text(x - 1.5, ym, label, anchor='end')
+        else: s.text(x, ym, label, bg=True)
+    def hdim_small(s, x1, x2, y, label, tail=None):
         """Horizontal dimension across a gap too small for arrows and text inside: arrows point in from
         outside, text after the right arrow. Extension lines come from the feature's own edges."""
+        tail = 5.0 * TXT / 3.5 if tail is None else tail
         s.line((x1 - tail, y), (x2 + tail, y)); s.arrow((x1, y), (x1 - tail, y)); s.arrow((x2, y), (x2 + tail, y))
         s.text(x2 + tail + 0.8, y + TXT / 2 - 0.4, label, anchor='start')
-    def to_centerline(s, axis, edge, cl_end, at, label):
+    def to_centerline(s, axis, edge, cl_end, at, label, side=None):
         """Locate a centerline from an edge. The centerline itself carries on to the dimension line as its
         extension line. axis 'h': horizontal dimension to a vertical centerline (cl_end is the centerline's
         end nearest the dimension); axis 'v': vertical dimension to a horizontal centerline."""
@@ -102,12 +117,15 @@ class Sheet:
             k = -1 if at < edge[1] else 1
             s.line((edge[0], edge[1] + k * GAP), (edge[0], at + k * OVER))
             s.line((edge[0], at), (cl_end[0], at)); s.arrow((edge[0], at), (cl_end[0], at)); s.arrow((cl_end[0], at), (edge[0], at))
-            s.text((edge[0] + cl_end[0]) / 2, at - 1.2, label)
+            s.text((edge[0] + cl_end[0]) / 2, at - 1.2 * TXT / 3.5, label)
         else:
             s.centerline(cl_end, (at - OVER, cl_end[1]))
             s.line((edge[0] - GAP, edge[1]), (at - OVER, edge[1]))
             s.line((at, edge[1]), (at, cl_end[1])); s.arrow((at, edge[1]), (at, cl_end[1])); s.arrow((at, cl_end[1]), (at, edge[1]))
-            s.text(at, (edge[1] + cl_end[1]) / 2 + TXT / 2 - 0.3, label, bg=True)
+            ym = (edge[1] + cl_end[1]) / 2 + TXT / 2 - 0.3
+            if side == 'right': s.text(at + 2.5, ym - 0.6, label, anchor='start')     # span too short for arrows and text
+            elif side == 'left': s.text(at - 2.5, ym - 0.6, label, anchor='end')
+            else: s.text(at, ym, label, bg=True)
     def angle(s, center, r, a_from, a_to, label, label_xy, sweep=0):
         """Angle dimension: arc of radius r about center (sheet), from direction a_from to a_to (degrees,
         sheet coordinates, y down). Arrow tips sit on the two lines; label_xy is the text center."""
@@ -120,11 +138,12 @@ class Sheet:
         s.arrow(p0, p(a_from + d * step)); s.arrow(p1, p(a_to - d * step))
         s.text(label_xy[0], label_xy[1] + TXT / 2 - 0.3, label, bg=True)
 
-    def leader(s, tip, knee, lines, side='right', size=TXT):
+    def leader(s, tip, knee, lines, side='right', size=None):
         """Leader from an arrow at tip to a knee, then a short horizontal shoulder and the note.
         lines: note text, one string per line; a line may start with 'CSK ' to draw the countersink
         symbol (Roboto has no glyph for it)."""
-        sh = 3.0 if side == 'right' else -3.0
+        size = TXT if size is None else size
+        sh = 3.0 * TXT / 3.5 if side == 'right' else -3.0
         s.line(tip, knee); s.line(knee, (knee[0] + sh, knee[1])); s.arrow(tip, knee)
         x = knee[0] + sh + (1.0 if side == 'right' else -1.0); anchor = 'start' if side == 'right' else 'end'
         for i, t in enumerate(lines):
@@ -139,7 +158,8 @@ class Sheet:
                 s.text(x, y, t, size=size, anchor=anchor)
 
     # ---------- sheet furniture ----------
-    def notes(s, x, y, lines, size=3.2, pitch=6.2):
+    def notes(s, x, y, lines, size=None, pitch=None):
+        size = TXT * 3.2 / 3.5 if size is None else size; pitch = size * 1.9 if pitch is None else pitch
         for i, t in enumerate(['NOTES:'] + lines):
             s.text(x, y + i * pitch, t, size=size, anchor='start', weight='bold' if i == 0 else 'normal')
     def title_block(s, title, course, drawn, scale='1:1', units='MILLIMETERS', linear='±0.1', angular='±0.5°'):
