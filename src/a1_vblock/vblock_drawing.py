@@ -34,8 +34,10 @@ PROFILE = [(-30, -30), (-VO, -30), (-VF, -10), (VF, -10), (VO, -30), (30, -30), 
            (-X1, -6), (-30, -6)]
 
 # ---------- sheet: ANSI B, 1:1, third angle ----------
+from drawkit import lettering
+f = lettering(6.5)             # tutorial lettering, about double the 3.5 default, so cropped views read on a page
 s = Sheet('B')
-F, T, R = (120.0, 174.0), (120.0, 68.0), (245.0, 174.0)
+F, T, R = (115.0, 187.0), (115.0, 68.0), (275.0, 187.0)
 fv, tv, rv = Sheet.front(*F), Sheet.top(*T), Sheet.right(*R)
 
 # front view
@@ -58,39 +60,41 @@ s.centerline(rv(0, H / 2 + 4), rv(0, -H / 2 - 4))
 s.centerline(rv(L / 2 + 4, 0), rv(-L / 2 - 4, 0))
 
 # ---------- dimensions ----------
-s.hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10, '2X 40')               # V opening
-s.hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20, '60')            # width
-s.vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18, '60')            # height
-s.hdim(rv(L / 2, -H / 2), rv(-L / 2, -H / 2), R[1] + H / 2 + 20, '100')           # length
+s.hdim(fv(-VO, -H / 2), fv(VO, -H / 2), F[1] + H / 2 + 10 * f, '2X 40')           # V opening
+s.hdim(fv(-W / 2, -H / 2), fv(W / 2, -H / 2), F[1] + H / 2 + 20 * f, '60')        # width
+s.vdim(fv(-W / 2, H / 2), fv(-W / 2, -H / 2), F[0] - W / 2 - 18 * f, '60')        # height
+# length above the right view, with the 50 inside it: the space below the right view belongs to the title block
+s.hdim(rv(L / 2, H / 2), rv(-L / 2, H / 2), R[1] - H / 2 - 20 * f, '100')
 
 # centerlines tied to the edges: the origin is located in all three directions
-s.to_centerline('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 9, '30')
-s.to_centerline('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8, '30')
-s.to_centerline('h', rv(L / 2, -H / 2), rv(0, -H / 2 - 4), R[1] + H / 2 + 10, '50')
+s.to_centerline('h', fv(-W / 2, H / 2), fv(0, H / 2 + 4), F[1] - H / 2 - 9 * f, '30')
+s.to_centerline('v', fv(-W / 2, -H / 2), fv(-W / 2 - 4, 0), F[0] - W / 2 - 8 * f, '30')
+s.to_centerline('h', rv(L / 2, H / 2), rv(0, H / 2 + 4), R[1] - H / 2 - 10 * f, '50')
 
 # V depth, 20 down from the face to the flat. The extension line from the flat crosses the block, which
 # is allowed; it crosses no other extension line. In line with the 30 below it. The top face's extension
 # line is the one the 60 already draws.
-s.vdim(fv(-W / 2, H / 2), fv(-VF, H / 2 - VD), F[0] - W / 2 - 8, '2X 20', ext=(False, True))
+s.vdim(fv(-W / 2, H / 2), fv(-VF, H / 2 - VD), F[0] - W / 2 - 8 * f, '2X 20', ext=(False, True))
 
 # 80 degrees between the flanks, in the lower groove, arc centered where the flanks meet when extended
 apex = fv(0, -(H / 2 - VO * math.tan(math.radians(ANG))))
-s.angle(apex, 14.0, 90 + (90 - ANG), 90 - (90 - ANG), '2X 80°', (F[0], apex[1] + 14.0 + 3.4))
+s.angle(apex, 12.0, 90 + (90 - ANG), 90 - (90 - ANG), '2X 80°', (F[0], F[1] + H / 2 - 4.4))   # text inside the groove mouth, below the arc
 
 # side slots: height and location in line outside the right face, depth across the slot mouth
-s.vdim(fv(W / 2, SH / 2), fv(W / 2, -SH / 2), F[0] + W / 2 + 27, '2X 12')
-s.vdim(fv(W / 2, -SH / 2), fv(W / 2, -H / 2), F[0] + W / 2 + 27, '24')
-s.hdim_small(fv(X1, 0)[0], fv(W / 2, 0)[0], fv(0, SH / 2 - 3.2)[1], '2X 6')
+s.vdim(fv(W / 2, SH / 2), fv(W / 2, -SH / 2), F[0] + W / 2 + 22 * f, '2X 12', side='right')   # 12 is too short for arrows and text
+s.vdim(fv(W / 2, -SH / 2), fv(W / 2, -H / 2), F[0] + W / 2 + 22 * f, '24')
+s.hdim_small(fv(X1, 0)[0], fv(W / 2, 0)[0], fv(0, SH / 2 + 7)[1], '2X 6')
 
 # ---------- isometric, notes, title block ----------
 import cadquery as cq
-s.iso(cq.Workplane('XY').polyline(PROFILE).close().extrude(L).translate((0, 0, -L / 2)).val(), (318, 22, 99, 90))
-s.notes(312, 146, ['1. INTERPRET PER ASME Y14.5-2018.',
-                   '2. PART IS SYMMETRIC ABOUT ALL THREE',
-                   '    CENTERLINES.',
-                   '3. PART ORIGIN IS AT THE INTERSECTION OF',
-                   '    THE CENTERLINES, THE CENTER OF THE PART.',
-                   '4. BOTH V-GROOVES AND BOTH SLOTS RUN THE',
-                   '    FULL LENGTH OF THE PART.'])
+s.iso(cq.Workplane('XY').polyline(PROFILE).close().extrude(L).translate((0, 0, -L / 2)).val(), (330, 14, 90, 80))
+s.notes(250, 30, ['1. INTERPRET PER ASME Y14.5-2018.',
+                  '2. PART IS SYMMETRIC ABOUT ALL',
+                  '    THREE CENTERLINES.',
+                  '3. PART ORIGIN IS AT THE CENTER',
+                  '    OF THE PART, WHERE THE',
+                  '    CENTERLINES INTERSECT.',
+                  '4. BOTH V-GROOVES AND BOTH SLOTS',
+                  '    RUN THE FULL LENGTH.'], size=4.6)
 s.title_block('V-BLOCK', 'ME1670 A1', 'M. JACOBSON  DEC 2026')
 s.save(OUT, 'VBlock_Multiview', 'V-Block multiview drawing')

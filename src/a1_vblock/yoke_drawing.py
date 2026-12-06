@@ -19,7 +19,7 @@ Dimensioning choices: the functional widths are the 60 between the legs (fits ov
 between the foot tips (fits the slot floors), so the 6 foot depth and 10 leg thickness are left off. The
 centerlines are tied to the edges (30 from the inner face of a leg, since the inner faces seat the yoke
 on the block and the hole has to sit centered between them; 36 from the bottom; 10 from the front face),
-which locates the origin, the arch centers and the hole. Scale 1.5:1 so the views fill the B sheet.
+which locates the origin, the arch centers and the hole. Scale 1:1 with 6.5 lettering for page crops (Marty, Dec 5).
 """
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -62,10 +62,14 @@ for p in right + inner[1:] + [(-x, y) for x, y in reversed(right)][:-1]:       #
     if not PROFILE or math.dist(p, PROFILE[-1]) > 1e-6: PROFILE.append(p)
 if math.dist(PROFILE[0], PROFILE[-1]) < 1e-6: PROFILE.pop()
 
-# ---------- sheet: ANSI B, 1.5:1, third angle ----------
-K = 1.5
+# ---------- sheet: ANSI B, 1:1, third angle ----------
+# 1:1 with tutorial lettering (6.5): text reads at about the same size as the V-block's when a view is
+# cropped onto a page (Marty, Dec 5). At 1.5:1 the lettering had to stay small to fit.
+from drawkit import lettering
+f = lettering(6.5)
+K = 1.0
 s = Sheet('B')
-F, T = (125.0, 151.0), (125.0, 40.0)
+F, T = (130.0, 170.0), (130.0, 62.0)
 fv, tv = Sheet.front(*F, K), Sheet.top(*T, K)
 
 # front view
@@ -83,13 +87,13 @@ s.centerline(tv(-XO - 4, 0), tv(XO + 4, 0))
 
 # ---------- dimensions: front view ----------
 bot = F[1] - K * YB
-s.hdim(fv(-XF, YB), fv(XF, YB), bot + 9, '48')                                   # foot tips: fit the slot floors
-s.hdim(fv(-XI, YF), fv(XI, YF), bot + 18, '60')                                  # between the legs: fits the block
-s.hdim(fv(-XO, YB), fv(XO, YB), bot + 27, '80')                                  # overall width
-s.vdim(fv(BW / 2, BT), fv(XO, YB), F[0] + K * XO + 26, '80')                      # overall height
-s.vdim(fv(XI, YF), fv(XO, YB), F[0] + K * XO + 13, '2X 12', ext=(True, False))   # feet; bottom line is the 80's
-s.to_centerline('h', fv(-XI, 0), fv(0, BT + 4), F[1] - K * BT - 9, '30')         # hole axis from the leg's inner face, which seats on the block
-s.to_centerline('v', fv(-XO, YB), fv(-XO - 4, 0), F[0] - K * XO - 11, '36')       # horizontal centerline from the bottom
+s.hdim(fv(-XF, YB), fv(XF, YB), bot + 9 * f, '48')                                   # foot tips: fit the slot floors
+s.hdim(fv(-XI, YF), fv(XI, YF), bot + 18 * f, '60')                                  # between the legs: fits the block
+s.hdim(fv(-XO, YB), fv(XO, YB), bot + 27 * f, '80')                                  # overall width
+s.vdim(fv(BW / 2, BT), fv(XO, YB), F[0] + K * XO + 30 * f, '80')                      # overall height
+s.vdim(fv(XI, YF), fv(XO, YB), F[0] + K * XO + 10 * f, '2X 12', ext=(True, False), side='right')   # feet; bottom line is the 80's
+s.to_centerline('h', fv(-XI, 0), fv(0, BT + 4), F[1] - K * BT - 9 * f, '30')         # hole axis from the leg's inner face, which seats on the block
+s.to_centerline('v', fv(-XO, YB), fv(-XO - 4, 0), F[0] - K * XO - 11 * f, '36')       # horizontal centerline from the bottom
 # R36 above R24, together outside on the right: radial leaders (pointing at the shared center), so they
 # read as one story and never cross. R24's leader crosses the arch wall, which a leader may do.
 def radial(r, deg, xk):                                                          # tip on the arc, knee at x = xk
@@ -101,22 +105,24 @@ f2 = (c2[0] - RF * math.cos(math.radians(45)), c2[1] - RF * math.sin(math.radian
 s.leader(fv(*f2), (F[0] + K * XO + 4, F[1] - K * 10), ['4X R4'])
 
 # ---------- dimensions: top view ----------
-s.hdim(tv(-BW / 2, D / 2), tv(BW / 2, D / 2), T[1] + K * D / 2 + 9, '24')          # boss width
-s.vdim(tv(XO, -D / 2), tv(XO, D / 2), T[0] + K * XO + 17, '20')                   # depth
-s.to_centerline('v', tv(XO, D / 2), tv(XO + 4, 0), T[0] + K * XO + 9, '10')        # midplane from the front face
+s.hdim(tv(-BW / 2, D / 2), tv(BW / 2, D / 2), T[1] + K * D / 2 + 9 * f, '24')          # boss width
+s.vdim(tv(XO, -D / 2), tv(XO, D / 2), T[0] + K * XO + 17 * f, '20')                   # depth
+s.to_centerline('v', tv(XO, D / 2), tv(XO + 4, 0), T[0] + K * XO + 9 * f, '10', side='left')   # 10 is too short for arrows and text        # midplane from the front face
 a = math.radians(115); s.leader((T[0] + K * CSK / 2 * math.cos(a), T[1] - K * CSK / 2 * math.sin(a)),
-                                (T[0] - 12, T[1] - K * D / 2 - 11), [f'{TAP} THRU', f'CSK Ø{CSK:g} X 90°'], side='left')
+                                (T[0] - 14, T[1] - K * D / 2 - 11 * f), [f'{TAP} THRU', f'CSK Ø{CSK:g} X 90°'], side='left')
 
 # ---------- isometric, notes, title block ----------
 import cadquery as cq
 body = cq.Workplane('XY').polyline(PROFILE).close().extrude(D).translate((0, 0, -D / 2))
 body = body.cut(cq.Workplane('XZ').workplane(offset=-BT).circle(MINOR / 2).extrude(-(BT - RI + 1)))
 body = body.cut(cq.Solid.makeCone(CSK / 2, 0, CSK / 2, cq.Vector(0, BT, 0), cq.Vector(0, -1, 0)))
-s.iso(body.val(), (318, 18, 99, 92))
-s.notes(312, 146, ['1. INTERPRET PER ASME Y14.5-2018.',
-                   '2. PART IS SYMMETRIC ABOUT THE VERTICAL',
-                   '    CENTERLINE AND ITS MIDPLANE.',
-                   '3. PART ORIGIN IS AT THE CENTER OF R24 AND',
-                   '    R36, ON THE MIDPLANE.'])
-s.title_block('YOKE', 'ME1670 A1', 'M. JACOBSON  DEC 2026', scale='1.5:1')
+s.iso(body.val(), (330, 14, 90, 84))
+s.notes(262, 110, ['1. INTERPRET PER ASME Y14.5-2018.',
+                   '2. PART IS SYMMETRIC ABOUT THE',
+                   '    VERTICAL CENTERLINE AND ITS',
+                   '    MIDPLANE.',
+                   '3. PART ORIGIN IS AT THE CENTER',
+                   '    OF R24 AND R36, ON THE',
+                   '    MIDPLANE.'], size=4.6)
+s.title_block('YOKE', 'ME1670 A1', 'M. JACOBSON  DEC 2026', scale='1:1')
 s.save(OUT, 'Yoke_Multiview', 'Yoke multiview drawing')
