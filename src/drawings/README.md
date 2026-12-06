@@ -5,7 +5,7 @@ Locked in Dec 5, 2026 from the V-Block drawing (`src/a1_vblock/vblock_drawing.py
 ## Process
 
 1. **Get the geometry.**
-   - From Marty's model when there is one: read mass properties and the key dimensions.
+   - From Marty's model when there is one: read its features, dimensions, faces and edges, and mass properties. Work in the SolidWorks window he already has open and switch to the part there. Never start a new SolidWorks instance to open a file (Marty, Dec 5).
    - Otherwise from the existing drawing: render it at 400 dpi, measure in pixels, and check every printed dimension against the measurement before trusting any of it.
    - Record the geometry as constants at the top of the drawing script, in part coordinates with the part origin where the model has it.
 2. **Write the script** in the lesson's folder (`src/<lesson>/<part>_drawing.py`), importing `drawkit`. The script is the master copy of the drawing.
