@@ -193,6 +193,8 @@ Do not duplicate these. Match them.
 | spherical_diameter | SØ and SR for spheres |
 | tolerance_where_it_matters | Tolerance only on controlled dimensions |
 | notes_explain_fits | Notes block that says what each feature fits |
+| rectangular_hole_pattern | Centerlines tie a rectangular hole pattern, spacing given directly |
+| bolt_circle_pattern | Bolt circle as a centerline circle, one diameter, EQSP |
 
 Candidates not yet drawn: dimensions on the isometric view, chamfer callouts, how clearance absorbs stacked tolerances, hatched view with no cutting plane, diameter symbol on a slot width.
 
