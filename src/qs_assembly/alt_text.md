@@ -1,0 +1,80 @@
+# QS Coilover: Assembly, alt text
+
+Library icons (swi_) use alt="" because the tool name follows them. Badges use their number as alt.
+
+- `qsasm_QS_Coilover_Assembly_BOM.png`: Assembly drawing of the QS Coilover with balloons 1 to 6 and the bill of materials: 1 Cylinder, 2 Rod, 3 Rod End, 4 Spring Seat, 5 Preload Nut, 6 Spring.
+- `qsasm_asm_phase2_place.png`: Phase 1, Place. Step 1, place the Cylinder with the green check and give it a color.
+- `qsasm_asm_phase2_rod.png`: Phase 2, Rod group. Step 2 Rod to Cylinder, Concentric. Step 3 Rod End to Rod, Concentric and Coincident. Step 4 stop the twist, Coincident Right planes. Step 5 Spring Seat to Rod End, Concentric and Coincident.
+- `qsasm_asm_phase2_nut.png`: Phase 3, Preload nut. Step 6 nut on the Cylinder with temporary axes Coincident. Step 7 clear the threads in a section view. Step 8 Screw mate, 3 mm per revolution. Step 9 Distance 150 from the cylinder front to the flat back of the nut.
+- `qsasm_asm_phase2_spring.png`: Phase 4, Spring. Step 10 spring Sketch1 Concentric to the rod. Step 11 two Tangent mates, flats to the seats. Done, 6 parts, 2454.7 g.
+- `qsasm_asm_pic_01.png`: Result. The Cylinder alone, fixed at the assembly origin.
+- `qsasm_a01_insert.png`: Insert Component PropertyManager with Cylinder in the list, configuration Default, and the gray Cylinder preview. The green check is circled, and a red flag in the empty graphics area reads Do not click in the graphics area to place it, with a red arrow pointing to the green check.
+- `qsasm_asm_anchor.png`: Avoid, a base plate Fixed at an angle, its own origin and planes shown in orange well away from the assembly origin and planes shown in blue, with an empty Mates folder. Preferred, the part origin and planes coincide with the assembly origin and planes, held by three Coincident mates to the Front, Top and Right planes.
+- `qsasm_a01_placed.png`: The Cylinder placed, with (f) Cylinder in the FeatureManager tree marked.
+- `qsasm_a01_appear.png`: Appearances tab with the Aluminum folder marked and a green arrow dragging blue anodized aluminum onto the gray Cylinder.
+- `qsasm_a01_popup.png`: Appearance target pop-up over the highlighted Cylinder. A zoomed inset shows the pop-up icons with the yellow part icon, labeled Cylinder, circled.
+- `qsasm_a01_colored.png`: The Cylinder in blue anodized aluminum.
+- `qsasm_asm_pic_04.png`: Result. The Rod inside the Cylinder bore.
+- `qsasm_a02_rod_in.png`: The blue Cylinder with the Rod dropped beside it, not mated yet. Rod is listed in the tree with a minus sign because it can still move.
+- `qsasm_a02_pick1.png`: Mate PropertyManager open with the Cylinder bore face in Mate Selections. The Cylinder is see-through with the bore highlighted, and the Rod still sits beside it. The Mate tool, the bore face, Mate Selections and the Rod face are marked 1 to 4.
+- `qsasm_a02_conc.png`: Mate PropertyManager with the bore face and the Rod face in Mate Selections and Concentric marked, with the Rod previewed inside the see-through Cylinder.
+- `qsasm_mates_concentric.png`: Concentric card. Before, a bolt floats beside and tilted from a hole in a block. After, the bolt is lined up on the hole's axis, a blue dash-dot line. Slide X, Slide Z, Turn X and Turn Z are removed, so 4 of 6. Slide Y and Turn Y stay free. Uses shown, a bolt in a hole, a shaft through a bearing, and a wheel on an axle, each removing 4.
+- `qsasm_asm_edge_face.png`: Two views of a stepped ring like the Spring Seat. Avoid, the circular edge of its hole is selected for a mate, shown as a thin blue line and circled in red, and Mate Selections lists Edge&lt;1&gt;@Spring Seat-1 in red. Preferred, the round face of the hole is selected, shaded blue, and Mate Selections lists Face&lt;1&gt;@Spring Seat-1 in green.
+- `qsasm_a02_done.png`: The Rod concentric with the Cylinder bore.
+- `qsasm_asm_pic_05.png`: Result. The Rod End on the end of the Rod.
+- `qsasm_a03_placed.png`: The gray Rod End sits off to the side of the Rod, its flange and bore facing the viewer. An orange curved arrow labeled Wheel drag shows rotating the view.
+- `qsasm_a03_pick1.png`: Mate PropertyManager with the Rod End bore face in Mate Selections. The Rod End is see-through with the bore wall highlighted in blue and circled. The Rod round face, still apart from the Rod End, is circled as the next pick.
+- `qsasm_a03_conc.png`: Mate PropertyManager with the Rod End bore face and the Rod face in Mate Selections and Concentric marked. The see-through Rod End is previewed on the end of the Rod.
+- `qsasm_asm_mate_flip.png`: An isometric hinge whose two leaves have knuckles side by side on the pin, with an Angle mate between the leaf faces, and four side views looking along the pin. As mated, the leaf is at 30 degrees. Flip Dimension mirrors it to minus 30 degrees. Flipping Mate Alignment gives 150 degrees, which is 180 minus 30. Both flipped gives 210 degrees, a half turn from 30.
+- `qsasm_a03_pulled.png`: The Rod End on the Rod axis, pulled back to leave a gap past the rod tip. A green arrow labeled Drag shows the Rod End being dragged away along the Rod.
+- `qsasm_a03_bottom.png`: Mate PropertyManager open with one face in Mate Selections. Looking into the see-through Rod End, the flat bottom of the bore is highlighted in blue and circled.
+- `qsasm_a03_tip.png`: The view rotated so the flat end of the Rod faces the viewer through the gap, with the end face circled and a tooltip naming Boss-Extrude1 of Rod. An orange curved arrow labeled Wheel drag shows rotating the view.
+- `qsasm_a03_coinc.png`: Mate PropertyManager with the bore bottom and the Rod end face in Mate Selections and Coincident marked, with the Rod End previewed seated on the Rod.
+- `qsasm_mates_coincident.png`: Coincident card. Before, a tilted block floats above a plate with the block's bottom face and the plate's top face selected. After, the block sits flat on the plate, still at its old position and turn. Six tiles show Slide Y, Turn X and Turn Z removed, so 3 of 6. Uses shown, face to face on a bracket and plate (removes 3), axis to axis on a bolt and hole (removes 4), and origin to origin on a block and plate (removes 3).
+- `qsasm_a03_seated.png`: The Rod End seated on the end of the Rod.
+- `qsasm_asm_dof.png`: A hinge with two leaves whose knuckles sit side by side on the pin. Avoid, held only by a Concentric mate, with a green arrow showing it rotates and red arrows showing the moving leaf can also slide along the pin, shown slid apart. Preferred, Concentric plus Coincident between the knuckle ends, with only the rotation arrow.
+- `qsasm_asm_pic_06.png`: Result. Both eyes line up.
+- `qsasm_a03_flyout.png`: Close-up of the top left of the graphics area with the Mate PropertyManager open. The small arrow in front of Assem3 is circled and labeled Click.
+- `qsasm_a03_planes.png`: Mate with the fly-out FeatureManager tree open, the Cylinder Right Plane marked, and the Coincident preview.
+- `qsasm_a03_aligned.png`: The Rod End eye lined up with the Cylinder eye.
+- `qsasm_asm_plane_mates.png`: Both panels show each part's origin, orange for the bracket and purple for the shaft. Avoid, a bracket and a shaft whose Concentric and Coincident mates show red errors after the hole was remade with Hole Wizard, with the shaft and its origin left out of position. Preferred, both origins sit on the hole axis and three Coincident mates between the parts' Right, Top and Front planes hold the shaft in place.
+- `qsasm_asm_pic_07.png`: Result. The Spring Seat against the back of the Rod End.
+- `qsasm_a04_pick.png`: Graphics area with the dark Spring Seat floating above the Rod, its C shaped opening facing left, and the Rod End and blue Cylinder below. The round outer rim of the seat, highlighted blue, is outlined and shown enlarged in an inset where it is circled and marked 1, and the round face of the Rod is circled and marked 2.
+- `qsasm_a04_floor.png`: The Spring Seat slid onto the Rod beside the Rod End, with the flat floor inside the seat, a narrow ring around the hole, highlighted in blue.
+- `qsasm_a04_coinc.png`: Mate PropertyManager with Coincident marked between the seat floor and the back of the Rod End, seen through the transparent seat.
+- `qsasm_asm_pic_08.png`: Result. The Preload Nut on the Cylinder.
+- `qsasm_a05_placed.png`: The red Preload Nut dropped near the assembly.
+- `qsasm_asm_temp_axes.png`: A bracket with a shaft through its hole and a dashed temporary axis running through both. The mates list shows Coincident1 between Axis1 of the hole and Axis2 of the shaft, and Coincident2 between their Front planes.
+- `qsasm_a05_axes2.png`: Mate PropertyManager open with Axis&lt;1&gt;@Cylinder&lt;1&gt; in Mate Selections, marked 2. The Cylinder is see-through with its temporary axis shown as a blue dash-dot line down the middle, and the red Preload Nut sits off to the side with its own axis showing through the bore. Zoomed insets circle the Cylinder axis, marked 1, and the nut axis, marked 3.
+- `qsasm_asm_hover_axes.png`: Three parts, each with the pointer hovering over a round face shaded orange and its temporary axis shown as a blue dash-dot line: a block with a rounded corner fillet, a block with an extruded cut hole, and a stepped shaft with a keyway. Each cursor is labeled Hover.
+- `qsasm_asm_pic_09.png`: Result. Section view, nut threads sitting in the Cylinder threads.
+- `qsasm_a05_section.png`: Section View PropertyManager with the Section 1 plane buttons and Right Plane marked, the offset distance marked, and the green check marked. In the graphics area the assembly is cut along the Right Plane, and a green arrow labeled Drag shows dragging the orange arrow handle to slide the cut.
+- `qsasm_a05_clear.png`: Section close-up, the red nut threads overlapping the blue Cylinder threads, with the overlap shaded dark.
+- `qsasm_a05_clash.png`: Section close-up after moving the nut, the threads nest with no overlap.
+- `qsasm_asm_pic_10.png`: Result. The nut threaded onto the Cylinder.
+- `qsasm_a05_screw.png`: Mate PropertyManager Mechanical tab with Screw, two faces, and 3.00 mm per revolution marked.
+- `qsasm_asm_redundant.png`: Avoid, a Mates folder with three Coincident mates plus a Parallel1 mate in red, and the assembly Over Defined. Preferred, the same three Coincident mates only, Fully Defined.
+- `qsasm_asm_pic_12.png`: Result. The nut 150 mm from the front of the Cylinder.
+- `qsasm_a05_distance.png`: Mate PropertyManager with two faces and Distance 150 marked.
+- `qsasm_mates_distance.png`: Distance card. Before, a tilted block floats high above a plate with the block's bottom face and the plate's top face selected. After, the block is level with a 12 gap. Slide Y, Turn X and Turn Z are removed, so 3 of 6. Uses shown, a 0.3 clearance gap, a part placed 25 from an edge, and two plates spaced 20 apart on standoffs, each removing 3.
+- `qsasm_asm_pic_13.png`: Result. The spring centered on the rod.
+- `qsasm_a06_placed.png`: The Spring dropped beside the assembly.
+- `qsasm_a06_pulled.png`: The Rod End pulled out, leaving room for the spring.
+- `qsasm_a06_conc.png`: Mate PropertyManager with Concentric between the spring Sketch1 line and the Rod.
+- `qsasm_asm_pic_14.png`: Result. Both spring flats seated, one on the Spring Seat and one on the nut.
+- `qsasm_a06_seatface.png`: Close-up of the Spring Seat dished side with only the narrow flat outer ring highlighted in blue. The Rod passes through the center.
+- `qsasm_a06_tan_seat.png`: Mate PropertyManager with Tangent between the seat flat and the spring end.
+- `qsasm_mates_tangent.png`: Tangent card. Before, a cylinder floats above a plate with its axis pitched up. After, it rests on the plate with a line of contact. Slide Y and Turn X are removed, so 2 of 6. Uses shown, a wheel on a track (removes 2), a ball on a surface (removes 1), and two touching rollers (removes 2).
+- `qsasm_a06_nutface.png`: Close-up of the red Preload Nut with only the narrow flat ring between the slots highlighted in blue, on the side facing the spring.
+- `qsasm_a06_tan_pick.png`: Mate PropertyManager with the nut face in Mate Selections. The view is rotated to show the spring end coil next to the see-through nut, with the coil highlighted and circled, a tooltip naming Revolve1 of Spring, and an orange arrow labeled Wheel drag.
+- `qsasm_a06_tan_nut.png`: Mate PropertyManager with the nut face and the spring end coil in Mate Selections and Tangent marked. The end coil, highlighted, sits against the spring side of the nut.
+- `qsasm_a06_hide.png`: Context toolbar on Sketch1. A zoomed inset shows the toolbar with the Hide icon, an eye with a slash, circled.
+- `qsasm_a06_axes.png`: View menu, Hide/Show submenu with Temporary Axes marked.
+- `qsasm_a06_done.png`: The finished coilover with no sketches or axes showing.
+- `qsasm_a07_picker.png`: Context toolbar on the Spring with the configuration list open, Compressed, Preloaded and Uncompressed.
+- `qsasm_a07_comp.png`: Right view, Compressed spring, the coilover at its shortest.
+- `qsasm_a07_unc.png`: Right view, Uncompressed spring, the coilover at its longest.
+- `qsasm_a07_pre.png`: Right view, Preloaded spring.
+- `qsasm_a08_menu.png`: The SolidWorks File menu open over the coilover assembly, with File marked 1 and Pack and Go marked 2.
+- `qsasm_a08_dialog.png`: Pack and Go dialog listing QS Coilover Assembly-Tutorial.SLDASM and its six parts, Cylinder, Preload Nut, Rod, RodEnd, Spring Seat and Spring, all checked, marked 1. A zoomed inset shows Total: 7, marked 2.
+- `qsasm_a08_zip.png`: Pack and Go dialog with Save as zip file checked, marked 1. A zoomed inset of the path shows the file name QS Coilover Assembly-Tutorial.zip, marked 2. The Browse button is marked 3 and the Save button is marked 4.

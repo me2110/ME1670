@@ -15,7 +15,7 @@ a02_rod_in.png|The blue Cylinder with the Rod dropped beside it, not mated yet. 
 a02_pick1.png|Mate PropertyManager open with the Cylinder bore face in Mate Selections. The Cylinder is see-through with the bore highlighted, and the Rod still sits beside it. The Mate tool, the bore face, Mate Selections and the Rod face are marked 1 to 4.
 a02_conc.png|Mate PropertyManager with the bore face and the Rod face in Mate Selections and Concentric marked, with the Rod previewed inside the see-through Cylinder.
 mates_concentric.png|Concentric card. Before, a bolt floats beside and tilted from a hole in a block. After, the bolt is lined up on the hole's axis, a blue dash-dot line. Slide X, Slide Z, Turn X and Turn Z are removed, so 4 of 6. Slide Y and Turn Y stay free. Uses shown, a bolt in a hole, a shaft through a bearing, and a wheel on an axle, each removing 4.
-a04_edge.png|Avoid. An edge of the Spring Seat is picked instead of a face, circled in red.
+asm_edge_face.png|Two views of a stepped ring like the Spring Seat. Avoid, the circular edge of its hole is selected for a mate, shown as a thin blue line and circled in red, and Mate Selections lists Edge&lt;1&gt;@Spring Seat-1 in red. Preferred, the round face of the hole is selected, shaded blue, and Mate Selections lists Face&lt;1&gt;@Spring Seat-1 in green.
 a02_done.png|The Rod concentric with the Cylinder bore.
 asm_pic_05.png|Result. The Rod End on the end of the Rod.
 a03_placed.png|The gray Rod End sits off to the side of the Rod, its flange and bore facing the viewer. An orange curved arrow labeled Wheel drag shows rotating the view.
@@ -41,7 +41,7 @@ a04_coinc.png|Mate PropertyManager with Coincident marked between the seat floor
 asm_pic_08.png|Result. The Preload Nut on the Cylinder.
 a05_placed.png|The red Preload Nut dropped near the assembly.
 asm_temp_axes.png|A bracket with a shaft through its hole and a dashed temporary axis running through both. The mates list shows Coincident1 between Axis1 of the hole and Axis2 of the shaft, and Coincident2 between their Front planes.
-a05_axes.png|Mate PropertyManager with Coincident marked between the nut temporary axis and the Cylinder temporary axis.
+a05_axes2.png|Mate PropertyManager open with Axis&lt;1&gt;@Cylinder&lt;1&gt; in Mate Selections, marked 2. The Cylinder is see-through with its temporary axis shown as a blue dash-dot line down the middle, and the red Preload Nut sits off to the side with its own axis showing through the bore. Zoomed insets circle the Cylinder axis, marked 1, and the nut axis, marked 3.
 asm_hover_axes.png|Three parts, each with the pointer hovering over a round face shaded orange and its temporary axis shown as a blue dash-dot line: a block with a rounded corner fillet, a block with an extruded cut hole, and a stepped shaft with a keyway. Each cursor is labeled Hover.
 asm_pic_09.png|Result. Section view, nut threads sitting in the Cylinder threads.
 a05_section.png|Section View PropertyManager with the Section 1 plane buttons and Right Plane marked, the offset distance marked, and the green check marked. In the graphics area the assembly is cut along the Right Plane, and a green arrow labeled Drag shows dragging the orange arrow handle to slide the cut.

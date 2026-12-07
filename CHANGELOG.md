@@ -27,6 +27,12 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 - **v4 built Dec 2** (`Canvas Exports/ME1670_Spring2027_build_v4.imscc`, 374 MB). Verify passed: every XML file parses, every link and file resolves, every image has alt text, and no new dashes. The inventory is in `builds/v4_inventory.csv`.
 - s90 found that the completion surveys and certificate claims had no Mastery Paths override, so every student would have seen, and been zeroed on, other tracks' surveys. That is fixed in the build.
 
+## v4 (in progress), Dec 7
+
+- `steps/s19_qs_assembly_v4.py`: QS Coilover: Assembly gets Step 12, Pack and Go (save, File > Pack and Go, check Total 7, Save as zip file, check the zip, upload it in QS Completion), with red warnings that an assembly file holds only links to its parts and that a zip made in File Explorer leaves parts behind. Step headers read "of 12". The step 2 hint becomes "When applying mates, select faces, planes or axes, never edges" with the avoid/preferred figure `asm_edge_face` in place of the a04_edge screenshot. Step 6.3 is reshot (a05_axes2) with zoomed insets on the Cylinder and nut axes. The page's Assembly Dos and Don'ts link, empty in v3, now resolves. Page master: `qs_assembly/canvas_body.html` from `asm_page_bundle.py`. Test build Dec 7: verify passed.
+- `steps/s20_asm_dd_faces.py`: SolidWorks Assembly Dos and Don'ts gets item 6, Select faces, planes or axes, never edges, with the `asm_edge_face` figure (`dd_figkit/figs_edge.py`). Items 6 to 19 become 7 to 20. Test build Dec 7: verify passed.
+- `rectangular_hole_pattern.png` and `bolt_circle_pattern.png` (s18) were missing from `build-figures/`. Both were regenerated from `drawing_bp/figs_hole_patterns.py` and added on Dec 7.
+
 ## v5 (Dec 4, 2026)
 
 Package: `Canvas Exports/ME1670_Spring2027_build_v5.imscc` (394 MB, sha256 f63626487ca59c68...), built from main at cba798f against `mj151-sandbox-20261118-export_v3live.imscc`. Figure dir: `Canvas Build/build-figures/` (13 PNGs: the two spline figures, taken unchanged from the v4 package, and the 11 Individual Project figures). Verify passed. Not yet imported.

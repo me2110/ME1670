@@ -123,9 +123,7 @@ def shot(name,src,box,items,scale=1.0,R=None):
         d2=ImageDraw.Draw(out); a0=((zb[0]-box[0])*scale,(zb[1]-box[1])*scale); a1=((zb[2]-box[0])*scale,(zb[3]-box[1])*scale)
         cx0,cy0=(a0[0]+a1[0])/2,(a0[1]+a1[1])/2; cx1,cy1=ox+zi.width/2,oy+zi.height/2
         vx,vy=cx1-cx0,cy1-cy0; t=min(((a1[0]-a0[0])/2)/abs(vx) if vx else 1e9,((a1[1]-a0[1])/2)/abs(vy) if vy else 1e9); cx0,cy0=cx0+vx*t,cy0+vy*t
-        lo=Image.new('RGBA',(out.width*SS,out.height*SS),(0,0,0,0)); ld=ImageDraw.Draw(lo); q=[(cx0*SS,cy0*SS),(cx1*SS,cy1*SS)]   # Dec 6: leader antialiased
-        ld.line(q,fill=WHITE,width=(lw+3)*SS); ld.line(q,fill=RED,width=max(2,lw-1)*SS)
-        out=Image.alpha_composite(out.convert('RGBA'),lo.resize(out.size,Image.LANCZOS)).convert('RGB'); d2=ImageDraw.Draw(out)
+        d2.line([(cx0,cy0),(cx1,cy1)],fill=WHITE,width=lw+3); d2.line([(cx0,cy0),(cx1,cy1)],fill=RED,width=max(2,lw-1))
         d2.rectangle([a0,a1],outline=RED,width=max(2,lw-1))
         d2.rectangle([ox-5,oy-5,ox+zi.width+4,oy+zi.height+4],fill=WHITE); d2.rectangle([ox-3,oy-3,ox+zi.width+2,oy+zi.height+2],fill=RED)
         out.paste(zi,(int(ox),int(oy)))
@@ -217,6 +215,12 @@ PG=[('a08_menu','12-01 19_20_51',(f(150)[0],f(60)[0],f(700)[0],f(612)[0]),[('c',
     ('a08_zip','12-01 19_22_40',(f(217)[0],f(40)[0],f(1239)[0],f(738)[0]),[('c',1,*f(236,593,10),0,1,1.3),('z',2,*f(745,566),26,*f(190,16),120,300,2.2,1,0),('c',3,*f(1041,566,16),0,-1,1.2),('c',4,*f(1076,716,16),-1,0,1.3)],0.72)]
 if __name__=='__main__':
     for n,t,b,it,sc in PG: print(n,shot(n,D%t,tuple(int(v) for v in b),it,sc))
+
+# Dec 7: Marty's capture for 6.3, axes picked in the Mate command (1513x957)
+AX63=('a05_axes2','/mnt/user-data/uploads/e9d39b7d-image.png',(0,0,1513,957),
+      [('z',1,620,808,22,70,40,175,125,2.3,1,0),('r',2,36,347,225,392,'r'),('z',3,1242,489,20,60,40,430,125,2.3,1,0)],0.638)
+if __name__=='__main__':
+    n,src,b,it,sc=AX63; print(n,shot(n,src,b,it,sc))
 # ===== build.py =====
 from layout import *
 V=val
@@ -225,7 +229,7 @@ def P(src,a,div=1,border=True):
     alt.append(f'{src}|{a}'); return nat(src,a,border,div)
 def DD(src,a): alt.append(f'{src}|{a}'); return f'<p style="margin: 8px 0 0 0;">{img(src,a,900)}</p>'
 def R(n,a): return P(f'asm_pic_{n:02d}.png',a,2,False)
-HINT='Select faces, planes or axes, never edges. An edge mate breaks as soon as a chamfer or fillet on that edge changes. Press X to turn on the {{selection_filter__filter_faces}}Faces filter so only faces can be picked.<br />Filters stay on until you turn them off. Press X again, or press F5 to open the Selection Filter toolbar and click {{selection_filter__clear_all_filters}}Clear All Filters. If you suddenly cannot pick something, check the filters first.'
+HINT='When applying mates, select faces, planes or axes, never edges. An edge mate breaks as soon as a chamfer or fillet on that edge changes. Press X to turn on the {{selection_filter__filter_faces}}Faces filter so only faces can be picked.<br />Filters stay on until you turn them off. Press X again, or press F5 to open the Selection Filter toolbar and click {{selection_filter__clear_all_filters}}Clear All Filters. If you suddenly cannot pick something, check the filters first.'
 
 out.append('<p>An <strong>assembly</strong> puts finished parts together and tells SolidWorks how they touch. Each <strong>mate</strong> removes some of a part\'s freedom to slide or turn, until it can only move the way the real part moves. Read the <a href="/courses/593354/pages/assembly-dos-and-donts">Assembly Dos and Don\'ts</a> before you start.</p>')
 out.append(P('QS_Coilover_Assembly_BOM.png','Assembly drawing of the QS Coilover with balloons 1 to 6 and the bill of materials: 1 Cylinder, 2 Rod, 3 Rod End, 4 Spring Seat, 5 Preload Nut, 6 Spring.',1,False))
@@ -260,7 +264,7 @@ b.step('2.1',['{{assembly__insert_components}}Insert Components on the Assembly 
 b.step('2.2',['{{assembly__mate}}Mate on the Assembly tab. The Mate PropertyManager opens on the left.','Click the bore face inside the Cylinder. The Cylinder turns see-through so you can see the bore.','It shows up in Mate Selections.','Click the round face of the Rod.'],P('a02_pick1.png','Mate PropertyManager open with the Cylinder bore face in Mate Selections. The Cylinder is see-through with the bore highlighted, and the Rod still sits beside it. The Mate tool, the bore face, Mate Selections and the Rod face are marked 1 to 4.'))
 b.step('2.3',['Both faces are listed. The Rod jumps into the bore as a preview.','{{mates__concentric}}Concentric is picked for you.','{{standard__ok}}Green check.'],P('a02_conc.png','Mate PropertyManager with the bore face and the Rod face in Mate Selections and Concentric marked, with the Rod previewed inside the see-through Cylinder.'))
 b.note('tip','{{mates__concentric}}<strong>New mate: Concentric.</strong> What it does and what it removes. More in Introduction to Mates.'+DD('mates_concentric.png',"Concentric card. Before, a bolt floats beside and tilted from a hole in a block. After, the bolt is lined up on the hole's axis, a blue dash-dot line. Slide X, Slide Z, Turn X and Turn Z are removed, so 4 of 6. Slide Y and Turn Y stay free. Uses shown, a bolt in a hole, a shaft through a bearing, and a wheel on an axle, each removing 4."))
-b.note('hint',HINT+'<br />'+P('a04_edge.png','Avoid. An edge of the Spring Seat is picked instead of a face, circled in red.'))
+b.note('hint',HINT+DD('asm_edge_face.png','Two views of a stepped ring like the Spring Seat. Avoid, the circular edge of its hole is selected for a mate, shown as a thin blue line and circled in red, and Mate Selections lists Edge&lt;1&gt;@Spring Seat-1 in red. Preferred, the round face of the hole is selected, shaded blue, and Mate Selections lists Face&lt;1&gt;@Spring Seat-1 in green.'))
 b.step('2.4',['The Rod sits in the bore.'],P('a02_done.png','The Rod concentric with the Cylinder bore.'),nb=0)
 out.append(b.html())
 
@@ -303,7 +307,7 @@ b=Box('6. Nut on the Cylinder','Preload nut · Step 6 of 12','m')
 b.pair(R(8,'Result. The Preload Nut on the Cylinder.'),'','{{mates__coincident}}<strong>Coincident axes, temporary.</strong> Lines the nut up with the cylinder so you can see the threads. You delete it in step 8.')
 b.step('6.1',['{{assembly__insert_components}}Insert Components on the Assembly tab. Click Browse, pick Preload Nut.SLDPRT, click Open.','Leave Configuration on Default.','Click in an open spot beside the Cylinder to drop it. Color it.'],P('a05_placed.png','The red Preload Nut dropped near the assembly.'),nb=0)
 b.step('6.2',['View > Hide/Show > {{view__view_temporary_axes}}Temporary Axes turns on the axis of every round face.'],DD('asm_temp_axes.png','A bracket with a shaft through its hole and a dashed temporary axis running through both. The mates list shows Coincident1 between Axis1 of the hole and Axis2 of the shaft, and Coincident2 between their Front planes.'),nb=0)
-b.step('6.3',['{{assembly__mate}}Mate. Click the dashed axis line through the nut, then the dashed axis line through the Cylinder. Press X first if the Faces filter is on, or the axes cannot be picked.','{{mates__coincident}}Coincident.','{{standard__ok}}Green check.'],P('a05_axes.png','Mate PropertyManager with Coincident marked between the nut temporary axis and the Cylinder temporary axis.'))
+b.step('6.3',['{{assembly__mate}}Mate. Click the dashed blue axis line that runs through the middle of the Cylinder. Press X first if the Faces filter is on, or the axes cannot be picked.','Mate Selections shows Axis&lt;1&gt;@Cylinder&lt;1&gt;. If it says Face or Edge, right-click it, choose Clear Selections and click the line again.','Click the dashed axis line through the middle of the nut.','{{mates__coincident}}Coincident.','{{standard__ok}}Green check.'],P('a05_axes2.png','Mate PropertyManager open with Axis&lt;1&gt;@Cylinder&lt;1&gt; in Mate Selections, marked 2. The Cylinder is see-through with its temporary axis shown as a blue dash-dot line down the middle, and the red Preload Nut sits off to the side with its own axis showing through the bore. Zoomed insets circle the Cylinder axis, marked 1, and the nut axis, marked 3.'),nb=3)
 b.note('tip','<strong>Pro tip.</strong> You can skip the menu. Hover over any round face and its axis appears. Click it to use it in a mate.'+DD('asm_hover_axes.png','Three parts, each with the pointer hovering over a round face shaded orange and its temporary axis shown as a blue dash-dot line: a block with a rounded corner fillet, a block with an extruded cut hole, and a stepped shaft with a keyway. Each cursor is labeled Hover.'))
 b.note('tip','The threaded Cylinder is slow to redraw. Right-click it and switch to the nothread configuration while you rotate. Switch back to Default for the thread steps.')
 out.append(b.html())
@@ -665,7 +669,10 @@ Output: /mnt/user-data/outputs/qs-coilover-assembly/{canvas_body.html, images/, 
 Page images get the qsasm_ prefix (asm_ belongs to Assembly Dos and Don'ts). Library icons keep swi_ names (shared SW Icons folder)."""
 import re, os, shutil
 OUT='/mnt/user-data/outputs/qs-coilover-assembly'
-shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT+'/images')
+os.makedirs(OUT+'/images', exist_ok=True)
+for _f in os.listdir(OUT+'/images'):
+    try: os.remove(OUT+'/images/'+_f)
+    except OSError: pass
 body=open('body.html').read()
 used=sorted(set(re.findall(r'src="images/([^"]+)"',body)))
 ren={f:(f if f.startswith('swi_') else 'qsasm_'+f) for f in used}
