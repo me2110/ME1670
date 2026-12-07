@@ -237,3 +237,17 @@ def write_qti(x, qid, title, items, attempts=1):
     wr(os.path.join(x, 'non_cc_assessments', qid + '.xml.qti'), body)
     p = os.path.join(x, qid, 'assessment_qti.xml')
     if os.path.exists(p): wr(p, body.replace('http://www.imsglobal.org/xsd/ims_qtiasiv1p2p1.xsd', 'http://www.imsglobal.org/profile/cc/ccv1p1/ccv1p1_qtiasiv1p2p1_v1p0.xsd'))
+
+
+def q_numeric(prompt_html, answer, margin, pts=1.0):
+    """Canvas numerical question: exact answer with an error margin (answer +/- margin scores full points)."""
+    lo, hi = answer - margin, answer + margin
+    return (f'      <item ident="{gid()}" title="Question">\n' + _meta('numerical_question', pts) +
+            '        <presentation>\n' + _mat(prompt_html) +
+            '          <response_str ident="response1" rcardinality="Single">\n            <render_fib fibtype="Decimal">\n'
+            '              <response_label ident="answer1"/>\n            </render_fib>\n          </response_str>\n        </presentation>\n'
+            + _RES + '          <respcondition continue="No">\n            <conditionvar>\n              <or>\n'
+            f'                <varequal respident="response1">{answer}</varequal>\n                <and>\n'
+            f'                  <vargte respident="response1">{lo:.4f}</vargte>\n                  <varlte respident="response1">{hi:.4f}</varlte>\n'
+            '                </and>\n              </or>\n            </conditionvar>\n            <setvar action="Set" varname="SCORE">100</setvar>\n'
+            '          </respcondition>\n        </resprocessing>\n      </item>\n')

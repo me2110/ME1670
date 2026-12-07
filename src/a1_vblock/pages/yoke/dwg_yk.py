@@ -1,0 +1,11 @@
+from dwg3 import crop, full
+Y = 'lib/yk_dw.png'; FV = (55, 95, 242, 262); TV = (25, 18, 215, 100)
+print(full(Y, 'images/yk_dwg_full.png'))
+print(crop(Y, FV, [(188.5, 131.4, 14, 9), (188.5, 143.4, 14, 9)], 420, 'images/yk_dwg_ring.png'))
+print(crop(Y, TV, [(201.6, 62, 10, 9)], 420, 'images/yk_dwg_thick.png'))
+print(crop(Y, FV, [(69.6, 188, 10, 9), (130, 251.8, 10, 9)], 420, 'images/yk_dwg_base.png'))
+print(crop(Y, FV, [(130, 235, 10, 9), (188.5, 143.4, 14, 9)], 420, 'images/yk_dwg_slot.png'))
+print(crop(Y, FV, [(200.9, 199.4, 22, 9), (130, 218.4, 10, 9)], 420, 'images/yk_dwg_feet.png'))
+print(crop(Y, (25, 18, 242, 262), [(130, 84.4, 10, 9), (225.7, 166, 10, 9)], 340, 'images/yk_dwg_tab.png'))
+print(crop(Y, FV, [(192.4, 160, 22, 9)], 420, 'images/yk_dwg_fillet.png'))
+print(crop(Y, TV, [(78, 31.6, 64, 9), (90, 39.9, 42, 9), (180.3, 66.4, 10, 9)], 420, 'images/yk_dwg_hole.png'))
