@@ -1,0 +1,81 @@
+vb_dwg_full.png|V-block multiview drawing, dimensions in mm, third angle. Front view: 60 square, two V-grooves 40 wide and 20 deep with 80 degrees between the walls, and two side slots 12 tall, 6 deep, 24 up from the bottom. Right view: 100 long. Isometric view at top right.
+vb_build.png|The build in five steps, from block to finished V-block, 1996.55 g in AISI 1020.
+vb_s1_new.png|New SOLIDWORKS Document dialog with Part circled as 1 and OK circled as 2.
+vb_s2_units.png|Status bar unit menu open, with MMGS on the status bar circled as 1 and MMGS (millimeter, gram, second) in the menu marked 2.
+vb_s3_options.png|System Options, Sketch page. The Options gear is circled as 1, Sketch in the list is marked 2, Enable on screen numeric input on entity creation is marked 3, Create dimension only when value is entered is marked 4, and OK is circled as 5.
+pm_dont_panic_rocket.png|Two views of a rocket. Left, the whole part with nose cone, band, fins and nozzle. Right, only the plain cylinder of the body is solid, labeled Feature 1, Extruded Boss, with the other features faded behind it.
+vb_pic_1.png|Result. A plain 60 by 60 by 100 block.
+vb_dwg_block.png|Drawing crops. Front view with the 60 height and 60 width highlighted, and the right view with the 100 length highlighted.
+vb_f1_sketch.png|Front Plane selected in the tree and marked 1, the plane shown in the graphics area, and the Sketch button circled as 2.
+vb_f1_flyout.png|Rectangle flyout arrow circled as 1, with Center Rectangle marked 2 in the open list.
+vb_f1_origin.png|Center Rectangle active. A zoomed inset shows the cursor on the origin with the yellow coincident decoration, circled.
+pm_origin_symmetry.png|Avoid, a 60 by 30 plate with the origin at the bottom left corner and two diameter 8 holes located 10 and 50 from the left edge, in red. Preferred, the same plate with the origin at the center, midpoint and symmetric relations, and a single 40 dimension between the holes.
+vb_f1_60a.png|Rectangle preview growing from the origin with 60 typed in the on-screen box, circled.
+vb_f1_60b.png|The second on-screen box, circled, with 60 typed.
+vb_f1_defined.png|The 60 by 60 square, shaded, with one Equal relation glyph circled as 1 and Fully Defined in the status bar marked 2.
+pm_smart_dimension.png|Avoid, the Circle PropertyManager with radius 10 typed into the Parameters box, beside a blue circle with no dimension, Under Defined. Preferred, a black circle with a diameter 20 Smart Dimension, Fully Defined.
+vb_f1_extrude_btn.png|Features tab with the Extruded Boss/Base button circled as 1, above the fully defined 60 by 60 sketch.
+vb_f1_endcond.png|Boss-Extrude PropertyManager with the Direction 1 list marked 1 and Mid Plane marked 2.
+vb_f1_extrude.png|Boss-Extrude PropertyManager with Mid Plane marked 1, depth 100 marked 2, and the green check circled as 3. The preview block is centered on the sketch.
+vb_f1_matmenu.png|Material in the tree marked 1 and Edit Material in the right-click menu marked 2.
+vb_f1_matdlg.png|Material dialog with AISI 1020 marked 1, Apply circled as 2 and Close circled as 3.
+vb_f1_matdone.png|The block with AISI 1020 listed in the tree, marked.
+vb_f1_saveas.png|Save As dialog with the file name 2027 V-Block - Block marked 1 and Save circled as 2.
+vb_pic_2.png|Result. The block with one V-groove along the top.
+vb_dwg_v.png|Drawing crop of the front view with 2X 20, 2X 40 and 2X 80 degrees highlighted on the V-grooves.
+vb_f2_sketch.png|The block in isometric with Front Plane selected in the tree, marked 1. A zoomed inset shows the context toolbar with the Sketch icon circled as 2.
+vb_f2_normal.png|The front face of the block, square to the screen, with the sketch open.
+vb_f2_cornerfly.png|Rectangle flyout arrow circled as 1 and Corner Rectangle marked 2.
+vb_f2_cornerdraw.png|Corner rectangle being drawn. The first corner above the block is circled as 1, the second corner inside the block circled as 2, with a green arrow between them.
+pm_draw_wonky.png|Avoid, a rectangle-like sketch whose right side snapped Vertical automatically, with a red 80 degree angle dimension and the status Over Defined. Preferred, a lopsided blue four-sided sketch marked Under Defined, then the same sketch made black and Fully Defined by relations and dimensions added on purpose.
+vb_f2_wonky.png|The wonky rectangle straddling the top edge of the block, off center, with Under Defined in the status bar marked.
+vb_f2_clfly.png|Line flyout arrow circled as 1 and Centerline marked 2.
+vb_f2_clmid.png|Centerline from the origin, circled as 1, to the midpoint of the rectangle top line. A zoomed inset shows the orange top line and the midpoint decoration, circled as 2. The centerline leans about 10 degrees off vertical.
+vb_f2_vert.png|Line Properties for the leaning centerline with Vertical under Add Relations marked.
+vb_f2_vertdone.png|The rectangle now centered over the origin, with Vertical listed under Existing Relations, marked.
+vb_f2_dim40.png|Modify box over the top of the rectangle with 40 typed in the value field, marked 1, and its green check circled as 2.
+vb_f2_dim20pick.png|Dimension preview of 18.18 between the bottom line of the rectangle, circled as 1, and the top edge of the block, circled as 2. The placement point to the left is circled as 3.
+vb_f2_dim20.png|Modify box with 20 typed, field marked 1 and green check circled as 2.
+vb_f2_dim40hpick.png|Left line of the rectangle circled as 1 and the placement point farther left circled as 2.
+vb_f2_dim40h.png|Modify box with 40 typed for the rectangle height, field marked 1 and green check circled as 2.
+pm_overshoot_cut.png|Avoid, a red cut tool drawn exactly to a block's corner. After widening the block from 60 to 70, a 10 mm chunk is left standing, circled in red. Preferred, a cut tool located 20 from the right edge that runs past the part, which still clears the corner after widening.
+vb_f2_dimsdone.png|The rectangle with 40, 20 and 40 dimensions and Fully Defined in the status bar, marked.
+vb_f2_lineside.png|Line tool circled as 1. A zoomed inset shows the cursor on the right side of the rectangle above the block, with the side orange and the coincident decoration, circled as 2.
+vb_f2_linebottom.png|A zoomed inset shows the line ending on the orange bottom line with the coincident decoration, circled.
+vb_f2_lines.png|Two uneven angled lines inside the rectangle, each starting on a side at a different height above the block and ending on the bottom line.
+vb_f2_symsel.png|The left line circled as 1, the right line circled as 2 and the centerline circled as 3, with a Ctrl+click label.
+vb_f2_sym.png|Properties PropertyManager listing three lines, with Symmetric under Add Relations marked.
+vb_f2_symdone.png|The two angled lines now symmetric about the centerline.
+vb_f2_symdrag.png|The bottom end of the left line dragged along the bottom line with a green arrow labeled Drag. Both lines moved together.
+vb_f2_regions.png|The sketch with the rectangle crossed by the two angled lines, forming several overlapping closed regions.
+pm_overlap_combos.png|A square and a circle overlap to form three regions, A, B and C. Seven thumbnails show every region combination SolidWorks could extrude: A, B, C, then A plus B (the whole square), B plus C (the whole circle), A plus C (two separate bodies), and all three.
+pm_one_region.png|Three panels. Avoid, a square and a circle that overlap into three regions, with A and B shaded and picked in a Selected Contours box as Sketch1-Region 1 and Sketch1-Region 2, labeled picked by number. Acceptable, the same shape trimmed to one closed outline with the overlap kept as dashed construction, and nothing to pick in Selected Contours. Preferred, the square and the circle split into separate features, Boss-Extrude1 from Sketch1, the square, and Boss-Extrude2 from Sketch2, the circle, which overshoots into the block.
+vb_f2_trimpm.png|Trim PropertyManager with Trim to closest marked 1 and Keep trimmed entities as construction geometry marked 2.
+vb_f2_trimmed.png|After trimming, one shaded closed region shaped like a V with a flat bottom. The four trimmed pieces, now dashed construction lines, are circled 1 to 4.
+vb_f2_dragtop.png|Top end of the left line dragged down onto the top edge of the block, with a green arrow labeled Drag.
+vb_f2_anglepick.png|Angle preview of 66 degrees between the two lines. The left line is circled as 1, the right line as 2, and the placement point above as 3.
+vb_f2_angle.png|Modify box with 80 typed, field marked 1 and green check circled as 2.
+vb_f2_vdone.png|Finished V-groove sketch, 40 wide, 20 deep, 40 tall, 80 degrees between the walls, with Fully Defined in the status bar marked.
+vb_f2_cut.png|Cut-Extrude PropertyManager with Through All - Both marked 1, Direction 2 Through All marked 2, and the green check circled as 3. The red preview cuts the V through the whole block.
+vb_pic_3.png|Result. V-grooves on the top and bottom of the block.
+vb_f3_mirror.png|Mirror PropertyManager with Top Plane in Mirror Face/Plane marked 1, Cut-Extrude1 in Features to Mirror marked 2, and the green check circled as 3. The yellow preview shows the V copied to the bottom.
+pm_feature_mirror.png|Avoid, one sketch of a plate with an ear on each end, with 6 dimensions and 6 symmetric and equal relations. Preferred, an isometric solid plate with one ear modeled, the Right Plane shown as a translucent sheet, and the second ear in green labeled Mirror1.
+vb_pic_4.png|Result. A square groove along the right side.
+vb_dwg_side.png|Drawing crop of the front view with 2X 12, 24 and 2X 6 highlighted on the side slots.
+vb_f4_12a.png|Center rectangle started in empty space right of the block, center circled as 1 and the first on-screen box circled as 2 with 12 typed.
+vb_f4_12b.png|The square with the second 12 typed in its on-screen box.
+vb_f4_square.png|The 12 by 12 square off to the side, with an Equal relation glyph circled.
+vb_f4_sel.png|Center point of the square circled as 1, the right edge of the block circled as 2 with a Ctrl+click label, and Midpoint in the PropertyManager marked 3.
+vb_f4_mid.png|The square centered on the right edge of the block, with Fully Defined in the status bar marked.
+vb_f4_cut.png|Cut-Extrude PropertyManager with Through All - Both marked 1 and the green check circled as 2. The yellow preview runs the square through the length of the block.
+vb_pic_5.png|Result. The finished V-block with grooves on both sides.
+vb_f5_mirror.png|Mirror PropertyManager with Right Plane marked 1, Cut-Extrude2 marked 2, and the green check circled as 3. The preview shows the groove copied to the left side.
+vb_fc_eval.png|Evaluate tab circled as 1 and Mass Properties circled as 2.
+vb_fc_mass.png|Mass Properties dialog with Mass = 1996.55 grams marked.
+vb_ed_tree.png|Boss-Extrude1 right-clicked in the tree. The context toolbar above the menu is boxed, and a close-up shows Edit Feature circled as 1 and Edit Sketch circled as 2.
+vb_ed_view.png|A face of the block right-clicked in the graphics area, with the menu headed Feature (Boss-Extrude1). The context toolbar is boxed, and a close-up shows Edit Feature circled as 1 and Edit Sketch circled as 2.
+vb_ed_expand.png|The FeatureManager tree with the expand arrow beside Cut-Extrude1 boxed and a close-up of the arrow circled as 1. Cut-Extrude2 below is already open, showing Sketch4.
+vb_ed_sketch.png|Sketch1 under Boss-Extrude1 right-clicked and circled as 1, with the Edit Sketch button on the context toolbar circled as 2 and its tooltip showing.
+vb_q_g20.png|The V-block in isometric with the side groove sketch open. The square is 20 by 20 with Equal relations, centered on the right edge, and the yellow cut preview runs through the length of the block.
+vb_q_evaltab.png|The Evaluate tab marked 1 and the Mass Properties button marked 2.
+vb_q_v90.png|The V-groove sketch open on the front of the block with the angle changed to 90 degrees and the depth to 15. The 40 width and 40 height stay, and the yellow cut preview shows a wider, shallower V.

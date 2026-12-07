@@ -17,6 +17,8 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 
 Planning (Dec 5): the V-Block, Yoke and Thumbscrew are all quick and count as one exercise for pacing, though each keeps its own quiz. Proposed CSWA pacing: week 4 V-Block, Yoke and Thumbscrew; week 5 V-Block Assembly; week 6 Gear Train; week 7 Hex Key and Screw Bit (CAD and Embodiment week); week 8 Tank, then the A1 survey.
 
+V-Block series structure (Dec 6, Marty): the V-Block, Yoke, Thumbscrew and Assembly pages, then one quiz, A1 V-Block Series: Modeling and Assembly, which holds the modeling checks (moved off the pages). Then the Stack-Up page, the Yoke Clearance Configurations page (a Clearance configuration of the yoke holds the stack-up nominals 60.2, 15.8 foot width, 11.8, 36.3; the V-block stays as drawn) and a final quiz, A1 V-Block Series: Final Check. Built by step s17; Thumbscrew, Assembly and Configurations pages are unpublished until captured, and their quiz values come from Marty.
+
 New V-Block drawing (Dec 5): `src/a1_vblock/vblock_drawing.py` draws the block by itself to ASME Y14.5 (ANSI B, 1:1, third angle), with centerlines in all three directions marking the origin at the center of the part. Output VBlock_Multiview.pdf lives in Dropbox `Canvas Build/build-figures/`. It replaces the block views on the crowded CSWA sample sheet (Vblock-1_accessible.pdf), which still serves the yoke and adjuster until Marty's redesigned drawings arrive.
 
 Changes Dec 4:

@@ -1,0 +1,22 @@
+<p><strong>Draft, unpublished.</strong> The steps are written. Screenshots are still to be captured from Marty's yoke.</p>
+<p>The stack-up showed that a yoke modeled to the drawing nominals will not go onto every in-spec V-block. Here you keep the drawing version and add a second version with the new nominals, in one part file, using <strong>configurations</strong>. A configuration is a named set of values for the same features. The Default configuration stays as drawn. A new configuration, <strong>Clearance</strong>, holds the stack-up nominals.</p>
+<h2>The Changes</h2>
+<table style="width: 100%; border-collapse: collapse;"><tbody>
+<tr><th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Fit</th><th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Feature</th><th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Default</th><th style="border: 1px solid #c9d2dc; padding: 6px 10px; text-align: left; background-color: #e8edf3;">Clearance</th></tr>
+<tr><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">1</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Cut-Extrude2, the slot width</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">60</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">60.2</td></tr>
+<tr><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">2</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Boss-Extrude3, the foot width (the tips end up 48.4 apart)</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">16</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">15.8</td></tr>
+<tr><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">3, 4</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Boss-Extrude3, the foot height</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">12</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">11.8</td></tr>
+<tr><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">4</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">Boss-Extrude2, the base height</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">36</td><td style="border: 1px solid #c9d2dc; padding: 6px 10px;">36.3</td></tr>
+</tbody></table>
+<h2>Steps</h2>
+<ol>
+<li>Open your yoke. Open the ConfigurationManager tab at the top of the tree. Default is the only configuration.</li>
+<li>Right-click the part name, Add Configuration. Name it <strong>Clearance</strong>. Green check. Clearance is now active.</li>
+<li>Back in the FeatureManager tree, double-click Cut-Extrude2 to show its dimensions. Double-click the 60.</li>
+<li>In the Modify box, open the configuration list (the button at the right of the value) and choose <strong>This configuration</strong>. Type 60.2. Green check. Only Clearance changes.</li>
+<li>Do the same for the foot width (15.8), the foot height (11.8) and the base height (36.3). Each one: This configuration.</li>
+<li>Ctrl+B. Switch between Default and Clearance in the ConfigurationManager and watch only the legs and feet change.</li>
+<li>Check: with Clearance active, the legs are 60.2 apart, the foot tips 48.4 apart, and the overall height is 80.3.</li>
+<li>Save. Both configurations live in the one file. In the assembly, pick the yoke's configuration in its PropertyManager.</li>
+</ol>
+<p>If you change a dimension with <strong>All configurations</strong> by mistake, Default changes too. Switch to Default, set it back, and use This configuration.</p>
