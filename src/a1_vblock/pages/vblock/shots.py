@@ -89,3 +89,6 @@ S('vb_fc_mass', '13_56_04', [R(1, 648, 368, 742, 382, 'r')], (614, 140, 982, 704
 ]
 if __name__ == '__main__':
     for n, sz in FIGS: print(n, sz)
+
+# Dec 6: mouse gesture wheel for the Smart Dimension pro tip, from Marty's capture (lib/vb_gesture_src.png)
+shot('vb_gesture', 'lib/vb_gesture_src.png', (0, 0, 499, 491), [('a', 258, 235, 250, 120, 0), ('c', 1, 248, 78, 30, 1, -1, 1)], 0.8)

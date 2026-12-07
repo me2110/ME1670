@@ -39,6 +39,7 @@ vb_f2_dim20.png|Modify box with 20 typed, field marked 1 and green check circled
 vb_f2_dim40hpick.png|Left line of the rectangle circled as 1 and the placement point farther left circled as 2.
 vb_f2_dim40h.png|Modify box with 40 typed for the rectangle height, field marked 1 and green check circled as 2.
 pm_overshoot_cut.png|Avoid, a red cut tool drawn exactly to a block's corner. After widening the block from 60 to 70, a 10 mm chunk is left standing, circled in red. Preferred, a cut tool located 20 from the right edge that runs past the part, which still clears the corner after widening.
+vb_gesture.png|The SolidWorks mouse gesture wheel open over a sketch, with a green arrow dragging up from the center to the Smart Dimension icon at the top, circled as 1. Line is on the left, Circle on the right and Rectangle at the bottom.
 vb_f2_dimsdone.png|The rectangle with 40, 20 and 40 dimensions and Fully Defined in the status bar, marked.
 vb_f2_lineside.png|Line tool circled as 1. A zoomed inset shows the cursor on the right side of the rectangle above the block, with the side orange and the coincident decoration, circled as 2.
 vb_f2_linebottom.png|A zoomed inset shows the line ending on the orange bottom line with the coincident decoration, circled.
