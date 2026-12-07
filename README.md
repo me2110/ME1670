@@ -12,6 +12,7 @@ The master copy of every script, page source, alt text file and planning doc for
 | `src/mates_intro/` | Introduction to Mates page and its build step |
 | `src/qs_assembly/` | QS Coilover: Assembly build step |
 | `src/individual_project/` | Individual Project pages, assignments and rubrics (step s07) |
+| `src/drawing_bp/` | Engineering Drawing Best Practices additions: page fragments, avoid/preferred figures on the style guide's `figlib.py` (step s18) |
 | `src/drawings/` | drawkit and the process for tutorial drawings (ASME Y14.5, graded against the Comment Register) |
 | `src/steps/s10_schedule_dates.py` | Class Schedule due cells, Booleans & Complex Forms due date, syllabus hand drawing dates, Grade Breakdown removal |
 | `src/pro_adv/` | Pro-Adv pages built on the MySolidWorks CSWPA prep courses (step s11) |

@@ -1,0 +1,17 @@
+<li>
+<strong>Hole Patterns:</strong>
+<ul>
+<li>Show a group of identical holes as one pattern. Size them once with an NX callout, tie their centers together with centerlines, and locate the pattern as a whole. The vendor then reads one feature and measures it the way you designed it.</li>
+<li>A rectangular pattern gets one centerline for each row and one for each column, and every hole sits where two centerlines cross. A 2 x 2 pattern has four centerlines. Run each centerline a short distance past the outer holes. Separate center marks on each hole do not tell the reader the holes belong together.</li>
+<li>Locate one row and one column from a datum edge, or from the feature the pattern works with, then dimension the spacing between centerlines. The spacing is usually what has to match the mating part, so give it directly instead of leaving it as the difference between two dimensions from the edge. When spaces along a row are equal, put the count on the space, for example "3X 15" for four holes 15 apart.<br>
+{{fig:rectangular_hole_pattern}}
+</li>
+<li>In SolidWorks, pick the {{icon:center_mark}}Center Mark tool, choose Linear Center Mark, select the holes, and check Connection lines.</li>
+<li>A circular pattern (a bolt circle) gets a centerline circle through every hole center and a short radial centerline through each hole. Dimension the bolt circle by its diameter, on the centerline circle. Don't give a radius from the center to one hole.</li>
+<li>When the holes are equally spaced, add EQSP (equally spaced) to the callout, for example "6X Ø3.4 THRU EQSP", and leave the angles off. Give one angle only when the rotation of the pattern matters and no hole sits on a centerline of the part. Holes that are not equally spaced get an angle between each pair of radial centerlines instead.</li>
+<li>Locate the center of the pattern, not the individual holes. A bolt circle is usually concentric with a bore or a boss, so the center lines that locate the bore locate the pattern too.<br>
+{{fig:bolt_circle_pattern}}
+</li>
+<li>In SolidWorks, pick the {{icon:center_mark}}Center Mark tool, choose Circular Center Mark, select the holes, and check Circular lines, Radial lines, and Base center mark.</li>
+</ul>
+</li>

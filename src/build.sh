@@ -5,6 +5,7 @@
 #   and the Individual Project figures (individual_project/figs.py),
 #   and Multiview_-_Bracket_Orthographic_accessible.pdf (s12, Marty's Dec 4 bracket template),
 #   and pm_global_link.png (s15, dd_figkit/figs_vars.py), pm_one_region.png (s16, dd_figkit/figs_regions.py),
+#   and rectangular_hole_pattern.png, bolt_circle_pattern.png (s18, drawing_bp/figs_hole_patterns.py)
 #   and a1_vblock_figures.zip plus VBlock_, Yoke_ and Thumbscrew_Multiview.pdf (s17, src/a1_vblock/pages)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
