@@ -15,6 +15,23 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 7 | Tank | Drawing only | Draft and Shell |
 | 8 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
 
+## A1 pacing (Dec 6, Marty: settled for A1)
+
+| Week | Work | New ideas |
+|---|---|---|
+| 4 | V-Block series, all of it: V-Block, Yoke, Thumbscrew, V-Block Assembly, quiz A1 V-Block Series: Modeling and Assembly, Stack-Up page, Yoke Clearance Configurations, quiz A1 V-Block Series: Final Check. The two quizzes stay separate. The modeling is quick and the stack-up is a walkthrough, so it is one week's work. | Decomposing a part, relations, global variables, first mates, tolerance and clearance, configurations |
+| 5 | Water Bottle walkthrough (new): a bottle with SPI neck finish threads. Marty premakes the model with a named SPI finish (for example 28-400), so the thread pitch and the T, E and H dimensions come from the standard. | Revolve, Shell, swept thread on a helix, Cavity |
+| 6 | Gear Train | McMaster downloads, gear and slot mates, Hole Wizard |
+| 7 | Hex Key and Screw Bit (CAD and Embodiment week) | Revolve, polygon, chamfer, re-measure |
+| 8 | Tank, plus a CSWA practice assembly: Scissor Jack (new, Marty builds it). Then the A1 survey. | Draft and Shell unaided, CSWA-style assembly measurement |
+
+Open:
+- Water Bottle "cavity": the Cavity mold tool (subtract the bottle from a mold block) or the hollow interior from Shell. To confirm with Marty.
+- Tank repeats Shell after the bottle; it stays as drawing-only practice (Draft plus Shell unaided).
+- Global Variables (Practice Problem 16.6) has no week. The Yoke now introduces global variables, so 16.6 is practice only: optional extra or dropped.
+
+This supersedes the Dec 5 pacing below.
+
 Planning (Dec 5): the V-Block, Yoke and Thumbscrew are all quick and count as one exercise for pacing, though each keeps its own quiz. Proposed CSWA pacing: week 4 V-Block, Yoke and Thumbscrew; week 5 V-Block Assembly; week 6 Gear Train; week 7 Hex Key and Screw Bit (CAD and Embodiment week); week 8 Tank, then the A1 survey.
 
 V-Block series structure (Dec 6, Marty): the V-Block, Yoke, Thumbscrew and Assembly pages, then one quiz, A1 V-Block Series: Modeling and Assembly, which holds the modeling checks (moved off the pages). Then the Stack-Up page, the Yoke Clearance Configurations page (a Clearance configuration of the yoke holds the stack-up nominals 60.2, 15.8 foot width, 11.8, 36.3; the V-block stays as drawn) and a final quiz, A1 V-Block Series: Final Check. Built by step s17; Thumbscrew, Assembly and Configurations pages are unpublished until captured, and their quiz values come from Marty.
