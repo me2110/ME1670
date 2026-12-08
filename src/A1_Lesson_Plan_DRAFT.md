@@ -20,13 +20,12 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | Week | Work | New ideas |
 |---|---|---|
 | 4 | V-Block series, all of it: V-Block, Yoke, Thumbscrew, V-Block Assembly, quiz A1 V-Block Series: Modeling and Assembly, Stack-Up page, Yoke Clearance Configurations, quiz A1 V-Block Series: Final Check. The two quizzes stay separate. The modeling is quick and the stack-up is a walkthrough, so it is one week's work. | Decomposing a part, relations, global variables, first mates, tolerance and clearance, configurations |
-| 5 | Water Bottle walkthrough (new): a bottle with SPI neck finish threads. Marty premakes the model with a named SPI finish (for example 28-400), so the thread pitch and the T, E and H dimensions come from the standard. | Revolve, Shell, swept thread on a helix, Cavity |
+| 5 | Water Bottle walkthrough (new): a bottle with SPI neck finish threads. Marty premakes the model with a named SPI finish (for example 28-400), so the thread pitch and the T, E and H dimensions come from the standard. | Revolve, Shell, swept thread on a helix, Cavity. Cavity (Marty, Dec 7) fills the bottle with water: a water body larger than the bottle's interior is cut by the bottle with the Cavity feature, leaving the water shaped to the inside. Its volume or mass gives the fill capacity. |
 | 6 | Gear Train | McMaster downloads, gear and slot mates, Hole Wizard |
 | 7 | Hex Key and Screw Bit (CAD and Embodiment week) | Revolve, polygon, chamfer, re-measure |
 | 8 | Tank, plus a CSWA practice assembly: Scissor Jack (new, Marty builds it). Then the A1 survey. | Draft and Shell unaided, CSWA-style assembly measurement |
 
 Open:
-- Water Bottle "cavity": the Cavity mold tool (subtract the bottle from a mold block) or the hollow interior from Shell. To confirm with Marty.
 - Tank repeats Shell after the bottle; it stays as drawing-only practice (Draft plus Shell unaided).
 - Global Variables (Practice Problem 16.6) has no week. The Yoke now introduces global variables, so 16.6 is practice only: optional extra or dropped.
 
