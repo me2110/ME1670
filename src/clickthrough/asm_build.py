@@ -79,5 +79,13 @@ S[i0:i0] = [
 ]
 FIGALT['asm_scr_new_assembly'] = 'The New SOLIDWORKS Document dialog with Part, Assembly and Drawing. Assembly is selected, and OK is at the bottom right.'
 FIGALT['asm_scr_begin_assembly'] = 'A new empty assembly with the Begin Assembly PropertyManager open. The Part/Assembly to Insert list is empty, with a Browse button under it.'
+# Marty, Dec 9: the faces-not-edges hint (and its figure) comes up before the green check, the Concentric pro tip stays after it
+gc = next(i for i, s in enumerate(S) if s.get('sec', '').startswith('Step 2 of 12') and 'hint' in s and 'pro' in s)
+S[gc - 1]['hint'] = S[gc].pop('hint')
+# Marty, Dec 9: Step 4 clicks the Cylinder Right Plane in the fly-out tree, then the RodEnd one
+i = next(i for i, s in enumerate(S) if s.get('html', '').startswith('In the fly-out tree, click the arrow beside Cylinder'))
+S[i].update(t={'box': [368, 503, 487, 521]}, html='In the fly-out tree, click the arrow beside <strong>Cylinder</strong> to expand it. Click its <strong>Right Plane</strong>.')
+assert S[i + 1].get('html', '').startswith('Each Right Plane is in its own part')
+S[i + 1].update(act='look', t={'box': [52, 353, 245, 396]}, html='Expand <strong>RodEnd</strong> the same way and click its <strong>Right Plane</strong>. Both land in Mate Selections.')
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 print(len(S), 'steps')
