@@ -1,6 +1,8 @@
-# ME1670 SolidWorks Tutorial Style Guide (locked Nov 21, 2026; capture-session rules Nov 21 night; **feature-box layout locked Nov 29, 2026** for all tutorials, existing and future; **tool icons from the icon library, Nov 29; relation and mate icons Nov 30; icons required on every tutorial, Dec 1; blown-up detail insets for small targets, Dec 1**)
+# ME1670 SolidWorks Tutorial Style Guide (locked Nov 21, 2026; capture-session rules Nov 21 night; **feature-box layout locked Nov 29, 2026** for all tutorials, existing and future; **tool icons from the icon library, Nov 29; relation and mate icons Nov 30; icons required on every tutorial, Dec 1; blown-up detail insets for small targets, Dec 1; click-through player is the default delivery, Dec 9**)
 
-The standard for every Quick Start coilover tutorial and later SolidWorks lessons, parts and assemblies. Section 3 (Page layout) was replaced on Nov 29 after Marty reviewed the layout mockup ("So much better") and asked to lock it in and rebuild every tutorial to match. The mouse action markers in `claude/ME1670_Mouse_Action_Markers.md` are part of Section 7. Icons from the icon library are required on every tutorial (Section 7, Icons). When this guide and an older note disagree, this guide wins.
+**Dec 9, 2026: every SolidWorks tutorial is now delivered as a click-through player.** The rules are in `skills/me1670-click-through-tutorial/references/spec.md` at the repo root, with the player template and build scripts in the same skill folder. The player supersedes Section 3 (Page layout) and the static figure rules in Section 7 (crops, baked badges and insets) for new tutorials: plates are full uncropped SolidWorks windows, marks are drawn live, and a magnifier replaces the blown-up insets. Everything else in this guide (voice, scaffolding, icons, notes, stage diagrams, drawing crops, capture setup, part records) still applies and is merged into the spec. The feature-box pages already in Canvas stay as they are until each part is rebuilt as a player.
+
+The standard for every Quick Start coilover tutorial and later SolidWorks lessons, parts and assemblies. Section 3 (Page layout) was replaced on Nov 29 after Marty reviewed the layout mockup ("So much better") and asked to lock it in and rebuild every tutorial to match. The mouse action markers in `claude/ME1670_Mouse_Action_Markers.md` are part of Section 7. Icons from the icon library are required on every tutorial (Section 7, Icons). When this guide and an older note disagree, this guide wins, except that the click-through spec wins over this guide.
 
 ## 1. Purpose and voice
 
@@ -34,7 +36,7 @@ Rules that follow from this:
 - **"Try it" nudges** (level 2 and up). One per feature at most, always ending with how to get back on the path.
 - **Level 3 pages** drop help boxes for tools already taught and keep mass and measurement checks.
 
-## 3. Page layout (locked Nov 29, 2026)
+## 3. Page layout (locked Nov 29, 2026; superseded for new tutorials by the click-through player, Dec 9)
 
 Canvas strips most CSS, so everything is tables and inline styles. Headings are h2. Every image gets alt text. The shared helpers are in `claude/sw_tutorial_layout.py` (`Box`, `band`, `badge`, `pill`, `make_badges`, `picture_from_stage`, `slice_phase`, `convert`).
 
@@ -166,7 +168,7 @@ All notes are a strip under their step: 5 px left border, light background, 6 ×
 
 **Rod end:** 59.90 g in 6061 Alloy (volume 22184.36 mm³). Grooves 5.25 to 6.55 mm off center around a 10.5 mm joint. Canvas folder QS Coilover/RodEnd. Review page (Nov 29 layout) https://claude.ai/artifact/86Qew1h4zHbiTPHd8aqYqH. Last part in the series (level 3).
 
-**Piston rod:** Ø15 × 208, two 1 × 45° chamfers, AISI 4130 normalized at 870C, 36711.60 mm³, 288.19 g. Canvas folder QS Coilover/Rod (id 7303923). Three marker figures (`rod_s06_material_menu`, `rod_f3_03_rotate`, `rod_f3_04_second_edge`) were not yet in Canvas on Nov 28 and go up as `_v2`. Review page (Nov 29 layout) https://claude.ai/artifact/QvbN69xepQZ65jTZ365PHT.
+**Piston rod:** Ø15 × 208, two 1 × 45° chamfers, AISI 4130 normalized at 870C, 36711.60 mm³, 288.19 g. Canvas folder QS Coilover/Rod (id 7303923). Three marker figures (`rod_s06_material_menu`, `rod_f3_03_rotate`, `rod_f3_04_second_edge`) were not yet in Canvas on Nov 28 and go up as `_v2`. Review page (Nov 29 layout) https://claude.ai/artifact/QvbN69xepQZ65jTZ365PHT. Click-through player (Dec 9, the reference build): https://claude.ai/artifact/Ktu7an1cVYiYfuAYmmL3Ke, steps in `skills/me1670-click-through-tutorial/examples/piston_rod_steps.py`.
 
 **Preload nut:** 72.20 g in 6061 Alloy (26741.56 mm³, Z 6.02). Checks 76.18 g after Chamfer1, 72.31 g after the pattern, 76.61 g after R6. Thread modeled as Metric Tap M48x3 (looks only; drawing M54×3 - 6H). Canvas folder QS Coilover/Preload Nut. Review page (Nov 29 layout) https://claude.ai/artifact/RKV3wv5gaFC6e5uZYZBE9S.
 

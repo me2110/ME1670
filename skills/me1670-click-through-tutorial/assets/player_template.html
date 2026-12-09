@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="claude:search" content="{{DESC}}">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a quiet lab handout, one action at a time.
+   IDEA: the instructor's hand on the student's mouse.
+   PICTURE: the real SolidWorks screenshot or explainer figure, with only the cursor and the current target drawn over it.
+   COLOUR and TYPE: ME1670 teaching-app tokens, graphite on paper gray; house marker colors on the screenshot. Roboto Flex.
+   LAYOUT: one column for a Canvas iframe; view toggle above the player; the full step list lives in All steps. */
+:root{--paper:#F4F5F7;--sheet:#FFFFFF;--fill:#EEF0F3;--rule:#E3E6EA;--ink:#1E2329;--ink2:#5E6773;--ink3:#9AA2AD;
+--red:#b3261e;--org:#ff8c1a;--pur:#6A3D9A;--grn:#03893d;
+--font:"Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--pur);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.add,.cut,.mix{color:#fff;font-size:13px;font-weight:700;padding:2px 9px;margin:0 4px;white-space:nowrap}.add{background:#03893d}.cut{background:#b3261e}.mix{background:#5E6773}
+details.tipd summary{cursor:pointer;color:#1F6FD6;font-weight:600;margin-top:4px}
+svg.dragdemo{display:block;width:100%;max-width:520px;height:auto;margin:8px 0 2px;background:#fff;border:1px solid #d0d0d0}
+img.tipfig{display:block;max-width:min(100%,520px);height:auto;margin:8px 0 2px;border:1px solid #d0d0d0}
+img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:4px 6px 0}
+.tools h1{font-size:14px;font-weight:650;margin:0;flex:1 1 auto}
+.resume{font-size:13px;color:var(--ink2)}.resume button{border:0;background:none;color:#1F6FD6;text-decoration:underline;cursor:pointer;padding:4px;font-size:13px}
+.tools h1 span{color:var(--ink2);font-weight:600}
+.seg{display:flex;background:#E3E6EA;border-radius:8px;padding:3px}
+.seg button{border:0;background:none;padding:3px 10px;border-radius:6px;cursor:pointer;color:var(--ink2);min-height:28px;font-size:13.5px}
+.seg button[aria-pressed=true]{background:var(--sheet);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wrap{padding:6px 6px 6px}
+</style>
+<div class="tools">
+  <h1><span id="secName">Build plan</span></h1>
+  <span class="resume" id="resume" hidden>Picked up at step <b id="resN"></b>. <button id="restart">Start over</button></span>
+  <div class="seg" role="group" aria-label="View">
+    <button id="vStep" aria-pressed="true">Step by step</button>
+    <button id="vAll" aria-pressed="false">All steps</button>
+  </div>
+</div>
+
+<style>
+.card{background:var(--sheet);border:1px solid var(--rule);border-radius:10px;overflow:hidden}
+.now{display:flex;gap:10px;align-items:baseline;padding:9px 14px 7px;min-height:0}
+.now .n{font-weight:700;font-stretch:72%;font-size:20px;font-variant-numeric:tabular-nums;color:var(--ink2);flex:none;min-width:44px}
+.now p{margin:0;font-size:16px;line-height:1.38}
+.notes{padding:0 14px 8px 68px;display:grid;gap:5px}
+.notes:empty{display:none}
+.tip,.chk{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}
+.tip{border-left:5px solid #DDBD1D;background:#FDF6D8}
+.chk{border-left:5px solid var(--grn);background:#eef7f1}
+.pro,.hint{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}.pro{border-left:5px solid #1f5fbf;background:#E8F0FB}.hint{border-left:5px solid #b3261e;background:#FBEAE8}
+.info{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4;border-left:5px solid #1F6FD6;background:#EAF2FC}
+.prog{height:3px;background:var(--fill)}
+.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.stage{position:relative;height:max(200px,min(calc((100vw - 14px) * .5417),calc(100vh - 190px)));background:var(--fill);overflow:hidden;touch-action:manipulation;cursor:pointer}
+.fig{position:absolute;opacity:0;transition:opacity .28s ease;overflow:visible;pointer-events:none}
+.fig.on{opacity:1}
+.fig img{position:absolute;inset:0;width:100%;height:100%;outline:1px solid var(--rule);background:#fff}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hl{fill:none;stroke:var(--red);stroke-width:3;vector-effect:non-scaling-stroke}
+.hl.in{animation:pop .3s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:scale(1)}}
+.hl{transform-box:fill-box;transform-origin:center}
+.varc{fill:none;stroke:var(--org);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.varcw{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.vhead{fill:var(--org);stroke:#fff;stroke-width:2;paint-order:stroke;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.badge{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;
+ font:700 13px/20px var(--font);text-align:center;pointer-events:none}
+.badge.done{background:#8b9099;width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;line-height:14px}
+.pill{position:absolute;transform:translate(-50%,-50%);background:var(--pur);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 11px;
+ font-weight:600;font-size:13.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
+.pill.on{opacity:1}
+.loupe{position:absolute;z-index:6;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 2px var(--red),0 8px 22px rgba(0,0,0,.35);background-repeat:no-repeat;background-color:#fff;pointer-events:none;overflow:hidden;animation:lin .25s ease-out}
+@keyframes lin{from{opacity:0;transform:scale(.92)}}
+.lo{position:absolute;border:3px solid var(--red);border-radius:4px;box-shadow:0 0 0 2px #fff}.lo.r{border-radius:50%}
+.lcur{position:absolute;width:30px;height:30px}.lcur svg{width:30px;height:30px;display:block}
+.lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible}
+.lead line{stroke:var(--red);stroke-width:2.5;stroke-dasharray:5 4}
+.cur{position:absolute;left:0;top:0;width:39px;height:39px;pointer-events:none;z-index:5;will-change:transform;transition:opacity .2s}
+.cur.off{opacity:0}
+.cur svg{width:39px;height:39px;transform-origin:3px 3px;transition:transform .09s}
+.cur.press svg{transform:scale(.82)}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--pur);pointer-events:none;animation:rip .5s ease-out forwards}
+@keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(1);opacity:0}}
+.panel{position:absolute;inset:14px;overflow:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;cursor:default;display:none}
+.panel.on{display:block}
+.panel table{border-collapse:collapse;width:100%;font-size:14px}
+.panel th,.panel td{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--rule)}
+.panel th{font-weight:650;color:var(--ink2)}
+.bar{display:flex;gap:8px;align-items:center;padding:6px 10px;border-top:1px solid var(--rule);flex-wrap:wrap}
+.bar .hint{flex:1 1 180px;color:var(--ink3);font-size:13px}
+.btn{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.pri{background:var(--ink);color:#fff;border-color:var(--ink);min-width:110px}
+@media(max-width:640px){.bar .hint{display:none}.btn.pri{flex:1}.now p{font-size:16px}.stage{height:max(200px,min(calc((100vw - 14px) * .5417),calc(100vh - 190px)))}.notes{padding-left:18px}.panel table{font-size:13px}}
+</style>
+<main class="wrap" id="stepView">
+  <section class="card" aria-label="Step player">
+    <div class="now"><span class="n" id="num"></span><p id="txt"></p></div>
+    <div class="notes" id="notes"></div>
+    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="stage" id="stage" role="img" aria-label="">
+      <div class="panel" id="panel"></div>
+    </div>
+    <div class="bar">
+      <button class="btn" id="back" aria-label="Previous step">Back</button>
+      <button class="btn" id="again" aria-label="Replay this step">Replay</button>
+      <span class="hint">Click the picture or press Next. Arrow keys work too.</span>
+      <button class="btn pri" id="next">Next</button>
+    </div>
+    <p class="sr" aria-live="polite" id="live"></p>
+  </section>
+
+
+</main>
+
+<style>
+.all{padding:4px 6px 12px;display:none}
+.all.on{display:block}
+.all h2{font-size:18px;margin:18px 0 10px}
+.all figure{margin:0 0 18px;background:var(--sheet);border:1px solid var(--rule);border-radius:14px;padding:14px}
+.all .pic{position:relative;max-width:100%;margin:0 auto}
+.all .pic img{display:block;width:100%;height:auto;border:1px solid var(--rule)}
+.all .pic svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.all figcaption,.all ol{margin:10px 0 0}
+.all ol{padding-left:26px}
+.all li{margin-bottom:4px}
+.all .tip,.all .chk,.all .info,.all .pro,.all .hint{margin-top:8px}
+</style>
+<section class="all" id="allView" aria-label="All steps at once"></section>
+
+<script>
+{
+const FIG = /*FIGS*/null;
+const S = /*STEPS*/null;
+const N = S.length, $ = id => document.getElementById(id);
+const stage = $('stage'), RM = matchMedia('(prefers-reduced-motion: reduce)');
+let cur = 0, busy = 0, figs = {}, cam = null, curFig = null;
+
+function layer(k) {
+  if (figs[k]) return figs[k];
+  const F = FIG[k], d = document.createElement('div');
+  d.className = 'fig';
+  d.innerHTML = `<img src="img/${k}.png" alt=""><svg viewBox="0 0 ${F.w} ${F.h}" preserveAspectRatio="none" aria-hidden="true"></svg>`;
+  stage.insertBefore(d, $('panel')); return figs[k] = d;
+}
+const cursor = document.createElement('div');
+cursor.className = 'cur off';
+cursor.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.6 15 L17 15 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+stage.appendChild(cursor);
+
+const tgt = st => typeof st.t === 'object' ? st.t : FIG[st.f].t[st.t];
+const badgeNo = st => st.n ?? (typeof st.t === 'object' ? null : st.t);
+const center = t => t.box ? [(t.box[0]+t.box[2])/2, (t.box[1]+t.box[3])/2] : [t.ring[0], t.ring[1]];
+const anchor = t => t.box ? [t.box[2], t.box[1]] : [t.ring[0], t.ring[1] - t.ring[2]];
+const clickPt = st => st.p || center(tgt(st));
+function bez(a) { const [x1,y1,x2,y2,bend] = a, L = Math.hypot(x2-x1, y2-y1), nx = -(y2-y1)/L, ny = (x2-x1)/L;
+  return [x1, y1, (x1+x2)/2 + nx*bend*L, (y1+y2)/2 + ny*bend*L, x2, y2]; }
+const qpt = (b, t) => [(1-t)**2*b[0] + 2*(1-t)*t*b[2] + t*t*b[4], (1-t)**2*b[1] + 2*(1-t)*t*b[3] + t*t*b[5]];
+const keyPos = st => { if (st.kp) return st.kp; const t = tgt(st); return t.box ? [t.box[2] + 44, t.box[1] - 16] : [t.ring[0], t.ring[1] - t.ring[2] - 34]; };
+function arcHead(q, hs = 26) { const [x, y] = qpt(q, 1), [bx, by] = qpt(q, .9), a = Math.atan2(y - by, x - bx), w = 150 * Math.PI / 180;
+  return `<polygon class="vhead" points="${[[x, y], [x + hs*Math.cos(a+w), y + hs*Math.sin(a+w)], [x + hs*Math.cos(a-w), y + hs*Math.sin(a-w)]].map(v => v.join(',')).join(' ')}"/>`; }
+const arcSvg = (q, head = true) => `<path class="varcw" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/><path class="varc" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/>` + (head ? arcHead(q) : '');
+function shape(t, cls) { if (t.box) { const [a,b,c,d] = t.box; return `<rect class="${cls}" x="${a-3}" y="${b-3}" width="${c-a+6}" height="${d-b+6}" rx="3"/>`; }
+  const [x,y,r] = t.ring; return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`; }
+
+// Camera: explainers fit the stage. Screenshots show at full size (or fitted if they are small) and pan to the action.
+function camFor(i) {
+  const st = S[i], F = FIG[st.f], W = stage.clientWidth, H = stage.clientHeight, pad = 14;
+  const fit = Math.min((W - 2*pad) / F.w, (H - 2*pad) / F.h);
+  return {k: st.f, s: Math.min(fit, 2), x: (W - F.w*Math.min(fit, 2))/2, y: (H - F.h*Math.min(fit, 2))/2};
+  const pts = [], t = tgt(st);
+  if (t.box) pts.push([t.box[0], t.box[1]], [t.box[2], t.box[3]]); else pts.push([t.ring[0]-t.ring[2], t.ring[1]-t.ring[2]], [t.ring[0]+t.ring[2], t.ring[1]+t.ring[2]]);
+  pts.push(clickPt(st)); if (st.key) pts.push(keyPos(st));
+  if (st.arc) { const q = bez(st.arc); for (let u = 0; u <= 1; u += .25) pts.push(qpt(q, u)); }
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]), bw = Math.max(...xs) - Math.min(...xs) + 60, bh = Math.max(...ys) - Math.min(...ys) + 60;
+  let s = fit >= 1 ? Math.min(fit, 2) : Math.max(fit, Math.min(W >= 700 ? 1 : 0.8, (W - 2*pad) / bw, (H - 2*pad) / bh));
+  const fx = (Math.min(...xs) + Math.max(...xs)) / 2, fy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  const ax = (dim, size, f) => size * s <= dim - 2*pad ? (dim - size*s) / 2 : Math.min(pad, Math.max(dim - pad - size*s, dim/2 - f*s));
+  return {k: st.f, s, x: ax(W, F.w, fx), y: ax(H, F.h, fy)};
+}
+function applyCam(c) { cam = c; const F = FIG[c.k];
+  Object.assign(layer(c.k).style, {left: c.x+'px', top: c.y+'px', width: F.w*c.s+'px', height: F.h*c.s+'px'});
+  if (curFig) setCursor(...curFig); }
+function tweenCam(to, ms) {
+  if (RM.matches || !cam || cam.k !== to.k) { applyCam(to); return Promise.resolve(); }
+  const from = {...cam}, t0 = performance.now(), run = busy;
+  if (Math.abs(from.x-to.x) + Math.abs(from.y-to.y) + Math.abs(from.s-to.s)*500 < 2) { applyCam(to); return Promise.resolve(); }
+  return new Promise(res => { const f = now => { if (run !== busy) return res(); let u = Math.min(1, (now - t0) / ms); u = u < .5 ? 2*u*u : 1 - (-2*u + 2)**2 / 2;
+    applyCam({k: to.k, s: from.s + (to.s-from.s)*u, x: from.x + (to.x-from.x)*u, y: from.y + (to.y-from.y)*u}); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+}
+const toStage = (x, y) => [cam.x + x*cam.s, cam.y + y*cam.s];
+const toFig = (x, y) => [(x - cam.x) / cam.s, (y - cam.y) / cam.s];
+function setCursor(x, y) { curFig = [x, y]; const [sx, sy] = toStage(x, y); cursor.style.transform = `translate(${sx-3}px,${sy-3}px)`; }
+function mark(k, cls, x, y, text) { const F = FIG[k], e = document.createElement('div'); e.className = cls;
+  e.style.left = x / F.w * 100 + '%'; e.style.top = y / F.h * 100 + '%'; if (text != null) e.textContent = text; layer(k).appendChild(e); return e; }
+function clearMarks() { stage.querySelectorAll('.badge,.pill,.ripple,.loupe,.lead').forEach(e => e.remove()); for (const k in figs) figs[k].querySelector('svg').innerHTML = ''; }
+const wait = ms => new Promise(r => setTimeout(r, RM.matches ? 0 : ms));
+function glide(to) {
+  if (RM.matches || !curFig) { setCursor(...to); return Promise.resolve(); }
+  const from = curFig.slice(), t0 = performance.now(), run = busy;
+  const ms = Math.min(900, 380 + Math.hypot(to[0]-from[0], to[1]-from[1]) * cam.s * 0.9);
+  return new Promise(res => { const f = now => { if (run !== busy) return res(); let u = Math.min(1, (now - t0) / ms); u = u < .5 ? 2*u*u : 1 - (-2*u + 2)**2 / 2;
+    setCursor(from[0] + (to[0]-from[0])*u, from[1] + (to[1]-from[1])*u); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+}
+async function press(k, x, y) { cursor.classList.add('press'); if (!RM.matches) mark(k, 'ripple', x, y); await wait(140); cursor.classList.remove('press'); }
+function ghosts(i) { const k = S[i].f; for (let j = i - 1; j >= 0 && S[j].f === k; j--) { const o = S[j]; if (o.kind === 'act' && badgeNo(o) != null) mark(k, 'badge done', ...anchor(tgt(o)), badgeNo(o)); } }
+function badge(i) { const st = S[i]; mark(st.f, 'badge', ...anchor(tgt(st)), badgeNo(st) ?? ''); }
+
+
+// Magnifier: when a target would be too small to read on this screen (phones, or tiny icons like the
+// chamfer type buttons), show it enlarged in an inset beside it, with a dashed leader to the real spot.
+const CUR_SVG = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.6 15 L17 15 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
+function loupe(i) {
+  const st = S[i]; if (st.kind !== 'act' || st.act === 'wheel' || st.nocur) return;
+  const t = tgt(st), F = FIG[st.f], s = cam.s;
+  let [bx0, by0, bx1, by1] = t.box || [t.ring[0]-t.ring[2], t.ring[1]-t.ring[2], t.ring[0]+t.ring[2], t.ring[1]+t.ring[2]];
+  const bw = bx1 - bx0, bh = by1 - by0;
+  if (Math.max(bw, bh) * s >= 48 && !(Math.min(bw, bh) * s < 9 && Math.max(bw, bh) < 400)) return;
+  const W = stage.clientWidth, H = stage.clientHeight, LW = Math.round(Math.min(300, W * .58)), LH = Math.round(LW * .6);
+  const m = Math.min(2.2, Math.max(s * 2.2, Math.min(.62 * LW / bw, .62 * LH / bh)));
+  const cx = (bx0 + bx1) / 2, cy = (by0 + by1) / 2, [sx, sy] = toStage(cx, cy), right = sx < W / 2;
+  let lx = right ? sx + bw * s / 2 + 36 : sx - bw * s / 2 - 36 - LW;
+  lx = Math.max(6, Math.min(W - LW - 6, lx));
+  // keep the inset off any key pill and off the target itself
+  const sr = stage.getBoundingClientRect(), pills = [...stage.querySelectorAll('.pill')].map(p => { const r = p.getBoundingClientRect(); return [r.left-sr.left, r.top-sr.top, r.right-sr.left, r.bottom-sr.top]; });
+  pills.push([sx - bw*s/2 - 4, sy - bh*s/2 - 4, sx + bw*s/2 + 4, sy + bh*s/2 + 4]);
+  const hit = (x, y) => pills.some(([a, b, c, d]) => x < c && x + LW > a && y < d && y + LH > b);
+  let ly = Math.max(6, Math.min(H - LH - 6, sy - LH / 2));
+  if (hit(lx, ly)) { const c = [H - LH - 6, 6, (H - LH) / 2].map(y => [lx, y]).concat([6, H - LH - 6].flatMap(y => [[6, y], [W - LW - 6, y]])).find(([x, y]) => !hit(x, y)); if (c) [lx, ly] = c; }
+  const d = document.createElement('div'); d.className = 'loupe';
+  Object.assign(d.style, {left: lx+'px', top: ly+'px', width: LW+'px', height: LH+'px', backgroundImage: `url(img/${st.f}.png)`,
+    backgroundSize: `${F.w*m}px ${F.h*m}px`, backgroundPosition: `${LW/2 - cx*m}px ${LH/2 - cy*m}px`});
+  const o = document.createElement('div'); o.className = 'lo' + (t.ring ? ' r' : '');
+  Object.assign(o.style, {left: (LW/2 + (bx0-cx)*m - 4)+'px', top: (LH/2 + (by0-cy)*m - 4)+'px', width: (bw*m + 8)+'px', height: (bh*m + 8)+'px'});
+  d.appendChild(o);
+  if (st.act !== 'look') { const c = document.createElement('div'); c.className = 'lcur'; c.innerHTML = CUR_SVG; const [px, py] = clickPt(st);
+    Object.assign(c.style, {left: (LW/2 + (px-cx)*m - 4)+'px', top: (LH/2 + (py-cy)*m - 4)+'px'}); d.appendChild(c); }
+  stage.appendChild(d);
+  const ex = lx > sx ? lx : lx + LW, ey = ly + LH / 2, tx = sx + (lx > sx ? 1 : -1) * bw * s / 2;
+  stage.insertAdjacentHTML('beforeend', `<svg class="lead" aria-hidden="true"><line x1="${ex}" y1="${ey}" x2="${tx}" y2="${sy}"/></svg>`);
+}
+
+// on-screen text for step i
+const notesHtml = st => (st.info ? `<p class="info">${st.info}</p>` : '') + (st.hint ? `<p class="hint"><strong>Hint</strong> ${st.hint}</p>` : '') + (st.pro ? `<p class="pro"><strong>Pro tip</strong> ${st.pro}</p>` : '') + (st.tryit ? `<p class="pro"><strong>Try it</strong> ${st.tryit}</p>` : '') + (st.tip ? `<p class="tip"><strong>In case it didn't work</strong> ${st.tip}</p>` : '') + (st.check ? `<p class="chk">${st.check}</p>` : '');
+function setText(i) {
+  const st = S[i];
+  stage.style.height = st.aspect ? Math.max(260, Math.min(stage.clientWidth / eval(st.aspect), innerHeight - 190)) + 'px' : '';
+  $('num').textContent = `${i+1}/${N}`;
+  $('txt').innerHTML = st.html;
+  $('notes').innerHTML = notesHtml(st);
+  $('secName').textContent = st.sec;
+  $('progBar').style.width = (i + 1) / N * 100 + '%';
+  stage.setAttribute('aria-label', st.kind === 'html' ? 'Table: ' + st.head.join(', ') : FIG[st.f].alt);
+  $('live').textContent = `Step ${i+1} of ${N}, ${st.sec}. ` + $('txt').textContent;
+  save(i);
+  $('back').disabled = i <= 0; $('next').textContent = i >= N-1 ? 'Done' : 'Next'; $('next').disabled = i >= N-1;
+  $('again').disabled = st.kind !== 'act';
+}
+function showFig(k) {
+  const was = cam && cam.k;
+  for (const f in figs) figs[f].classList.toggle('on', f === k);
+  if (k) layer(k).classList.add('on');
+  return was !== k && curFig && cam ? toStage(...curFig) : null;
+}
+function showPanel(st) {
+  const p = $('panel');
+  if (st.kind !== 'html') { p.classList.remove('on'); return; }
+  p.innerHTML = `<p>${st.html}</p><table><thead><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  p.classList.add('on');
+}
+
+async function play(i) {
+  const run = ++busy, st = S[i];
+  cur = i; setText(i); clearMarks(); showPanel(st);
+  if (st.kind === 'html') { showFig(null); cursor.classList.add('off'); return; }
+  const k = st.f, sp = showFig(k), c = camFor(i);
+  if (st.kind === 'ex') { applyCam(c); cursor.classList.add('off'); return; }
+  cursor.classList.toggle('off', !!st.nocur);
+  if (sp) { applyCam(c); setCursor(...toFig(...sp)); }
+  if (!curFig) { applyCam(c); setCursor(...toFig(stage.clientWidth * .7, stage.clientHeight * .8)); }
+  await tweenCam(c, 450); if (run !== busy) return;
+  if (sp) await wait(150);
+  ghosts(i);
+  const svg = layer(k).querySelector('svg'), t = tgt(st);
+  const pill = st.key ? mark(k, 'pill', ...keyPos(st), st.key) : null;
+  if (st.act === 'wheel') {
+    const q = bez(st.arc);
+    await glide([q[0], q[1]]); if (run !== busy) return;
+    pill.classList.add('on'); svg.innerHTML = arcSvg(q, false);
+    const arcs = svg.querySelectorAll('path'), t0 = performance.now(), T = RM.matches ? 1 : 1300;
+    arcs.forEach(a => { const L = a.getTotalLength(); a.style.strokeDasharray = L; a.style.strokeDashoffset = L; });
+    await new Promise(res => { const f = now => { if (run !== busy) return res(); const u = Math.min(1, (now - t0) / T);
+      arcs.forEach(a => { a.style.strokeDashoffset = a.getTotalLength() * (1 - u); }); setCursor(...qpt(q, u)); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
+    if (run !== busy) return;
+    svg.insertAdjacentHTML('beforeend', arcHead(q)); await wait(250);
+    svg.insertAdjacentHTML('beforeend', shape(t, 'hl in'));
+  } else if (st.act === 'look') {
+    await wait(100); svg.innerHTML = shape(t, 'hl in');
+  } else {
+    await glide(clickPt(st)); if (run !== busy) return;
+    if (pill) { pill.classList.add('on'); await wait(st.act === 'ctrl' || st.act === 'rclick' ? 450 : 250); }
+    await press(k, ...clickPt(st));
+    svg.innerHTML = shape(t, 'hl in');
+  }
+  if (run !== busy) return;
+  badge(i); loupe(i);
+}
+function jump(i) { // no animation: Back, the step list, resizes
+  busy++; cur = i; const st = S[i]; setText(i); clearMarks(); showPanel(st);
+  if (st.kind === 'html') { showFig(null); cursor.classList.add('off'); return; }
+  showFig(st.f); applyCam(camFor(i));
+  if (st.kind === 'ex') { cursor.classList.add('off'); return; }
+  cursor.classList.toggle('off', !!st.nocur); ghosts(i);
+  const svg = layer(st.f).querySelector('svg');
+  svg.innerHTML = (st.arc ? arcSvg(bez(st.arc)) : '') + shape(tgt(st), 'hl'); badge(i);
+  if (st.key) mark(st.f, 'pill on', ...keyPos(st), st.key);
+  loupe(i);
+  if (st.act !== 'look') setCursor(...(st.arc ? [st.arc[2], st.arc[3]] : clickPt(st))); else if (!curFig) setCursor(...toFig(stage.clientWidth*.7, stage.clientHeight*.8));
+}
+
+function next() { if (cur < N-1) play(cur + 1); }
+function back() { if (cur > 0) jump(cur - 1); }
+$('next').addEventListener('click', next);
+$('back').addEventListener('click', back);
+stage.addEventListener('click', e => { if (!e.target.closest('.panel')) next(); });
+$('again').addEventListener('click', () => { const i = cur; if (S[i].kind !== 'act') return;
+  if (i > 0 && S[i-1].f === S[i].f && S[i-1].kind === 'act') jump(i - 1); play(i); });
+document.addEventListener('keydown', e => {
+  if (e.altKey || e.ctrlKey || e.metaKey || $('allView').classList.contains('on')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+  else if (e.key === 'r' || e.key === 'R') $('again').click();
+});
+const syncRM = () => { $('again').hidden = RM.matches; }; syncRM();
+try { RM.addEventListener('change', syncRM); } catch (e) {}
+
+// Remember the step in this browser so a student can pick up where they left off. Storage can be blocked
+// (private windows, some Safari settings inside Canvas), so every read and write is guarded.
+const KEY = '{{KEY}}:' + location.pathname;
+function save(i) { try { localStorage.setItem(KEY, JSON.stringify({i, n: N, t: Date.now()})); } catch (e) {} }
+function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.n === N && v.i > 0 && v.i < N ? v.i : 0; } catch (e) { return 0; } }
+let lastW = 0;
+const ro = new ResizeObserver(() => { if (stage.clientWidth !== lastW) { lastW = stage.clientWidth; jump(cur); } });
+ro.observe(stage);
+const startAt = load();
+jump(startAt);
+if (startAt) { $('resN').textContent = startAt + 1; $('resume').hidden = false; }
+$('restart').addEventListener('click', () => { $('resume').hidden = true; jump(0); });
+
+// All steps: every figure in order, its marks numbered, its steps under it (also the static fallback)
+let out = '', sec = null, g = null;
+const groups = []; S.forEach((s, i) => { if (!g || g.f !== s.f || s.kind !== 'act' || g.kind !== 'act') groups.push(g = {f: s.f, kind: s.kind, sec: s.sec, steps: []}); g.steps.push(i); });
+groups.forEach(g => {
+  if (g.sec !== sec) { out += `<h2>${g.sec}</h2>`; sec = g.sec; }
+  if (g.kind === 'html') { const st = S[g.steps[0]]; out += `<figure><p>${st.html}</p><table class="panel-t"><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${notesHtml(st)}</figure>`; return; }
+  const F = FIG[g.f];
+  let marks = '', pills = '';
+  if (g.kind === 'act') g.steps.forEach(i => { const st = S[i], t = tgt(st), [ax, ay] = anchor(t), r = Math.max(F.w / 60, 11), n = badgeNo(st);
+    if (st.arc) marks += arcSvg(bez(st.arc));
+    marks += shape(t, 'hl') + (n != null ? `<circle cx="${ax}" cy="${ay}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${ax}" y="${ay}" fill="#fff" font-size="${r*1.15}" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Roboto Flex, Arial">${n}</text>` : '');
+    if (st.key) { const [x, y] = keyPos(st); pills += `<div class="pill on" style="left:${x/F.w*100}%;top:${y/F.h*100}%">${st.key}</div>`; } });
+  const maxW = g.kind === 'ex' ? Math.min(F.w, 1060) : Math.min(F.w * 1.4, 1060);
+  out += `<figure><div class="pic" style="max-width:${maxW}px"><img src="img/${g.f}.png" alt="${F.alt.replace(/"/g, '&quot;')}" width="${F.w}" height="${F.h}" loading="lazy"><svg viewBox="0 0 ${F.w} ${F.h}" aria-hidden="true">${marks}</svg>${pills}</div>`
+    + (g.kind === 'ex' ? `<figcaption>${S[g.steps[0]].html}</figcaption>${notesHtml(S[g.steps[0]])}` : `<ol>${g.steps.map(i => `<li${badgeNo(S[i]) != null ? ` value="${badgeNo(S[i])}"` : ''}>${S[i].html}${S[i].key ? ` <em>(${S[i].key})</em>` : ''}${notesHtml(S[i])}</li>`).join('')}</ol>`)
+    + '</figure>';
+});
+$('allView').innerHTML = out;
+
+// "Still blue? Drag it." demo: an under-defined rectangle stretches when its blue line is dragged; once the width
+// dimension is added it turns black and the same drag does nothing. Runs while any .dragdemo is on screen.
+const NS = 'http://www.w3.org/2000/svg';
+function buildDemo(svg) {
+  if (svg.dataset.built) return; svg.dataset.built = 1;
+  svg.innerHTML = `<text x="20" y="28" font-size="17" font-weight="700" fill="#1E2329" class="cap"></text><text x="20" y="49" font-size="14" fill="#5E6773" class="sub"></text>
+  <rect class="ghost" fill="none" stroke="#9AA0A8" stroke-width="1.5" stroke-dasharray="6 4"/>
+  <line class="eL" stroke-width="3"/><line class="eB" stroke-width="3"/><line class="eT" stroke-width="3"/><line class="eR" stroke-width="3"/>
+  <g class="dimH" fill="#1E2329" font-size="15"><line x1="58" y1="190" x2="58" y2="110" stroke="#1E2329" stroke-width="1.2"/><text x="46" y="155" text-anchor="end">20</text></g>
+  <g class="dimW" fill="#1E2329" font-size="15"><line x1="80" y1="206" x2="240" y2="206" stroke="#1E2329" stroke-width="1.2"/><text x="160" y="224" text-anchor="middle">40</text></g>
+  <path d="M80 190 l9 0 M80 190 l0 -9" stroke="#d62828" stroke-width="2.5" fill="none"/><circle cx="80" cy="190" r="3" fill="#d62828"/>
+  <rect class="st" x="360" y="196" width="140" height="28" rx="4"/><text class="stt" x="430" y="215" text-anchor="middle" font-size="14" font-weight="700"></text>
+  <g class="pillg"><rect x="0" y="-13" width="56" height="26" rx="13" fill="#6A3D9A" stroke="#fff" stroke-width="2"/><text x="28" y="5" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Drag</text></g>
+  <path class="cur" d="M0 0 L0 21 L5 16.5 L8.5 24 L12 22.5 L8.6 15 L15 15 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/>`;
+}
+const set = (el, a) => { for (const k in a) el.setAttribute(k, a[k]); };
+function frame(svg, t) {
+  const q = s => svg.querySelector(s), T = 7, u = (t % T) / T, A = u < .5, v = A ? u / .5 : (u - .5) / .5;
+  const ease = x => .5 - .5 * Math.cos(Math.PI * 2 * x);           // 0 -> 1 -> 0
+  const k = v < .15 || v > .85 ? 0 : ease((v - .15) / .7);         // drag phase
+  const W = A ? 40 + 16 * k : 40 + 1.2 * Math.sin(k * Math.PI * 6) * k, x0 = 80, y0 = 190, H = 80, xR = x0 + W * 4;
+  const blue = '#1F6FD6', blk = '#1E2329', c = A ? blue : blk;
+  set(q('.eL'), {x1: x0, y1: y0, x2: x0, y2: y0 - H, stroke: blk});
+  set(q('.eB'), {x1: x0, y1: y0, x2: xR, y2: y0, stroke: c}); set(q('.eT'), {x1: x0, y1: y0 - H, x2: xR, y2: y0 - H, stroke: c});
+  set(q('.eR'), {x1: xR, y1: y0, x2: xR, y2: y0 - H, stroke: c});
+  set(q('.ghost'), {x: x0, y: y0 - H, width: 160, height: H, opacity: A && k > .05 ? 1 : 0});
+  q('.dimW').style.opacity = A ? 0 : 1;
+  q('.cap').textContent = A ? '1. Drag the blue line' : '2. Add the dimension that stops it';
+  q('.sub').textContent = A ? 'it stretches sideways, so it still needs a width' : 'all black, and the same drag moves nothing';
+  set(q('.st'), {fill: A ? '#EAF2FC' : '#eef7f1', stroke: A ? blue : '#03893d'}); q('.stt').textContent = A ? 'Under Defined' : 'Fully Defined';
+  set(q('.stt'), {fill: A ? blue : '#03893d'});
+  const cx = xR - 2, cy = y0 - H / 2 + 6;
+  q('.cur').setAttribute('transform', `translate(${cx},${cy})`);
+  q('.pillg').setAttribute('transform', `translate(${cx + 22},${cy + 30})`); q('.pillg').style.opacity = k > .05 ? 1 : 0;
+}
+let demoRun = false;
+function demoLoop(now) {
+  const svgs = [...document.querySelectorAll('svg.dragdemo')].filter(s => s.getClientRects().length);
+  svgs.forEach(s => { buildDemo(s); frame(s, RM.matches ? 1.75 : now / 1000); });
+  if (RM.matches) { demoRun = false; return; }
+  requestAnimationFrame(demoLoop);
+}
+if (!demoRun) { demoRun = true; requestAnimationFrame(demoLoop); }
+
+function setView(all) {
+  $('vAll').setAttribute('aria-pressed', all); $('vStep').setAttribute('aria-pressed', !all);
+  $('allView').classList.toggle('on', all); $('stepView').style.display = all ? 'none' : '';
+  if (!all) jump(cur);
+}
+$('vAll').addEventListener('click', () => setView(true));
+$('vStep').addEventListener('click', () => setView(false));
+}
+</script>
+</body>
+</html>
