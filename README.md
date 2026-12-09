@@ -17,6 +17,7 @@ The master copy of every script, page source, alt text file and planning doc for
 | `src/steps/s10_schedule_dates.py` | Class Schedule due cells, Booleans & Complex Forms due date, syllabus hand drawing dates, Grade Breakdown removal |
 | `src/pro_adv/` | Pro-Adv pages built on the MySolidWorks CSWPA prep courses (step s11) |
 | `grading/` | Drawing Comment Register and the report annotation workflow |
+| `skills/` | Claude skills for course work, master copies. `me1670-click-through-tutorial` (click-through SolidWorks tutorial player: spec, template, build scripts, Piston Rod example) and `me1670-tutorial-drawing`. Zip a skill folder to install it |
 
 Start with these docs in `src/`:
 
