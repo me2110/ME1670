@@ -33,7 +33,7 @@ Series order and fading support follow Style Guide Section 2 (Rod full support, 
 
 ## 4. Step order
 
-1. **Build plan** (section "Build plan"). The stage overview figure with all features in one picture. Info note: "This is the plan for the part, not the instructions. Don't open SolidWorks yet. The click-by-click steps start at Set up the part." Students otherwise start building from the plan.
+1. **Build plan** (section "Build plan"). The stage overview figure with all features in one picture. No note after it: the plan is its own step, ahead of Set up the part, so it needs no "this is not the instructions" warning (Marty, Dec 9).
 2. **Read the drawing.** The full drawing as an explainer, then one look step per callout (notes, views, centerlines, break lines, each governing dimension, finish), numbered 1, 2, 3 on the drawing. Then the projection figure and the line types figure where the series first needs them. Keep the callouts together in this section.
 3. **Set up the part.** The first step carries the info note "Now open SolidWorks and follow along, one step at a time." New, Part, OK, window tour (look steps), units, save, material.
 4. **Interface check** (first tutorial in a series). If the first tab says Basic Modeling Tools, turn Simplified Interface off: press **W**, type **simplified**, click **Simplified Interface**, confirm the full tabs are back.
@@ -79,7 +79,7 @@ Write steps with `scripts/tutkit.py`: `ex(...)`, `act(...)`, `panel(...)`. Coord
 | `n` | act | Badge number. Use for numbered sequences on one plate and for drawing callouts |
 | `p` | act | Click point (default: target center) |
 | `key` | type, rclick, ctrl, wheel | Purple pill text: "Type 208, Tab", "Right-click", "Ctrl+click", "Wheel drag" |
-| `kp` | with key | Pill position. Place it clear of the cursor and the target |
+| `kp` | with key | Pill position. Place it clear of the cursor and the target. Default for wheel and drag steps: beside the arc, on its outer side, so the pill names the drag and not the click target |
 | `arc` | wheel | `[x0, y0, x1, y1, bend]`, quadratic arc (control point = mid + normal × bend × length) |
 | `nocur` | look | No cursor (drawing callouts) |
 | `aspect` | ex | Stage aspect for a tall explainer, `'w/h'` |
@@ -118,7 +118,7 @@ Consecutive steps on the same plate show earlier badges as gray ghosts, so a num
 
 ## 10. Notes
 
-Notes sit under the step text, as a strip with a 5 px colored left border.
+Notes pop up as their own step, right after the step they belong to (Marty, Dec 9). The player turns each step's notes into a card that rises over the screenshot. The card takes only the room it needs, sits in the lower third by default and grows upward only when a figure needs more space, up to the full stage. Figures show in full, up to 950 px wide in the card (Marty, Dec 9, 25% up from 760), and shrink only to fit the stage height. The screenshot stays in place behind it, so the step text area never grows and nothing moves up and down. The step counter counts the note step. The All steps view keeps the notes inline under their step. Authors still attach notes to the step with the fields below. When a step has several notes they show in this order: info, Hint, Pro tip, Try it, the check, then In case it didn't work, so the fix always follows the check it answers. A note that opens with its own label in bold uses that label once on the card.
 
 | Field | Label | Colors | Use |
 |---|---|---|---|
@@ -148,7 +148,7 @@ All Style Guide Section 6 rules hold. These are added for the player:
   - Each plate shows the state just before the action: the menu open, the field active, the cursor on the target.
   - The model should fill the graphics area (Zoom to Area or Zoom to Fit before the shot).
   - Show the pick the student must make, not a finished result, unless the step is a look.
-- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc.
+- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc. A screenshot pasted into chat or a comment is a raw capture too: save the original, unedited, next to the part's other captures in Dropbox the same session, named `YYYY-MM-DD HH_MM_SS-pasted.png`. A full-screen paste is cropped above the taskbar and scaled to the tutorial's main frame, so the stage does not jump.
 - **Never** computer-use screenshots and never resampled pixels. Marty opens SolidWorks and the part. Claude never launches SolidWorks.
 - **Stale tooltips:** park the mouse, wait 2 s, check before F8. `claude/sw_tutorial_detip.py` removes one in post.
 
@@ -156,7 +156,7 @@ All Style Guide Section 6 rules hold. These are added for the player:
 
 - **Card:**
   - Section name above the card.
-  - Step counter n/N and the step text on top, with notes under the text.
+  - Step counter n/N and the step text on top. Notes come up as their own step (Section 10).
   - Progress bar, then the stage.
   - Back, Replay, a hint line and Next at the bottom.
 - **Advance:** Next, clicking the stage, Right or Down arrow. Back with Left or Up. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
@@ -190,8 +190,13 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 
 ## 15. Canvas delivery
 
-- **Files:** the player lives in Course Files under `<Series> Click Through/<Part>/` (`index.html` and `img/`). The page is an iframe to that `index.html` (100 % wide, 900 px high) plus an "Open the tutorial in its own tab" link. Scripts run from Course Files in the iframe (confirmed Dec 9).
-- **Normal deployment: the full course IMSCC.** Each player goes into the course build package with its page, the same way as every other page (`claude/ME1670_Canvas_IMSCC_Workflow.md`). Add it as a build step that copies the player folder into `web_resources/` and writes the page, so a rebuild of the package always carries the current player.
+- **Hosting: GitHub Pages (Marty, Dec 9).** Every new click-through is served from GitHub Pages and updated in that one place.
+  - **Two repos.** Source (steps, converter, build scripts, template) stays in the course repo, binary-free. The built players (`index.html` plus `img/`) go to a separate public Pages repo, `me2110/me1670-tutorials`, because Pages needs the screenshots and the course repo keeps binaries out.
+  - **Stable URL per lesson**, for example `.../<series>/<part>/`. Never rename or move a published path. Canvas links to it.
+  - **Publish from the semester branch** (`spring-2027`). Work and review happen on main, and a fix goes live only when it is merged into the semester branch.
+  - **Canvas page:** an iframe to the hosted `index.html` (100 % wide, 900 px high) plus an "Open the tutorial in its own tab" link.
+  - **The Pages repo holds course content only.** No student work, names or feedback, because the site is public.
+- **Once a semester: full course IMSCC.** The course build step copies the current players into `web_resources/` with their pages, so the saved package is the archive and still works if the hosted site is ever unavailable (`claude/ME1670_Canvas_IMSCC_Workflow.md`). The player then lives in Course Files under `<Series> Click Through/<Part>/`. Scripts run from Course Files in the iframe (confirmed Dec 9).
 - **Single test page:** `build_imscc.py` makes a Canvas Course Export package with one unpublished page and its files, for a sandbox trial. Import as Canvas Course Export Package.
 - **Logged for the rare one-off fix (Dec 9):**
   - Replacing `index.html` or an image in Canvas Files gives it a new file id and breaks the page link.

@@ -10,6 +10,7 @@ The master copy of every script, page source, alt text file and planning doc for
 | `src/dd_figkit/` | Dos and Don'ts figure kit (see its README) |
 | `src/tutorial_kit/` | Callout kit for tutorial screenshots: markers, entered-text pills, zoomed insets (see its README) |
 | `src/mates_intro/` | Introduction to Mates page and its build step |
+| `src/clickthrough/` | Click-through tutorial builds (converter, per-tutorial builds, Pages site map and publish script). Step s21 points the tutorial pages at the hosted players |
 | `src/qs_assembly/` | QS Coilover: Assembly page master (`canvas_body.html`, built by `asm_page_bundle.py`). v3 step `patch_asm.py` is frozen. v4 changes go in through step s19 |
 | `src/individual_project/` | Individual Project pages, assignments and rubrics (step s07) |
 | `src/drawing_bp/` | Engineering Drawing Best Practices additions: page fragments, avoid/preferred figures on the style guide's `figlib.py` (step s18) |

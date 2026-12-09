@@ -1,0 +1,578 @@
+{
+ "rodend_s01_material_menu": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_01_19-Greenshot.png",
+  "err": 7.9,
+  "second": 136.2,
+  "crop": [
+   283,
+   303,
+   632,
+   685
+  ],
+  "n": 1
+ },
+ "rodend_s02_material_dialog": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_01_41-Greenshot.png",
+  "err": 1.6,
+  "second": 120.2,
+  "crop": [
+   464,
+   193,
+   1275,
+   788
+  ],
+  "n": 2
+ },
+ "rodend_f1_01_front_plane": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_01_52-Greenshot.png",
+  "err": 6.9,
+  "second": 19.7,
+  "crop": [
+   283,
+   303,
+   619,
+   553
+  ],
+  "n": 3
+ },
+ "rodend_f1_02_axis_line": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_10-Greenshot.png",
+  "err": 1.8,
+  "second": 4.0,
+  "crop": [
+   696,
+   290,
+   1316,
+   750
+  ],
+  "n": 4
+ },
+ "rodend_f1_03_circle": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_14-Greenshot.png",
+  "err": 1.9,
+  "second": 3.9,
+  "crop": [
+   696,
+   290,
+   1316,
+   750
+  ],
+  "n": 5
+ },
+ "rodend_f1_04_outline": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_27-Greenshot.png",
+  "err": 2.3,
+  "second": 8.4,
+  "crop": [
+   744,
+   323,
+   1364,
+   783
+  ],
+  "n": 6
+ },
+ "rodend_f1_05_trim": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_41-Greenshot.png",
+  "err": 1.7,
+  "second": 13.1,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 7
+ },
+ "rodend_f1_06_trimmed": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_45-Greenshot.png",
+  "err": 1.5,
+  "second": 4.4,
+  "crop": [
+   705,
+   290,
+   1325,
+   750
+  ],
+  "n": 8
+ },
+ "rodend_f1_07_dim_53": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_02_57-Greenshot.png",
+  "err": 19.2,
+  "second": 19.8,
+  "crop": [
+   652,
+   290,
+   1272,
+   750
+  ],
+  "n": 9
+ },
+ "rodend_f1_08_arc": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_03_08-Greenshot.png",
+  "err": 2.8,
+  "second": 5.4,
+  "crop": [
+   824,
+   250,
+   1444,
+   710
+  ],
+  "n": 11
+ },
+ "rodend_f1_09_diameter": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_03_21-Greenshot.png",
+  "err": 8.1,
+  "second": 73.3,
+  "crop": [
+   283,
+   296,
+   514,
+   553
+  ],
+  "n": 12
+ },
+ "rodend_f1_10_dim_neck": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_07_26-Greenshot.png",
+  "err": 3.2,
+  "second": 5.0,
+  "crop": [
+   692,
+   344,
+   1312,
+   804
+  ],
+  "n": 17
+ },
+ "rodend_f1_11_dim_flange": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_07_40-Greenshot.png",
+  "err": 3.2,
+  "second": 5.1,
+  "crop": [
+   692,
+   344,
+   1312,
+   804
+  ],
+  "n": 19
+ },
+ "rodend_f1_12_dim_thick": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_07_47-Greenshot.png",
+  "err": 2.6,
+  "second": 3.0,
+  "crop": [
+   731,
+   344,
+   1351,
+   804
+  ],
+  "n": 20
+ },
+ "rodend_f1_13_defined": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_07_57-Greenshot.png",
+  "err": 1.5,
+  "second": 2.3,
+  "crop": [
+   665,
+   297,
+   1285,
+   757
+  ],
+  "n": 21
+ },
+ "rodend_f1_14_revolve": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_08_08-Greenshot.png",
+  "err": 1.3,
+  "second": 25.9,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 22
+ },
+ "rodend_mass_button": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_08_18-Greenshot.png",
+  "err": 10.5,
+  "second": 29.0,
+  "crop": [
+   237,
+   131,
+   553,
+   224
+  ],
+  "n": 23
+ },
+ "rodend_mass_revolve": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_08_26-Greenshot.png",
+  "err": 1.5,
+  "second": 2.8,
+  "crop": [
+   1367,
+   159,
+   1851,
+   619
+  ],
+  "n": 24
+ },
+ "rodend_f2_01_rectangle": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_08_47-Greenshot.png",
+  "err": 1.9,
+  "second": 21.8,
+  "crop": [
+   744,
+   297,
+   1364,
+   757
+  ],
+  "n": 25
+ },
+ "rodend_f2_02_dim_8": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_09_34-Greenshot.png",
+  "err": 3.2,
+  "second": 10.1,
+  "crop": [
+   744,
+   337,
+   1364,
+   797
+  ],
+  "n": 27
+ },
+ "rodend_f2_03_chamfer_menu": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_10_00-Greenshot.png",
+  "err": 10.5,
+  "second": 46.1,
+  "crop": [
+   237,
+   131,
+   632,
+   276
+  ],
+  "n": 28
+ },
+ "rodend_f2_04_chamfer": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_10_17-Greenshot.png",
+  "err": 2.0,
+  "second": 13.2,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 29
+ },
+ "rodend_f2_05_coincident": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_11_06-Greenshot.png",
+  "err": 2.0,
+  "second": 20.7,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 30
+ },
+ "rodend_f2_06_dim_angle": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_11_50-Greenshot.png",
+  "err": 2.9,
+  "second": 4.2,
+  "crop": [
+   784,
+   337,
+   1404,
+   797
+  ],
+  "n": 31
+ },
+ "rodend_f2_07_defined": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_01-Greenshot.png",
+  "err": 1.5,
+  "second": 3.4,
+  "crop": [
+   810,
+   297,
+   1430,
+   757
+  ],
+  "n": 32
+ },
+ "rodend_f2_08_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_16-Greenshot.png",
+  "err": 1.4,
+  "second": 17.1,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 33
+ },
+ "rodend_f2_09_mirror_tree": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_28-Greenshot.png",
+  "err": 1.3,
+  "second": 4.4,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 34
+ },
+ "rodend_f2_10_mirror_plane": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_36-Greenshot.png",
+  "err": 3.2,
+  "second": 15.1,
+  "crop": [
+   283,
+   237,
+   738,
+   632
+  ],
+  "n": 35
+ },
+ "rodend_f2_11_mirrored": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_43-Greenshot.png",
+  "err": 1.5,
+  "second": 4.7,
+  "crop": [
+   692,
+   290,
+   1312,
+   750
+  ],
+  "n": 36
+ },
+ "rodend_f3_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_12_57-Greenshot.png",
+  "err": 1.5,
+  "second": 14.7,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 37
+ },
+ "rodend_f3_02_concentric": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_13_20-Greenshot.png",
+  "err": 2.0,
+  "second": 27.7,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 38
+ },
+ "rodend_f3_03_dim_26": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_13_32-Greenshot.png",
+  "err": 3.3,
+  "second": 7.7,
+  "crop": [
+   824,
+   250,
+   1444,
+   710
+  ],
+  "n": 39
+ },
+ "rodend_f3_04_defined": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_13_38-Greenshot.png",
+  "err": 1.4,
+  "second": 6.4,
+  "crop": [
+   744,
+   271,
+   1364,
+   731
+  ],
+  "n": 40
+ },
+ "rodend_f3_05_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_13_51-Greenshot.png",
+  "err": 1.4,
+  "second": 17.1,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 41
+ },
+ "rodend_f3_06_done": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_13_59-Greenshot.png",
+  "err": 1.5,
+  "second": 4.7,
+  "crop": [
+   692,
+   290,
+   1312,
+   750
+  ],
+  "n": 42
+ },
+ "rodend_f4_01_edges": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_14_53-Greenshot.png",
+  "err": 1.7,
+  "second": 15.0,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 43
+ },
+ "rodend_f4_02_back_edge": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_15_21-Greenshot.png",
+  "err": 2.7,
+  "second": 16.1,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 44
+ },
+ "rodend_f4_03_done": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_15_31-Greenshot.png",
+  "err": 1.5,
+  "second": 2.8,
+  "crop": [
+   692,
+   310,
+   1312,
+   770
+  ],
+  "n": 45
+ },
+ "rodend_f5_01_dim": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_16_11-Greenshot.png",
+  "err": 3.1,
+  "second": 7.5,
+  "crop": [
+   824,
+   250,
+   1444,
+   710
+  ],
+  "n": 46
+ },
+ "rodend_f5_02_defined": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_16_17-Greenshot.png",
+  "err": 1.4,
+  "second": 6.5,
+  "crop": [
+   744,
+   271,
+   1364,
+   731
+  ],
+  "n": 47
+ },
+ "rodend_f5_03_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_16_49-Greenshot.png",
+  "err": 2.2,
+  "second": 22.5,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 48
+ },
+ "rodend_f5_04_mirror": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_17_08-Greenshot.png",
+  "err": 1.5,
+  "second": 22.6,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 49
+ },
+ "rodend_f6_01_circle": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_19_28-Greenshot.png",
+  "err": 1.7,
+  "second": 86.2,
+  "crop": [
+   744,
+   271,
+   1364,
+   731
+  ],
+  "n": 51
+ },
+ "rodend_f6_02_dim_15": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_19_38-Greenshot.png",
+  "err": 3.8,
+  "second": 6.5,
+  "crop": [
+   824,
+   250,
+   1444,
+   710
+  ],
+  "n": 52
+ },
+ "rodend_f6_03_defined": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_19_45-Greenshot.png",
+  "err": 1.6,
+  "second": 4.9,
+  "crop": [
+   744,
+   271,
+   1364,
+   731
+  ],
+  "n": 53
+ },
+ "rodend_f6_04_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_20_05-Greenshot.png",
+  "err": 1.3,
+  "second": 26.7,
+  "crop": [
+   236,
+   96,
+   1502,
+   888
+  ],
+  "n": 54
+ },
+ "rodend_f6_05_final": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_20_09-Greenshot.png",
+  "err": 1.5,
+  "second": 1.7,
+  "crop": [
+   692,
+   310,
+   1312,
+   770
+  ],
+  "n": 55
+ },
+ "rodend_mass_final": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-20 21_20_16-Greenshot.png",
+  "err": 1.5,
+  "second": 2.7,
+  "crop": [
+   1367,
+   159,
+   1851,
+   619
+  ],
+  "n": 56
+ }
+}

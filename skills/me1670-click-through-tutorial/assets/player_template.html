@@ -58,7 +58,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .tip,.chk{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}
 .tip{border-left:5px solid #DDBD1D;background:#FDF6D8}
 .chk{border-left:5px solid var(--grn);background:#eef7f1}
-.pro,.hint{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}.pro{border-left:5px solid #1f5fbf;background:#E8F0FB}.hint{border-left:5px solid #b3261e;background:#FBEAE8}
+.pro,.hnote{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}.pro{border-left:5px solid #1f5fbf;background:#E8F0FB}.hnote{border-left:5px solid #b3261e;background:#FBEAE8}
 .info{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4;border-left:5px solid #1F6FD6;background:#EAF2FC}
 .prog{height:3px;background:var(--fill)}
 .prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
@@ -73,6 +73,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .hl{transform-box:fill-box;transform-origin:center}
 .varc{fill:none;stroke:var(--org);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .varcw{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.varc.g{stroke:var(--grn)}.vhead.g{fill:var(--grn)}.vdot{fill:var(--grn);stroke:#fff;stroke-width:2;vector-effect:non-scaling-stroke}
 .vhead{fill:var(--org);stroke:#fff;stroke-width:2;paint-order:stroke;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .badge{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;
  font:700 13px/20px var(--font);text-align:center;pointer-events:none}
@@ -92,6 +93,13 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .cur.press svg{transform:scale(.82)}
 .ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--pur);pointer-events:none;animation:rip .5s ease-out forwards}
 @keyframes rip{from{transform:scale(.2);opacity:.9}to{transform:scale(1);opacity:0}}
+.panel.nc{inset:auto 22px 22px 22px;margin:0 auto;width:fit-content;max-width:calc(100% - 44px);max-height:calc(100% - 44px);background:#fff;display:none;flex-direction:column;gap:12px;padding:16px 20px;box-shadow:0 10px 30px rgba(0,0,0,.28);animation:ncUp .22s ease-out}
+@keyframes ncUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.panel.nc.on{display:flex}
+.panel.nc>div{border-left:5px solid #1F6FD6;padding:4px 0 4px 14px;max-width:950px}
+.panel.nc .nc-hnote{border-color:#b3261e}.panel.nc .nc-pro{border-color:#1f5fbf}.panel.nc .nc-tip{border-color:#DDBD1D}.panel.nc .nc-chk{border-color:var(--grn)}
+.nc-l{margin:0 0 4px;font-weight:700;font-size:14px;color:var(--ink2)}
+.nc-t{font-size:15px;line-height:1.5}.nc-t img.tipfig{display:block;max-width:100%;height:auto;margin:10px 0 0;border:1px solid var(--rule)}
 .panel{position:absolute;inset:14px;overflow:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;cursor:default;display:none}
 .panel.on{display:block}
 .panel table{border-collapse:collapse;width:100%;font-size:14px}
@@ -135,14 +143,31 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .all figcaption,.all ol{margin:10px 0 0}
 .all ol{padding-left:26px}
 .all li{margin-bottom:4px}
-.all .tip,.all .chk,.all .info,.all .pro,.all .hint{margin-top:8px}
+.all .tip,.all .chk,.all .info,.all .pro,.all .hnote{margin-top:8px}
 </style>
 <section class="all" id="allView" aria-label="All steps at once"></section>
 
 <script>
 {
 const FIG = /*FIGS*/null;
-const S = /*STEPS*/null;
+const S0 = /*STEPS*/null;
+// Notes (Hint, Pro tip, Try it, In case it didn't work, checks, info) pop up as their own step, a card over the
+// dimmed screenshot with any figure shown in full, so the stage never moves up and down. All steps keeps them inline.
+const NOTE_KEYS = ['info', 'hint', 'pro', 'tryit', 'check', 'tip'];  // a check comes before its In case it didn't work (Marty, Dec 9)
+const NOTE_LABEL = {info: 'Note', hint: 'Hint', pro: 'Pro tip', tryit: 'Try it', tip: "In case it didn't work", check: 'Check'};
+const NOTE_CLS = {info: 'info', hint: 'hnote', pro: 'pro', tryit: 'pro', tip: 'tip', check: 'chk'};
+const openFigs = h => h.replace(/<details class="tipd"><summary>[^<]*<\/summary>(<img[^>]*>)<\/details>/g, '$1');
+const S = [];
+S0.forEach(s => {
+  const c = Object.assign({}, s); NOTE_KEYS.forEach(k => delete c[k]); S.push(c);
+  const ks = NOTE_KEYS.filter(k => s[k]);
+  // a note that opens with its own label in bold ("In case it didn't work", "Measurement check") uses that as the card label, once
+  const parts = ks.map(k => { let l = NOTE_LABEL[k], h = s[k]; const m = h.match(/^\s*<strong>([^<]{1,40})<\/strong>\s*/);
+    if (m && m[1].toLowerCase().endsWith(l.toLowerCase())) { l = m[1]; h = h.slice(m[0].length); } return [k, l, h]; });
+  if (ks.length) S.push({sec: s.sec, kind: 'note', f: s.kind === 'html' ? null : s.f, aspect: s.aspect,
+    html: `<strong>${parts[0][1]}</strong>` + (ks.length > 1 ? ` and ${ks.length - 1} more` : ''),
+    card: parts.map(([k, l, h]) => `<div class="nc-${NOTE_CLS[k]}"><p class="nc-l">${l}</p><div class="nc-t">${openFigs(h)}</div></div>`).join('')});
+});
 const N = S.length, $ = id => document.getElementById(id);
 const stage = $('stage'), RM = matchMedia('(prefers-reduced-motion: reduce)');
 let cur = 0, busy = 0, figs = {}, cam = null, curFig = null;
@@ -167,10 +192,14 @@ const clickPt = st => st.p || center(tgt(st));
 function bez(a) { const [x1,y1,x2,y2,bend] = a, L = Math.hypot(x2-x1, y2-y1), nx = -(y2-y1)/L, ny = (x2-x1)/L;
   return [x1, y1, (x1+x2)/2 + nx*bend*L, (y1+y2)/2 + ny*bend*L, x2, y2]; }
 const qpt = (b, t) => [(1-t)**2*b[0] + 2*(1-t)*t*b[2] + t*t*b[4], (1-t)**2*b[1] + 2*(1-t)*t*b[3] + t*t*b[5]];
-const keyPos = st => { if (st.kp) return st.kp; const t = tgt(st); return t.box ? [t.box[2] + 44, t.box[1] - 16] : [t.ring[0], t.ring[1] - t.ring[2] - 34]; };
-function arcHead(q, hs = 26) { const [x, y] = qpt(q, 1), [bx, by] = qpt(q, .9), a = Math.atan2(y - by, x - bx), w = 150 * Math.PI / 180;
-  return `<polygon class="vhead" points="${[[x, y], [x + hs*Math.cos(a+w), y + hs*Math.sin(a+w)], [x + hs*Math.cos(a-w), y + hs*Math.sin(a-w)]].map(v => v.join(',')).join(' ')}"/>`; }
-const arcSvg = (q, head = true) => `<path class="varcw" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/><path class="varc" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/>` + (head ? arcHead(q) : '');
+// a wheel or drag pill sits beside its arc, on the convex side, so it reads as naming the drag, not the target (Marty, Dec 9)
+const arcPill = st => { const q = bez(st.arc), m = qpt(q, .5), c = [(q[0] + q[4]) / 2, (q[1] + q[5]) / 2], d = Math.hypot(m[0] - c[0], m[1] - c[1]) || 1;
+  return [m[0] + (m[0] - c[0]) / d * 78, m[1] + (m[1] - c[1]) / d * 26]; };
+const keyPos = st => { if (st.kp) return st.kp; if (st.arc && (st.act === 'wheel' || st.act === 'drag')) return arcPill(st); const t = tgt(st); return t.box ? [t.box[2] + 44, t.box[1] - 16] : [t.ring[0], t.ring[1] - t.ring[2] - 34]; };
+function arcHead(q, hs = 26, g = '') { const [x, y] = qpt(q, 1), [bx, by] = qpt(q, .9), a = Math.atan2(y - by, x - bx), w = 150 * Math.PI / 180;
+  return `<polygon class="vhead${g}" points="${[[x, y], [x + hs*Math.cos(a+w), y + hs*Math.sin(a+w)], [x + hs*Math.cos(a-w), y + hs*Math.sin(a-w)]].map(v => v.join(',')).join(' ')}"/>`; }
+const arcSvg = (q, head = true, g = '') => (g ? `<circle class="vdot" cx="${q[0]}" cy="${q[1]}" r="7"/>` : '') + `<path class="varcw" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/><path class="varc${g}" d="M${q[0]} ${q[1]} Q${q[2]} ${q[3]} ${q[4]} ${q[5]}"/>` + (head ? arcHead(q, 26, g) : '');
+const gcls = st => st.act === 'drag' ? ' g' : '';
 function shape(t, cls) { if (t.box) { const [a,b,c,d] = t.box; return `<rect class="${cls}" x="${a-3}" y="${b-3}" width="${c-a+6}" height="${d-b+6}" rx="3"/>`; }
   const [x,y,r] = t.ring; return `<circle class="${cls}" cx="${x}" cy="${y}" r="${r}"/>`; }
 
@@ -222,7 +251,7 @@ function badge(i) { const st = S[i]; mark(st.f, 'badge', ...anchor(tgt(st)), bad
 // chamfer type buttons), show it enlarged in an inset beside it, with a dashed leader to the real spot.
 const CUR_SVG = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.6 15 L17 15 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
 function loupe(i) {
-  const st = S[i]; if (st.kind !== 'act' || st.act === 'wheel' || st.nocur) return;
+  const st = S[i]; if (st.kind !== 'act' || st.act === 'wheel' || st.act === 'drag' || st.nocur) return;
   const t = tgt(st), F = FIG[st.f], s = cam.s;
   let [bx0, by0, bx1, by1] = t.box || [t.ring[0]-t.ring[2], t.ring[1]-t.ring[2], t.ring[0]+t.ring[2], t.ring[1]+t.ring[2]];
   const bw = bx1 - bx0, bh = by1 - by0;
@@ -252,16 +281,17 @@ function loupe(i) {
 }
 
 // on-screen text for step i
-const notesHtml = st => (st.info ? `<p class="info">${st.info}</p>` : '') + (st.hint ? `<p class="hint"><strong>Hint</strong> ${st.hint}</p>` : '') + (st.pro ? `<p class="pro"><strong>Pro tip</strong> ${st.pro}</p>` : '') + (st.tryit ? `<p class="pro"><strong>Try it</strong> ${st.tryit}</p>` : '') + (st.tip ? `<p class="tip"><strong>In case it didn't work</strong> ${st.tip}</p>` : '') + (st.check ? `<p class="chk">${st.check}</p>` : '');
+const notesHtml = st => (st.info ? `<p class="info">${st.info}</p>` : '') + (st.hint ? `<p class="hnote"><strong>Hint</strong> ${st.hint}</p>` : '') + (st.pro ? `<p class="pro"><strong>Pro tip</strong> ${st.pro}</p>` : '') + (st.tryit ? `<p class="pro"><strong>Try it</strong> ${st.tryit}</p>` : '') + (st.check ? `<p class="chk">${st.check}</p>` : '') + (st.tip ? `<p class="tip">${/^\s*<strong>In case it didn't work<\/strong>/.test(st.tip) ? '' : "<strong>In case it didn't work</strong> "}${st.tip}</p>` : '');
 function setText(i) {
   const st = S[i];
   stage.style.height = st.aspect ? Math.max(260, Math.min(stage.clientWidth / eval(st.aspect), innerHeight - 190)) + 'px' : '';
   $('num').textContent = `${i+1}/${N}`;
   $('txt').innerHTML = st.html;
+  if (st.kind === 'note') { const d = document.createElement('div'); d.innerHTML = st.card; $('live').textContent = d.textContent; }
   $('notes').innerHTML = notesHtml(st);
   $('secName').textContent = st.sec;
   $('progBar').style.width = (i + 1) / N * 100 + '%';
-  stage.setAttribute('aria-label', st.kind === 'html' ? 'Table: ' + st.head.join(', ') : FIG[st.f].alt);
+  stage.setAttribute('aria-label', st.kind === 'html' ? 'Table: ' + st.head.join(', ') : st.kind === 'note' ? $('txt').textContent : FIG[st.f].alt);
   $('live').textContent = `Step ${i+1} of ${N}, ${st.sec}. ` + $('txt').textContent;
   save(i);
   $('back').disabled = i <= 0; $('next').textContent = i >= N-1 ? 'Done' : 'Next'; $('next').disabled = i >= N-1;
@@ -275,6 +305,10 @@ function showFig(k) {
 }
 function showPanel(st) {
   const p = $('panel');
+  p.classList.toggle('nc', st.kind === 'note');
+  if (st.kind === 'note') { p.innerHTML = st.card; p.classList.add('on'); p.scrollTop = 0;
+    const cap = () => p.querySelectorAll('img.tipfig').forEach(im => im.style.maxHeight = Math.max(160, stage.clientHeight - 44 - 32 - (p.scrollHeight - im.offsetHeight) + 0) + 'px');
+    p.querySelectorAll('img.tipfig').forEach(im => im.complete ? cap() : im.addEventListener('load', cap, {once: true})); cap(); return; }
   if (st.kind !== 'html') { p.classList.remove('on'); return; }
   p.innerHTML = `<p>${st.html}</p><table><thead><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
   p.classList.add('on');
@@ -283,9 +317,9 @@ function showPanel(st) {
 async function play(i) {
   const run = ++busy, st = S[i];
   cur = i; setText(i); clearMarks(); showPanel(st);
-  if (st.kind === 'html') { showFig(null); cursor.classList.add('off'); return; }
+  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { showFig(null); cursor.classList.add('off'); return; }
   const k = st.f, sp = showFig(k), c = camFor(i);
-  if (st.kind === 'ex') { applyCam(c); cursor.classList.add('off'); return; }
+  if (st.kind === 'ex' || st.kind === 'note') { applyCam(c); cursor.classList.add('off'); return; }
   cursor.classList.toggle('off', !!st.nocur);
   if (sp) { applyCam(c); setCursor(...toFig(...sp)); }
   if (!curFig) { applyCam(c); setCursor(...toFig(stage.clientWidth * .7, stage.clientHeight * .8)); }
@@ -294,16 +328,16 @@ async function play(i) {
   ghosts(i);
   const svg = layer(k).querySelector('svg'), t = tgt(st);
   const pill = st.key ? mark(k, 'pill', ...keyPos(st), st.key) : null;
-  if (st.act === 'wheel') {
-    const q = bez(st.arc);
+  if (st.act === 'wheel' || st.act === 'drag') {
+    const q = bez(st.arc), g = gcls(st);
     await glide([q[0], q[1]]); if (run !== busy) return;
-    pill.classList.add('on'); svg.innerHTML = arcSvg(q, false);
+    pill.classList.add('on'); svg.innerHTML = arcSvg(q, false, g);
     const arcs = svg.querySelectorAll('path'), t0 = performance.now(), T = RM.matches ? 1 : 1300;
     arcs.forEach(a => { const L = a.getTotalLength(); a.style.strokeDasharray = L; a.style.strokeDashoffset = L; });
     await new Promise(res => { const f = now => { if (run !== busy) return res(); const u = Math.min(1, (now - t0) / T);
       arcs.forEach(a => { a.style.strokeDashoffset = a.getTotalLength() * (1 - u); }); setCursor(...qpt(q, u)); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
     if (run !== busy) return;
-    svg.insertAdjacentHTML('beforeend', arcHead(q)); await wait(250);
+    svg.insertAdjacentHTML('beforeend', arcHead(q, 26, g)); await wait(250);
     svg.insertAdjacentHTML('beforeend', shape(t, 'hl in'));
   } else if (st.act === 'look') {
     await wait(100); svg.innerHTML = shape(t, 'hl in');
@@ -318,12 +352,12 @@ async function play(i) {
 }
 function jump(i) { // no animation: Back, the step list, resizes
   busy++; cur = i; const st = S[i]; setText(i); clearMarks(); showPanel(st);
-  if (st.kind === 'html') { showFig(null); cursor.classList.add('off'); return; }
+  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { showFig(null); cursor.classList.add('off'); return; }
   showFig(st.f); applyCam(camFor(i));
-  if (st.kind === 'ex') { cursor.classList.add('off'); return; }
+  if (st.kind === 'ex' || st.kind === 'note') { cursor.classList.add('off'); return; }
   cursor.classList.toggle('off', !!st.nocur); ghosts(i);
   const svg = layer(st.f).querySelector('svg');
-  svg.innerHTML = (st.arc ? arcSvg(bez(st.arc)) : '') + shape(tgt(st), 'hl'); badge(i);
+  svg.innerHTML = (st.arc ? arcSvg(bez(st.arc), true, gcls(st)) : '') + shape(tgt(st), 'hl'); badge(i);
   if (st.key) mark(st.f, 'pill on', ...keyPos(st), st.key);
   loupe(i);
   if (st.act !== 'look') setCursor(...(st.arc ? [st.arc[2], st.arc[3]] : clickPt(st))); else if (!curFig) setCursor(...toFig(stage.clientWidth*.7, stage.clientHeight*.8));
@@ -360,19 +394,19 @@ $('restart').addEventListener('click', () => { $('resume').hidden = true; jump(0
 
 // All steps: every figure in order, its marks numbered, its steps under it (also the static fallback)
 let out = '', sec = null, g = null;
-const groups = []; S.forEach((s, i) => { if (!g || g.f !== s.f || s.kind !== 'act' || g.kind !== 'act') groups.push(g = {f: s.f, kind: s.kind, sec: s.sec, steps: []}); g.steps.push(i); });
+const groups = []; S0.forEach((s, i) => { if (!g || g.f !== s.f || s.kind !== 'act' || g.kind !== 'act') groups.push(g = {f: s.f, kind: s.kind, sec: s.sec, steps: []}); g.steps.push(i); });
 groups.forEach(g => {
   if (g.sec !== sec) { out += `<h2>${g.sec}</h2>`; sec = g.sec; }
-  if (g.kind === 'html') { const st = S[g.steps[0]]; out += `<figure><p>${st.html}</p><table class="panel-t"><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${notesHtml(st)}</figure>`; return; }
+  if (g.kind === 'html') { const st = S0[g.steps[0]]; out += `<figure><p>${st.html}</p><table class="panel-t"><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${notesHtml(st)}</figure>`; return; }
   const F = FIG[g.f];
   let marks = '', pills = '';
-  if (g.kind === 'act') g.steps.forEach(i => { const st = S[i], t = tgt(st), [ax, ay] = anchor(t), r = Math.max(F.w / 60, 11), n = badgeNo(st);
-    if (st.arc) marks += arcSvg(bez(st.arc));
+  if (g.kind === 'act') g.steps.forEach(i => { const st = S0[i], t = tgt(st), [ax, ay] = anchor(t), r = Math.max(F.w / 60, 11), n = badgeNo(st);
+    if (st.arc) marks += arcSvg(bez(st.arc), true, gcls(st));
     marks += shape(t, 'hl') + (n != null ? `<circle cx="${ax}" cy="${ay}" r="${r}" fill="#b3261e" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"/><text x="${ax}" y="${ay}" fill="#fff" font-size="${r*1.15}" font-weight="700" text-anchor="middle" dominant-baseline="central" font-family="Roboto Flex, Arial">${n}</text>` : '');
     if (st.key) { const [x, y] = keyPos(st); pills += `<div class="pill on" style="left:${x/F.w*100}%;top:${y/F.h*100}%">${st.key}</div>`; } });
   const maxW = g.kind === 'ex' ? Math.min(F.w, 1060) : Math.min(F.w * 1.4, 1060);
   out += `<figure><div class="pic" style="max-width:${maxW}px"><img src="img/${g.f}.png" alt="${F.alt.replace(/"/g, '&quot;')}" width="${F.w}" height="${F.h}" loading="lazy"><svg viewBox="0 0 ${F.w} ${F.h}" aria-hidden="true">${marks}</svg>${pills}</div>`
-    + (g.kind === 'ex' ? `<figcaption>${S[g.steps[0]].html}</figcaption>${notesHtml(S[g.steps[0]])}` : `<ol>${g.steps.map(i => `<li${badgeNo(S[i]) != null ? ` value="${badgeNo(S[i])}"` : ''}>${S[i].html}${S[i].key ? ` <em>(${S[i].key})</em>` : ''}${notesHtml(S[i])}</li>`).join('')}</ol>`)
+    + (g.kind === 'ex' ? `<figcaption>${S0[g.steps[0]].html}</figcaption>${notesHtml(S0[g.steps[0]])}` : `<ol>${g.steps.map(i => `<li${badgeNo(S0[i]) != null ? ` value="${badgeNo(S0[i])}"` : ''}>${S0[i].html}${S0[i].key ? ` <em>(${S0[i].key})</em>` : ''}${notesHtml(S0[i])}</li>`).join('')}</ol>`)
     + '</figure>';
 });
 $('allView').innerHTML = out;

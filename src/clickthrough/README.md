@@ -1,0 +1,21 @@
+# Click-through tutorial builds
+
+Converts each new SolidWorks tutorial page (feature-box format, from the v4 baseline) into a click-through player with the skill `skills/me1670-click-through-tutorial`. The players are hosted on GitHub Pages from `me2110/me1670-tutorials`, branch `spring-2027` (v4 plan, decision 7). Step `s21_clickthrough_pages.py` points each Canvas page at its hosted player.
+
+| File | Role |
+|---|---|
+| `site.json` | Canvas page, stable Pages path, player key and build for each tutorial |
+| `fb_convert.py` | Feature-box page to steps: badge numbers become targets, notes by border color |
+| `plates.py` | Crops windowed captures to the SolidWorks window by matching the logo |
+| `vb_build.py`, `asm_build.py`, `ss_build.py`, `cyl_build.py`, `w_build.py re.json` | Per-tutorial builds. Review fixes from Marty's comments are at the end of each (Rod End: `re_fix.py`) |
+| `*_match.py`, `*_match.json` | Matches each v4 figure to its raw capture |
+| `vb_extra/mirror_figs.py` | V-Block mirror intro figures, on `src/a1_vblock/pages/vblock/stages.py` |
+| `vb_extra/vb_f2_symdrag.svg` | Symmetric drag animation (V-Block Try it) |
+| `fit_pasted.py` | Fits a full-screen pasted screenshot to the main frame |
+| `publish_site.py` | Copies the built players into a checkout of the Pages repo |
+
+Binaries are not here. Raw captures are in Dropbox (`QS Coilover/Rebuild/claude`, `A1/V-Block/screenshots`). The scripts were written in a work folder (`/home/claude/ct`) and still name it and the Dropbox upload paths; set those at the top of each script before a rebuild.
+
+Rebuild one player: run its build, then
+`python3 skills/me1670-click-through-tutorial/scripts/build_player.py --steps <dir>/steps.json --img <dir>/img --icons icons --out <out> --title "<title>" --key <key>` and `check_player.py <out>`.
+Publish: `publish_site.py <work dir> <Pages checkout>`, commit on `spring-2027`, push.

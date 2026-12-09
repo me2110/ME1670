@@ -1,0 +1,1086 @@
+{
+ "cyl_s01_units": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_17_42-Greenshot.png",
+  "err": 3.9,
+  "panels": [
+   [
+    1365,
+    738,
+    1602,
+    903
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    1454,
+    878,
+    1502,
+    898,
+    "l"
+   ],
+   [
+    "r",
+    2,
+    1371,
+    795,
+    1596,
+    818,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f1_01_boss": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_18_41-Greenshot.png",
+  "err": 9.4,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    600
+   ],
+   [
+    382,
+    290,
+    1306,
+    752
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    393,
+    323,
+    414,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    464,
+    323,
+    485,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f1_02_status": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_32_18-Greenshot.png",
+  "err": 220.4,
+  "panels": [
+   [
+    0,
+    0,
+    948,
+    532
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    10,
+    160,
+    140,
+    440,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    12,
+    472,
+    270,
+    496,
+    "r"
+   ],
+   [
+    "c",
+    3,
+    879,
+    200,
+    42,
+    1,
+    -1
+   ],
+   [
+    "r",
+    4,
+    12,
+    504,
+    445,
+    528,
+    "r"
+   ]
+  ]
+ },
+ "cyl_f2_01_draft": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_19_50-Greenshot.png",
+  "err": 12.7,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    600
+   ],
+   [
+    1081,
+    284,
+    1332,
+    580
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    464,
+    323,
+    485,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    119,
+    521,
+    140,
+    541,
+    "l"
+   ],
+   [
+    "r",
+    3,
+    148,
+    521,
+    323,
+    541,
+    "tr"
+   ],
+   [
+    "r",
+    4,
+    148,
+    547,
+    244,
+    567,
+    "r"
+   ]
+  ]
+ },
+ "cyl_f3_01_boss": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_20_10-Greenshot.png",
+  "err": 9.5,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    600
+   ],
+   [
+    1160,
+    284,
+    1477,
+    554
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    464,
+    323,
+    485,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    521,
+    323,
+    541,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f4_01_face": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_20_56-Greenshot.png",
+  "err": 3.1,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    700
+   ],
+   [
+    1011,
+    250,
+    1420,
+    740
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    411,
+    298,
+    456,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    145,
+    653,
+    280,
+    670,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    115,
+    276,
+    135,
+    292,
+    "r"
+   ]
+  ]
+ },
+ "cyl_f5_01_edges": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_21_24-Greenshot.png",
+  "err": 2.5,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    700
+   ],
+   [
+    740,
+    250,
+    1420,
+    770
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    411,
+    298,
+    456,
+    "tr"
+   ],
+   [
+    "c",
+    2,
+    830,
+    505,
+    60,
+    -1,
+    -1,
+    1
+   ],
+   [
+    "c",
+    3,
+    955,
+    495,
+    60,
+    1,
+    -1,
+    1
+   ],
+   [
+    "r",
+    4,
+    145,
+    653,
+    280,
+    670,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f6_01_plane": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_22_16-Greenshot.png",
+  "err": 0.6,
+  "panels": [
+   [
+    765,
+    251,
+    1503,
+    659
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    1315,
+    400,
+    1490,
+    567,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    1316,
+    541,
+    1487,
+    564,
+    "bl"
+   ]
+  ]
+ },
+ "cyl_f6_02_lines": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_54_38-Greenshot.png",
+  "err": 0.9,
+  "panels": [
+   [
+    143,
+    242,
+    370,
+    770
+   ],
+   [
+    791,
+    250,
+    1319,
+    824
+   ]
+  ],
+  "items": [
+   [
+    "c",
+    1,
+    924,
+    798,
+    14,
+    -1,
+    -1,
+    1
+   ],
+   [
+    "c",
+    2,
+    924,
+    268,
+    14,
+    -1,
+    -1,
+    1
+   ],
+   [
+    "c",
+    3,
+    924,
+    433,
+    14,
+    -1,
+    -1,
+    1
+   ],
+   [
+    "c",
+    4,
+    1238,
+    433,
+    14,
+    1,
+    -1,
+    1
+   ],
+   [
+    "r",
+    5,
+    183,
+    586,
+    286,
+    606,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f6_03_rect": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_55_07-Greenshot.png",
+  "err": 2.9,
+  "panels": [
+   [
+    791,
+    250,
+    1398,
+    824
+   ]
+  ],
+  "items": [
+   [
+    "c",
+    1,
+    1015,
+    433,
+    14,
+    -1,
+    -1
+   ],
+   [
+    "c",
+    2,
+    1332,
+    745,
+    14,
+    1,
+    1
+   ]
+  ]
+ },
+ "cyl_f6_04_mirror": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_55_43-Greenshot.png",
+  "err": 5.5,
+  "panels": [
+   [
+    143,
+    242,
+    370,
+    620
+   ],
+   [
+    501,
+    250,
+    1398,
+    824
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    183,
+    428,
+    353,
+    506,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    183,
+    566,
+    353,
+    585,
+    "tr"
+   ],
+   [
+    "c",
+    3,
+    924,
+    330,
+    16,
+    1,
+    -1,
+    1
+   ]
+  ]
+ },
+ "cyl_f6_05_dims": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_56_27-Greenshot.png",
+  "err": 0.4,
+  "panels": [
+   [
+    659,
+    250,
+    1319,
+    738
+   ],
+   [
+    1150,
+    878,
+    1300,
+    899
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    1010,
+    274,
+    1062,
+    300,
+    "tl"
+   ],
+   [
+    "r",
+    2,
+    1027,
+    341,
+    1078,
+    366,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    1242,
+    555,
+    1269,
+    607,
+    "r"
+   ],
+   [
+    "r",
+    4,
+    1188,
+    879,
+    1272,
+    898,
+    "br",
+    1
+   ]
+  ]
+ },
+ "cyl_f6_07_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_57_08-Greenshot.png",
+  "err": 3.2,
+  "panels": [
+   [
+    143,
+    242,
+    370,
+    660
+   ],
+   [
+    738,
+    191,
+    1319,
+    686
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    183,
+    392,
+    357,
+    411,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    183,
+    571,
+    334,
+    591,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f7_01_fillet": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_26_14-Greenshot.png",
+  "err": 2.3,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    700
+   ],
+   [
+    700,
+    250,
+    1150,
+    780
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    411,
+    298,
+    456,
+    "tr"
+   ],
+   [
+    "c",
+    2,
+    862,
+    560,
+    90,
+    -1,
+    -1,
+    1
+   ],
+   [
+    "r",
+    3,
+    145,
+    653,
+    280,
+    670,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f8_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_28_30-Greenshot.png",
+  "err": 1.9,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    686
+   ],
+   [
+    633,
+    303,
+    1160,
+    686
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    332,
+    324,
+    411,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    640,
+    315,
+    720,
+    360,
+    "tr",
+    1
+   ]
+  ]
+ },
+ "cyl_f8_03_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_29_28-Greenshot.png",
+  "err": 3.4,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    640
+   ],
+   [
+    703,
+    274,
+    1187,
+    682
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    393,
+    323,
+    414,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    572,
+    323,
+    593,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f9_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_29_57-Greenshot.png",
+  "err": 0.4,
+  "panels": [
+   [
+    600,
+    250,
+    1110,
+    660
+   ],
+   [
+    1140,
+    876,
+    1260,
+    904
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    640,
+    360,
+    672,
+    450,
+    "tl"
+   ],
+   [
+    "r",
+    2,
+    1150,
+    879,
+    1240,
+    901,
+    "tr",
+    1
+   ]
+  ]
+ },
+ "cyl_f9_02_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_30_24-Greenshot.png",
+  "err": 12.3,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    640
+   ],
+   [
+    857,
+    277,
+    1134,
+    620
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    334,
+    323,
+    354,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    364,
+    323,
+    384,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    148,
+    425,
+    323,
+    446,
+    "tr"
+   ],
+   [
+    "r",
+    4,
+    148,
+    496,
+    323,
+    517,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f9_03_mirror": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_30_46-Greenshot.png",
+  "err": 2.5,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    738
+   ],
+   [
+    340,
+    190,
+    545,
+    700
+   ],
+   [
+    791,
+    330,
+    1134,
+    593
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    345,
+    196,
+    362,
+    214,
+    "r",
+    1
+   ],
+   [
+    "r",
+    2,
+    148,
+    332,
+    319,
+    353,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    400,
+    370,
+    470,
+    392,
+    "r",
+    1
+   ],
+   [
+    "r",
+    4,
+    148,
+    481,
+    319,
+    512,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f10_01_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_31_21-Greenshot.png",
+  "err": 10.6,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    580
+   ],
+   [
+    620,
+    303,
+    1253,
+    752
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    393,
+    323,
+    414,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    464,
+    323,
+    485,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    755,
+    625,
+    820,
+    668,
+    "br",
+    1
+   ]
+  ]
+ },
+ "cyl_f11_01_chamfer": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_31_54-Greenshot.png",
+  "err": 3.8,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    778
+   ],
+   [
+    462,
+    307,
+    1296,
+    748
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    409,
+    316,
+    435,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    634,
+    303,
+    654,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    148,
+    666,
+    303,
+    686,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_f12_01_thread": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_32_18-Greenshot.png",
+  "err": 4.8,
+  "panels": [
+   [
+    108,
+    244,
+    336,
+    830
+   ],
+   [
+    593,
+    316,
+    1253,
+    752
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    148,
+    421,
+    302,
+    443,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    148,
+    504,
+    295,
+    526,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    148,
+    600,
+    295,
+    652,
+    "tr"
+   ],
+   [
+    "r",
+    4,
+    116,
+    718,
+    307,
+    808,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_mass_final": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_28_30-Greenshot.png",
+  "err": 0.5,
+  "panels": [
+   [
+    1371,
+    161,
+    1846,
+    897
+   ]
+  ],
+  "items": [
+   [
+    "r",
+    1,
+    1408,
+    457,
+    1600,
+    479,
+    "tr"
+   ],
+   [
+    "r",
+    2,
+    1408,
+    483,
+    1640,
+    505,
+    "tr"
+   ],
+   [
+    "r",
+    3,
+    1408,
+    538,
+    1540,
+    596,
+    "tr"
+   ]
+  ]
+ },
+ "cyl_final_iso": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 22_30_24-Greenshot.png",
+  "err": 0.0,
+  "panels": [
+   [
+    600,
+    290,
+    1270,
+    770
+   ]
+  ],
+  "items": []
+ }
+}

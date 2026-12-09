@@ -17,7 +17,7 @@ ap.add_argument('--template', default=os.path.join(HERE, '..', 'assets', 'player
 A = ap.parse_args()
 
 if A.steps.endswith('.json'):
-    S, FIGALT = json.load(open(A.steps)), {}
+    J = json.load(open(A.steps)); S, FIGALT = (J['S'], J.get('FIGALT', {})) if isinstance(J, dict) else (J, {})
 else:
     sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(os.path.abspath(A.steps)))
     g = runpy.run_path(A.steps); S = g['S']; FIGALT = g.get('FIGALT', {})
@@ -47,12 +47,16 @@ for i, s in enumerate(S, 1):
         pts = [b[:2], b[2:]] + [s[k] for k in ('p', 'kp') if k in s] + ([s['arc'][:2], s['arc'][2:4]] if 'arc' in s else [])
         for x, y in pts:
             if not (0 <= x <= w and 0 <= y <= h): err.append(f'step {i}: point {x},{y} outside {f} ({w}x{h})')
-        if s['act'] == 'wheel' and 'arc' not in s: err.append(f'step {i}: wheel needs arc')
-        if s['act'] in ('type', 'rclick', 'ctrl', 'wheel') and 'key' not in s: err.append(f'step {i}: {s["act"]} needs a key pill')
+        if s['act'] in ('wheel', 'drag') and 'arc' not in s: err.append(f'step {i}: {s["act"]} needs arc')
+        if s['act'] in ('type', 'rclick', 'ctrl', 'wheel', 'drag') and 'key' not in s: err.append(f'step {i}: {s["act"]} needs a key pill')
 if len(screens) > 1:
     main = max(where, key=lambda k: len(where[k]))
     for k, v in where.items():
         if k != main: print(f'WARNING: steps {v} use a {k[0]}x{k[1]} frame, the rest {main[0]}x{main[1]}. The window will jump there. Recapture at the main frame.')
+for ref in sorted(set(re.findall(r'img/([A-Za-z0-9_.-]+\.(?:png|svg))', json.dumps(S))) - set(f + '.png' for f in FIG)):
+    if ref.startswith('swi_'): continue
+    if os.path.exists(f'{A.img}/{ref}'): shutil.copy(f'{A.img}/{ref}', f'{A.out}/img/{ref}')
+    else: err.append(f'missing note image {ref}')
 for ic in sorted(set(re.findall(r'img/(swi_[a-z0-9_]+\.png)', json.dumps(S)))):
     if os.path.exists(f'{A.icons}/{ic}'): shutil.copy(f'{A.icons}/{ic}', f'{A.out}/img/{ic}')
     else: err.append(f'missing icon {ic} (add it to the library first)')
