@@ -180,12 +180,12 @@ S[a + 1:b] = [
     E_(F2, q['17_01_49'], 'Still blue: you can drag the rectangle around.'),
     E_(F2, q['17_03_17'], 'Add <strong>30</strong> for the width and <strong>50</strong> for the height. They only need to clear the ball, and they make the sketch fully defined and clean.'),
     A_(F2, q['17_05_11'], 'Pick ' + ic_('swi_sketch__line') + '<strong>Line</strong>. Start on the left edge, below the seam between the ball and the neck.', 'click', R(845, 700, 14)),
-    A_(F2, q['17_05_23'], 'Draw down and to the right until the line hits the bottom edge, and click. Do not click on the midpoint.', 'click', R(988, 739, 14)),
+    A_(F2, q['17_05_23'], 'Draw down and to the right until the line hits the bottom edge, and click. Do not click on the midpoint.', 'click', R(946, 741, 14)),
     E_(F2, q['17_05_32'], 'The line is blue: it can still move.'),
     A_(F2, q['17_05_39'], 'Drag the lower end left until it snaps onto the <strong>orange line</strong>, the edge of the part.', 'drag', R(918, 742, 12), 'Drag', arc=[958, 740, 918, 742, 0.3]),
     E_(F2, q['17_05_46'], 'That end of the line can no longer move around.'),
     A_(F2, q['17_06_21'], ic_('swi_relations_and_menus__smart_dimension') + '<strong>Smart Dimension</strong>: click the light blue <strong>left edge</strong>.', 'click', R(843, 600, 12)),
-    A_(F2, q['17_06_21'], 'Click the light blue <strong>angled line</strong> and place the angle below.', 'click', R(953, 780, 12)),
+    A_(F2, q['17_06_21'], 'Click the light blue <strong>angled line</strong> and place the angle below.', 'click', R(890, 721, 12)),
     A_(F2, q['17_06_44'], 'Type <strong>62</strong> and press Enter.', 'type', B(930, 962, 1110, 982), 'Type 62'),
     E_(F2, q['17_06_53'], 'The sketch is fully defined.'),
     A_(F2, q['17_07_08'], ic_('swi_sketch__trim_entities') + '<strong>Trim Entities</strong>.', 'click', B(273, 40, 313, 87)),
@@ -199,3 +199,17 @@ S[a + 1:b] = [
     A_(F2, q['17_07_43'], 'Direction 1: <strong>Through All - Both</strong>.', 'click', B(40, 343, 212, 362)),
     A_(F2, q['17_07_43'], 'Green check ✅.', 'click', OKR),
     E_(F2, q['17_07_47'], 'One flat. Next, mirror it to the other side.')]
+
+# Dec 10 (Marty, comment on step 21): the enclosed region best practices figure on the trimmed contour
+shutil.copy('/home/claude/ct/vb_out/img/pm_one_region.png', f'{IMG}/pm_one_region.png')
+_ALT_OR = ("Three panels. Avoid, a square and a circle that overlap into three regions, with A and B shaded and picked in a Selected Contours box "
+           "as Sketch1-Region 1 and Sketch1-Region 2, labeled picked by number. Acceptable, the same shape trimmed to one closed outline with the "
+           "overlap kept as dashed construction, and nothing to pick in Selected Contours. Preferred, the square and the circle split into separate "
+           "features, Boss-Extrude1 from Sketch1, the square, and Boss-Extrude2 from Sketch2, the circle, which overshoots into the block.")
+_n = [s for s in S if s.get('f') == q['17_07_15']]
+assert len(_n) == 1
+_n[0]['pro'] = ("<strong>Why one region?</strong> A cut or boss needs exactly one closed region. Overlapping shapes make several regions, and "
+    "picking them by number works only until an edit renumbers them (left). Trimming to one closed outline is acceptable: nothing to pick "
+    "(middle). Splitting shapes into separate features is better still (right). This flat is one cut, so its sketch gets trimmed. "
+    "From SolidWorks Part Modeling Dos and Don'ts, item 8, One enclosed region per sketch."
+    f'<br><details class="tipd"><summary>Show the figure</summary><img class="tipfig" src="img/pm_one_region.png" alt="{_ALT_OR}"></details>')
