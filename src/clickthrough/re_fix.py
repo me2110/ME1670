@@ -240,3 +240,15 @@ _i = [k for k, s in enumerate(S) if s['sec'].startswith('Feature 6') and plain(s
 assert len(_i) == 1
 S[_i[0]].update(f=_k, t=R(1185, 491, 14))
 S[_i[0]]['html'] = 'Move outward and click to finish the circle. Any size works. The dimension sets it next.'
+
+# Dec 10 (Marty): the build plan figures back at the start, redrawn for three revolves and the 62 degree flats
+# (src/rodend_fig_plan.py renders them into /home/claude/ct/re_plan)
+for _n in ('rodend_plan1', 'rodend_plan2'): shutil.copy(f'/home/claude/ct/re_plan/{_n}.png', f'{IMG}/{_n}.png')
+FIGALT['rodend_plan1'] = ('Build plan, stages 1 to 3. 1, three closed profiles on the Front Plane beside a vertical axis: a half circle, '
+    'a tall half rectangle and a short wide half rectangle. 2, the revolved ball, neck and flange. 3, two red cut bodies, '
+    'each a rectangle with an angled lower corner, slicing a flat on each side of the ball.')
+FIGALT['rodend_plan2'] = ('Build plan, stages 4 to 6. 4, a red Ø26 cylinder cutting the bore across both flats. 5, the fillets '
+    'where the neck meets the ball and the flange, shaded green. 6, the finished rod end with the ring grooves in the bore '
+    'and the hidden rod hole in the bottom drawn dashed.')
+S[0:0] = [dict(sec='Build plan', f='rodend_plan1', kind='ex', html='<strong>The build plan, stages 1 to 3.</strong> 1, sketch three profiles on the Front Plane. 2, revolve each one: the Ø36 ball, Ø31 neck and Ø43 flange. 3, cut one flat from a rectangle and a 62° line, then mirror it.'),
+          dict(sec='Build plan', f='rodend_plan2', kind='ex', html='<strong>The build plan, stages 4 to 6.</strong> 4, cut the Ø26 bore across both flats. 5, fillet the three inside corners R10. 6, cut the two ring grooves and the Ø15 rod hole.')]
