@@ -24,5 +24,5 @@ Each line names the tutorial, the step text and what the new capture must show. 
 ## Yoke
 - Tab centerline and tangent: reshot Dec 10 (17_45_26 to 17_47_38), now steps 31 to 33 (tangent pick and tangent done).
 - Tab extrude: done Dec 10 (17_53_21), now step 34.
-- Still open: a full-window original for the Equations folder step (8.8). The Point step (now 38.3) already uses a real screenshot, so it needs no reshoot.
+- Equations folder (8.8): done Dec 10 (17_41_30). The Point step (now 38.3) already uses a real screenshot, so it needs no reshoot. Yoke reshoots complete.
 - Moved Dec 10: the Yoke and V-Block reshoots now live in `A1/V-Block/screenshots`.
