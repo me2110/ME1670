@@ -4,8 +4,8 @@ Each line names the tutorial, the step text and what the new capture must show. 
 
 ## Preload Nut
 - Thread edge selection: done Dec 10 (13_40_55 and 13_41_27).
-- Thread Size reads M48x3.0 but the drawing says M54x3. Is the capture or the drawing right?
-- There is no full-resolution drawing PDF for the Nut. Please export one.
+- Thread size: M48x3.0 is intentional (closest library size to M54x3, cosmetic thread). Called out in the tutorial Dec 10.
+- Full-resolution drawing: received Dec 10 (2026-12-10 16_35_00-pasted.png), now the drawing step.
 - New part from an empty SolidWorks (goes before "Set the units and material"). Two captures at 1920 x 1040:
   1. SolidWorks open with no document, cursor on **New** at the top left.
   2. The **New SOLIDWORKS Document** dialog over that empty window, with **Part** selected.

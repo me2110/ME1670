@@ -250,7 +250,7 @@ def A(html, act, t, key=None, f='nut_thr_pm'):
     if key: d['key'] = key
     return d
 S[i:j + 1] = [ex0,
-    A('Thread Location: click the <strong>edge of the bore</strong>. It turns orange when you are on it.', 'click', R(1020, 560, 22), f='nut_thr_pick'),
+    A('Thread Location: click the <strong>inside edge of the bore</strong>, below the chamfer. It turns orange when you are on it.', 'click', R(650, 600, 22), f='nut_thr_pick'),
     A('Thread Location lists <strong>Edge&lt;2&gt;</strong> and the thread preview appears in the bore.', 'look', B(39, 314, 194, 334)),
     A('Offset <strong>10</strong>.', 'type', B(39, 397, 148, 417), 'Type 10'),
     A('End Condition: <strong>Blind</strong>.', 'click', B(39, 492, 197, 512)),
@@ -258,4 +258,14 @@ S[i:j + 1] = [ex0,
     A('Type: <strong>Metric Tap</strong>.', 'click', B(8, 628, 200, 649)),
     A('Size: <strong>M48x3.0</strong>.', 'click', B(8, 678, 200, 699)),
     dict(ok, f='nut_thr_pm', t=R(15, 232, 14))]
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 10 (Marty): full-resolution drawing export (pasted, saved to Dropbox as 2026-12-10 16_35_00-pasted.png),
+# and a note that M48x3.0 is an intentional stand-in for the drawing's M54x3.
+dw = Image.open('/home/claude/ct/nut_extra/nut_drawing_full.png').convert('RGB')
+dw.resize((2200, round(2200 * dw.height / dw.width)), Image.LANCZOS).save(f'{IMG}/nut_dwg_full.png', optimize=True)
+k = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Size: M48x3.0'))
+S[k]['info'] = ('<strong>An intentional choice.</strong> The drawing calls for <strong>M54x3</strong>, but the SolidWorks Metric Tap list has no M54x3. '
+                '<strong>M48x3.0</strong> is the closest size it offers. The Thread feature here is cosmetic: it shows the thread on screen and in renders '
+                'and does not drive manufacturing geometry, so the closest library size is fine. The drawing callout is what the machinist cuts.')
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
