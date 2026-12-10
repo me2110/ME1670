@@ -33,7 +33,7 @@ Series order and fading support follow Style Guide Section 2 (Rod full support, 
 
 ## 4. Step order
 
-1. **Build plan** (section "Build plan"). The stage overview figure with all features in one picture. No note after it: the plan is its own step, ahead of Set up the part, so it needs no "this is not the instructions" warning (Marty, Dec 9).
+1. **Build plan** (section "Build plan"). One step titled "The build plan", one stage per sub-step: one row of the stage overview figure and one line of text each, ending on Done (Marty, Dec 10). `src/clickthrough/plan_split.py` cuts the rows out of the stacked figure at its grey rules. No note after it: the plan is its own step, ahead of Set up the part, so it needs no "this is not the instructions" warning (Marty, Dec 9).
 2. **Read the drawing.** The full drawing as an explainer, then one look step per callout (notes, views, centerlines, break lines, each governing dimension, finish), numbered 1, 2, 3 on the drawing. Then the projection figure and the line types figure where the series first needs them. Keep the callouts together in this section.
 3. **Set up the part.** The first step carries the info note "Now open SolidWorks and follow along, one step at a time." New, Part, OK, window tour (look steps), units, save, material.
 4. **Interface check** (first tutorial in a series). If the first tab says Basic Modeling Tools, turn Simplified Interface off: press **W**, type **simplified**, click **Simplified Interface**, confirm the full tabs are back.
@@ -70,7 +70,7 @@ When a target would be hard to read on the student's screen, an inset shows it e
 
 - **When:** the target's longer side is under 48 px on screen, or its short side is under 9 px and its long side under 400 px of frame (thin menu rows). The rule is on screen pixels, so phones get it more often (Piston Rod: 20 steps at 1100 px wide, 52 at 390 px).
 - **Size:** inset width min(300 px, 58 % of the stage), height 0.6 × width. Magnification up to 2.2 × native, so it never upsamples into blur.
-- **Placement:** beside the target, on the side with more room. It moves to a corner if it would cover a key pill or the target.
+- **Placement:** beside the target, on the side with more room. If that spot would cover a key pill, the step card or the target, it takes the free spot nearest the target, even over the FeatureManager or PropertyManager when nothing is happening there (Marty, Dec 10).
 - **Never** on wheel steps or explainer look steps (`nocur`).
 - Authors don't place insets. Draw an accurate target box and the player decides.
 
@@ -105,6 +105,7 @@ Consecutive steps on the same plate show earlier badges as gray ghosts, so a num
 | Left click | `click` | Cursor glides, press ripple, red badge |
 | Look at something | `look` | Red outline box or ring plus badge. Cursor parks unless `nocur` |
 | Right-click | `rclick` | Cursor, ripple, purple "Right-click" pill. Show the menu on the next plate |
+| Move the cursor without clicking | `hover` | Cursor glides to the spot and stops, no ripple. Use it when the highlight on hover is the lesson (orange edge, midpoint decoration) and put the click on the next sub-step (Marty, Dec 10) |
 | Ctrl or Shift click | `ctrl` | Purple "Ctrl+click" pill on the second and later picks. The first pick is a plain click |
 | Type a value or key | `type` | Purple pill with the keys or value ("Type 15, Enter", "W, type simplified") |
 | Rotate or pan the view | `wheel` | Orange arc (#ff8c1a) with a 150° head, "Wheel drag" pill, cursor follows the arc |
@@ -143,8 +144,8 @@ A Dos and Don'ts figure that explains a step goes in that step's note as `<img c
 
 ## 11. Explainer figures
 
-- **Build plan:** the stacked stage overview (Style Guide Section 4), Python vector, at 2x.
-- **Feature explainers:** a RESULT picture and a DRAWING crop with the governing dimensions highlighted (Style Guide Sections 4 and 5), composed into one figure per feature.
+- **Build plan:** the stacked stage overview (Style Guide Section 4), Python vector, at 2x, one stage per row so it splits into sub-steps (Section 4). A plan that changes with the model is redrawn from its script (Rod End: `src/rodend_fig_plan.py`, one panel per stage).
+- **Feature explainers:** a RESULT picture and a DRAWING crop with the governing dimensions highlighted (Style Guide Sections 4 and 5), composed side by side into one figure per feature at the series' shape (Yoke 2152 x 746). Cut the drawing from the drawkit PDF rendered at 600 dpi, not from a small PNG export, so callouts stay sharp (Yoke Feature 9, `feat9_hires.py`).
 - **Concept figures:** planes and origin, sketch states (Under Defined blue, Fully Defined black, red = two dimensions conflict), extrude options, mouse navigation, standard views and chamfer options. Reuse from the earlier pages and the dd_figkit.
 - **Drawing:** the full tutorial drawing PNG with no title block, 6.5 mm tutorial lettering (me1670-tutorial-drawing skill). Callout boxes are in its pixel coordinates.
 - Roboto, the house colors, PNG at 2x. Alt text describes what is shown, in the figure's `FIGALT` entry.
@@ -158,7 +159,7 @@ All Style Guide Section 6 rules hold. These are added for the player:
   - Each plate shows the state just before the action: the menu open, the field active, the cursor on the target.
   - The model should fill the graphics area (Zoom to Area or Zoom to Fit before the shot).
   - Show the pick the student must make, not a finished result, unless the step is a look.
-- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc. A screenshot pasted into chat or a comment is a raw capture too: save the original, unedited, next to the part's other captures in Dropbox the same session, named `YYYY-MM-DD HH_MM_SS-pasted.png`. A full-screen paste is cropped above the taskbar and scaled to the tutorial's main frame, so the stage does not jump.
+- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc. A screenshot pasted into chat or a comment is a raw capture too: save the original, unedited, next to the part's other captures in Dropbox the same session, named `YYYY-MM-DD HH_MM_SS-pasted.png`. A full-screen paste is cropped above the taskbar and scaled to the tutorial's main frame, so the stage does not jump. A reshoot at a different window size is cropped from the top left to the main frame's aspect (Yoke 1688 x 1035 for 1562 x 958, Rod End 1662 x 1040 for 1266 x 792), never stretched. Captures go in that part's own screenshots folder (the A1 parts in `A1/V-Block/screenshots`).
 - **Never** computer-use screenshots and never resampled pixels. Marty opens SolidWorks and the part. Claude never launches SolidWorks.
 - **Stale tooltips:** park the mouse, wait 2 s, check before F8. `claude/sw_tutorial_detip.py` removes one in post.
 

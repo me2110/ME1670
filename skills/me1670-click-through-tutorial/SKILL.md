@@ -33,7 +33,7 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
    - Crop all plates to one frame (1920 × 1040 for full-screen Greenshot) with `align_plates.py`.
    - List the steps with no capture and ask Marty for them (spec Section 12 says how to shoot them).
    - Never put marks into plates.
-3. **Explainers.** Build plan, feature Result/Drawing figures, concept figures and the drawing, following spec Section 11 and the Style Guide. Reuse existing figures wherever they exist.
+3. **Explainers.** Build plan (one step, one stage per sub-step), feature Result/Drawing figures, concept figures and the drawing, following spec Section 11 and the Style Guide. Reuse existing figures wherever they exist, and cut drawing crops from the vector PDF.
 4. **Steps.**
    - Write `<part>_steps.py` with tutkit in the order of spec Section 4, one action per step.
    - Targets are in plate pixels. Measure them on the raw image: crop and view the region to confirm the box.
