@@ -66,7 +66,7 @@ for i, s in enumerate(S, 1):
 if len(screens) > 1:
     main = max(where, key=lambda k: len(where[k]))
     for k, v in where.items():
-        if k != main: print(f'WARNING: steps {v} use a {k[0]}x{k[1]} frame, the rest {main[0]}x{main[1]}. The window will jump there. Recapture at the main frame.')
+        if k != main and abs(k[0] / k[1] - main[0] / main[1]) > 0.01: print(f'WARNING: steps {v} use a {k[0]}x{k[1]} frame, the rest {main[0]}x{main[1]}. The window will jump there. Recapture at the main frame.')
 for ref in sorted(set(re.findall(r'img/([A-Za-z0-9_.-]+\.(?:png|svg))', json.dumps(S))) - set(f + '.png' for f in FIG)):
     if ref.startswith('swi_'): continue
     if os.path.exists(f'{A.img}/{ref}'): shutil.copy(f'{A.img}/{ref}', f'{A.out}/img/{ref}')

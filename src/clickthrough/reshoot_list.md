@@ -12,10 +12,8 @@ Each line names the tutorial, the step text and what the new capture must show. 
   Save both to QS Coilover/Rebuild/claude. The current steps use Piston Rod shots with Rod.SLDPRT open behind them.
 
 ## Rod End
-- Step "Place it below the part. Type 8.": the bottom edge dimensioned to the origin (13), placed to the right.
-- Step "Place the angle below the chamfer. Type 62.": the right edge to origin 25, then the top edge to origin 60.
-- Step "Delete the chamfer's 4.00 dimension.": the dimension selected, before and after Delete.
-- Bottom face circle: the outward click that finishes the circle (the current plate shows only the origin).
+- Body steps: replaced Dec 10 by the three-revolve reshoot (rod_end_reshoot folder).
+- Still open from the old list: the bottom-face circle in Feature 6 (the outward click that finishes it). The Feature 2 chamfer captures (25 and 60, delete 4.00) are still the old ones.
 
 ## Assembly
 - Mate fly-out tree with RodEnd expanded, showing Right Plane.

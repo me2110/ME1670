@@ -1,63 +1,63 @@
 [
 [
-"Extruded Cut. Direction 1: Through",
-"Cut Through All - Both",
-0
-],
-[
-"Extruded Cut. Direction 1: Through",
-"Cut the bore Through All - Both",
-1
-],
-[
 "This is the rod end, the eyelet that threads",
 "Meet the part",
 0
 ],
 [
-"File > New > Part. Check the units at the",
-"Start the part and set the material",
+"Open SolidWorks. File > New.",
+"Start a new part",
+0
+],
+[
+"Right-click Material in the tree and pick Edit",
+"Set the material and save",
 0
 ],
 [
 "Click Front Plane in the tree.",
+"Sketch the ball circle",
+0
+],
+[
+"Smart Dimension: click the circle and place the",
+"Dimension it Ø36",
+0
+],
+[
+"Pick Line.",
 "Draw the axis line",
 0
 ],
 [
-"Circle: click on the axis line for the center.",
-"Draw the ball circle",
+"Trim Entities.",
+"Trim to a half circle",
 0
 ],
 [
-"Line: start at the origin.",
-"Draw the neck and flange",
+"Revolved Boss/Base.",
+"Revolve the ball",
 0
 ],
 [
-"Trim Entities: pick Trim to closest.",
-"Trim the profile",
-0
-],
-[
-"Smart Dimension: click the axis line.",
-"Dimension the axis",
-0
-],
-[
-"Click the solid arc.",
-"Dimension the ball",
-0
-],
-[
-"Click the axis line.",
-"Dimension the flange",
+"Click Front Plane in the tree.",
+"Sketch the neck rectangle",
 1
 ],
 [
-"Revolved Boss/Base: click the axis line for",
-"Revolve it 360°",
-0
+"Click the Features tab.",
+"Revolve the neck",
+1
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the flange rectangle",
+2
+],
+[
+"Click the Features tab.",
+"Revolve the flange",
+2
 ],
 [
 "Evaluate tab > Mass Properties.",
