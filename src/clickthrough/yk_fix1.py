@@ -31,3 +31,32 @@ X('Features tab, Fillet. Pick the four inside edges.', [('Features tab > ' + ic(
 X('Click the origin when the coincident decoration shows (inset 2).', [('Click the origin when the coincident decoration shows (inset 2).', '='), ESC])
 X('With the sketch selected, Features tab, Hole Wizard.', [('With the sketch selected, Features tab > ' + ic('swi_features__hole_wizard') + '<strong>Hole Wizard</strong>.', 'ex', None), ('Hole Type: <strong>Straight Tap</strong>.', '=')])
 X('The hole is already on the sketch point. Green check.', [('The hole is already on the sketch point.', 'look'), GC])
+
+# Dec 10 (Marty): build plan as one step, one stage per sub-step
+exec(open('/home/claude/ct/plan_split.py').read())
+split_plan(S, IMG, FIGALT, [('yk_build', 402)], [
+    ('<strong>1.</strong> Start with a circle: Ø72 (R36), extruded Mid Plane to "YokeThickness".', 'Stage 1, add: a disc, circle Ø72 as R36, Mid Plane to YokeThickness.'),
+    ('<strong>2.</strong> Add the base: a corner rectangle 80 × 36, its top edge midpoint on the origin.', 'Stage 2, add: a green 80 by 36 block under the disc.'),
+    ('<strong>3.</strong> Cut the bore: circle Ø48 as R24, Through All - Both.', 'Stage 3, cut: a red Ø48 cylinder through the center of the disc.'),
+    ('<strong>4.</strong> Cut the slot: center rectangle 60 × 60 on the origin, Through All - Both.', 'Stage 4, cut: a red 60 by 60 block through the bottom of the part.'),
+    ('<strong>5.</strong> Add the right foot: corner rectangle 16 × 12, snapped to the part corner.', 'Stage 5, add: a small green block at the bottom right corner.'),
+    ('<strong>6.</strong> Mirror the foot about the Right Plane.', 'Stage 6, add: the foot mirrored to the bottom left corner in green.'),
+    ('<strong>7.</strong> Add the top tab: rectangle 24 wide, its top edge 80 above the base.', 'Stage 7, add: a green tab on top of the ring.'),
+    ('<strong>8.</strong> Fillet 4X R4 where the tab and the feet meet the ring.', 'Stage 8, add: four small fillets at the inside corners.'),
+    ('<strong>9.</strong> Tapped hole: Hole Wizard, M10 × 1.25 through, countersink Ø11 × 90°.', 'Stage 9, cut: a tapped hole down through the top tab.'),
+    ('<strong>Done.</strong> The yoke in AISI 304, 343.94 g.', 'The finished yoke, AISI 304, 343.94 grams.')], 'yk')
+
+# Dec 10 (Marty, comment on step 4): no "Ring" label; a blue circle over the R36 on the drawing
+_i = [k for k, s in enumerate(S) if s.get('f') == 'yk_feat1']
+assert len(_i) == 1
+S[_i[0]]['info'] = 'Start with a circle. Everything else will be built from this foundation.'
+from PIL import ImageDraw as _ID
+_im = Image.open(f'{IMG}/yk_feat1.png').convert('RGB'); _d = _ID.Draw(_im)
+_d.ellipse((1691 - 139, 363 - 139, 1691 + 139, 363 + 139), outline=(31, 95, 191), width=6)
+_im.save(f'{IMG}/yk_feat1.png', optimize=True)
+FIGALT['yk_feat1'] = FIGALT.get('yk_feat1', '') + ' A blue circle on the drawing traces the full R36 circle that the yoke starts from.'
+
+# Dec 10: page edit carried over (step 32.1 wording)
+_i = [k for k, s in enumerate(S) if s.get('html', '').startswith('If the centerline start missed the origin')]
+assert len(_i) == 1
+S[_i[0]]['html'] = 'The tab is upright now, but it is still off to the right of the part. That means the bottom end of the centerline never snapped onto the origin, so nothing holds it there. Click that loose bottom end.'

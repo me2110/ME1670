@@ -269,3 +269,18 @@ S[k]['info'] = ('<strong>An intentional choice.</strong> The drawing calls for <
                 '<strong>M48x3.0</strong> is the closest size it offers. The Thread feature here is cosmetic: it shows the thread on screen and in renders '
                 'and does not drive manufacturing geometry, so the closest library size is fine. The drawing callout is what the machinist cuts.')
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+# Dec 10 (Marty): build plan as one step, one stage per sub-step
+d = json.load(open(OUT + '/steps.json')); S, FIGALT = d['S'], d['FIGALT']
+exec(open('/home/claude/ct/plan_split.py').read())
+split_plan(S, IMG, FIGALT, [('nut_plan1', 524), ('nut_plan2', 524), ('nut_plan3', 524), ('nut_plan4', 524)], [
+    ('<strong>1.</strong> Extruded Boss/Base: a Ø80 flange 8 thick.', 'Stage 1, add: a Ø80 by 8 flange in green.'),
+    ('<strong>2.</strong> Extruded Cut: the Ø54 bore, Through All.', 'Stage 2, cut: a red Ø54 through bore.'),
+    ('<strong>3.</strong> Extruded Boss/Base: a Ø64 hub 8 thick from the bore edge.', 'Stage 3, add: a green Ø64 by 8 hub.'),
+    ('<strong>4.</strong> Chamfer three edges 2 × 45°.', 'Stage 4: 2 by 45 degree chamfers on three edges.'),
+    ('<strong>5.</strong> Cut one slot 6 wide and 5 deep.', 'Stage 5, cut: one 6 by 5 slot in the flange.'),
+    ('<strong>6.</strong> Fillet the four slot edges R1.', 'Stage 6: R1 fillets on the slot edges.'),
+    ('<strong>7.</strong> Pattern the slot six times, 60° apart.', 'Stage 7: the slot patterned six times around the axis.'),
+    ('<strong>8.</strong> Fillet R6 where the hub meets the flange.', 'Stage 8: an R6 fillet at the hub.'),
+    ('<strong>9.</strong> Add the M54 × 3 thread.', 'Stage 9: the thread on the hub.'),
+    ('<strong>Done.</strong> The finished preload nut, 6061-T6 aluminum, about 72 g.', 'The finished preload nut, 6061-T6 aluminum, about 72 grams.')], 'nut')
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)

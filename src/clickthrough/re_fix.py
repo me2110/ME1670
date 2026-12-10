@@ -243,12 +243,16 @@ S[_i[0]]['html'] = 'Move outward and click to finish the circle. Any size works.
 
 # Dec 10 (Marty): the build plan figures back at the start, redrawn for three revolves and the 62 degree flats
 # (src/rodend_fig_plan.py renders them into /home/claude/ct/re_plan)
-for _n in ('rodend_plan1', 'rodend_plan2'): shutil.copy(f'/home/claude/ct/re_plan/{_n}.png', f'{IMG}/{_n}.png')
-FIGALT['rodend_plan1'] = ('Build plan, stages 1 to 3. 1, three closed profiles on the Front Plane beside a vertical axis: a half circle, '
-    'a tall half rectangle and a short wide half rectangle. 2, the revolved ball, neck and flange. 3, two red cut bodies, '
-    'each a rectangle with an angled lower corner, slicing a flat on each side of the ball.')
-FIGALT['rodend_plan2'] = ('Build plan, stages 4 to 6. 4, a red Ø26 cylinder cutting the bore across both flats. 5, the fillets '
-    'where the neck meets the ball and the flange, shaded green. 6, the finished rod end with the ring grooves in the bore '
-    'and the hidden rod hole in the bottom drawn dashed.')
-S[0:0] = [dict(sec='Build plan', f='rodend_plan1', kind='ex', html='<strong>The build plan, stages 1 to 3.</strong> 1, sketch three profiles on the Front Plane. 2, revolve each one: the Ø36 ball, Ø31 neck and Ø43 flange. 3, cut one flat from a rectangle and a 62° line, then mirror it.'),
-          dict(sec='Build plan', f='rodend_plan2', kind='ex', html='<strong>The build plan, stages 4 to 6.</strong> 4, cut the Ø26 bore across both flats. 5, fillet the three inside corners R10. 6, cut the two ring grooves and the Ø15 rod hole.')]
+# one stage per sub-step (Marty, Dec 10), in one step titled The build plan
+_ST = [('<strong>1.</strong> Sketch three profiles on the Front Plane: a half circle and two half rectangles, all on one vertical axis.',
+        'Stage 1: three closed profiles on the Front Plane beside a vertical axis, a half circle, a tall half rectangle and a short wide half rectangle.'),
+       ('<strong>2.</strong> Revolve each one 360°: the Ø36 ball, the Ø31 neck and the Ø43 flange.', 'Stage 2, add: the revolved ball, neck and flange.'),
+       ('<strong>3.</strong> Cut one flat from a rectangle and a 62° line, then mirror it.', 'Stage 3, cut: two red cut bodies, each a rectangle with an angled lower corner, slicing a flat on each side of the ball.'),
+       ('<strong>4.</strong> Cut the Ø26 bore across both flats.', 'Stage 4, cut: a red Ø26 cylinder cutting the bore across both flats.'),
+       ('<strong>5.</strong> Fillet the three inside corners R10.', 'Stage 5, add: the fillets where the neck meets the ball and the flange, shaded green.'),
+       ('<strong>6.</strong> Cut the two ring grooves and the Ø15 rod hole.', 'Stage 6, cut: the finished rod end with the ring grooves in the bore and the hidden rod hole drawn dashed.')]
+_new = []
+for _k, (_h, _a) in enumerate(_ST, 1):
+    shutil.copy(f'/home/claude/ct/re_plan/rodend_stage_{_k}.png', f'{IMG}/rodend_stage_{_k}.png'); FIGALT[f'rodend_stage_{_k}'] = _a
+    _new.append(dict(sec='Build plan', f=f'rodend_stage_{_k}', kind='ex', html=_h, **({'gt': 'The build plan', 'g_new': True} if _k == 1 else {'g_join': True})))
+S[0:0] = _new

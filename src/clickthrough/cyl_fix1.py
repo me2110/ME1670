@@ -36,3 +36,20 @@ X('The Ø15 circle on the end face. Green check.', [('The Ø15 circle on the end
 X('Chamfer, Angle Distance. Click the outer edge', [(ic('swi_features__chamfer') + '<strong>Chamfer</strong>, Angle Distance. Click the <strong>outer edge</strong> of the open end.', 'ex', None), ('Items to Chamfer shows Edge&lt;1>.', 'look')])
 X('Angle 45. Green check.', [('Angle <strong>45</strong>.', '='), GC])
 X('Type: Metric Die', [('Type: <strong>Metric Die</strong> (outside thread). Size: <strong>M48x3.0</strong>.', '='), GC])
+
+# Dec 10 (Marty): build plan as one step, one stage per sub-step
+exec(open('/home/claude/ct/plan_split.py').read())
+split_plan(S, IMG, FIGALT, [('cyl_phase_body', 400), ('cyl_phase_end', 400), ('cyl_phase_eye', 400), ('cyl_phase_thread', 400)], [
+    ('<strong>1.</strong> Extruded Boss/Base: a Ø54 circle on the Front Plane, Blind 165.', 'Stage 1, add: a gray Ø54 cylinder, Blind 165.'),
+    ('<strong>2.</strong> Extrude with draft: a cone on the far end, Blind 10, draft 40°.', 'Stage 2, add: a green cone on the far end, Blind 10, draft 40 degrees.'),
+    ('<strong>3.</strong> Extruded Boss/Base: a stub past the cone, Blind 37.', 'Stage 3, add: a green stub past the cone, Blind 37.'),
+    ('<strong>4.</strong> Fillet the end face R18 to round the stub into a dome.', 'Stage 4, cut: red shows the material the R18 fillet removes to round the stub, with a dashed blue half section.'),
+    ('<strong>5.</strong> Fillet two edges 2X R4 at both ends of the taper.', 'Stage 5, add: green arcs mark 2X R4 at both ends of the taper, with a zoomed section.'),
+    ('<strong>6.</strong> Extruded Cut, flats: two rectangles, mirrored, Through All - Both, leaving a 16 thick tongue.', 'Stage 6, cut: red blocks on both sides of the stub, leaving a 16 thick tongue.'),
+    ('<strong>7.</strong> Fillet 2X R2 where the flats meet the shoulder.', 'Stage 7, add: thin green strips in the corners where the flats meet the shoulder, 2X R2.'),
+    ('<strong>8.</strong> Extruded Cut, eye: a Ø26 circle concentric with the dome, Through All - Both.', 'Stage 8, cut: a red Ø26 cylinder through the tongue.'),
+    ('<strong>9.</strong> Cut with offset, then Mirror: 2X Ø27.2 grooves 1.3 wide, starting 5.25 off center.', 'Stage 9, cut: the finished eye, with a zoomed section showing two small red grooves 10.5 apart.'),
+    ('<strong>10.</strong> Extruded Cut, rod bore: a Ø15 hole inside the body.', 'Stage 10, cut: a red Ø15 cylinder inside the body, with a dashed blue half section.'),
+    ('<strong>11.</strong> Chamfer the open end edge 2 × 45°.', 'Stage 11, cut: a red ring at the open end edge, with a zoomed corner showing 2 by 45 degrees.'),
+    ('<strong>12.</strong> Thread: M54 × 3 along the body, for looks only.', 'Stage 12: purple helix lines along the body, M54 by 3, cosmetic.'),
+    ('<strong>Done.</strong> The cylinder in 6061-T6 aluminum.', 'The finished cylinder in a steel blue tint, labeled 6061-T6 Aluminum.')], 'cyl')

@@ -3,7 +3,11 @@ Screen plates are full 1920x1040 SolidWorks windows (scr_HHMMSS = Greenshot 2026
 rod_ui_s1..3 are full-screen captures from Dec 9 cropped the same way; everything else is an explainer figure."""
 from tutkit import S, FIGALT, ex, act, panel, I, OK
 
-ex("Build plan", "rod_stages_overview", "<strong>The build plan.</strong> 1, sketch a Ø15 circle on the Front Plane. 2, extrude it 208. 3, chamfer both ends 1 × 45°. Done: the finished rod in AISI 4130 steel. Next, read the drawing.", aspect="1880/1640")
+# Dec 10 (Marty): the build plan as one step, one stage per sub-step (rows of rod_stages_overview, 400 px each)
+ex("Build plan", "rod_plan_s1", "<strong>1.</strong> Sketch a Ø15 circle on the Front Plane.", gt="The build plan", g_new=True)
+ex("Build plan", "rod_plan_s2", "<strong>2.</strong> Extrude it 208.", g_join=True)
+ex("Build plan", "rod_plan_s3", "<strong>3.</strong> Chamfer both ends 1 × 45°.", g_join=True)
+ex("Build plan", "rod_plan_s4", "<strong>Done.</strong> The finished rod in AISI 4130 steel. Next, read the drawing.", g_join=True)
 ex("Read the drawing", "rod_dwg_full", "This is the <strong>piston rod</strong>, the long shaft of the strut. One end threads onto the rod end and the shaft slides through the Ø15 bore of the cylinder. As a model it is the simplest part in the series, a Ø15 cylinder 208 long with a 1 × 45° chamfer on each end, so it is also where you learn the SolidWorks basics. Before you open SolidWorks, read the drawing. Same conventions as <strong>HD Orthographic &amp; Isometric Views</strong>: the views line up, and each line type means one thing.")
 act("Read the drawing", "rod_dwg_full", "look", {"box": [100, 40, 793, 200]}, "<strong>Notes</strong>: rules for the whole part. Units, material, finish, thread, burrs.", n=1, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [1200, 20, 1773, 380]}, "<strong>Isometric view</strong>: a 3D picture of the rod. Shape only, no dimensions.", n=2, fit=1, nocur=1)
@@ -90,7 +94,10 @@ ex("Final check", "scr_172535", "A close view of one end, with the 1 × 45° cha
 panel("Another way", "There is no one right way. Each option has a trade-off.", ["Feature", "Option", "Trade-off"], [["Body", "Revolve a rectangle 208 long and 7.5 tall about a centerline", "Good for shafts with steps. For a plain rod it needs a centerline and a radius instead of one circle and one diameter."], ["Direction", "Extrude with Mid Plane", "The rod is centered on the Front Plane, 104 each way. The drawing then has no obvious end to measure from."], ["Axis", "Sketch on the Right Plane instead", "Same rod along X. Pick the axis that fits how the part will sit in an assembly."], ["Chamfer", "Two separate Chamfer features", "Same result, but two features to edit instead of one. The 2X on the drawing says one."], ["Chamfer", "Distance Distance, 1 and 1", "Identical at 45°. Angle Distance is better when the angle might change."]])
 
 FIGALT.update({
- "rod_stages_overview": "The build plan. 1, sketch a Ø15 circle on the Front Plane. 2, extrude it 208. 3, chamfer both ends 1 × 45°. Done: the finished rod in AISI 4130 steel. Next, read the drawing.",
+ "rod_plan_s1": "Stage 1: a blue Ø15 circle on a translucent Front Plane at the origin, with the finished rod faint behind it.",
+ "rod_plan_s2": "Stage 2, add: the circle extruded 208 into a gray rod.",
+ "rod_plan_s3": "Stage 3: 1 by 45 degree chamfers on both ends of the rod.",
+ "rod_plan_s4": "The finished piston rod in AISI 4130 steel.",
  "rod_dwg_full": "This is the piston rod, the long shaft of the strut. One end threads onto the rod end and the shaft slides through the Ø15 bore of the cylinder. As a model it is the simplest part in the series, a Ø15 cylinder 208 long with a 1 × 45° chamfer on each end, so it is also where you learn the SolidWorks basics. Before you open SolidWorks, read the drawing. Same conventions as HD Orthographic & Isometric Views: the views line up, and each line type means one thing.",
  "scr_171306": "Open SolidWorks. Click New (the white page icon at the top left).",
  "scr_171328": "Click Part.",

@@ -60,3 +60,19 @@ S[_a:_b + 1] = [
     _A('17_36_22', 'Click the arrow beside <strong>RodEnd</strong> to expand it.', B(516, 366, 532, 382)),
     _A('17_36_30', 'Click the RodEnd\'s <strong>Right Plane</strong>.', B(559, 564, 648, 581)),
     dict(_A('17_36_39', 'Click the green check on the pop-up toolbar.', R(603, 607, 13)), info='Both Right Planes are in Mate Selections, and <strong>Coincident</strong> is already picked.')]
+
+# Dec 10 (Marty): build plan as one step, one stage per sub-step
+exec(open('/home/claude/ct/plan_split.py').read())
+split_plan(S, IMG, FIGALT, [('qsasm_asm_phase2_place', 420), ('qsasm_asm_phase2_rod', 420), ('qsasm_asm_phase2_nut', 420), ('qsasm_asm_phase2_spring', 420)], [
+    ('<strong>1.</strong> Place the Cylinder with the green check and give it a color.', 'Step 1, place: the cylinder alone, fixed at the origin.'),
+    ('<strong>2.</strong> Rod to Cylinder: Concentric.', 'Step 2, mate: the rod inside the cylinder, Concentric, faces only.'),
+    ('<strong>3.</strong> Rod End to Rod: Concentric and Coincident.', 'Step 3, mate: the rod end on the end of the rod, Concentric and Coincident.'),
+    ('<strong>4.</strong> Stop the twist: Coincident Right Planes.', 'Step 4, mate: the eyes lined up, Coincident Right Planes.'),
+    ('<strong>5.</strong> Spring Seat to Rod End: Concentric and Coincident.', 'Step 5, mate: the spring seat against the rod end, Concentric and Coincident.'),
+    ('<strong>6.</strong> Preload nut on the Cylinder: temporary axes Coincident.', 'Step 6, mate: the nut on the cylinder by its temporary axes.'),
+    ('<strong>7.</strong> Clear the threads in a section view.', 'Step 7: a section view through the nut and the cylinder threads.'),
+    ('<strong>8.</strong> Screw mate, 3 mm per revolution.', 'Step 8, mate: Screw, 3 mm per revolution.'),
+    ('<strong>9.</strong> Distance 150 from the cylinder front to the flat back of the nut.', 'Step 9, mate: Distance 150 from the cylinder front to the nut.'),
+    ('<strong>10.</strong> Spring Sketch1 Concentric to the rod.', 'Step 10, mate: the spring around the rod, Concentric.'),
+    ('<strong>11.</strong> Two Tangent mates, the spring flats to the seats.', 'Step 11, mate: the spring ends Tangent to the nut and the spring seat.'),
+    ('<strong>Done.</strong> 6 parts, 2454.7 g.', 'The finished coilover assembly, 6 parts, 2454.7 grams.')], 'asm')

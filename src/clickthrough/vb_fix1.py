@@ -53,3 +53,13 @@ _i = [k for k, s in enumerate(S) if s.get('f') == 'vb_scr_135538' and 'Green che
 assert len(_i) == 1
 S.insert(_i[0] + 1, dict(sec=S[_i[0]]['sec'], f='vb_scr_171952', kind='ex',
     html='<strong>Mirror2</strong> appears in the tree, and the side groove is now cut on both sides. All five features are done.'))
+
+# Dec 10 (Marty): build plan as one step, one stage per sub-step
+exec(open('/home/claude/ct/plan_split.py').read())
+split_plan(S, IMG, FIGALT, [('vb_build', 402)], [
+    ('<strong>1.</strong> Add the block: center rectangle 60 × 60, extruded Mid Plane 100.', 'Stage 1, add: a 60 by 60 by 100 block.'),
+    ('<strong>2.</strong> Cut the V-groove: sketch on the Front Plane, Extruded Cut Through All - Both.', 'Stage 2, cut: a red V-shaped body along the top of the block.'),
+    ('<strong>3.</strong> Mirror the V-groove about the Top Plane.', 'Stage 3, cut: the V-groove mirrored to the bottom of the block in red.'),
+    ('<strong>4.</strong> Cut the side groove: a 12 × 12 square on the edge, Through All - Both.', 'Stage 4, cut: a red 12 by 12 groove along one side.'),
+    ('<strong>5.</strong> Mirror the side groove about the Right Plane.', 'Stage 5, cut: the side groove mirrored to the other side in red.'),
+    ('<strong>Done.</strong> The V-block in AISI 1020, 1996.55 g.', 'The finished V-block, AISI 1020, 1996.55 grams.')], 'vb')

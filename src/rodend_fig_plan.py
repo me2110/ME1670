@@ -1,6 +1,6 @@
 """Rod end build plan, Dec 10 2026: the six stages after Marty's rework (three revolves, flats from a rectangle and a
 62 degree line). Replaces rodend_stages_overview for the click-through. Writes rodend_plan1 (stages 1 to 3) and
-rodend_plan2 (stages 4 to 6), one row of three panels each, so each plan step reads on a phone.
+rodend_plan2 (stages 4 to 6), and rodend_stage_1..6, one panel each.
 Run: python3 rodend_fig_plan.py <out dir>   (needs dd_figkit/setup_fonts.sh: cadquery, cairosvg, static Roboto)."""
 import os, sys, math
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -82,3 +82,5 @@ if __name__ == "__main__":
         for c in (1, 2): F.raw(f'<line x1="{c*PW}" y1="30" x2="{c*PW}" y2="{PH-10}" stroke="#cfcfcf" stroke-width="1.5"/>')
         for c in range(3): draw_panel(F, c * PW, 0, PANELS[3 * k + c])
         F.save(os.path.join(out, f"rodend_plan{k+1}"))
+    for i, sp in enumerate(PANELS):   # one panel per stage, for the one-stage-per-sub-step plan (Marty, Dec 10)
+        G = Fig(PW, PH); draw_panel(G, 0, 0, sp); G.save(os.path.join(out, f"rodend_stage_{i+1}"))
