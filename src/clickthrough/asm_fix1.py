@@ -29,3 +29,34 @@ rewrite(S, IMG, 'Click Browse and pick a folder', [('Click <strong>Browse</stron
 t = T('In the fly-out tree, click the arrow beside')
 rewrite(S, IMG, 'In the fly-out tree, click the arrow beside', [('In the fly-out tree, click the arrow beside <strong>Cylinder</strong> to expand it.', 'ex', None), ('Click its <strong>Right Plane</strong>.', 'click', t)])
 rewrite(S, IMG, 'Mate. The nut face you picked is already', [(ic('swi_assembly__mate') + '<strong>Mate</strong>.', 'click', R(166, 68, 26)), ('The nut face you picked is already in Mate Selections.', 'look', MS)])
+
+# Dec 10 (Marty): the plane-to-plane mate click by click, from the 17_35_56 to 17_36_39 reshoot. Full-window captures,
+# cropped to the 1606 x 892 frame's 1.8 aspect so the stage does not jump.
+from fixkit import plain as _pl
+_K = {}
+for _ts in ('17_35_56', '17_35_59', '17_36_06', '17_36_17', '17_36_22', '17_36_30', '17_36_39'):
+    _k = 'asm_rs_' + _ts.replace('_', '')
+    Image.open(f'/home/claude/ct/asm_reshoot/{_ts}.png').convert('RGB').crop((0, 0, 1863, 1035)).save(f'{IMG}/{_k}.png', optimize=True)
+    _K[_ts] = _k
+FIGALT.update({
+    _K['17_35_56']: 'The Mate PropertyManager open with Mate Selections empty. The fly-out tree at the top left of the graphics area is collapsed to the assembly name.',
+    _K['17_35_59']: 'The fly-out tree open over the model, listing the assembly planes and the Cylinder, Rod and RodEnd components, each with an expand arrow.',
+    _K['17_36_06']: 'Cylinder expanded in the fly-out tree, showing its features and its Front, Top and Right Planes.',
+    _K['17_36_17']: 'The Cylinder Right Plane picked. It is listed in Mate Selections and shown on the model.',
+    _K['17_36_22']: 'Cylinder collapsed again in the fly-out tree, with the Right Plane still in Mate Selections.',
+    _K['17_36_30']: 'RodEnd expanded in the fly-out tree with its Right Plane highlighted and previewed in orange on the rod end.',
+    _K['17_36_39']: 'Both Right Planes in Mate Selections, Coincident chosen, and the mate pop-up toolbar with the Add/Finish Mate check.'})
+_a = next(k for k, s in enumerate(S) if 'small arrow at the top' in s.get('html', ''))
+_b = next(k for k, s in enumerate(S) if k > _a and _pl(s.get('html')).startswith('Coincident, green check'))
+_sec = S[_a]['sec']
+def _A(ts, html, t): return dict(sec=_sec, f=_K[ts], kind='act', act='click', t=t, html=html)
+_AR = B(516, 322, 532, 338)
+S[_a:_b + 1] = [
+    dict(sec=_sec, f=_K['17_35_56'], kind='ex', html='Assembly tab > ' + ic('swi_assembly__mate') + '<strong>Mate</strong>. Mate Selections is empty.'),
+    _A('17_35_56', 'Click the small <strong>arrow</strong> at the top left of the graphics area. The FeatureManager tree flies out over the model.', B(495, 146, 509, 162)),
+    _A('17_35_59', 'Click the arrow beside <strong>Cylinder</strong> to expand it.', _AR),
+    _A('17_36_06', 'Click the Cylinder\'s <strong>Right Plane</strong>.', B(559, 520, 648, 537)),
+    dict(_A('17_36_17', 'Click the arrow beside <strong>Cylinder</strong> again to collapse it.', _AR), info='The Cylinder Right Plane is now in Mate Selections.'),
+    _A('17_36_22', 'Click the arrow beside <strong>RodEnd</strong> to expand it.', B(516, 366, 532, 382)),
+    _A('17_36_30', 'Click the RodEnd\'s <strong>Right Plane</strong>.', B(559, 564, 648, 581)),
+    dict(_A('17_36_39', 'Click the green check on the pop-up toolbar.', R(603, 607, 13)), info='Both Right Planes are in Mate Selections, and <strong>Coincident</strong> is already picked.')]

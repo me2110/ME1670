@@ -16,7 +16,7 @@ Each line names the tutorial, the step text and what the new capture must show. 
 - Feature 6 bottom-face circle: done Dec 10 (17_31_17), now step 35.3. Feature 2 is rebuilt from the Dec 10 rectangle and 62° line captures, so the old chamfer reshoots are no longer needed. Mirror (step 23) reshot Dec 10 (17_28_28, 17_28_47, 17_29_06).
 
 ## Assembly
-- Mate fly-out tree with RodEnd expanded, showing Right Plane.
+- Done Dec 10: the plane-to-plane mate is now click by click (17_35_56 to 17_36_39), steps 17 and 18.
 
 ## V-Block
 - Done Dec 10: the after-Mirror2 result is now step 29.4 (17_19_52 capture).
