@@ -35,7 +35,7 @@ act("Set up the part", "scr_171454", "click", {"box": [630, 362, 852, 388]}, "Pi
 act("Set up the part", "scr_171454", "click", {"box": [1164, 780, 1210, 804]}, "Click <strong>Apply</strong>.", n=3)
 act("Set up the part", "scr_171454", "click", {"box": [1230, 780, 1276, 804]}, "Click <strong>Close</strong>.", n=4)
 act("Set up the part", "rod_ui_s1", "look", {"box": [2, 118, 129, 137]}, "Before you sketch, check the tabs under the toolbar. If the first tab says <strong>Basic Modeling Tools</strong>, the Simplified Interface is on. It hides tools this tutorial uses, so turn it off.", n=1)
-act("Set up the part", "rod_ui_s1", "type", {"box": [1503, 6, 1703, 28]}, "Press <strong>W</strong> to jump to the <strong>Search Commands</strong> box, then type <strong>simplified</strong>.", key="W, type simplified", kp=[1290, 62], p=[1590, 17], n=2)
+act("Set up the part", "rod_ui_s1", "type", {"box": [1503, 6, 1703, 28]}, "Press <strong>W</strong> to jump to the <strong>Search Commands</strong> box and type <strong>simplified</strong>.", key="W, type simplified", kp=[1290, 62], p=[1590, 17], n=2)
 act("Set up the part", "rod_ui_s2", "click", {"box": [1508, 33, 1770, 55]}, "Click <strong>Simplified Interface</strong>. The check mark means it is on, so this click turns it off.", p=[1590, 44], n=1)
 act("Set up the part", "rod_ui_s3", "look", {"box": [2, 118, 654, 137]}, "The full set of tabs is back: <strong>Features</strong>, <strong>Sketch</strong>, <strong>Evaluate</strong> and more. Now you are ready to sketch.", n=1)
 ex("Feature 1 of 3: Sketch the circle", "rod_feat1", "<strong>Feature 1 of 3. Sketch the circle.</strong> The result of this feature, and where it comes from on the drawing.")
@@ -52,7 +52,7 @@ act("Feature 1 of 3: Sketch the circle", "scr_171830", "click", {"ring": [1214, 
 act("Feature 1 of 3: Sketch the circle", "scr_171830", "click", {"box": [1234, 250, 1430, 384]}, "Move the cursor <strong>outside the part</strong>, up and to the right, and click to place the dimension. The number is random for now.", p=[1255, 390], n=2)
 act("Feature 1 of 3: Sketch the circle", "scr_171830", "type", {"box": [1236, 334, 1410, 352]}, "The <strong>Modify</strong> box opens. Type <strong>15</strong>.", key="Type 15", kp=[1330, 371], n=1)
 act("Feature 1 of 3: Sketch the circle", "scr_171830", "click", {"box": [1236, 286, 1262, 308]}, "Click the green check <img class=\"ic\" src=\"img/swi_standard__ok.png\" alt=\"\" width=\"20\" height=\"20\">, or press <strong>Enter</strong>.", n=2)
-act("Feature 1 of 3: Sketch the circle", "scr_171840", "look", {"box": [1500, 1014, 1650, 1034]}, "Press <strong>Esc</strong> to leave <img class=\"ic\" src=\"img/swi_relations_and_menus__smart_dimension.png\" alt=\"\" width=\"20\" height=\"20\">Smart Dimension, then <img class=\"ic\" src=\"img/swi_view__zoom_to_fit.png\" alt=\"\" width=\"20\" height=\"20\"><strong>F</strong> to zoom the circle to fit. The circle is <strong>black</strong> and the status bar says <strong>Fully Defined</strong>.", n=1)
+act("Feature 1 of 3: Sketch the circle", "scr_171840", "look", {"box": [1500, 1014, 1650, 1034]}, "Press <strong>Esc</strong> to leave <img class=\"ic\" src=\"img/swi_relations_and_menus__smart_dimension.png\" alt=\"\" width=\"20\" height=\"20\">Smart Dimension and <img class=\"ic\" src=\"img/swi_view__zoom_to_fit.png\" alt=\"\" width=\"20\" height=\"20\"><strong>F</strong> to zoom the circle to fit. The circle is <strong>black</strong> and the status bar says <strong>Fully Defined</strong>.", n=1)
 act("Feature 1 of 3: Sketch the circle", "scr_171840", "look", {"box": [50, 414, 150, 436]}, "<strong>Sketch1</strong> in the tree has no (-) in front of its name.", n=2)
 ex("Feature 2 of 3: Extrude the rod", "rod_feat2", "<strong>Feature 2 of 3. Extrude the rod.</strong> <span class=\"add\">+ Add</span> The result of this feature, and where it comes from on the drawing.")
 ex("Feature 2 of 3: Extrude the rod", "rod_concept_extrude", "<strong>Blind</strong> stops at the depth you type. <strong>Reverse Direction</strong> pushes the other way.")
@@ -114,7 +114,7 @@ FIGALT.update({
  "scr_171756": "Click the origin for the center.",
  "rod_concept_states": "Sketch colors tell you its state. Blue can still move, black is fully defined, red means two dimensions conflict.",
  "scr_171830": "Click the edge of the circle.",
- "scr_171840": "Press Esc to leave Smart Dimension, then F to zoom the circle to fit. The circle is black and the status bar says Fully Defined.",
+ "scr_171840": "Press Esc to leave Smart Dimension and F to zoom the circle to fit. The circle is black and the status bar says Fully Defined.",
  "rod_feat2": "Feature 2 of 3. Extrude the rod. + Add The result of this feature, and where it comes from on the drawing.",
  "rod_concept_extrude": "Blind stops at the depth you type. Reverse Direction pushes the other way.",
  "scr_171858": "Click the Features tab.",

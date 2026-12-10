@@ -1,0 +1,107 @@
+{
+ "nut_s01_units": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_56_19-Greenshot.png",
+  "err": 7.8,
+  "second": 7.8
+ },
+ "nut_s02_material": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_58_18-Greenshot.png",
+  "err": 6.6,
+  "second": 124.4
+ },
+ "nut_f1_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_51_31-Greenshot.png",
+  "err": 1.5,
+  "second": 60.5
+ },
+ "nut_f1_02_boss": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_51_07-Greenshot.png",
+  "err": 2.5,
+  "second": 126.0
+ },
+ "nut_f2_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_51_46-Greenshot.png",
+  "err": 1.4,
+  "second": 27.3
+ },
+ "nut_f2_02_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_52_02-Greenshot.png",
+  "err": 2.3,
+  "second": 60.0
+ },
+ "nut_f3_01_search": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_00_48-Greenshot.png",
+  "err": 2.3,
+  "second": 181.8
+ },
+ "nut_f3_02_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_52_12-Greenshot.png",
+  "err": 1.9,
+  "second": 6.3
+ },
+ "nut_f3_03_boss": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 21_00_27-Greenshot.png",
+  "err": 2.8,
+  "second": 7.2
+ },
+ "nut_f4_01_chamfer": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_53_19-Greenshot.png",
+  "err": 3.8,
+  "second": 8.3
+ },
+ "nut_f5_01_sketch": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_53_35-Greenshot.png",
+  "err": 4.4,
+  "second": 51.2
+ },
+ "nut_f5_02_cut": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_53_50-Greenshot.png",
+  "err": 2.6,
+  "second": 34.8
+ },
+ "nut_f6_01_fillet": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_59_36-Greenshot.png",
+  "err": 3.7,
+  "second": 4.9
+ },
+ "nut_f7_01_button": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_57_23-Greenshot.png",
+  "err": 2.9,
+  "second": 122.3
+ },
+ "nut_f7_02_pattern": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_54_21-Greenshot.png",
+  "err": 3.4,
+  "second": 30.1
+ },
+ "nut_f8_01_fillet": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_59_49-Greenshot.png",
+  "err": 3.9,
+  "second": 5.2
+ },
+ "nut_f9_01_thread": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_54_52-Greenshot.png",
+  "err": 4.3,
+  "second": 46.6
+ },
+ "nut_mass_chamfer": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_56_04-Greenshot.png",
+  "err": 7.4,
+  "second": 8.0
+ },
+ "nut_mass_pattern": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_56_32-Greenshot.png",
+  "err": 7.4,
+  "second": 8.2
+ },
+ "nut_mass_fillet2": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_56_56-Greenshot.png",
+  "err": 7.4,
+  "second": 8.0
+ },
+ "nut_mass_final": {
+  "raw": "/mnt/user-data/uploads/Dropbox/ME1670 Spring 2027/QS Coilover/Rebuild/claude/2026-11-21 20_55_18-Greenshot.png",
+  "err": 7.4,
+  "second": 7.6
+ }
+}

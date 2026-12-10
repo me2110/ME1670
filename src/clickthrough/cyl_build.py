@@ -51,5 +51,6 @@ for n in extra:
         if os.path.exists(f'{d}/{n}'): shutil.copy(f'{d}/{n}', f'{IMG}/{n}'); break
     else: print('REVIEW missing page image', n)
 for s in S: s.pop('_fig', None)
+exec(open('/home/claude/ct/cyl_fix1.py').read())
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 print(len(S), 'steps')

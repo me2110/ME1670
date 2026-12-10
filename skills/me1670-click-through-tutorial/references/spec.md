@@ -154,6 +154,8 @@ All Style Guide Section 6 rules hold. These are added for the player:
 
 ## 13. Player behavior
 
+- **Step text card** (Marty, Dec 9). On every screenshot step the directions sit in a white card on the stage, the same card as the notes (rounded, shadow, 15 px text, a gray "Step n of N" label) with a white stripe instead of a colored one. It slides up near the action, clear of the target, the cursor, the pill and the arc, and prefers the graphics area over the ribbon and the FeatureManager or PropertyManager. The magnifier steers around it. Pictures, drawings, the build plan and table steps keep their text above the stage. Under 640 px wide the text stays above the screenshot.
+
 - **Card:**
   - Section name above the card.
   - Step counter n/N and the step text on top. Notes come up as their own step (Section 10).
@@ -207,6 +209,8 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 ## 16. Review checklist
 
 - Steps match the live v4 page text and the part's feature tree. Every click is a step.
+- **One action per card, and the card shows it** (Marty, Dec 9). A card names one click, one typed value or one key, and that is the target the cursor goes to. Never "Radius 1. Green check" on a Radius target: Radius 1 is a type step on the field, Green check is its own click on the PropertyManager OK. Never "Click A, then B" with only A shown: split it, and find B in the same screenshot. A step whose action can't be seen (a menu that isn't in any capture, File > New) is a plain step with no cursor, worded as one action. `build_player.py` warns on cards that look compound; clear every warning or justify it.
+- Badge numbers from the old figures name fields, not the next sentence: check each target against the screenshot (a Depth box is not "Green check").
 - Every screen plate has the same frame. No mixed sizes, no crops.
 - No badge or pill covers its target, and every key pill is clear of the cursor.
 - Step through at 1100 px and 390 px. Read every magnifier: target outlined, text legible, nothing covered.

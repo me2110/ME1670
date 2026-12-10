@@ -81,6 +81,12 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .pill{position:absolute;transform:translate(-50%,-50%);background:var(--pur);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 11px;
  font-weight:600;font-size:13.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 .pill.on{opacity:1}
+.sp{position:absolute;z-index:7;display:none;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px 20px;pointer-events:none}
+.sp.on{display:block;animation:spIn .22s ease-out}
+.sp>div{border-left:5px solid #fff;padding:4px 0 4px 14px}   /* the note cards' layout, with a white stripe: same card, no color */
+.sp img.ic{vertical-align:-4px}
+@keyframes spIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.now.pop p{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .loupe{position:absolute;z-index:6;border:3px solid #fff;border-radius:10px;box-shadow:0 0 0 2px var(--red),0 8px 22px rgba(0,0,0,.35);background-repeat:no-repeat;background-color:#fff;pointer-events:none;overflow:hidden;animation:lin .25s ease-out}
 @keyframes lin{from{opacity:0;transform:scale(.92)}}
 .lo{position:absolute;border:3px solid var(--red);border-radius:4px;box-shadow:0 0 0 2px #fff}.lo.r{border-radius:50%}
@@ -119,6 +125,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
     <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
     <div class="stage" id="stage" role="img" aria-label="">
       <div class="panel" id="panel"></div>
+      <div class="sp" id="sp" aria-hidden="true"></div>
     </div>
     <div class="bar">
       <button class="btn" id="back" aria-label="Previous step">Back</button>
@@ -247,6 +254,41 @@ function ghosts(i) { const k = S[i].f; for (let j = i - 1; j >= 0 && S[j].f === 
 function badge(i) { const st = S[i]; mark(st.f, 'badge', ...anchor(tgt(st)), badgeNo(st) ?? ''); }
 
 
+// Step text card (Marty, Dec 9): on screenshot steps the directions sit in a white card on the stage,
+// placed near the action but clear of the target, the cursor, the pill and the arc. The magnifier then avoids the card.
+const POPTEXT = true;   // Marty approved Dec 9: step text in a white card like the note cards
+const ACTPLATES = new Set(S.filter(s => s.kind === 'act').map(s => s.f));   // screenshots, not pictures or drawings
+const usePop = st => POPTEXT && innerWidth > 640 && st.f && (st.kind === 'act' || (st.kind === 'ex' && ACTPLATES.has(st.f)));
+function placePop(i, c) {
+  const st = S[i], sp = $('sp'), W = stage.clientWidth, H = stage.clientHeight;
+  $('stepView').querySelector('.now').classList.toggle('pop', usePop(st));
+  if (!usePop(st)) { sp.classList.remove('on'); return; }
+  sp.innerHTML = `<div><p class="nc-l">Step ${i + 1} of ${N}</p><div class="nc-t">${st.html}</div></div>`;
+  sp.style.width = Math.round(Math.min(440, W * .46)) + 'px'; sp.style.left = '-9999px'; sp.style.top = '0px'; sp.classList.add('on');
+  const PW = sp.offsetWidth, PH = sp.offsetHeight, M = 12, P = (x, y) => [c.x + x * c.s, c.y + y * c.s];
+  const obs = [];
+  if (st.kind === 'act') {
+    const t = tgt(st), b = t.box || [t.ring[0] - t.ring[2], t.ring[1] - t.ring[2], t.ring[0] + t.ring[2], t.ring[1] + t.ring[2]];
+    const [a0, b0] = P(b[0], b[1]), [a1, b1] = P(b[2], b[3]); obs.push([a0 - 28, b0 - 28, a1 + 28, b1 + 28]);
+    if (st.act !== 'look') { const [x, y] = P(...clickPt(st)); obs.push([x - 10, y - 10, x + 40, y + 46]); }
+    if (st.key) { const [x, y] = P(...keyPos(st)); obs.push([x - 90, y - 24, x + 90, y + 24]); }
+    if (st.arc) { const q = bez(st.arc), xs = [q[0], q[2], q[4]], ys = [q[1], q[3], q[5]], [x0, y0] = P(Math.min(...xs), Math.min(...ys)), [x1, y1] = P(Math.max(...xs), Math.max(...ys)); obs.push([x0 - 30, y0 - 30, x1 + 30, y1 + 30]); }
+  }
+  const hit = (x, y) => obs.some(([a, b, cc, d]) => x < cc && x + PW > a && y < d && y + PH > b);
+  // stay in the graphics area when it can: off the ribbon (top 13 %) and the FeatureManager or PropertyManager (left 22 %)
+  const GX = W * .22 + M, GY = H * .13 + M;
+  const cands = [[W - PW - M, H - PH - M], [GX, H - PH - M], [(GX + W - PW) / 2, H - PH - M], [W - PW - M, GY], [GX, GY], [(GX + W - PW) / 2, GY],
+                 [W - PW - M, (H - PH) / 2], [GX, (H - PH) / 2], [M, H - PH - M], [M, M]];
+  const inUI = ([x, y]) => x < GX - 1 || y < GY - 1;
+  let pos = cands[0];
+  if (obs.length) {
+    const [ox0, oy0, ox1, oy1] = obs[0], tx = (ox0 + ox1) / 2, ty = (oy0 + oy1) / 2, d = ([x, y]) => Math.hypot(x + PW / 2 - tx, y + PH / 2 - ty);
+    const free = cands.filter(([x, y]) => !hit(x, y)), best = free.filter(c => !inUI(c)).sort((u, v) => d(u) - d(v))[0] || free.sort((u, v) => d(u) - d(v))[0];
+    if (best) pos = best;
+  }
+  sp.style.left = Math.round(pos[0]) + 'px'; sp.style.top = Math.round(pos[1]) + 'px';
+}
+
 // Magnifier: when a target would be too small to read on this screen (phones, or tiny icons like the
 // chamfer type buttons), show it enlarged in an inset beside it, with a dashed leader to the real spot.
 const CUR_SVG = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2 L2 21 L7 16.5 L10.5 24 L14 22.5 L10.6 15 L17 15 Z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></svg>';
@@ -264,6 +306,7 @@ function loupe(i) {
   // keep the inset off any key pill and off the target itself
   const sr = stage.getBoundingClientRect(), pills = [...stage.querySelectorAll('.pill')].map(p => { const r = p.getBoundingClientRect(); return [r.left-sr.left, r.top-sr.top, r.right-sr.left, r.bottom-sr.top]; });
   pills.push([sx - bw*s/2 - 4, sy - bh*s/2 - 4, sx + bw*s/2 + 4, sy + bh*s/2 + 4]);
+  const spe = $('sp'); if (spe.classList.contains('on')) { const r = spe.getBoundingClientRect(); pills.push([r.left-sr.left-6, r.top-sr.top-6, r.right-sr.left+6, r.bottom-sr.top+6]); }
   const hit = (x, y) => pills.some(([a, b, c, d]) => x < c && x + LW > a && y < d && y + LH > b);
   let ly = Math.max(6, Math.min(H - LH - 6, sy - LH / 2));
   if (hit(lx, ly)) { const c = [H - LH - 6, 6, (H - LH) / 2].map(y => [lx, y]).concat([6, H - LH - 6].flatMap(y => [[6, y], [W - LW - 6, y]])).find(([x, y]) => !hit(x, y)); if (c) [lx, ly] = c; }
@@ -317,8 +360,9 @@ function showPanel(st) {
 async function play(i) {
   const run = ++busy, st = S[i];
   cur = i; setText(i); clearMarks(); showPanel(st);
-  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { showFig(null); cursor.classList.add('off'); return; }
+  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { placePop(i, cam); showFig(null); cursor.classList.add('off'); return; }
   const k = st.f, sp = showFig(k), c = camFor(i);
+  placePop(i, c);
   if (st.kind === 'ex' || st.kind === 'note') { applyCam(c); cursor.classList.add('off'); return; }
   cursor.classList.toggle('off', !!st.nocur);
   if (sp) { applyCam(c); setCursor(...toFig(...sp)); }
@@ -352,8 +396,8 @@ async function play(i) {
 }
 function jump(i) { // no animation: Back, the step list, resizes
   busy++; cur = i; const st = S[i]; setText(i); clearMarks(); showPanel(st);
-  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { showFig(null); cursor.classList.add('off'); return; }
-  showFig(st.f); applyCam(camFor(i));
+  if (st.kind === 'html' || (st.kind === 'note' && !st.f)) { placePop(i, cam); showFig(null); cursor.classList.add('off'); return; }
+  showFig(st.f); applyCam(camFor(i)); placePop(i, cam);
   if (st.kind === 'ex' || st.kind === 'note') { cursor.classList.add('off'); return; }
   cursor.classList.toggle('off', !!st.nocur); ghosts(i);
   const svg = layer(st.f).querySelector('svg');

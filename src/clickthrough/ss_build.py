@@ -58,5 +58,6 @@ for s in S: s.pop('_fig', None)
 # Marty, Dec 9: the Ctrl+click on the origin lands on the origin point itself (it was a few px high)
 s = next(s for s in S if s.get('act') == 'ctrl' and 'origin' in s.get('html', '') and s.get('f') == 'ss_scr_115903')
 s['t'] = {'ring': [771, 424, 19]}
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ss_fix1.py')).read())   # one action per card
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 print(len(S), 'steps')

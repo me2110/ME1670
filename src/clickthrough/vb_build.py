@@ -82,5 +82,6 @@ s = next(s for s in S if re.sub('<[^>]+>', '', s.get('html', '')).startswith('Cl
 s.update({'f': 'vb_scr_front_sketch', 'kind': 'act', 'act': 'click', 't': {'ring': [115, 284, 14]}})
 shutil.copy(f'{EX}/vb_scr_front_sketch.png', IMG)
 FIGALT['vb_scr_front_sketch'] = 'SolidWorks with Front Plane selected in the FeatureManager tree and shown on the block. The context toolbar beside it has Sketch first, with its tooltip showing.'
+exec(open('/home/claude/ct/vb_fix1.py').read())
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 print(len(S), 'steps')

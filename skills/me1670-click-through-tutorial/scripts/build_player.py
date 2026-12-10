@@ -49,6 +49,10 @@ for i, s in enumerate(S, 1):
             if not (0 <= x <= w and 0 <= y <= h): err.append(f'step {i}: point {x},{y} outside {f} ({w}x{h})')
         if s['act'] in ('wheel', 'drag') and 'arc' not in s: err.append(f'step {i}: {s["act"]} needs arc')
         if s['act'] in ('type', 'rclick', 'ctrl', 'wheel', 'drag') and 'key' not in s: err.append(f'step {i}: {s["act"]} needs a key pill')
+        # one action per card (spec Section 5): the card names only the click it shows
+        tx = re.sub(r'<[^>]+>', '', s.get('html', '')).strip()
+        if 'Green check' in tx and not tx.startswith('Green check'): print(f'WARNING: step {i}: "Green check" shares a card with another action. Give it its own step on the PropertyManager OK: {tx[:80]}')
+        elif re.search(r'\bthen\b|, (click|pick|select)\b|\. (Click|Pick|Select|Press)\b', tx): print(f'WARNING: step {i}: the card may name a second action that is not shown: {tx[:80]}')
 if len(screens) > 1:
     main = max(where, key=lambda k: len(where[k]))
     for k, v in where.items():

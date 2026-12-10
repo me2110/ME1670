@@ -87,5 +87,6 @@ i = next(i for i, s in enumerate(S) if s.get('html', '').startswith('In the fly-
 S[i].update(t={'box': [368, 503, 487, 521]}, html='In the fly-out tree, click the arrow beside <strong>Cylinder</strong> to expand it. Click its <strong>Right Plane</strong>.')
 assert S[i + 1].get('html', '').startswith('Each Right Plane is in its own part')
 S[i + 1].update(act='look', t={'box': [52, 353, 245, 396]}, html='Expand <strong>RodEnd</strong> the same way and click its <strong>Right Plane</strong>. Both land in Mate Selections.')
+exec(open('/home/claude/ct/asm_fix1.py').read())
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 print(len(S), 'steps')

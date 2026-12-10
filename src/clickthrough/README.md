@@ -19,3 +19,7 @@ Binaries are not here. Raw captures are in Dropbox (`QS Coilover/Rebuild/claude`
 Rebuild one player: run its build, then
 `python3 skills/me1670-click-through-tutorial/scripts/build_player.py --steps <dir>/steps.json --img <dir>/img --icons icons --out <out> --title "<title>" --key <key>` and `check_player.py <out>`.
 Publish: `publish_site.py <work dir> <Pages checkout>`, commit on `spring-2027`, push.
+
+## One action per card (Dec 9)
+
+Each card names one action, and the plate shows that action. A step that bundled several actions is split: the actions the plate does not show become text-only steps, and a standalone "Green check" points at the PropertyManager OK (`gcheck.py` finds it). The rewrites for each tutorial live in `<name>_fix1.py` (Rod End: `re_fix.py`), exec'd at the end of its build. `fixkit.py` holds the helpers. `bp.py <out>` rebuilds one player from `site.json`. `reshoot_list.md` lists the captures still needed.

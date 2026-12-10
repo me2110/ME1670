@@ -1,0 +1,26 @@
+# Dec 9: one action per card (V-Block). Exec'd by vb_build.py with S and IMG in scope.
+import sys as _s; _s.path.insert(0, '/home/claude/ct')
+from fixkit import rewrite, B, R, find
+def ic(n): return f'<img class="ic" src="img/{n}.png" alt="" width="20" height="20">'
+i = find(S, 'New. Click Part.'); S[i]['html'] = 'Click <strong>Part</strong> in the New SOLIDWORKS Document dialog.'
+for pre, n in (('Type 60 in the second box.', '60'), ('Type 12 in the second box.', '12')):
+    i = find(S, pre); t = S[i]['t']; k = S[i].get('key')
+    rewrite(S, IMG, pre, [(f'Type <strong>{n}</strong> in the second box.', 'type', t, k), ('Press <strong>Enter</strong>. Press <strong>Esc</strong> twice to drop the tool.', 'ex', None)])
+i = find(S, 'Click again inside the block.'); t = S[i]['t']
+rewrite(S, IMG, 'Click again inside the block.', [('Click again inside the block.', 'click', t), ('Press <strong>Esc</strong>. No dimensions yet.', 'ex', None)])
+i = find(S, 'Slide along the top line'); t = S[i]['t']
+rewrite(S, IMG, 'Slide along the top line', [('Slide along the top line of the rectangle to its midpoint. Click when the line turns orange and the midpoint decoration appears (inset).', 'click', t), ('Press <strong>Esc</strong> twice.', 'ex', None)])
+i = find(S, 'Click the centerline, then'); t = S[i]['t']
+rewrite(S, IMG, 'Click the centerline, then', [('Click the <strong>centerline</strong>.', 'click', R(966, 390, 14)), ('Click ' + ic('swi_relations__vertical') + '<strong>Vertical</strong> in the PropertyManager.', 'click', t)])
+i = find(S, 'Smart Dimension. Click the top line, then'); t = S[i]['t']; k = S[i].get('key')
+rewrite(S, IMG, 'Smart Dimension. Click the top line, then', [(ic('swi_relations_and_menus__smart_dimension') + '<strong>Smart Dimension</strong>: click the top line and place the dimension above the part.', 'ex', None), ('Type <strong>40</strong> in the Modify box.', 'type', t, k)])
+i = find(S, 'Move down and click on the bottom line'); t = S[i]['t']
+rewrite(S, IMG, 'Move down and click on the bottom line', [('Move down and click on the bottom line, away from its midpoint, when the coincident decoration shows (inset).', 'click', t), ('Press <strong>Esc</strong>.', 'ex', None)])
+i = find(S, 'Smart Dimension. Click the left angled line.'); S[i]['html'] = 'With ' + ic('swi_relations_and_menus__smart_dimension') + '<strong>Smart Dimension</strong>, click the left angled line.'
+i = find(S, 'Mirror Face/Plane: Top Plane.'); S[i].update(html='Mirror Face/Plane: click <strong>Top Plane</strong> in the fly-out tree at the top left of the graphics area.', t=B(320, 307, 400, 325))
+i = find(S, 'Click Front Plane in the tree, then'); t = S[i]['t']
+rewrite(S, IMG, 'Click Front Plane in the tree, then', [('Click <strong>Front Plane</strong> in the tree.', 'click', B(20, 304, 97, 319)), (ic('swi_sketch__sketch_or_exit_sketch') + '<strong>Sketch</strong> in the context toolbar.', 'click', t)])
+i = find(S, 'Center Rectangle. Click in empty space'); t = S[i]['t']
+rewrite(S, IMG, 'Center Rectangle. Click in empty space', [('Pick ' + ic('swi_sketch__center_rectangle') + '<strong>Center Rectangle</strong>.', 'ex', None), ('Click in empty space to the right of the block for the center.', 'click', t)])
+i = find(S, 'Features tab, Extruded Cut. Set Direction 1'); t = S[i]['t']
+rewrite(S, IMG, 'Features tab, Extruded Cut. Set Direction 1', [('Features tab > ' + ic('swi_features__extruded_cut') + '<strong>Extruded Cut</strong>.', 'ex', None), ('Direction 1: pick <strong>Through All - Both</strong>.', 'click', t)])
