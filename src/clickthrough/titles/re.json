@@ -1,0 +1,162 @@
+[
+[
+"Click the Features tab.",
+"Cut Through All - Both",
+3
+],
+[
+"This is the rod end, the eyelet that threads",
+"Meet the part",
+0
+],
+[
+"Open SolidWorks. File > New.",
+"Start a new part",
+0
+],
+[
+"Right-click Material in the tree and pick Edit",
+"Set the material and save",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the ball circle",
+0
+],
+[
+"Smart Dimension: click the circle and place the",
+"Dimension it Ø36",
+0
+],
+[
+"Pick Line.",
+"Draw the axis line",
+0
+],
+[
+"Trim Entities.",
+"Trim to a half circle",
+0
+],
+[
+"Revolved Boss/Base.",
+"Revolve the ball",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the neck rectangle",
+1
+],
+[
+"Click the Features tab.",
+"Revolve the neck",
+1
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the flange rectangle",
+2
+],
+[
+"Click the Features tab.",
+"Revolve the flange",
+2
+],
+[
+"Evaluate tab > Mass Properties.",
+"Check the mass",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the flat rectangle",
+3
+],
+[
+"Smart Dimension.",
+"Dimension 13 from the bottom",
+0
+],
+[
+"Click the origin. It turns orange.",
+"Dimension 8 from the origin",
+0
+],
+[
+"Pick Line. Start on the left edge, below the",
+"Draw the angled line",
+0
+],
+[
+"Smart Dimension: click the light blue left edge.",
+"Dimension the 62° angle",
+0
+],
+[
+"Trim Entities.",
+"Trim the corner",
+1
+],
+[
+"Features tab > Mirror.",
+"Mirror about the Right Plane",
+0
+],
+[
+"Mirror Face/Plane: click Right Plane in that tree.",
+"+",
+0
+],
+[
+"Click the flat face (the face turns blue).",
+"Sketch the bore circle",
+0
+],
+[
+"Click the circle.",
+"Dimension it Ø26",
+1
+],
+[
+"Extruded Cut. Direction 1: Through All - Both.",
+"Cut the bore Through All - Both",
+0
+],
+[
+"Fillet: click the neck-to-flange edge.",
+"Fillet the inside edges",
+0
+],
+[
+"Sketch on Right Plane (the middle of the eye).",
+"Sketch the groove circle",
+0
+],
+[
+"Extruded Cut. From: Offset.",
+"Cut the ring groove",
+0
+],
+[
+"Features tab > Mirror.",
+"Mirror about the Right Plane",
+1
+],
+[
+"Press Ctrl+6 (Bottom view), click the bottom",
+"Sketch the rod hole circle",
+0
+],
+[
+"Extruded Cut, Blind. Depth 15.",
+"Cut the rod hole 15 deep",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

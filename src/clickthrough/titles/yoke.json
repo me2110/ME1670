@@ -1,0 +1,167 @@
+[
+[
+"Before you extrude, make the thickness",
+"Make a thickness variable",
+0
+],
+[
+"With the sketch selected, Features tab",
+"Set up the tapped hole",
+0
+],
+[
+"Hole Type: Straight Tap.",
+"+",
+0
+],
+[
+"The yoke clamps round stock into the V-block.",
+"Read the drawing",
+0
+],
+[
+"File > New > Part.",
+"Start a new part",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the circle",
+0
+],
+[
+"Smart Dimension: click the circle and place the",
+"Dimension it 72",
+0
+],
+[
+"With the dimension selected, open the Leaders",
+"Show it as a radius",
+0
+],
+[
+"Before you extrude, make the thickness a",
+"Make a thickness variable",
+0
+],
+[
+"Direction 1: Mid Plane.",
+"Extrude it with the variable",
+0
+],
+[
+"Click Boss-Extrude1 in the tree, sometimes",
+"Check the variable",
+0
+],
+[
+"Front Plane, Sketch. Open the rectangle flyout.",
+"Sketch the base rectangle",
+0
+],
+[
+"Click the origin.",
+"Center it on the origin",
+0
+],
+[
+"Smart Dimension the right side 36.",
+"Dimension the base",
+0
+],
+[
+"Features tab > Extruded Boss/Base.",
+"Extrude the base with the variable",
+0
+],
+[
+"Front Plane, Sketch. Circle on the origin.",
+"Sketch the bore R24",
+0
+],
+[
+"Features tab > Extruded Cut.",
+"Cut Through All - Both",
+0
+],
+[
+"Front Plane, Sketch. Pick Center Rectangle.",
+"Sketch the 60 x 60 slot",
+0
+],
+[
+"Click the origin.",
+"Center it on the origin",
+1
+],
+[
+"Extruded Cut, Through All - Both.",
+"Cut Through All - Both",
+0
+],
+[
+"Front Plane, Sketch. Pick Corner Rectangle (not",
+"Sketch the foot rectangle",
+0
+],
+[
+"Drag the bottom right corner of the rectangle.",
+"Snap the corner into place",
+0
+],
+[
+"Extruded Boss/Base, Mid Plane, =\"YokeThickness\".",
+"Extrude it, Mid Plane",
+0
+],
+[
+"Select Boss-Extrude3 and pick Features tab >",
+"Mirror the foot",
+0
+],
+[
+"Front Plane, Sketch. Corner Rectangle off to",
+"Sketch the tab",
+0
+],
+[
+"Features tab > Extruded Boss/Base.",
+"Extrude it, Mid Plane",
+1
+],
+[
+"Features tab > Fillet.",
+"Fillet the four inside edges",
+0
+],
+[
+"Click the top face of the tab.",
+"Sketch the hole point",
+0
+],
+[
+"With the sketch selected, Features tab > Hole",
+"Set up the tapped hole",
+0
+],
+[
+"Positions tab.",
+"Position the hole",
+0
+],
+[
+"Right-click Material in the tree.",
+"Set the material",
+0
+],
+[
+"Evaluate tab.",
+"Check the mass",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

@@ -1,0 +1,157 @@
+[
+[
+"Clean up.",
+"Hide the spring sketch",
+0
+],
+[
+"Check the zip.",
+"Check and upload the zip",
+0
+],
+[
+"An assembly puts finished parts together and",
+"What an assembly is",
+0
+],
+[
+"File > New.",
+"Start a new assembly",
+0
+],
+[
+"Begin Assembly opens on its own. Click Browse.",
+"Place the Cylinder",
+0
+],
+[
+"Click Aluminum.",
+"Color it aluminum",
+0
+],
+[
+"Insert Components on the Assembly tab. Click",
+"Insert the Rod and mate it in the bore",
+0
+],
+[
+"Insert Components on the Assembly tab. Browse",
+"Insert the Rod End",
+0
+],
+[
+"Mate.",
+"Mate the Rod End to the Rod",
+0
+],
+[
+"Mate Selections shows Face, not Edge.",
+"Pick the Rod face",
+0
+],
+[
+"Drag the Rod End back along the Rod so there is",
+"Start the second mate",
+0
+],
+[
+"Mate Selections shows Face.",
+"Pick the flat end of the Rod",
+0
+],
+[
+"Assembly tab > Mate. Mate Selections is empty.",
+"Stop the twist with a plane mate",
+0
+],
+[
+"Click the green check on the pop-up toolbar.",
+"Finish the mate",
+0
+],
+[
+"Insert Components on the Assembly tab. Click",
+"Insert and mate the Spring Seat",
+1
+],
+[
+"Insert Components on the Assembly tab. Click",
+"Insert the Nut and show the axes",
+2
+],
+[
+"Mate. Click the dashed blue axis line that runs",
+"Mate the Nut on the axis",
+0
+],
+[
+"Section View on the heads-up toolbar.",
+"Section the view",
+0
+],
+[
+"Mate. Open the Mechanical tab at the top of the",
+"Start a Screw mate",
+0
+],
+[
+"Mate Selections: the outer round face of the",
+"Finish the Screw mate",
+0
+],
+[
+"Mate. The front face of the Cylinder (next to",
+"Lock the distance at 15",
+0
+],
+[
+"Insert Components on the Assembly tab. Click",
+"Insert the Spring",
+3
+],
+[
+"Mate. Click the Sketch1 line and the round face",
+"Mate the Spring on the Rod",
+0
+],
+[
+"Find the face first. On the Spring Seat it is",
+"Mate the spring to the seat",
+0
+],
+[
+"Mate.",
+"Mate the spring to the nut",
+7
+],
+[
+"Clean up. In the tree, expand Spring > Sweep1.",
+"Hide the spring sketch",
+0
+],
+[
+"Click the Spring in the graphics area.",
+"Switch to Compressed",
+0
+],
+[
+"Save the assembly. Pack and Go packs the files",
+"Save the assembly",
+0
+],
+[
+"Open the File menu.",
+"Pack and Go",
+0
+],
+[
+"Check the zip. Open it in File Explorer and",
+"Check and upload the zip",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to put it together",
+0
+]
+]

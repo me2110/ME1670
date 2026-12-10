@@ -1,0 +1,13 @@
+{"base": "https://me2110.github.io/me1670-tutorials/",
+ "repo": "me2110/me1670-tutorials", "branch": "spring-2027",
+ "tutorials": [
+  {"page": "A1 V-Block", "path": "a1/v-block/", "title": "A1 V-Block", "key": "me1670-a1-vblock", "build": "vb_build.py", "steps": "vblock", "out": "vb_out"},
+  {"page": "QS Coilover 1: Piston Rod", "path": "qs-coilover/piston-rod/", "title": "QS Coilover: Piston Rod", "key": "me1670-qs-rod", "steps": "skills/me1670-click-through-tutorial/examples/piston_rod_steps.py", "img": "/home/claude/proto/fullwin/img", "out": "rod_out", "titles": "titles/rod.json"},
+  {"page": "QS Coilover 3: Cylinder Body", "path": "qs-coilover/cylinder/", "title": "QS Coilover: Cylinder", "key": "me1670-qs-cyl", "build": "cyl_build.py", "steps": "cyl", "out": "cyl_out", "titles": "titles/cyl.json"},
+  {"page": "QS Coilover: Spring Seat", "path": "qs-coilover/spring-seat/", "title": "QS Coilover: Spring Seat", "key": "me1670-qs-seat", "build": "ss_build.py", "steps": "ss", "out": "ss_out", "titles": "titles/ss.json"},
+  {"page": "QS Coilover: Rod End", "path": "qs-coilover/rod-end/", "title": "QS Coilover: Rod End", "key": "me1670-qs-rodend", "build": "w_build.py re.json", "steps": "re", "out": "re_out", "titles": "titles/re.json"},
+  {"page": "QS Coilover: Assembly", "path": "qs-coilover/assembly/", "title": "QS Coilover: Assembly", "key": "me1670-qs-asm", "build": "asm_build.py", "steps": "asm", "out": "asm_out", "titles": "titles/asm.json"},
+  {"page": "A1 Yoke", "path": "a1/yoke/", "title": "A1 Yoke", "key": "me1670-a1-yoke", "build": "yk_build.py", "steps": "yoke", "out": "yk_out", "titles": "titles/yoke.json"},
+  {"page": "QS Coilover 2: Preload Nut", "path": "qs-coilover/preload-nut/", "title": "QS Coilover: Preload Nut", "key": "me1670-qs-nut", "build": "nut_build.py", "steps": "nut", "out": "nut_out", "titles": "titles/nut.json"}
+ ]
+}

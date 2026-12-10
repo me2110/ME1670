@@ -33,7 +33,7 @@ Series order and fading support follow Style Guide Section 2 (Rod full support, 
 
 ## 4. Step order
 
-1. **Build plan** (section "Build plan"). The stage overview figure with all features in one picture. Info note: "This is the plan for the part, not the instructions. Don't open SolidWorks yet. The click-by-click steps start at Set up the part." Students otherwise start building from the plan.
+1. **Build plan** (section "Build plan"). One step titled "The build plan", one stage per sub-step: one row of the stage overview figure and one line of text each, ending on Done (Marty, Dec 10). `src/clickthrough/plan_split.py` cuts the rows out of the stacked figure at its grey rules. No note after it: the plan is its own step, ahead of Set up the part, so it needs no "this is not the instructions" warning (Marty, Dec 9).
 2. **Read the drawing.** The full drawing as an explainer, then one look step per callout (notes, views, centerlines, break lines, each governing dimension, finish), numbered 1, 2, 3 on the drawing. Then the projection figure and the line types figure where the series first needs them. Keep the callouts together in this section.
 3. **Set up the part.** The first step carries the info note "Now open SolidWorks and follow along, one step at a time." New, Part, OK, window tour (look steps), units, save, material.
 4. **Interface check** (first tutorial in a series). If the first tab says Basic Modeling Tools, turn Simplified Interface off: press **W**, type **simplified**, click **Simplified Interface**, confirm the full tabs are back.
@@ -45,6 +45,16 @@ Series order and fading support follow Style Guide Section 2 (Rod full support, 
 6. **Move around the part** (first tutorial). Mouse and view explainers, then a "Try this / You should see" table step.
 7. **Final check.** Mass Properties look steps, then the finished part explainers.
 8. **Another way.** One table step: Feature, Option, Trade-off.
+
+### Steps and sub-steps (Marty, Dec 10)
+
+A numbered step is one logical action: start a sketch, add a dimension, apply a feature, set the material. Its clicks are numbered sub-steps under it. A tutorial lands near 25 to 40 steps, not 100 to 150.
+
+- **Counting.** The card reads "Step 7 of 31: Sketch the 60 x 60 square" with the sub-step count (3/10) at its right. The red badges on the screenshot are the sub-step numbers of the current step, so badge 2 is always the second line of that step.
+- **Moving.** Next, a click on the stage and the arrow keys go one sub-step. Shift+arrow goes to the start of the next or previous step. No autoplay.
+- **Grouping.** `scripts/grouping.py` groups the sub-steps when the build runs. A step closes after a green check, Esc, Enter, OK, Close or Save, a relation pick or a measurement check. A new one opens at a feature or sketch tool, at a new section, and around picture steps (feature intros, drawings). A remark after the closing click stays with its step. A run of more than 7 splits where the screenshot changes.
+- **Titles.** Every step gets a title written as an action ("Dimension the rectangle width 40", "Mirror about the Top Plane"), not a tool name. Titles live in a titles file passed with `--titles`: rows of [opening words of a sub-step, title, nth match]. A titled row also opens a step there. A row with "+" as its title keeps that sub-step with the step before it. Feature intro pages keep their own heading as the title.
+- **All steps view.** A heading per step, its screenshots and its numbered sub-steps under it.
 
 ## 5. The stage and stable window
 
@@ -60,7 +70,7 @@ When a target would be hard to read on the student's screen, an inset shows it e
 
 - **When:** the target's longer side is under 48 px on screen, or its short side is under 9 px and its long side under 400 px of frame (thin menu rows). The rule is on screen pixels, so phones get it more often (Piston Rod: 20 steps at 1100 px wide, 52 at 390 px).
 - **Size:** inset width min(300 px, 58 % of the stage), height 0.6 × width. Magnification up to 2.2 × native, so it never upsamples into blur.
-- **Placement:** beside the target, on the side with more room. It moves to a corner if it would cover a key pill or the target.
+- **Placement:** beside the target, on the side with more room. If that spot would cover a key pill, the step card or the target, it takes the free spot nearest the target, even over the FeatureManager or PropertyManager when nothing is happening there (Marty, Dec 10).
 - **Never** on wheel steps or explainer look steps (`nocur`).
 - Authors don't place insets. Draw an accurate target box and the player decides.
 
@@ -79,7 +89,7 @@ Write steps with `scripts/tutkit.py`: `ex(...)`, `act(...)`, `panel(...)`. Coord
 | `n` | act | Badge number. Use for numbered sequences on one plate and for drawing callouts |
 | `p` | act | Click point (default: target center) |
 | `key` | type, rclick, ctrl, wheel | Purple pill text: "Type 208, Tab", "Right-click", "Ctrl+click", "Wheel drag" |
-| `kp` | with key | Pill position. Place it clear of the cursor and the target |
+| `kp` | with key | Pill position. Place it clear of the cursor and the target. Default for wheel and drag steps: beside the arc, on its outer side, so the pill names the drag and not the click target |
 | `arc` | wheel | `[x0, y0, x1, y1, bend]`, quadratic arc (control point = mid + normal × bend × length) |
 | `nocur` | look | No cursor (drawing callouts) |
 | `aspect` | ex | Stage aspect for a tall explainer, `'w/h'` |
@@ -95,6 +105,7 @@ Consecutive steps on the same plate show earlier badges as gray ghosts, so a num
 | Left click | `click` | Cursor glides, press ripple, red badge |
 | Look at something | `look` | Red outline box or ring plus badge. Cursor parks unless `nocur` |
 | Right-click | `rclick` | Cursor, ripple, purple "Right-click" pill. Show the menu on the next plate |
+| Move the cursor without clicking | `hover` | Cursor glides to the spot and stops, no ripple. Use it when the highlight on hover is the lesson (orange edge, midpoint decoration) and put the click on the next sub-step (Marty, Dec 10) |
 | Ctrl or Shift click | `ctrl` | Purple "Ctrl+click" pill on the second and later picks. The first pick is a plain click |
 | Type a value or key | `type` | Purple pill with the keys or value ("Type 15, Enter", "W, type simplified") |
 | Rotate or pan the view | `wheel` | Orange arc (#ff8c1a) with a 150° head, "Wheel drag" pill, cursor follows the arc |
@@ -118,7 +129,7 @@ Consecutive steps on the same plate show earlier badges as gray ghosts, so a num
 
 ## 10. Notes
 
-Notes sit under the step text, as a strip with a 5 px colored left border.
+Notes pop up as their own step, right after the step they belong to (Marty, Dec 9). The player turns each step's notes into a card that rises over the screenshot. The card takes only the room it needs, sits in the lower third by default and grows upward only when a figure needs more space, up to the full stage. Figures show in full, up to 950 px wide in the card (Marty, Dec 9, 25% up from 760), and shrink only to fit the stage height. The screenshot stays in place behind it, so the step text area never grows and nothing moves up and down. The step counter counts the note step. The All steps view keeps the notes inline under their step. Authors still attach notes to the step with the fields below. When a step has several notes they show in this order: info, Hint, Pro tip, Try it, the check, then In case it didn't work, so the fix always follows the check it answers. A note that opens with its own label in bold uses that label once on the card.
 
 | Field | Label | Colors | Use |
 |---|---|---|---|
@@ -133,8 +144,8 @@ A Dos and Don'ts figure that explains a step goes in that step's note as `<img c
 
 ## 11. Explainer figures
 
-- **Build plan:** the stacked stage overview (Style Guide Section 4), Python vector, at 2x.
-- **Feature explainers:** a RESULT picture and a DRAWING crop with the governing dimensions highlighted (Style Guide Sections 4 and 5), composed into one figure per feature.
+- **Build plan:** the stacked stage overview (Style Guide Section 4), Python vector, at 2x, one stage per row so it splits into sub-steps (Section 4). A plan that changes with the model is redrawn from its script (Rod End: `src/rodend_fig_plan.py`, one panel per stage).
+- **Feature explainers:** a RESULT picture and a DRAWING crop with the governing dimensions highlighted (Style Guide Sections 4 and 5), composed side by side into one figure per feature at the series' shape (Yoke 2152 x 746). Cut the drawing from the drawkit PDF rendered at 600 dpi, not from a small PNG export, so callouts stay sharp (Yoke Feature 9, `feat9_hires.py`).
 - **Concept figures:** planes and origin, sketch states (Under Defined blue, Fully Defined black, red = two dimensions conflict), extrude options, mouse navigation, standard views and chamfer options. Reuse from the earlier pages and the dd_figkit.
 - **Drawing:** the full tutorial drawing PNG with no title block, 6.5 mm tutorial lettering (me1670-tutorial-drawing skill). Callout boxes are in its pixel coordinates.
 - Roboto, the house colors, PNG at 2x. Alt text describes what is shown, in the figure's `FIGALT` entry.
@@ -148,25 +159,27 @@ All Style Guide Section 6 rules hold. These are added for the player:
   - Each plate shows the state just before the action: the menu open, the field active, the cursor on the target.
   - The model should fill the graphics area (Zoom to Area or Zoom to Fit before the shot).
   - Show the pick the student must make, not a finished result, unless the step is a look.
-- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc.
+- **Storage.** Raw captures go to Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`, named `YYYY-MM-DD HH_MM_SS-Greenshot.png`. Look there first. Keep a capture map (step → timestamp) in the part's step list doc. A screenshot pasted into chat or a comment is a raw capture too: save the original, unedited, next to the part's other captures in Dropbox the same session, named `YYYY-MM-DD HH_MM_SS-pasted.png`. A full-screen paste is cropped above the taskbar and scaled to the tutorial's main frame, so the stage does not jump. A reshoot at a different window size is cropped from the top left to the main frame's aspect (Yoke 1688 x 1035 for 1562 x 958, Rod End 1662 x 1040 for 1266 x 792), never stretched. Captures go in that part's own screenshots folder (the A1 parts in `A1/V-Block/screenshots`).
 - **Never** computer-use screenshots and never resampled pixels. Marty opens SolidWorks and the part. Claude never launches SolidWorks.
 - **Stale tooltips:** park the mouse, wait 2 s, check before F8. `claude/sw_tutorial_detip.py` removes one in post.
 
 ## 13. Player behavior
 
+- **Step text card** (Marty, Dec 9). On every screenshot step the directions sit in a white card on the stage, the same card as the notes (rounded, shadow, 15 px text, a gray "Step n of N: title" label with the sub-step count at the right) with a white stripe instead of a colored one. It slides up near the action, clear of the target, the cursor, the pill and the arc, and prefers the graphics area over the ribbon and the FeatureManager or PropertyManager. The magnifier steers around it. Pictures, drawings, the build plan and table steps keep their text above the stage. Under 640 px wide the text stays above the screenshot.
+
 - **Card:**
   - Section name above the card.
-  - Step counter n/N and the step text on top, with notes under the text.
+  - Step counter n/N (steps, not sub-steps) and the sub-step text on top. Notes come up as their own step (Section 10).
   - Progress bar, then the stage.
   - Back, Replay, a hint line and Next at the bottom.
-- **Advance:** Next, clicking the stage, Right or Down arrow. Back with Left or Up. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
+- **Advance:** Next, clicking the stage, Right arrow: one sub-step. Back with Left. Shift+Right and Shift+Left jump a whole step. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
 - **Resume:** localStorage stores the step under the key `<key>:<path>`. A returning student sees "Picked up at step n. Start over". The stored step is ignored if the step count changed. Reads and writes are in try/catch.
 - **All steps view:** a toggle beside the section name. Every step grouped by section, figures with numbered marks, numbered lists using the badge numbers, notes and tables. It is the static fallback and the print view.
 - **Accessibility:**
   - The stage is `role="img"` with the figure's alt text, or the table heads for table steps.
   - An `aria-live` region announces each step.
   - Keyboard works throughout. No `alert`, `confirm` or `prompt`.
-- **Phones:** same layout with a smaller stage. The magnifier covers small targets. Buttons stay full size.
+- **Phones:** same layout with a smaller stage. The magnifier covers small targets. Buttons stay full size. Badges and pills keep their size as the screenshot shrinks, so the player nudges each key pill clear of every badge and keeps pills above the magnifier (Marty, Dec 10).
 - **Look:** Teaching App style tokens (paper #F4F5F7, ink #1E2329, Roboto Flex), flat, one dark primary button (Next).
 
 ## 14. Build
@@ -175,7 +188,7 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 
 1. Write `<part>_steps.py` with tutkit. Start from `examples/piston_rod_steps.py`.
 2. Put screen plates and explainers in one image folder, named as the steps call them. Screen plates are `scr_<HHMMSS>.png`.
-3. Run `build_player.py --steps … --img … --icons … --out … --title … --key …`. The key must be unique per tutorial: `me1670-<series>-<part>`.
+3. Write the step titles file (Section 4, Steps and sub-steps). Run `build_player.py --steps … --img … --icons … --out … --title … --key … --titles …`. It prints the step and sub-step counts. The key must be unique per tutorial: `me1670-<series>-<part>`.
 4. Run `check_player.py out_dir [steps to screenshot]`.
 5. Publish the folder as an artifact for Marty's review: `index.html` plus `img/`, with a new artifact per trial so the approved one stays intact. Answer artifact comments in their threads.
 
@@ -190,8 +203,13 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 
 ## 15. Canvas delivery
 
-- **Files:** the player lives in Course Files under `<Series> Click Through/<Part>/` (`index.html` and `img/`). The page is an iframe to that `index.html` (100 % wide, 900 px high) plus an "Open the tutorial in its own tab" link. Scripts run from Course Files in the iframe (confirmed Dec 9).
-- **Normal deployment: the full course IMSCC.** Each player goes into the course build package with its page, the same way as every other page (`claude/ME1670_Canvas_IMSCC_Workflow.md`). Add it as a build step that copies the player folder into `web_resources/` and writes the page, so a rebuild of the package always carries the current player.
+- **Hosting: GitHub Pages (Marty, Dec 9).** Every new click-through is served from GitHub Pages and updated in that one place.
+  - **Two repos.** Source (steps, converter, build scripts, template) stays in the course repo, binary-free. The built players (`index.html` plus `img/`) go to a separate public Pages repo, `me2110/me1670-tutorials`, because Pages needs the screenshots and the course repo keeps binaries out.
+  - **Stable URL per lesson**, for example `.../<series>/<part>/`. Never rename or move a published path. Canvas links to it.
+  - **Publish from the semester branch** (`spring-2027`). Work and review happen on main, and a fix goes live only when it is merged into the semester branch.
+  - **Canvas page:** an iframe to the hosted `index.html` (100 % wide, 900 px high) plus an "Open the tutorial in its own tab" link.
+  - **The Pages repo holds course content only.** No student work, names or feedback, because the site is public.
+- **Once a semester: full course IMSCC.** The course build step copies the current players into `web_resources/` with their pages, so the saved package is the archive and still works if the hosted site is ever unavailable (`claude/ME1670_Canvas_IMSCC_Workflow.md`). The player then lives in Course Files under `<Series> Click Through/<Part>/`. Scripts run from Course Files in the iframe (confirmed Dec 9).
 - **Single test page:** `build_imscc.py` makes a Canvas Course Export package with one unpublished page and its files, for a sandbox trial. Import as Canvas Course Export Package.
 - **Logged for the rare one-off fix (Dec 9):**
   - Replacing `index.html` or an image in Canvas Files gives it a new file id and breaks the page link.
@@ -202,6 +220,8 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 ## 16. Review checklist
 
 - Steps match the live v4 page text and the part's feature tree. Every click is a step.
+- **One action per card, and the card shows it** (Marty, Dec 9). A card names one click, one typed value or one key, and that is the target the cursor goes to. Never "Radius 1. Green check" on a Radius target: Radius 1 is a type step on the field, Green check is its own click on the PropertyManager OK. Never "Click A, then B" with only A shown: split it, and find B in the same screenshot. A step whose action can't be seen (a menu that isn't in any capture, File > New) is a plain step with no cursor, worded as one action. `build_player.py` warns on cards that look compound; clear every warning or justify it.
+- Badge numbers from the old figures name fields, not the next sentence: check each target against the screenshot (a Depth box is not "Green check").
 - Every screen plate has the same frame. No mixed sizes, no crops.
 - No badge or pill covers its target, and every key pill is clear of the cursor.
 - Step through at 1100 px and 390 px. Read every magnifier: target outlined, text legible, nothing covered.

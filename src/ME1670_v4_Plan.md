@@ -13,6 +13,7 @@ Decisions from Marty on Dec 2 that change the manifest. Wherever this file and t
 4. **Fun Builds.** The module absorbs the two CSWA make-up assignments: Sculptural Form, and Mechanical Design with animation. These become the module's capstones, after Marble Machine and Aim a Cannon. Completing Fun Builds replaces a CSWA exam segment: 3% for segment 1, 2% for segment 2. The grade structure for this is still open (see below).
 5. **A1 Creative Build is removed** (all Creative Build placeholders in A1).
 6. **Mastery Paths are built into every release** (`patch_mastery.py` plus any Assign To and "Allow in mastery paths" settings the package can carry). The post-import checklist shrinks to what can't be packaged.
+7. **Click-through tutorials are hosted on GitHub Pages (Dec 9).** All new click-through tutorials are served from one place, so a fix is made once and every section sees it. Canvas pages are an iframe to the hosted player plus an "Open the tutorial in its own tab" link. Players publish from `me2110/me1670-tutorials` on a semester branch, not main, so a live lesson never changes mid-assignment by accident. Once a semester the full-course IMSCC is saved out with the players copied in, as the archive and fallback. Details in the click-through spec, Section 15. Dec 10: all eight players use numbered steps with sub-steps and a one-step build plan (a sub-step per stage); Rod End reworked to three revolves and rectangle-plus-62° flats; reshoot status in `src/clickthrough/reshoot_list.md`.
 
 ## Out of sync in the v3 import (Dec 1 sandbox)
 

@@ -31,6 +31,10 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 
 - `steps/s19_qs_assembly_v4.py`: QS Coilover: Assembly gets Step 12, Pack and Go (save, File > Pack and Go, check Total 7, Save as zip file, check the zip, upload it in QS Completion), with red warnings that an assembly file holds only links to its parts and that a zip made in File Explorer leaves parts behind. Step headers read "of 12". The step 2 hint becomes "When applying mates, select faces, planes or axes, never edges" with the avoid/preferred figure `asm_edge_face` in place of the a04_edge screenshot. Step 6.3 is reshot (a05_axes2) with zoomed insets on the Cylinder and nut axes. The page's Assembly Dos and Don'ts link, empty in v3, now resolves. Page master: `qs_assembly/canvas_body.html` from `asm_page_bundle.py`. Test build Dec 7: verify passed.
 - `steps/s20_asm_dd_faces.py`: SolidWorks Assembly Dos and Don'ts gets item 6, Select faces, planes or axes, never edges, with the `asm_edge_face` figure (`dd_figkit/figs_edge.py`). Items 6 to 19 become 7 to 20. Test build Dec 7: verify passed.
+
+## v4 (in progress), Dec 9
+
+- `steps/s21_clickthrough_pages.py`: the new SolidWorks tutorials become click-through players hosted on GitHub Pages (me2110/me1670-tutorials, branch spring-2027): A1 V-Block, QS Coilover 1: Piston Rod, QS Coilover 3: Cylinder Body, QS Coilover: Spring Seat, Rod End and Assembly. Each page keeps its title and module item, and its body becomes an iframe to the hosted player plus an "Open the tutorial in its own tab" link. One click per step on full-window screenshots, a magnifier on small targets, and notes (hints, Dos and Don'ts figures, checks) as cards. Preload Nut keeps its v4 page until its captures are redone. Player sources in `clickthrough/`, player template and spec in `skills/me1670-click-through-tutorial`. Hosting is v4 plan decision 7.
 - `rectangular_hole_pattern.png` and `bolt_circle_pattern.png` (s18) were missing from `build-figures/`. Both were regenerated from `drawing_bp/figs_hole_patterns.py` and added on Dec 7.
 
 ## v5 (Dec 4, 2026)

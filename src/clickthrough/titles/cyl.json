@@ -1,0 +1,132 @@
+[
+[
+"Click the edge where the b",
+"+",
+0
+],
+[
+"This is the damper cylinder, the body of the",
+"Meet the part",
+0
+],
+[
+"Click the unit system at the bottom right of",
+"Set the units and material",
+0
+],
+[
+"Sketch a Ø54 circle on the origin on Front",
+"Extrude the Ø54 body",
+0
+],
+[
+"Sketch on the far end face (away from the",
+"Extrude the taper",
+0
+],
+[
+"Sketch on the small end face of the taper and",
+"Extrude the stub",
+0
+],
+[
+"Fillet. Click the end face of the stub, not its",
+"Fillet the dome R18",
+0
+],
+[
+"Press Enter to start Fillet again. The list",
+"Fillet both taper edges R4",
+0
+],
+[
+"Click Top Plane and pick Sketch. Press Ctrl+8",
+"Sketch on the Top Plane",
+0
+],
+[
+"Line: start at the top of the dome, on the",
+"Draw the centerline",
+0
+],
+[
+"Check For construction. It turns dashed, so it",
+"Draw the rectangle",
+0
+],
+[
+"Mirror Entities. Click the four rectangle lines.",
+"Mirror the rectangle",
+0
+],
+[
+"60 between the outside edges.",
+"Dimension 60, 16 and 37",
+0
+],
+[
+"Select the sketch and pick Extruded Cut.",
+"Cut the flats Through All - Both",
+0
+],
+[
+"Fillet. The list will show two edges.",
+"Fillet the flats R2",
+0
+],
+[
+"Sketch on one flat face and press Ctrl+8. Draw",
+"Sketch the eye circle",
+0
+],
+[
+"Extruded Cut, Through All - Both.",
+"Cut Through All - Both",
+0
+],
+[
+"Sketch on Right Plane (the middle of the eye).",
+"Sketch the groove circle",
+0
+],
+[
+"Extruded Cut. From: Offset.",
+"Cut the ring groove",
+0
+],
+[
+"Features tab > Mirror.",
+"Start the mirror",
+0
+],
+[
+"Click Right Plane in the small tree.",
+"Mirror about the Right Plane",
+0
+],
+[
+"Sketch a Ø15 circle on the origin on the open",
+"Cut the Ø15 bore",
+0
+],
+[
+"Chamfer, Angle Distance. Click the outer edge",
+"Chamfer the open end",
+0
+],
+[
+"Thread (W, type thread). Location: the wide",
+"Add the thread",
+0
+],
+[
+"Mass: 948.75 g.",
+"Check the mass",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

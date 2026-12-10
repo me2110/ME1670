@@ -1,6 +1,6 @@
 ---
 name: me1670-click-through-tutorial
-description: Build, revise or review an ME1670 SolidWorks click-through tutorial (the default format for all SolidWorks tutorials): full-window screenshots, one action per step, cursor overlay, magnifier for small targets, Canvas iframe package.
+description: Build, revise or review an ME1670 SolidWorks click-through tutorial (the default format for all SolidWorks tutorials): full-window screenshots, one action per sub-step grouped into numbered steps, cursor overlay, magnifier for small targets, Canvas iframe package.
 ---
 
 # ME1670 click-through tutorials
@@ -33,12 +33,13 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
    - Crop all plates to one frame (1920 × 1040 for full-screen Greenshot) with `align_plates.py`.
    - List the steps with no capture and ask Marty for them (spec Section 12 says how to shoot them).
    - Never put marks into plates.
-3. **Explainers.** Build plan, feature Result/Drawing figures, concept figures and the drawing, following spec Section 11 and the Style Guide. Reuse existing figures wherever they exist.
+3. **Explainers.** Build plan (one step, one stage per sub-step), feature Result/Drawing figures, concept figures and the drawing, following spec Section 11 and the Style Guide. Reuse existing figures wherever they exist, and cut drawing crops from the vector PDF.
 4. **Steps.**
    - Write `<part>_steps.py` with tutkit in the order of spec Section 4, one action per step.
    - Targets are in plate pixels. Measure them on the raw image: crop and view the region to confirm the box.
    - Icons go on every tool and control named.
    - Place the pills for type, right-click, Ctrl and wheel steps clear of the cursor and the target.
+   - Group the actions into numbered steps of one logical action each (start a sketch, add a dimension, apply a feature), about 25 to 40 per tutorial. The actions become numbered sub-steps. Write a titles file naming every step as an action (spec Section 4, Steps and sub-steps) and pass it with `--titles`.
 5. **Build and check.**
    - Run `build_player.py`, then `check_player.py` with the screenshots you need.
    - Look at the screenshots, including every step with a magnifier at 390 px.
