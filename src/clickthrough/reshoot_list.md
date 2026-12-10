@@ -23,4 +23,5 @@ Each line names the tutorial, the step text and what the new capture must show. 
 
 ## Yoke
 - Tab centerline and tangent: reshot Dec 10 (17_45_26 to 17_47_38), now steps 31 to 33 (tangent pick and tangent done).
-- Still open: full-window originals for the equation folder (8.8), the extrude (34.1) and the point search (37.3).
+- Tab extrude: done Dec 10 (17_53_21), now step 34.
+- Still open: full-window originals for the equation folder (8.8) and the point search (37.3).

@@ -121,3 +121,14 @@ S[_i:_i + 1] = [
     dict(sec=_o['sec'], f='yk_mmgs_set', kind='ex', html=ic('swi_standard__new') + '<strong>File > New > Part</strong>.', tip=_o.get('tip')),
     dict(sec=_o['sec'], f='yk_mmgs_set', kind='act', act='click', t=B(1560, 1015, 1652, 1032), html='Click the unit system at the bottom right of the status bar.', g_join=True),
     dict(sec=_o['sec'], f='yk_mmgs_set', kind='act', act='click', t=B(1484, 929, 1680, 951), html='Choose <strong>MMGS</strong> (millimeter, gram, second), the same as Lesson 1.', g_join=True)]
+
+# Dec 10 (Marty): the tab extrude on a full-window capture (17_53_21) in place of the pasted yk_f6_extrude figure
+Image.open('/home/claude/ct/yk_reshoot/17_53_21.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_175321.png', optimize=True)
+FIGALT['yk_rs_175321'] = 'Boss-Extrude4 PropertyManager with Direction 1 set to Mid Plane and the depth linked to ="YokeThickness". The tab preview shows in yellow on top of the ring.'
+_i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_f6_extrude')
+_o = S[_i]
+S[_i:_i + 1] = [
+    dict(sec=_o['sec'], f='yk_rs_175321', kind='ex', html='Features tab > ' + ic('swi_features__extruded_boss_base') + '<strong>Extruded Boss/Base</strong>.', **({'hint': _o['hint']} if _o.get('hint') else {})),
+    dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='click', t=B(40, 341, 215, 360), html='Direction 1: <strong>Mid Plane</strong>.', g_join=True),
+    dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='type', t=B(40, 415, 215, 435), key='Type ="YokeThickness"', html='Depth: type <strong>="YokeThickness"</strong> to link it to the variable.', g_join=True),
+    dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='click', t=R(15, 232, 13), html='Green check ✅.', g_join=True)]
