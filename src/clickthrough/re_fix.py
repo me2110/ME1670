@@ -232,3 +232,11 @@ S[a:b + 1] = [
     E_(_sec, m['17_29_06'], 'Both flats, 16 apart. <strong>Mirror1</strong> is in the tree.')]
 if _tip: S[a + 1]['tip'] = _tip
 if _chk: S[a + 5]['check'] = _chk
+
+# Dec 10: Feature 6 rod hole circle, the outward click that finishes it (17_31_17, new model)
+_k = P_('17_31_17')
+FIGALT[_k] = 'Bottom view of the flange with a circle sketched from the origin. The radius line runs out to the click point and reads 14.75 while the circle is still being sized.'
+_i = [k for k, s in enumerate(S) if s['sec'].startswith('Feature 6') and plain(s['html']).startswith('Click outward to finish the circle')]
+assert len(_i) == 1
+S[_i[0]].update(f=_k, t=R(1185, 491, 14))
+S[_i[0]]['html'] = 'Move outward and click to finish the circle. Any size works. The dimension sets it next.'
