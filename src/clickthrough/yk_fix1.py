@@ -136,3 +136,12 @@ S[_i:_i + 1] = [
 # Dec 10 (Marty, comment on step 37): Feature 9 figure rebuilt sharp, drawing cut from the vector PDF
 # (src/a1_vblock/pages/yoke/feat9_hires.py -> yk_extra/yk_feat9_hires.png)
 shutil.copy('/home/claude/ct/yk_extra/yk_feat9_hires.png', f'{IMG}/yk_feat9.png')
+
+# Dec 10 (Marty): step 8.8 on a full-window capture (17_41_30): the Equations folder expanded in the tree
+Image.open('/home/claude/ct/yk_reshoot/17_41_30.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_174130.png', optimize=True)
+FIGALT['yk_rs_174130'] = 'The FeatureManager design tree with the Equations folder expanded, showing "YokeThickness"=20.00mm.'
+_i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_f1_eqfolder')
+_o = S[_i]
+S[_i:_i + 1] = [
+    dict(sec=_o['sec'], f='yk_rs_174130', kind='act', act='look', t=B(46, 328, 222, 367), html='The <strong>Equations</strong> folder now shows in the tree. Expand it to see "YokeThickness"=20.00mm.'),
+    dict(sec=_o['sec'], f='yk_scr_210549', kind='ex', html='Features tab > ' + ic('swi_features__extruded_boss_base') + '<strong>Extruded Boss/Base</strong>.', g_new=True)]

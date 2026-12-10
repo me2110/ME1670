@@ -45,7 +45,7 @@
 0
 ],
 [
-"Direction 1: Mid Plane.",
+"Features tab > Extruded Boss/Base.",
 "Extrude it with the variable",
 0
 ],
@@ -72,7 +72,7 @@
 [
 "Features tab > Extruded Boss/Base.",
 "Extrude the base with the variable",
-0
+1
 ],
 [
 "Front Plane, Sketch. Circle on the origin.",
@@ -127,7 +127,7 @@
 [
 "Features tab > Extruded Boss/Base.",
 "Extrude it, Mid Plane",
-1
+2
 ],
 [
 "Features tab > Fillet.",
