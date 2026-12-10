@@ -60,3 +60,53 @@ FIGALT['yk_feat1'] = FIGALT.get('yk_feat1', '') + ' A blue circle on the drawing
 _i = [k for k, s in enumerate(S) if s.get('html', '').startswith('If the centerline start missed the origin')]
 assert len(_i) == 1
 S[_i[0]]['html'] = 'The tab is upright now, but it is still off to the right of the part. That means the bottom end of the centerline never snapped onto the origin, so nothing holds it there. Click that loose bottom end.'
+
+# Dec 10 (Marty): tab centerline and tangent reshoot (17_45_26 to 17_47_38). Centerline from the top-edge midpoint
+# to the origin, Vertical from the pop-up toolbar, then bottom line Tangent to the bore. Full-window captures cropped
+# to the 1562 x 958 frame's aspect.
+from fixkit import plain as _pl
+_Y = {}
+for _ts in ('17_45_26', '17_45_31', '17_45_37', '17_45_43', '17_45_54', '17_46_07', '17_46_17', '17_47_11', '17_47_15', '17_47_21', '17_47_35', '17_47_38'):
+    _k = 'yk_rs_' + _ts.replace('_', '')
+    Image.open(f'/home/claude/ct/yk_reshoot/{_ts}.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/{_k}.png', optimize=True)
+    _Y[_ts] = _k
+FIGALT.update({
+    _Y['17_45_26']: 'The tab rectangle sketched on top of the ring, 24 wide and 80 tall overall, under defined, off to the right of center.',
+    _Y['17_45_31']: 'The Line fly-out open on the Sketch tab, with Line, Centerline and Midpoint Line.',
+    _Y['17_45_37']: 'Insert Line PropertyManager open, the cursor on the midpoint of the tab top edge, which shows orange with the midpoint decoration.',
+    _Y['17_45_43']: 'A centerline stretched from the tab top midpoint down to the origin, the cursor on the origin with the coincident decoration.',
+    _Y['17_45_54']: 'The finished centerline from the tab top midpoint to the origin, highlighted orange under the cursor.',
+    _Y['17_46_07']: 'The centerline selected, with the pop-up toolbar open and Make Vertical highlighted.',
+    _Y['17_46_17']: 'The centerline is vertical and the tab has moved to the center of the ring. The PropertyManager lists Vertical and Fully Defined.',
+    _Y['17_47_11']: 'Zoomed in on the tab, centered on the ring, with its bottom line still blue below the top of the bore.',
+    _Y['17_47_15']: 'The cursor on the bottom line of the tab, which shows orange.',
+    _Y['17_47_21']: 'The bottom line selected, and the inner R24 bore arc orange under the cursor.',
+    _Y['17_47_35']: 'Both entities selected. The Properties PropertyManager lists Edge and Line3, with Tangent under Add Relations.',
+    _Y['17_47_38']: 'Tangent applied. The tab bottom line sits on the top of the bore and the sketch is Fully Defined.'})
+_a = next(k for k, s in enumerate(S) if _pl(s.get('html')).startswith('Pick Centerline'))
+_b = next(k for k, s in enumerate(S) if k > _a and _pl(s.get('html')).startswith('The bottom line drops onto the top of the bore'))
+_sec, _pro = S[_a]['sec'], S[_b].get('pro')
+def _A(ts, html, act, t, **kw): return dict(sec=_sec, f=_Y[ts], kind='act', act=act, t=t, html=html, **kw)
+def _E(ts, html, **kw): return dict(sec=_sec, f=_Y[ts], kind='ex', html=html, **kw)
+_CL = R(1146, 431, 14)
+_new = [
+    _E('17_45_26', 'The tab is fully defined except left to right. It can still slide from side to side.', gt='Draw a centerline from the tab to the origin', g_new=True),
+    _A('17_45_26', 'Click the small arrow beside ' + ic('swi_sketch__line') + '<strong>Line</strong> on the Sketch tab.', 'click', B(144, 40, 157, 58)),
+    _A('17_45_31', 'Pick ' + ic('swi_sketch__centerline') + '<strong>Centerline</strong>.', 'click', B(128, 90, 285, 107)),
+    _A('17_45_37', 'Click the <strong>midpoint</strong> of the tab top edge when it turns orange and the midpoint decoration shows.', 'click', R(1336, 265, 14)),
+    _A('17_45_43', 'Click the <strong>origin</strong> when the coincident decoration shows.', 'click', R(959, 597, 14)),
+    _E('17_45_54', 'Press <strong>Esc</strong> twice to drop the Centerline tool.'),
+    _A('17_45_54', 'Hover over the <strong>centerline</strong>. It turns orange.', 'hover', _CL, gt='Make the centerline vertical', g_new=True),
+    _A('17_45_54', 'Click the centerline. A pop-up toolbar opens.', 'click', _CL),
+    _A('17_46_07', 'Click ' + ic('swi_relations__vertical') + '<strong>Make Vertical</strong> on the pop-up toolbar.', 'click', B(1132, 411, 1150, 435)),
+    _E('17_46_17', 'The centerline is vertical, so the tab centers on the ring. The sketch is <strong>Fully Defined</strong> left to right.'),
+    _E('17_47_11', 'Last, set the tab height: the bottom line of the tab sits on top of the bore.', gt='Make the bottom line tangent to the bore', g_new=True),
+    _A('17_47_15', 'Hover over the <strong>bottom line</strong> of the tab. It turns orange.', 'hover', R(975, 361, 14)),
+    _A('17_47_15', 'Click it.', 'click', R(975, 361, 14)),
+    _A('17_47_21', 'Hold <strong>Ctrl</strong> and click the R24 <strong>bore arc</strong> when it turns orange.', 'ctrl', R(1038, 400, 14), key='Ctrl+click'),
+    _A('17_47_35', 'Click ' + ic('swi_relations__tangent') + '<strong>Tangent</strong> under Add Relations.', 'click', B(8, 544, 80, 566)),
+    _E('17_47_38', 'The bottom line drops onto the top of the bore. Every line is black: the sketch is <strong>Fully Defined</strong>.')]
+for _d in _new[1:]:
+    if 'gt' not in _d: _d['g_join'] = True
+if _pro: _new[-1]['pro'] = _pro
+S[_a:_b + 1] = _new
