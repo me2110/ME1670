@@ -213,3 +213,22 @@ _n[0]['pro'] = ("<strong>Why one region?</strong> A cut or boss needs exactly on
     "(middle). Splitting shapes into separate features is better still (right). This flat is one cut, so its sketch gets trimmed. "
     "From SolidWorks Part Modeling Dos and Don'ts, item 8, One enclosed region per sketch."
     f'<br><details class="tipd"><summary>Show the figure</summary><img class="tipfig" src="img/pm_one_region.png" alt="{_ALT_OR}"></details>')
+
+# Dec 10: flats Mirror reshoot (17_28_28, 17_28_47, 17_29_06). Features to Mirror starts empty in the new model,
+# so the cut is picked in the fly-out tree; Marty's part shows Cut-Extrude2 because of an earlier try.
+m = {ts: P_(ts) for ts in ('17_28_28', '17_28_47', '17_29_06')}
+FIGALT[m['17_28_28']] = 'Mirror PropertyManager with Right Plane as the Mirror Face/Plane, the fly-out tree open beside it, and the Right Plane shown on the rod end.'
+FIGALT[m['17_28_47']] = 'Cut-Extrude2 picked in the fly-out tree and listed under Features to Mirror, with the flat highlighted on the rod end.'
+FIGALT[m['17_29_06']] = 'The rod end with a flat on each side of the ball. Mirror1 is at the bottom of the FeatureManager design tree.'
+a = next(k for k, s in enumerate(S) if 'mirror_feature' in s['html'] and k > 0 and s['sec'].startswith('Feature 2'))
+b = next(k for k, s in enumerate(S) if k > a and plain(s['html']).startswith('Both flats, 16 apart'))
+_tip, _chk, _sec = S[a + 3].get('tip'), S[b].get('check'), S[a]['sec']
+S[a:b + 1] = [
+    E_(_sec, m['17_28_28'], 'Features tab > ' + ic_('swi_features__mirror_feature') + '<strong>Mirror</strong>.'),
+    A_(_sec, m['17_28_28'], 'Click the <strong>arrow</strong> at the top left of the graphics area to open the small feature tree.', 'click', B(229, 146, 245, 162)),
+    A_(_sec, m['17_28_28'], 'Mirror Face/Plane: click <strong>Right Plane</strong> in that tree.', 'click', B(272, 322, 361, 340)),
+    A_(_sec, m['17_28_47'], 'Features to Mirror: click the flat cut in that tree. In a fresh part it is <strong>Cut-Extrude1</strong>. Here it reads Cut-Extrude2 because of an earlier try.', 'click', B(272, 431, 370, 449)),
+    A_(_sec, m['17_28_47'], 'Green check ✅.', 'click', OKR),
+    E_(_sec, m['17_29_06'], 'Both flats, 16 apart. <strong>Mirror1</strong> is in the tree.')]
+if _tip: S[a + 1]['tip'] = _tip
+if _chk: S[a + 5]['check'] = _chk

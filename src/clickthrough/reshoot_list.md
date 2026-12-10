@@ -13,7 +13,7 @@ Each line names the tutorial, the step text and what the new capture must show. 
 
 ## Rod End
 - Body steps: replaced Dec 10 by the three-revolve reshoot (rod_end_reshoot folder).
-- Still open from the old list: the bottom-face circle in Feature 6 (the outward click that finishes it). Feature 2 is rebuilt from the Dec 10 rectangle and 62° line captures, so the old chamfer reshoots are no longer needed. The Mirror steps still use the old plates.
+- Still open from the old list: the bottom-face circle in Feature 6 (the outward click that finishes it). Feature 2 is rebuilt from the Dec 10 rectangle and 62° line captures, so the old chamfer reshoots are no longer needed. Mirror (step 23) reshot Dec 10 (17_28_28, 17_28_47, 17_29_06).
 
 ## Assembly
 - Mate fly-out tree with RodEnd expanded, showing Right Plane.
