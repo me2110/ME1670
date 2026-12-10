@@ -235,3 +235,27 @@ S[i:i + 1] = [
 FIGALT['nut_new1'] = 'Empty SolidWorks window with the New button at the top left.'
 FIGALT['nut_new2'] = 'New SOLIDWORKS Document dialog with Part and OK.'
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 10 (Marty): new thread captures. 13_40_55 shows the bore edge to pick, 13_41_27 the PropertyManager after the pick with the thread preview.
+EXN10 = '/home/claude/ct/nut_extra'
+for ts, key in (('13_40_55', 'nut_thr_pick'), ('13_41_27', 'nut_thr_pm')):
+    Image.open(f'{EXN10}/2026-12-10 {ts}-Greenshot.png').convert('RGB').crop((0, 0, 1920, 1040)).save(f'{IMG}/{key}.png', optimize=True)
+FIGALT['nut_thr_pick'] = 'Thread PropertyManager open, the bore edge of the nut highlighted in orange.'
+FIGALT['nut_thr_pm'] = 'Thread PropertyManager with Edge<2> in Thread Location and the thread preview in the bore.'
+i = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Insert > Features > Thread'))
+j = next(k for k, s in enumerate(S) if k > i and plain_(s['html']).startswith('Green check'))
+sec = S[i]['sec']; ex0 = dict(S[i], f='nut_thr_pick'); ok = S[j]
+def A(html, act, t, key=None, f='nut_thr_pm'):
+    d = dict(sec=sec, f=f, kind='act', act=act, t=t, html=html)
+    if key: d['key'] = key
+    return d
+S[i:j + 1] = [ex0,
+    A('Thread Location: click the <strong>edge of the bore</strong>. It turns orange when you are on it.', 'click', R(1020, 560, 22), f='nut_thr_pick'),
+    A('Thread Location lists <strong>Edge&lt;2&gt;</strong> and the thread preview appears in the bore.', 'look', B(39, 314, 194, 334)),
+    A('Offset <strong>10</strong>.', 'type', B(39, 397, 148, 417), 'Type 10'),
+    A('End Condition: <strong>Blind</strong>.', 'click', B(39, 492, 197, 512)),
+    A('Depth <strong>30</strong>.', 'type', B(39, 523, 148, 544), 'Type 30'),
+    A('Type: <strong>Metric Tap</strong>.', 'click', B(8, 628, 200, 649)),
+    A('Size: <strong>M48x3.0</strong>.', 'click', B(8, 678, 200, 699)),
+    dict(ok, f='nut_thr_pm', t=R(15, 232, 14))]
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)

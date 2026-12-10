@@ -3,7 +3,7 @@
 Each line names the tutorial, the step text and what the new capture must show. Save each capture to Dropbox with the other raws for that tutorial.
 
 ## Preload Nut
-- Thread: a capture that shows the thread edge selection more clearly (also on the 9:00 reminder).
+- Thread edge selection: done Dec 10 (13_40_55 and 13_41_27).
 - Thread Size reads M48x3.0 but the drawing says M54x3. Is the capture or the drawing right?
 - There is no full-resolution drawing PDF for the Nut. Please export one.
 - New part from an empty SolidWorks (goes before "Set the units and material"). Two captures at 1920 x 1040:
