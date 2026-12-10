@@ -122,7 +122,7 @@ S[a + 1:b] = [
     A_(F1, p['16_51_36'], 'Open the rectangle flyout.', 'click', B(146, 58, 158, 78)),
     A_(F1, p['16_51_36'], 'Pick ' + ic_('swi_sketch__corner_rectangle') + '<strong>Corner Rectangle</strong>.', 'click', B(122, 92, 335, 111)),
     A_(F1, p['16_52_02'], 'Click the <strong>origin</strong> for the first corner. Look for the orange circle.', 'click', R(967, 527, 14)),
-    A_(F1, p['16_52_02'], 'Move down and to the right. Do not click yet.', 'look', R(1230, 927, 16)),
+    A_(F1, p['16_52_02'], 'Move down and to the right. Do not click yet.', 'hover', R(1230, 927, 16)),
     A_(F1, p['16_52_02'], 'Type <strong>35</strong> for the height and press Tab.', 'type', B(893, 716, 932, 736), 'Type 35', info=NUM),
     A_(F1, p['16_52_02'], 'Type <strong>31/2</strong> for the width and press Enter. SolidWorks does the math: 15.5, half the Ø31 neck.', 'type', B(1000, 456, 1170, 476), 'Type 31/2'),
     E_(F1, p['16_52_55'], 'The sketch is fully defined: 35 tall, 15.5 wide.'),
@@ -144,3 +144,58 @@ S[a + 1:b] = [
     E_(F1, p['16_55_48'], 'Line7 fills Axis of Revolution and the preview is the flange.'),
     A_(F1, p['16_55_48'], 'Green check ✅.', 'click', OKR),
     E_(F1, p['16_56_22'], 'Ball, neck and flange: three revolves. Later screenshots show one Revolve1 in the tree, because they were made with the older one-sketch plan. The part and its mass are the same.')]
+
+# Dec 10 (Marty): Feature 2 without the sketch chamfer. Rectangle, an angled line at 62°, trim, cut. Mirror steps unchanged.
+q = {ts: P_(ts) for ts in ('16_59_43', '17_00_10', '17_00_27', '17_00_53', '17_01_10', '17_01_23', '17_01_49', '17_03_17', '17_05_11', '17_05_23',
+                          '17_05_32', '17_05_39', '17_05_46', '17_06_21', '17_06_44', '17_06_53', '17_07_08', '17_07_12', '17_07_15', '17_07_43', '17_07_47')}
+for k, v in {'16_59_43': 'Body with Front Plane selected.', '17_00_10': 'Corner rectangle drawn over the ball and neck.', '17_00_27': 'Under-defined rectangle.',
+             '17_00_53': 'Smart Dimension from the rectangle bottom edge to the part bottom edge.', '17_01_10': '13 dimension placed to the right.',
+             '17_01_23': 'Dimension from the origin to the rectangle left edge, placed above.', '17_01_49': '8 dimension, the rectangle still blue.',
+             '17_03_17': 'Rectangle fully defined with 8, 30, 50 and 13.', '17_05_11': 'Line tool on the rectangle left edge below the seam.',
+             '17_05_23': 'Line drawn down to the rectangle bottom edge.', '17_05_32': 'The blue angled line.', '17_05_39': 'Line end dragged onto the orange part edge.',
+             '17_05_46': 'Line end locked to the part edge.', '17_06_21': 'Angle dimension between the two light blue lines.', '17_06_44': 'Modify box with 62.',
+             '17_06_53': 'Fully defined sketch with the 62° angle.', '17_07_08': 'Trim to closest, first segment in orange.', '17_07_12': 'Second segment in orange.',
+             '17_07_15': 'Shaded closed contour after trimming.', '17_07_43': 'Extruded Cut preview, Through All - Both.', '17_07_47': 'The first flat.'}.items():
+    FIGALT[q[k]] = v
+a = next(k for k, s in enumerate(S) if s['kind'] == 'ex' and 'Feature 2 of 6.' in s['html'])
+F2 = S[a]['sec']
+S[a]['html'] = ('<strong>Feature 2 of 6. Cut the Flats.</strong> ' + ic_('swi_features__extruded_cut') + '<strong>Extruded Cut, then Mirror.</strong> '
+                'The flats are two parallel faces 16 apart (8 each side of center). Sketch one side as a rectangle with a 62° line across its lower corner, '
+                'cut it, then mirror it so both always match.')
+b = next(k for k, s in enumerate(S) if k > a and 'mirror_feature' in s['html'])
+S[a + 1:b] = [
+    A_(F2, q['16_59_43'], 'Click <strong>Front Plane</strong> in the tree.', 'click', B(22, 349, 112, 367)),
+    A_(F2, q['16_59_43'], 'Click ' + ic_('swi_sketch__sketch_or_exit_sketch') + '<strong>Sketch</strong>.', 'click', B(6, 38, 48, 100)),
+    E_(F2, q['17_00_10'], 'Pick ' + ic_('swi_sketch__corner_rectangle') + '<strong>Corner Rectangle</strong> from the rectangle flyout.'),
+    A_(F2, q['17_00_10'], 'Click up and to the left, above the ball, for the first corner.', 'click', R(980, 216, 14)),
+    A_(F2, q['17_00_10'], 'Click down and to the right, below the ball, for the second corner.', 'click', R(1283, 743, 14)),
+    E_(F2, q['17_00_27'], 'The rectangle is completely undefined: blue, no dimensions.'),
+    E_(F2, q['17_00_53'], ic_('swi_relations_and_menus__smart_dimension') + '<strong>Smart Dimension</strong>.'),
+    A_(F2, q['17_00_53'], "Click the rectangle's <strong>bottom edge</strong>.", 'click', R(1180, 743, 12)),
+    A_(F2, q['17_00_53'], 'Click the <strong>bottom edge of the part</strong>. It turns orange.', 'click', R(900, 897, 12)),
+    A_(F2, q['17_01_10'], 'Drop the dimension off to the right. Type <strong>13</strong> and press Enter.', 'type', B(1355, 790, 1382, 862), 'Type 13'),
+    A_(F2, q['17_01_23'], 'Click the <strong>origin</strong>. It turns orange.', 'click', R(920, 496, 14)),
+    A_(F2, q['17_01_23'], "Click the rectangle's <strong>left edge</strong>.", 'click', R(979, 620, 14)),
+    A_(F2, q['17_01_23'], 'Move the dimension above the part. Type <strong>8</strong> and press Enter.', 'type', B(925, 165, 975, 195), 'Type 8'),
+    E_(F2, q['17_01_49'], 'Still blue: you can drag the rectangle around.'),
+    E_(F2, q['17_03_17'], 'Add <strong>30</strong> for the width and <strong>50</strong> for the height. They only need to clear the ball, and they make the sketch fully defined and clean.'),
+    A_(F2, q['17_05_11'], 'Pick ' + ic_('swi_sketch__line') + '<strong>Line</strong>. Start on the left edge, below the seam between the ball and the neck.', 'click', R(845, 700, 14)),
+    A_(F2, q['17_05_23'], 'Draw down and to the right until the line hits the bottom edge, and click. Do not click on the midpoint.', 'click', R(988, 739, 14)),
+    E_(F2, q['17_05_32'], 'The line is blue: it can still move.'),
+    A_(F2, q['17_05_39'], 'Drag the lower end left until it snaps onto the <strong>orange line</strong>, the edge of the part.', 'drag', R(918, 742, 12), 'Drag', arc=[958, 740, 918, 742, 0.3]),
+    E_(F2, q['17_05_46'], 'That end of the line can no longer move around.'),
+    A_(F2, q['17_06_21'], ic_('swi_relations_and_menus__smart_dimension') + '<strong>Smart Dimension</strong>: click the light blue <strong>left edge</strong>.', 'click', R(843, 600, 12)),
+    A_(F2, q['17_06_21'], 'Click the light blue <strong>angled line</strong> and place the angle below.', 'click', R(953, 780, 12)),
+    A_(F2, q['17_06_44'], 'Type <strong>62</strong> and press Enter.', 'type', B(930, 962, 1110, 982), 'Type 62'),
+    E_(F2, q['17_06_53'], 'The sketch is fully defined.'),
+    A_(F2, q['17_07_08'], ic_('swi_sketch__trim_entities') + '<strong>Trim Entities</strong>.', 'click', B(273, 40, 313, 87)),
+    A_(F2, q['17_07_08'], 'Pick <strong>Trim to closest</strong>.', 'click', B(4, 585, 140, 620)),
+    A_(F2, q['17_07_08'], 'Check <strong>Keep trimmed entities as construction geometry</strong>.', 'click', B(4, 640, 160, 668)),
+    A_(F2, q['17_07_08'], 'Click the short piece of the left edge below the angled line, shown in orange.', 'click', R(845, 725, 10)),
+    A_(F2, q['17_07_12'], 'Click the short piece of the bottom edge left of the angled line, shown in orange.', 'click', R(875, 743, 10)),
+    E_(F2, q['17_07_15'], 'The shaded outline shows the contour of the valid sketch, with no extra geometry.'),
+    A_(F2, q['17_07_43'], 'Click the <strong>Features</strong> tab.', 'click', FT),
+    A_(F2, q['17_07_43'], ic_('swi_features__extruded_cut') + '<strong>Extruded Cut</strong>.', 'click', B(278, 38, 328, 88)),
+    A_(F2, q['17_07_43'], 'Direction 1: <strong>Through All - Both</strong>.', 'click', B(40, 343, 212, 362)),
+    A_(F2, q['17_07_43'], 'Green check ✅.', 'click', OKR),
+    E_(F2, q['17_07_47'], 'One flat. Next, mirror it to the other side.')]

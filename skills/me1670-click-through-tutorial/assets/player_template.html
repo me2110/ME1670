@@ -331,7 +331,12 @@ function loupe(i) {
   const spe = $('sp'); if (spe.classList.contains('on')) { const r = spe.getBoundingClientRect(); pills.push([r.left-sr.left-6, r.top-sr.top-6, r.right-sr.left+6, r.bottom-sr.top+6]); }
   const hit = (x, y) => pills.some(([a, b, c, d]) => x < c && x + LW > a && y < d && y + LH > b);
   let ly = Math.max(6, Math.min(H - LH - 6, sy - LH / 2));
-  if (hit(lx, ly)) { const c = [H - LH - 6, 6, (H - LH) / 2].map(y => [lx, y]).concat([6, H - LH - 6].flatMap(y => [[6, y], [W - LW - 6, y]])).find(([x, y]) => !hit(x, y)); if (c) [lx, ly] = c; }
+  // blocked: take the free spot nearest the target, even over the FeatureManager or PropertyManager (Marty, Dec 10)
+  if (hit(lx, ly)) { const gap = 24, cl = (v, a, b) => Math.max(a, Math.min(b, v));
+    const xs = [lx, sx - LW / 2, sx + bw*s/2 + gap, sx - bw*s/2 - gap - LW, 6, W - LW - 6], ys = [ly, sy + bh*s/2 + gap, sy - bh*s/2 - gap - LH, (H - LH) / 2, 6, H - LH - 6];
+    const dist = ([x, y]) => Math.hypot(x + LW/2 - sx, y + LH/2 - sy);
+    const c = xs.flatMap(x => ys.map(y => [cl(x, 6, W - LW - 6), cl(y, 6, H - LH - 6)])).filter(([x, y]) => !hit(x, y)).sort((a, b) => dist(a) - dist(b))[0];
+    if (c) [lx, ly] = c; }
   const d = document.createElement('div'); d.className = 'loupe';
   Object.assign(d.style, {left: lx+'px', top: ly+'px', width: LW+'px', height: LH+'px', backgroundImage: `url(img/${st.f}.png)`,
     backgroundSize: `${F.w*m}px ${F.h*m}px`, backgroundPosition: `${LW/2 - cx*m}px ${LH/2 - cy*m}px`});
@@ -410,7 +415,7 @@ async function play(i) {
   } else {
     await glide(clickPt(st)); if (run !== busy) return;
     if (pill) { pill.classList.add('on'); await wait(st.act === 'ctrl' || st.act === 'rclick' ? 450 : 250); }
-    await press(k, ...clickPt(st));
+    if (st.act !== 'hover') await press(k, ...clickPt(st));   // hover: the cursor moves there but does not click
     svg.innerHTML = shape(t, 'hl in');
   }
   if (run !== busy) return;

@@ -1,5 +1,10 @@
 [
 [
+"Click the Features tab.",
+"Cut Through All - Both",
+3
+],
+[
 "This is the rod end, the eyelet that threads",
 "Meet the part",
 0
@@ -65,24 +70,34 @@
 0
 ],
 [
-"Sketch on Front Plane and pick Corner Rectangle.",
+"Click Front Plane in the tree.",
 "Sketch the flat rectangle",
+3
+],
+[
+"Smart Dimension.",
+"Dimension 13 from the bottom",
 0
 ],
 [
-"Click the small arrow next to Sketch Fillet.",
-"Chamfer the corner",
+"Click the origin. It turns orange.",
+"Dimension 8 from the origin",
 0
 ],
 [
-"Click the chamfer's lower endpoint (a point).",
-"Relate and dimension the chamfer",
+"Pick Line. Start on the left edge, below the",
+"Draw the angled line",
 0
 ],
 [
-"Extruded Cut. Direction 1: Through All - Both.",
-"Cut Through All - Both",
+"Smart Dimension: click the light blue left edge.",
+"Dimension the 62° angle",
 0
+],
+[
+"Trim Entities.",
+"Trim the corner",
+1
 ],
 [
 "Features tab > Mirror.",
@@ -102,7 +117,7 @@
 [
 "Extruded Cut. Direction 1: Through All - Both.",
 "Cut the bore Through All - Both",
-1
+0
 ],
 [
 "Fillet: click the neck-to-flange edge.",
