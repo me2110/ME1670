@@ -138,10 +138,11 @@ S[_i:_i + 1] = [
 shutil.copy('/home/claude/ct/yk_extra/yk_feat9_hires.png', f'{IMG}/yk_feat9.png')
 
 # Dec 10 (Marty): step 8.8 on a full-window capture (17_41_30): the Equations folder expanded in the tree
-Image.open('/home/claude/ct/yk_reshoot/17_41_30.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_174130.png', optimize=True)
-FIGALT['yk_rs_174130'] = 'The FeatureManager design tree with the Equations folder expanded, showing "YokeThickness"=20.00mm.'
+# 18_56_51 replaces 17_41_30: the sketch is still open and the later features are rolled back, as at this point in the build
+Image.open('/home/claude/ct/yk_reshoot/18_56_51.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_185651.png', optimize=True)
+FIGALT['yk_rs_185651'] = 'The R36 circle sketch still open on the Front Plane. In the tree the Equations folder is expanded, showing "YokeThickness"=20.00mm, and the later features are rolled back.'
 _i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_f1_eqfolder')
 _o = S[_i]
 S[_i:_i + 1] = [
-    dict(sec=_o['sec'], f='yk_rs_174130', kind='act', act='look', t=B(46, 328, 222, 367), html='The <strong>Equations</strong> folder now shows in the tree. Expand it to see "YokeThickness"=20.00mm.'),
+    dict(sec=_o['sec'], f='yk_rs_185651', kind='act', act='look', t=B(46, 306, 222, 345), html='The <strong>Equations</strong> folder now shows in the tree. Expand it to see "YokeThickness"=20.00mm.'),
     dict(sec=_o['sec'], f='yk_scr_210549', kind='ex', html='Features tab > ' + ic('swi_features__extruded_boss_base') + '<strong>Extruded Boss/Base</strong>.', g_new=True)]
