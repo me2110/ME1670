@@ -15,11 +15,6 @@
 0
 ],
 [
-"File > New > Part.",
-"Start the part and set the material",
-0
-],
-[
 "Click Front Plane in the tree.",
 "Sketch the Ø80 circle",
 0
@@ -87,6 +82,16 @@
 [
 "There is no one right way. Each option has a",
 "Other ways to build it",
+0
+],
+[
+"Open SolidWorks. Click New",
+"Start a new part",
+0
+],
+[
+"Check the units at the bottom right",
+"Set the units and material",
 0
 ]
 ]

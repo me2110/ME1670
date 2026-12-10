@@ -15,8 +15,6 @@ act("Read the drawing", "rod_dwg_full", "look", {"box": [20, 349, 93, 387]}, "<s
 act("Read the drawing", "rod_dwg_full", "look", {"box": [633, 740, 1307, 780]}, "<strong>208 overall length</strong>: the zigzag in the dimension line says the rod is drawn shorter than the real 208.", n=8, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [400, 367, 547, 400]}, "<strong>Chamfer</strong>: 1 mm at 45°, one on each end, so 2X.", n=9, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [1100, 397, 1207, 469]}, "<strong>Surface finish</strong>: ground to Ra 0.4 µm. Not modeled.", n=10, fit=1, nocur=1)
-ex("Read the drawing", "rod_read_project", "The Ø15 is the same height in both views. The 208 length shows only in the side view.")
-ex("Read the drawing", "rod_line_types", "Six line types on this drawing, each with one meaning.")
 act("Set up the part", "scr_171306", "click", {"box": [462, 2, 502, 36]}, "Open <strong>SolidWorks</strong>. Click <img class=\"ic\" src=\"img/swi_standard__new.png\" alt=\"\" width=\"20\" height=\"20\"><strong>New</strong> (the white page icon at the top left).", info="Now open SolidWorks and follow along, one step at a time.", n=1)
 act("Set up the part", "scr_171328", "click", {"box": [630, 332, 846, 576]}, "Click <strong>Part</strong>.", p=[738, 445], n=1)
 act("Set up the part", "scr_171328", "click", {"box": [1050, 722, 1104, 748]}, "Click <strong>OK</strong>.", n=2)
@@ -94,8 +92,6 @@ panel("Another way", "There is no one right way. Each option has a trade-off.", 
 FIGALT.update({
  "rod_stages_overview": "The build plan. 1, sketch a Ø15 circle on the Front Plane. 2, extrude it 208. 3, chamfer both ends 1 × 45°. Done: the finished rod in AISI 4130 steel. Next, read the drawing.",
  "rod_dwg_full": "This is the piston rod, the long shaft of the strut. One end threads onto the rod end and the shaft slides through the Ø15 bore of the cylinder. As a model it is the simplest part in the series, a Ø15 cylinder 208 long with a 1 × 45° chamfer on each end, so it is also where you learn the SolidWorks basics. Before you open SolidWorks, read the drawing. Same conventions as HD Orthographic & Isometric Views: the views line up, and each line type means one thing.",
- "rod_read_project": "The Ø15 is the same height in both views. The 208 length shows only in the side view.",
- "rod_line_types": "Six line types on this drawing, each with one meaning.",
  "scr_171306": "Open SolidWorks. Click New (the white page icon at the top left).",
  "scr_171328": "Click Part.",
  "scr_171341": "The CommandManager: tabs of tools. You will use Features and Sketch.",

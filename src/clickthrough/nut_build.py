@@ -220,3 +220,18 @@ rewrite('Location: the chamfer edge of the bore. Offset 10.', [('Thread Location
 rewrite('End Condition: Blind, 30.', [('End Condition: <strong>Blind</strong>.', 'click', B(78, 546, 246, 572)), ('Depth <strong>30</strong>.', 'type', B(78, 578, 246, 606), 'Type 30')])
 rewrite('Type: Metric Tap. Size: M48x3.0.', [('Type: <strong>Metric Tap</strong>.', 'click', B(50, 684, 246, 710)), ('Size: <strong>M48x3.0</strong>.', 'click', B(50, 740, 246, 766)), ('Green check ✅.', 'click', OK)])
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 10 (Marty): a new-part click-through from an empty SolidWorks window before the units and material step.
+# The plates come from the Piston Rod captures (same 1920 x 1040 frame).
+for k, f in enumerate(('scr_171306', 'scr_171328'), 1):
+    shutil.copy(f'/home/claude/proto/fullwin/img/{f}.png', f'{IMG}/nut_new{k}.png')
+NEWICON = '<img class="ic" src="img/swi_standard__new.png" alt="" width="20" height="20">'
+i = next(k for k, s in enumerate(S) if plain_(s['html']) == 'File > New > Part.')
+sec = S[i]['sec']
+S[i:i + 1] = [
+    dict(sec=sec, f='nut_new1', kind='act', act='click', t=B(462, 2, 502, 36), html=f'Open SolidWorks. Click {NEWICON}<strong>New</strong> (the white page icon at the top left).'),
+    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(630, 332, 846, 576), html='Click <strong>Part</strong>.'),
+    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(1050, 722, 1104, 748), html='Click <strong>OK</strong>.')]
+FIGALT['nut_new1'] = 'Empty SolidWorks window with the New button at the top left.'
+FIGALT['nut_new2'] = 'New SOLIDWORKS Document dialog with Part and OK.'
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
