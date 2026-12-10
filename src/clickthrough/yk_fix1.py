@@ -132,3 +132,7 @@ S[_i:_i + 1] = [
     dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='click', t=B(40, 341, 215, 360), html='Direction 1: <strong>Mid Plane</strong>.', g_join=True),
     dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='type', t=B(40, 415, 215, 435), key='Type ="YokeThickness"', html='Depth: type <strong>="YokeThickness"</strong> to link it to the variable.', g_join=True),
     dict(sec=_o['sec'], f='yk_rs_175321', kind='act', act='click', t=R(15, 232, 13), html='Green check ✅.', g_join=True)]
+
+# Dec 10 (Marty, comment on step 37): Feature 9 figure rebuilt sharp, drawing cut from the vector PDF
+# (src/a1_vblock/pages/yoke/feat9_hires.py -> yk_extra/yk_feat9_hires.png)
+shutil.copy('/home/claude/ct/yk_extra/yk_feat9_hires.png', f'{IMG}/yk_feat9.png')
