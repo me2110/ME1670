@@ -110,3 +110,14 @@ for _d in _new[1:]:
     if 'gt' not in _d: _d['g_join'] = True
 if _pro: _new[-1]['pro'] = _pro
 S[_a:_b + 1] = _new
+
+# Dec 10 (Marty, comment on step 3): the units step on his mmgs_set capture (an empty new part with the status bar
+# unit menu open). Cropped right-aligned to the frame's aspect so the menu stays in view.
+Image.open('/home/claude/ct/yk_extra/mmgs_set.png').convert('RGB').crop((232, 0, 1920, 1035)).save(f'{IMG}/yk_mmgs_set.png', optimize=True)
+FIGALT['yk_mmgs_set'] = 'A new empty part. The unit menu at the bottom right of the status bar is open, with MMGS (millimeter, gram, second) checked.'
+_i = next(k for k, s in enumerate(S) if s.get('f') == 'vb_s2_units')
+_o = S[_i]
+S[_i:_i + 1] = [
+    dict(sec=_o['sec'], f='yk_mmgs_set', kind='ex', html=ic('swi_standard__new') + '<strong>File > New > Part</strong>.', tip=_o.get('tip')),
+    dict(sec=_o['sec'], f='yk_mmgs_set', kind='act', act='click', t=B(1560, 1015, 1652, 1032), html='Click the unit system at the bottom right of the status bar.', g_join=True),
+    dict(sec=_o['sec'], f='yk_mmgs_set', kind='act', act='click', t=B(1484, 929, 1680, 951), html='Choose <strong>MMGS</strong> (millimeter, gram, second), the same as Lesson 1.', g_join=True)]
