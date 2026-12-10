@@ -19,7 +19,7 @@ Each line names the tutorial, the step text and what the new capture must show. 
 - Mate fly-out tree with RodEnd expanded, showing Right Plane.
 
 ## V-Block
-- Step 115: retake after Mirror (optional).
+- Done Dec 10: the after-Mirror2 result is now step 29.4 (17_19_52 capture).
 
 ## Yoke
 - Full-window originals for the 5 steps that now use pasted figures: equation folder, tangent pick, tangent, extrude, point search.

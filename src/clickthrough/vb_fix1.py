@@ -43,3 +43,13 @@ for args in [('The V-block holds round stock', 'Read the drawing'), ('Click Part
              ('Mirror Face/Plane: Right Plane.', 'Mirror about the Right Plane'), ('Evaluate tab.', 'Check the mass and save'),
              ('There is no one right way.', 'Other ways to build it')]:
     GT(*args)
+
+# Dec 10 (Marty, reshoot list step 115): result after Mirror2, both side grooves cut
+# full-window capture (not the old 1606x892 window): crop to the same 1.8 aspect, keeping the tree and status bar
+Image.open('/home/claude/ct/vb_extra/vb_after_mirror2.png').convert('RGB').crop((0, 0, 1863, 1035)).save(f'{IMG}/vb_scr_171952.png', optimize=True)
+FIGALT['vb_scr_171952'] = ('Isometric view of the finished V-block: the V-groove along the top and a side groove on both sides. '
+                           'The FeatureManager design tree lists Boss-Extrude1, Cut-Extrude1, Mirror1, Cut-Extrude2 and Mirror2.')
+_i = [k for k, s in enumerate(S) if s.get('f') == 'vb_scr_135538' and 'Green check' in s.get('html', '')]
+assert len(_i) == 1
+S.insert(_i[0] + 1, dict(sec=S[_i[0]]['sec'], f='vb_scr_171952', kind='ex',
+    html='<strong>Mirror2</strong> appears in the tree, and the side groove is now cut on both sides. All five features are done.'))
