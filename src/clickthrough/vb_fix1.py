@@ -24,3 +24,22 @@ i = find(S, 'Center Rectangle. Click in empty space'); t = S[i]['t']
 rewrite(S, IMG, 'Center Rectangle. Click in empty space', [('Pick ' + ic('swi_sketch__center_rectangle') + '<strong>Center Rectangle</strong>.', 'ex', None), ('Click in empty space to the right of the block for the center.', 'click', t)])
 i = find(S, 'Features tab, Extruded Cut. Set Direction 1'); t = S[i]['t']
 rewrite(S, IMG, 'Features tab, Extruded Cut. Set Direction 1', [('Features tab > ' + ic('swi_features__extruded_cut') + '<strong>Extruded Cut</strong>.', 'ex', None), ('Direction 1: pick <strong>Through All - Both</strong>.', 'click', t)])
+# Step titles (Marty, Dec 10: one numbered step per logical action)
+from fixkit import plain as _pl
+def GT(prefix, t, nth=0):
+    hits = [i for i, s in enumerate(S) if _pl(s.get('html')).startswith(prefix)]
+    S[hits[nth]]['gt'] = t
+for args in [('The V-block holds round stock', 'Read the drawing'), ('Click Part in the New SOLIDWORKS', 'Start a new part'),
+             ('Click the unit system at the bottom', 'Set the units and sketch options'), ('Body. Find the simplest', 'Find the body'),
+             ('Click Front Plane in the FeatureManager', 'Sketch the 60 x 60 square'), ('Features tab, Extruded Boss/Base.', 'Extrude it 100, Mid Plane'),
+             ('Right-click Material in the tree.', 'Set the material and save'), ('Click Front Plane in the tree.', 'Sketch the groove rectangle'),
+             ('Open the line flyout.', 'Add the centerline'), ('Click the centerline.', 'Make the centerline vertical'),
+             ('Smart Dimension: click the top line', 'Dimension the rectangle width 40'), ('Click the bottom line of the rectangle.', 'Set the groove depth 20'),
+             ('Click the left line of the rectangle.', 'Dimension the rectangle height 40'), ('Line.', 'Draw the two angled lines'),
+             ('Click the left line.', 'Make the lines symmetric'), ('Trim Entities.', 'Trim to the V'),
+             ('With Smart Dimension, click the left angled', 'Dimension the 80° angle'), ('Features tab > Extruded Cut.', 'Cut Through All - Both'),
+             ('Features tab, Mirror.', 'Mirror about the Top Plane'), ('Click Front Plane in the tree.', 'Sketch the 12 x 12 square', 1),
+             ('Click the center point of the square.', 'Center it on the side edge'), ('Extruded Cut, Through All - Both.', 'Cut Through All - Both'),
+             ('Mirror Face/Plane: Right Plane.', 'Mirror about the Right Plane'), ('Evaluate tab.', 'Check the mass and save'),
+             ('There is no one right way.', 'Other ways to build it')]:
+    GT(*args)

@@ -1,0 +1,82 @@
+[
+[
+"Chamfer Type: Angle Dist",
+"+",
+0
+],
+[
+"This is the piston rod, the long shaft of the",
+"Read the drawing",
+0
+],
+[
+"Chamfer: 1 mm at 45°, one on each end, so 2X.",
+"Read the drawing, continued",
+0
+],
+[
+"Open SolidWorks. Click New (the white page icon",
+"Start a new part",
+0
+],
+[
+"Click the unit selector at the bottom right of",
+"Check the units and save",
+0
+],
+[
+"Right-click Material in the tree.",
+"Set the material",
+0
+],
+[
+"Press W to jump to the Search Commands box and",
+"Turn off the Simplified Interface",
+0
+],
+[
+"The three default planes meet at the origin.",
+"Sketch the circle",
+0
+],
+[
+"On the Sketch tab, click Smart Dimension.",
+"Dimension it Ø15",
+0
+],
+[
+"Blind stops at the depth you type. Reverse",
+"Extrude it 208",
+0
+],
+[
+"Click the Evaluate tab.",
+"Check the mass",
+0
+],
+[
+"Now there is a 3D part to look at. Try each one",
+"Move around the part",
+0
+],
+[
+"At 45°, Angle Distance (1 and 45) and Distance",
+"Chamfer the first end",
+0
+],
+[
+"Hold the wheel and drag until the other end",
+"Add the second end",
+0
+],
+[
+"Mass: 288.19 g.",
+"Check the mass",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

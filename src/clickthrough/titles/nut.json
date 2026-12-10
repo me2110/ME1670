@@ -1,0 +1,92 @@
+[
+[
+"Extruded Boss/Base. Dire",
+"Extrude it 8",
+0
+],
+[
+"The build plan, stages 4 to 6. 4, chamfer three",
+"The build plan, continued",
+0
+],
+[
+"This is the preload nut. It threads onto the",
+"Meet the part",
+0
+],
+[
+"File > New > Part.",
+"Start the part and set the material",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Sketch the Ø80 circle",
+0
+],
+[
+"Extruded Boss/Base. Direction 1: Blind.",
+"Extrude it 8",
+0
+],
+[
+"Sketch a circle on the flange face, centered on",
+"Cut the Ø54 bore",
+0
+],
+[
+"Click the flange face, then Sketch.",
+"Convert the bore edge",
+0
+],
+[
+"Extruded Boss/Base. Direction 1: Blind.",
+"Extrude the hub 8",
+1
+],
+[
+"Chamfer, Angle Distance. Click the bore edge on",
+"Chamfer three edges",
+0
+],
+[
+"Click the flange face, then Sketch.",
+"Sketch the slot rectangle",
+1
+],
+[
+"Smart Dimension it 6 wide and 10 tall. It turns",
+"Dimension it 6 x 10",
+0
+],
+[
+"Extruded Cut. Direction 1: Through All - Both.",
+"Cut Through All",
+0
+],
+[
+"Fillet. Click the four edges along the slot",
+"Fillet the slot corners R1",
+0
+],
+[
+"Features tab: click the arrow under Linear",
+"Pattern the slot 6 times",
+0
+],
+[
+"Fillet. Click the edge where the hub meets the",
+"Fillet the hub R6",
+0
+],
+[
+"Insert > Features > Thread, or press W and",
+"Add the thread",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

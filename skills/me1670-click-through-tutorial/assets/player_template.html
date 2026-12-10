@@ -78,7 +78,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .badge{position:absolute;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;background:var(--red);color:#fff;border:2px solid #fff;
  font:700 13px/20px var(--font);text-align:center;pointer-events:none}
 .badge.done{background:#8b9099;width:18px;height:18px;margin:-9px 0 0 -9px;font-size:10px;line-height:14px}
-.pill{position:absolute;transform:translate(-50%,-50%);background:var(--pur);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 11px;
+.pill{position:absolute;z-index:8;transform:translate(-50%,-50%);background:var(--pur);color:#fff;border:2px solid #fff;border-radius:99px;padding:3px 11px;
  font-weight:600;font-size:13.5px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .2s}
 .pill.on{opacity:1}
 .sp{position:absolute;z-index:7;display:none;background:#fff;color:var(--ink);border:1px solid var(--rule);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.28);padding:16px 20px;pointer-events:none}
@@ -105,6 +105,9 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .panel.nc>div{border-left:5px solid #1F6FD6;padding:4px 0 4px 14px;max-width:950px}
 .panel.nc .nc-hnote{border-color:#b3261e}.panel.nc .nc-pro{border-color:#1f5fbf}.panel.nc .nc-tip{border-color:#DDBD1D}.panel.nc .nc-chk{border-color:var(--grn)}
 .nc-l{margin:0 0 4px;font-weight:700;font-size:14px;color:var(--ink2)}
+.nc-l .ss{float:right;margin-left:14px;font-weight:600;color:var(--ink3);font-variant-numeric:tabular-nums}
+.now .ss{color:var(--ink3);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+.all h3{font-size:15.5px;margin:14px 0 8px;color:var(--ink2)}
 .nc-t{font-size:15px;line-height:1.5}.nc-t img.tipfig{display:block;max-width:100%;height:auto;margin:10px 0 0;border:1px solid var(--rule)}
 .panel{position:absolute;inset:14px;overflow:auto;background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;cursor:default;display:none}
 .panel.on{display:block}
@@ -130,7 +133,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
     <div class="bar">
       <button class="btn" id="back" aria-label="Previous step">Back</button>
       <button class="btn" id="again" aria-label="Replay this step">Replay</button>
-      <span class="hint">Click the picture or press Next. Arrow keys work too.</span>
+      <span class="hint">Click the picture or press Next. Arrow keys go one click, Shift+arrow one whole step.</span>
       <button class="btn pri" id="next">Next</button>
     </div>
     <p class="sr" aria-live="polite" id="live"></p>
@@ -171,11 +174,16 @@ S0.forEach(s => {
   // a note that opens with its own label in bold ("In case it didn't work", "Measurement check") uses that as the card label, once
   const parts = ks.map(k => { let l = NOTE_LABEL[k], h = s[k]; const m = h.match(/^\s*<strong>([^<]{1,40})<\/strong>\s*/);
     if (m && m[1].toLowerCase().endsWith(l.toLowerCase())) { l = m[1]; h = h.slice(m[0].length); } return [k, l, h]; });
-  if (ks.length) S.push({sec: s.sec, kind: 'note', f: s.kind === 'html' ? null : s.f, aspect: s.aspect,
+  if (ks.length) S.push({sec: s.sec, g: s.g, gt: s.gt, kind: 'note', f: s.kind === 'html' ? null : s.f, aspect: s.aspect,
     html: `<strong>${parts[0][1]}</strong>` + (ks.length > 1 ? ` and ${ks.length - 1} more` : ''),
     card: parts.map(([k, l, h]) => `<div class="nc-${NOTE_CLS[k]}"><p class="nc-l">${l}</p><div class="nc-t">${openFigs(h)}</div></div>`).join('')});
 });
 const N = S.length, $ = id => document.getElementById(id);
+// Steps and sub-steps (Marty, Dec 10): a numbered step is one logical action; Next goes one sub-step (click) at a time
+const NG = Math.max(1, ...S.map(s => s.g || 0)), CNT = {}, FIRST = {};
+S0.forEach(s => { CNT[s.g] = Math.max(CNT[s.g] || 0, s.n || 0); });
+S.forEach((s, i) => { if (FIRST[s.g] == null) FIRST[s.g] = i; });
+const subOf = st => st.kind === 'note' ? '' : `${st.n}/${CNT[st.g]}`;
 const stage = $('stage'), RM = matchMedia('(prefers-reduced-motion: reduce)');
 let cur = 0, busy = 0, figs = {}, cam = null, curFig = null;
 
@@ -192,7 +200,7 @@ cursor.innerHTML = '<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 2 L2
 stage.appendChild(cursor);
 
 const tgt = st => typeof st.t === 'object' ? st.t : FIG[st.f].t[st.t];
-const badgeNo = st => st.n ?? (typeof st.t === 'object' ? null : st.t);
+const badgeNo = st => st.n ?? null;
 const center = t => t.box ? [(t.box[0]+t.box[2])/2, (t.box[1]+t.box[3])/2] : [t.ring[0], t.ring[1]];
 const anchor = t => t.box ? [t.box[2], t.box[1]] : [t.ring[0], t.ring[1] - t.ring[2]];
 const clickPt = st => st.p || center(tgt(st));
@@ -250,8 +258,22 @@ function glide(to) {
     setCursor(from[0] + (to[0]-from[0])*u, from[1] + (to[1]-from[1])*u); u < 1 ? requestAnimationFrame(f) : res(); }; requestAnimationFrame(f); });
 }
 async function press(k, x, y) { cursor.classList.add('press'); if (!RM.matches) mark(k, 'ripple', x, y); await wait(140); cursor.classList.remove('press'); }
-function ghosts(i) { const k = S[i].f; for (let j = i - 1; j >= 0 && S[j].f === k; j--) { const o = S[j]; if (o.kind === 'act' && badgeNo(o) != null) mark(k, 'badge done', ...anchor(tgt(o)), badgeNo(o)); } }
-function badge(i) { const st = S[i]; mark(st.f, 'badge', ...anchor(tgt(st)), badgeNo(st) ?? ''); }
+function ghosts(i) { const k = S[i].f; for (let j = i - 1; j >= 0 && S[j].f === k && S[j].g === S[i].g; j--) { const o = S[j]; if (o.kind === 'act' && badgeNo(o) != null) mark(k, 'badge done', ...anchor(tgt(o)), badgeNo(o)); } }
+function badge(i) { const st = S[i]; mark(st.f, 'badge', ...anchor(tgt(st)), badgeNo(st) ?? ''); dodge(); }
+// On small screens the badges and pills keep their size while the screenshot shrinks, so a key pill can land on
+// a step badge (Marty, Dec 10). Nudge each pill clear of every badge, up first, down if there is no room.
+function dodge() {
+  const sr = stage.getBoundingClientRect(), bs = [...stage.querySelectorAll('.badge')].map(b => b.getBoundingClientRect());
+  stage.querySelectorAll('.pill').forEach(p => {
+    p.style.marginTop = '0px'; p.style.marginLeft = '0px';
+    for (let k = 0; k < 6; k++) {
+      const r = p.getBoundingClientRect(), b = bs.find(b => r.left < b.right + 3 && r.right > b.left - 3 && r.top < b.bottom + 3 && r.bottom > b.top - 3);
+      if (!b) break;
+      const up = b.top - 4 - r.bottom, down = b.bottom + 4 - r.top, dy = r.top + up > sr.top + 2 ? up : down;
+      p.style.marginTop = (parseFloat(p.style.marginTop) + dy) + 'px';
+    }
+  });
+}
 
 
 // Step text card (Marty, Dec 9): on screenshot steps the directions sit in a white card on the stage,
@@ -263,7 +285,7 @@ function placePop(i, c) {
   const st = S[i], sp = $('sp'), W = stage.clientWidth, H = stage.clientHeight;
   $('stepView').querySelector('.now').classList.toggle('pop', usePop(st));
   if (!usePop(st)) { sp.classList.remove('on'); return; }
-  sp.innerHTML = `<div><p class="nc-l">Step ${i + 1} of ${N}</p><div class="nc-t">${st.html}</div></div>`;
+  sp.innerHTML = `<div><p class="nc-l">Step ${st.g} of ${NG}: ${st.gt}<span class="ss">${subOf(st)}</span></p><div class="nc-t">${st.html}</div></div>`;
   sp.style.width = Math.round(Math.min(440, W * .46)) + 'px'; sp.style.left = '-9999px'; sp.style.top = '0px'; sp.classList.add('on');
   const PW = sp.offsetWidth, PH = sp.offsetHeight, M = 12, P = (x, y) => [c.x + x * c.s, c.y + y * c.s];
   const obs = [];
@@ -328,14 +350,14 @@ const notesHtml = st => (st.info ? `<p class="info">${st.info}</p>` : '') + (st.
 function setText(i) {
   const st = S[i];
   stage.style.height = st.aspect ? Math.max(260, Math.min(stage.clientWidth / eval(st.aspect), innerHeight - 190)) + 'px' : '';
-  $('num').textContent = `${i+1}/${N}`;
-  $('txt').innerHTML = st.html;
+  $('num').textContent = `${st.g}/${NG}`;
+  $('txt').innerHTML = (st.kind === 'note' || CNT[st.g] < 2 ? '' : `<span class="ss">${subOf(st)}</span>`) + st.html;
   if (st.kind === 'note') { const d = document.createElement('div'); d.innerHTML = st.card; $('live').textContent = d.textContent; }
   $('notes').innerHTML = notesHtml(st);
   $('secName').textContent = st.sec;
   $('progBar').style.width = (i + 1) / N * 100 + '%';
   stage.setAttribute('aria-label', st.kind === 'html' ? 'Table: ' + st.head.join(', ') : st.kind === 'note' ? $('txt').textContent : FIG[st.f].alt);
-  $('live').textContent = `Step ${i+1} of ${N}, ${st.sec}. ` + $('txt').textContent;
+  $('live').textContent = `Step ${st.g} of ${NG}, ${st.gt}` + (subOf(st) ? `, part ${st.n} of ${CNT[st.g]}. ` : '. ') + st.html.replace(/<[^>]+>/g, '');
   save(i);
   $('back').disabled = i <= 0; $('next').textContent = i >= N-1 ? 'Done' : 'Next'; $('next').disabled = i >= N-1;
   $('again').disabled = st.kind !== 'act';
@@ -403,12 +425,14 @@ function jump(i) { // no animation: Back, the step list, resizes
   const svg = layer(st.f).querySelector('svg');
   svg.innerHTML = (st.arc ? arcSvg(bez(st.arc), true, gcls(st)) : '') + shape(tgt(st), 'hl'); badge(i);
   if (st.key) mark(st.f, 'pill on', ...keyPos(st), st.key);
-  loupe(i);
+  dodge(); loupe(i);
   if (st.act !== 'look') setCursor(...(st.arc ? [st.arc[2], st.arc[3]] : clickPt(st))); else if (!curFig) setCursor(...toFig(stage.clientWidth*.7, stage.clientHeight*.8));
 }
 
 function next() { if (cur < N-1) play(cur + 1); }
 function back() { if (cur > 0) jump(cur - 1); }
+function nextStep() { const g = S[cur].g; if (g < NG) play(FIRST[g + 1]); }
+function backStep() { const g = S[cur].g; jump(cur > FIRST[g] ? FIRST[g] : FIRST[Math.max(1, g - 1)]); }
 $('next').addEventListener('click', next);
 $('back').addEventListener('click', back);
 stage.addEventListener('click', e => { if (!e.target.closest('.panel')) next(); });
@@ -416,8 +440,8 @@ $('again').addEventListener('click', () => { const i = cur; if (S[i].kind !== 'a
   if (i > 0 && S[i-1].f === S[i].f && S[i-1].kind === 'act') jump(i - 1); play(i); });
 document.addEventListener('keydown', e => {
   if (e.altKey || e.ctrlKey || e.metaKey || $('allView').classList.contains('on')) return;
-  if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
-  else if (e.key === 'ArrowLeft') { e.preventDefault(); back(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); e.shiftKey ? nextStep() : next(); }
+  else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? backStep() : back(); }
   else if (e.key === 'r' || e.key === 'R') $('again').click();
 });
 const syncRM = () => { $('again').hidden = RM.matches; }; syncRM();
@@ -433,14 +457,15 @@ const ro = new ResizeObserver(() => { if (stage.clientWidth !== lastW) { lastW =
 ro.observe(stage);
 const startAt = load();
 jump(startAt);
-if (startAt) { $('resN').textContent = startAt + 1; $('resume').hidden = false; }
+if (startAt) { $('resN').textContent = S[startAt].g; $('resume').hidden = false; }
 $('restart').addEventListener('click', () => { $('resume').hidden = true; jump(0); });
 
 // All steps: every figure in order, its marks numbered, its steps under it (also the static fallback)
-let out = '', sec = null, g = null;
-const groups = []; S0.forEach((s, i) => { if (!g || g.f !== s.f || s.kind !== 'act' || g.kind !== 'act') groups.push(g = {f: s.f, kind: s.kind, sec: s.sec, steps: []}); g.steps.push(i); });
+let out = '', sec = null, g = null, gno = null;
+const groups = []; S0.forEach((s, i) => { if (!g || g.f !== s.f || s.kind !== 'act' || g.kind !== 'act' || g.g !== s.g) groups.push(g = {f: s.f, kind: s.kind, sec: s.sec, g: s.g, gt: s.gt, steps: []}); g.steps.push(i); });
 groups.forEach(g => {
   if (g.sec !== sec) { out += `<h2>${g.sec}</h2>`; sec = g.sec; }
+  if (g.g !== gno) { out += `<h3>Step ${g.g}. ${g.gt}</h3>`; gno = g.g; }
   if (g.kind === 'html') { const st = S0[g.steps[0]]; out += `<figure><p>${st.html}</p><table class="panel-t"><tr>${st.head.map(h => `<th scope="col">${h}</th>`).join('')}</tr>${st.table.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join('')}</tr>`).join('')}</table>${notesHtml(st)}</figure>`; return; }
   const F = FIG[g.f];
   let marks = '', pills = '';
@@ -450,7 +475,7 @@ groups.forEach(g => {
     if (st.key) { const [x, y] = keyPos(st); pills += `<div class="pill on" style="left:${x/F.w*100}%;top:${y/F.h*100}%">${st.key}</div>`; } });
   const maxW = g.kind === 'ex' ? Math.min(F.w, 1060) : Math.min(F.w * 1.4, 1060);
   out += `<figure><div class="pic" style="max-width:${maxW}px"><img src="img/${g.f}.png" alt="${F.alt.replace(/"/g, '&quot;')}" width="${F.w}" height="${F.h}" loading="lazy"><svg viewBox="0 0 ${F.w} ${F.h}" aria-hidden="true">${marks}</svg>${pills}</div>`
-    + (g.kind === 'ex' ? `<figcaption>${S0[g.steps[0]].html}</figcaption>${notesHtml(S0[g.steps[0]])}` : `<ol>${g.steps.map(i => `<li${badgeNo(S0[i]) != null ? ` value="${badgeNo(S0[i])}"` : ''}>${S0[i].html}${S0[i].key ? ` <em>(${S0[i].key})</em>` : ''}${notesHtml(S0[i])}</li>`).join('')}</ol>`)
+    + (g.kind === 'ex' ? `<figcaption>${CNT[g.g] > 1 ? `<span class="ss">${S0[g.steps[0]].n}.</span> ` : ''}${S0[g.steps[0]].html}</figcaption>${notesHtml(S0[g.steps[0]])}` : `<ol>${g.steps.map(i => `<li${badgeNo(S0[i]) != null ? ` value="${badgeNo(S0[i])}"` : ''}>${S0[i].html}${S0[i].key ? ` <em>(${S0[i].key})</em>` : ''}${notesHtml(S0[i])}</li>`).join('')}</ol>`)
     + '</figure>';
 });
 $('allView').innerHTML = out;

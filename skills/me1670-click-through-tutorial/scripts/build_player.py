@@ -13,6 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ap = argparse.ArgumentParser()
 for a in ('steps', 'img', 'icons', 'out', 'title', 'key'): ap.add_argument('--' + a, required=True)
 ap.add_argument('--desc', default='')
+ap.add_argument('--titles', default='', help="json list of [opening words of a sub-step, step title or '+', nth match]: a title opens a step there, '+' joins the step before")
 ap.add_argument('--template', default=os.path.join(HERE, '..', 'assets', 'player_template.html'))
 A = ap.parse_args()
 
@@ -22,6 +23,15 @@ else:
     sys.path.insert(0, HERE); sys.path.insert(0, os.path.dirname(os.path.abspath(A.steps)))
     g = runpy.run_path(A.steps); S = g['S']; FIGALT = g.get('FIGALT', {})
 
+sys.path.insert(0, HERE); from grouping import group
+if A.titles:
+    for row in json.load(open(A.titles)):
+        pre, t, nth = (row + [0])[:3]
+        hits = [s for s in S if re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', s.get('html', ''))).strip().startswith(pre)]
+        if len(hits) <= nth: sys.exit(f'BUILD FAILED\ntitle "{t}": no sub-step starts with "{pre}" (match {nth})')
+        if t == '+': hits[nth]['g_join'] = True        # '+' keeps this sub-step with the step before it
+        else: hits[nth]['gt'] = t; hits[nth]['g_new'] = True   # a titled sub-step opens its step
+if not all('g' in s for s in S): group(S)
 plain = lambda h: re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '', h)).replace('&amp;', '&').replace('&lt;', '<').replace('&gt;', '>').strip()
 err = []
 os.makedirs(f'{A.out}/img', exist_ok=True)
@@ -69,4 +79,4 @@ h = open(A.template).read()
 h = h.replace('{{TITLE}}', A.title).replace('{{DESC}}', A.desc.replace('"', '&quot;')).replace('{{KEY}}', A.key)
 h = h.replace('/*FIGS*/null', json.dumps(FIG, ensure_ascii=False)).replace('/*STEPS*/null', json.dumps(S, ensure_ascii=False))
 open(f'{A.out}/index.html', 'w').write(h)
-print(f'{len(S)} steps, {len(FIG)} figures, screen frame {sorted(screens)}, out {A.out}')
+print(f'{max(s["g"] for s in S)} steps ({len(S)} sub-steps), {len(FIG)} figures, screen frame {sorted(screens)}, out {A.out}')

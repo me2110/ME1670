@@ -46,6 +46,16 @@ Series order and fading support follow Style Guide Section 2 (Rod full support, 
 7. **Final check.** Mass Properties look steps, then the finished part explainers.
 8. **Another way.** One table step: Feature, Option, Trade-off.
 
+### Steps and sub-steps (Marty, Dec 10)
+
+A numbered step is one logical action: start a sketch, add a dimension, apply a feature, set the material. Its clicks are numbered sub-steps under it. A tutorial lands near 25 to 40 steps, not 100 to 150.
+
+- **Counting.** The card reads "Step 7 of 31: Sketch the 60 x 60 square" with the sub-step count (3/10) at its right. The red badges on the screenshot are the sub-step numbers of the current step, so badge 2 is always the second line of that step.
+- **Moving.** Next, a click on the stage and the arrow keys go one sub-step. Shift+arrow goes to the start of the next or previous step. No autoplay.
+- **Grouping.** `scripts/grouping.py` groups the sub-steps when the build runs. A step closes after a green check, Esc, Enter, OK, Close or Save, a relation pick or a measurement check. A new one opens at a feature or sketch tool, at a new section, and around picture steps (feature intros, drawings). A remark after the closing click stays with its step. A run of more than 7 splits where the screenshot changes.
+- **Titles.** Every step gets a title written as an action ("Dimension the rectangle width 40", "Mirror about the Top Plane"), not a tool name. Titles live in a titles file passed with `--titles`: rows of [opening words of a sub-step, title, nth match]. A titled row also opens a step there. A row with "+" as its title keeps that sub-step with the step before it. Feature intro pages keep their own heading as the title.
+- **All steps view.** A heading per step, its screenshots and its numbered sub-steps under it.
+
 ## 5. The stage and stable window
 
 - **Every action step is a full SolidWorks window, uncropped.** One frame size for the whole tutorial. Full-screen Greenshot captures are cropped to 1920 × 1040 (taskbar removed). Region captures are aligned with `align_plates.py` and cropped to one frame.
@@ -154,21 +164,21 @@ All Style Guide Section 6 rules hold. These are added for the player:
 
 ## 13. Player behavior
 
-- **Step text card** (Marty, Dec 9). On every screenshot step the directions sit in a white card on the stage, the same card as the notes (rounded, shadow, 15 px text, a gray "Step n of N" label) with a white stripe instead of a colored one. It slides up near the action, clear of the target, the cursor, the pill and the arc, and prefers the graphics area over the ribbon and the FeatureManager or PropertyManager. The magnifier steers around it. Pictures, drawings, the build plan and table steps keep their text above the stage. Under 640 px wide the text stays above the screenshot.
+- **Step text card** (Marty, Dec 9). On every screenshot step the directions sit in a white card on the stage, the same card as the notes (rounded, shadow, 15 px text, a gray "Step n of N: title" label with the sub-step count at the right) with a white stripe instead of a colored one. It slides up near the action, clear of the target, the cursor, the pill and the arc, and prefers the graphics area over the ribbon and the FeatureManager or PropertyManager. The magnifier steers around it. Pictures, drawings, the build plan and table steps keep their text above the stage. Under 640 px wide the text stays above the screenshot.
 
 - **Card:**
   - Section name above the card.
-  - Step counter n/N and the step text on top. Notes come up as their own step (Section 10).
+  - Step counter n/N (steps, not sub-steps) and the sub-step text on top. Notes come up as their own step (Section 10).
   - Progress bar, then the stage.
   - Back, Replay, a hint line and Next at the bottom.
-- **Advance:** Next, clicking the stage, Right or Down arrow. Back with Left or Up. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
+- **Advance:** Next, clicking the stage, Right arrow: one sub-step. Back with Left. Shift+Right and Shift+Left jump a whole step. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
 - **Resume:** localStorage stores the step under the key `<key>:<path>`. A returning student sees "Picked up at step n. Start over". The stored step is ignored if the step count changed. Reads and writes are in try/catch.
 - **All steps view:** a toggle beside the section name. Every step grouped by section, figures with numbered marks, numbered lists using the badge numbers, notes and tables. It is the static fallback and the print view.
 - **Accessibility:**
   - The stage is `role="img"` with the figure's alt text, or the table heads for table steps.
   - An `aria-live` region announces each step.
   - Keyboard works throughout. No `alert`, `confirm` or `prompt`.
-- **Phones:** same layout with a smaller stage. The magnifier covers small targets. Buttons stay full size.
+- **Phones:** same layout with a smaller stage. The magnifier covers small targets. Buttons stay full size. Badges and pills keep their size as the screenshot shrinks, so the player nudges each key pill clear of every badge and keeps pills above the magnifier (Marty, Dec 10).
 - **Look:** Teaching App style tokens (paper #F4F5F7, ink #1E2329, Roboto Flex), flat, one dark primary button (Next).
 
 ## 14. Build
@@ -177,7 +187,7 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 
 1. Write `<part>_steps.py` with tutkit. Start from `examples/piston_rod_steps.py`.
 2. Put screen plates and explainers in one image folder, named as the steps call them. Screen plates are `scr_<HHMMSS>.png`.
-3. Run `build_player.py --steps … --img … --icons … --out … --title … --key …`. The key must be unique per tutorial: `me1670-<series>-<part>`.
+3. Write the step titles file (Section 4, Steps and sub-steps). Run `build_player.py --steps … --img … --icons … --out … --title … --key … --titles …`. It prints the step and sub-step counts. The key must be unique per tutorial: `me1670-<series>-<part>`.
 4. Run `check_player.py out_dir [steps to screenshot]`.
 5. Publish the folder as an artifact for Marty's review: `index.html` plus `img/`, with a new artifact per trial so the approved one stays intact. Answer artifact comments in their threads.
 

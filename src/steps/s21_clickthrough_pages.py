@@ -4,7 +4,7 @@ Each tutorial page in src/clickthrough/site.json keeps its title, module item an
 iframe to the hosted player plus an "Open the tutorial in its own tab" link. The players themselves live in the
 public Pages repo (me2110/me1670-tutorials, branch spring-2027) and are updated there, not in the package
 (v4 plan, decision 7). The old feature-box body is replaced; its images stay in Course Files.
-Preload Nut is not in the list yet (its original captures are missing), so it keeps its v4 page.
+The A1 Yoke and QS Coilover 2: Preload Nut joined the list on Dec 10.
 
 Usage: python3 s21_clickthrough_pages.py <unzipped baseline export> <figure dir>"""
 import os, sys, json, html

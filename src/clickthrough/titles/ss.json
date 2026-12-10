@@ -1,0 +1,107 @@
+[
+[
+"Chamfer Type: Angle Dist",
+"+",
+0
+],
+[
+"This is the upper spring seat. It slides over",
+"Meet the part",
+0
+],
+[
+"File > New > Part. Check the units at the",
+"Start the part and set the material",
+0
+],
+[
+"Click Top Plane in the tree.",
+"Sketch the circle",
+0
+],
+[
+"Smart Dimension: click the circle.",
+"Dimension it Ø82",
+0
+],
+[
+"Features tab > Extruded Boss/Base.",
+"Extrude it 19",
+0
+],
+[
+"Click the small arrow under Fillet.",
+"Chamfer the top edge",
+0
+],
+[
+"Hole Wizard.",
+"Set up the counterbore",
+0
+],
+[
+"Open the Positions tab.",
+"Place it on the origin",
+0
+],
+[
+"Evaluate tab > Mass Properties.",
+"Check the mass",
+0
+],
+[
+"Press Ctrl+6 for the Bottom view.",
+"Offset the outer edge 9.5",
+0
+],
+[
+"Features tab > Extruded Cut. Use the arrow keys",
+"Cut it 8.5 deep",
+0
+],
+[
+"Click the flange underside (the outer ring).",
+"Measure the flange",
+0
+],
+[
+"Press Ctrl+6 for the Bottom view.",
+"Sketch the recess circle",
+1
+],
+[
+"Features tab > Extruded Cut.",
+"Cut the recess 10 deep",
+1
+],
+[
+"Fillet.",
+"Fillet the recess R10",
+0
+],
+[
+"Click Top Plane.",
+"Sketch the slot rectangle",
+0
+],
+[
+"Click the rectangle's right edge.",
+"Dimension it 17 and 60",
+0
+],
+[
+"Features tab > Extruded Cut.",
+"Cut Through All - Both",
+2
+],
+[
+"Fillet.",
+"Fillet the underside R6",
+1
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]

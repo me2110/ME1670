@@ -1,0 +1,142 @@
+[
+[
+"Extruded Cut. Direction 1: Through",
+"Cut Through All - Both",
+0
+],
+[
+"Extruded Cut. Direction 1: Through",
+"Cut the bore Through All - Both",
+1
+],
+[
+"This is the rod end, the eyelet that threads",
+"Meet the part",
+0
+],
+[
+"File > New > Part. Check the units at the",
+"Start the part and set the material",
+0
+],
+[
+"Click Front Plane in the tree.",
+"Draw the axis line",
+0
+],
+[
+"Circle: click on the axis line for the center.",
+"Draw the ball circle",
+0
+],
+[
+"Line: start at the origin.",
+"Draw the neck and flange",
+0
+],
+[
+"Trim Entities: pick Trim to closest.",
+"Trim the profile",
+0
+],
+[
+"Smart Dimension: click the axis line.",
+"Dimension the axis",
+0
+],
+[
+"Click the solid arc.",
+"Dimension the ball",
+0
+],
+[
+"Click the axis line.",
+"Dimension the flange",
+1
+],
+[
+"Revolved Boss/Base: click the axis line for",
+"Revolve it 360°",
+0
+],
+[
+"Evaluate tab > Mass Properties.",
+"Check the mass",
+0
+],
+[
+"Sketch on Front Plane and pick Corner Rectangle.",
+"Sketch the flat rectangle",
+0
+],
+[
+"Click the small arrow next to Sketch Fillet.",
+"Chamfer the corner",
+0
+],
+[
+"Click the chamfer's lower endpoint (a point).",
+"Relate and dimension the chamfer",
+0
+],
+[
+"Extruded Cut. Direction 1: Through All - Both.",
+"Cut Through All - Both",
+0
+],
+[
+"Features tab > Mirror.",
+"Mirror about the Right Plane",
+0
+],
+[
+"Click the flat face (the face turns blue).",
+"Sketch the bore circle",
+0
+],
+[
+"Click the circle.",
+"Dimension it Ø26",
+1
+],
+[
+"Extruded Cut. Direction 1: Through All - Both.",
+"Cut the bore Through All - Both",
+1
+],
+[
+"Fillet: click the neck-to-flange edge.",
+"Fillet the inside edges",
+0
+],
+[
+"Sketch on Right Plane (the middle of the eye).",
+"Sketch the groove circle",
+0
+],
+[
+"Extruded Cut. From: Offset.",
+"Cut the ring groove",
+0
+],
+[
+"Features tab > Mirror.",
+"Mirror about the Right Plane",
+1
+],
+[
+"Press Ctrl+6 (Bottom view), click the bottom",
+"Sketch the rod hole circle",
+0
+],
+[
+"Extruded Cut, Blind. Depth 15.",
+"Cut the rod hole 15 deep",
+0
+],
+[
+"There is no one right way. Each option has a",
+"Other ways to build it",
+0
+]
+]
