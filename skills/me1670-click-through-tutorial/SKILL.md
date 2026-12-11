@@ -40,6 +40,7 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
    - Icons go on every tool and control named.
    - Place the pills for type, right-click, Ctrl and wheel steps clear of the cursor and the target.
    - Group the actions into numbered steps of one logical action each (start a sketch, add a dimension, apply a feature), about 25 to 40 per tutorial. The actions become numbered sub-steps. Write a titles file naming every step as an action (spec Section 4, Steps and sub-steps) and pass it with `--titles`.
+   - **Propose cards.** On the first draft, list which existing figures to add as notes: Dos and Don'ts (part and assembly), mate cards on each mate's first use, and Engineering Drawing Best Practices figures for drawing tutorials (spec Section 10, Card proposal). Send the list with the first review and add what Marty approves.
 5. **Build and check.**
    - Run `build_player.py`, then `check_player.py` with the screenshots you need.
    - Look at the screenshots, including every step with a magnifier at 390 px.

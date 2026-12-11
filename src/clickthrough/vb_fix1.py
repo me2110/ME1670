@@ -63,3 +63,10 @@ split_plan(S, IMG, FIGALT, [('vb_build', 402)], [
     ('<strong>4.</strong> Cut the side groove: a 12 × 12 square on the edge, Through All - Both.', 'Stage 4, cut: a red 12 by 12 groove along one side.'),
     ('<strong>5.</strong> Mirror the side groove about the Right Plane.', 'Stage 5, cut: the side groove mirrored to the other side in red.'),
     ('<strong>Done.</strong> The V-block in AISI 1020, 1996.55 g.', 'The finished V-block, AISI 1020, 1996.55 grams.')], 'vb')
+
+# Dec 10 (Marty): Dos and Don'ts item 7, define sketches in priority order, where the V-groove gets its relations before its dimensions.
+from dd_cards import card as _card
+_i = next(k for k, s in enumerate(S) if _pl(s.get('html', '')).startswith('The centerline stands up and pulls the rectangle with it.'))
+S[_i]['pro'] = ('<strong>Relations first, then dimensions.</strong> Use what the sketch already has, the origin, the block edges and a Vertical relation, '
+                'and add dimensions only for what is left. This is item 7 in SolidWorks Part Modeling Dos and Don\'ts, Define sketches in priority order.'
+                + _card(IMG, 'pm_sketch_priority'))

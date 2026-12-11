@@ -36,6 +36,9 @@ Angle card. Before, a flap hinged at the edge of a plate stands at 70 degrees. A
 **mates_width.png**
 Width card. Before, a tab sits off center and turned in a slot, with the tab's two faces and the slot's two walls selected. After, the tab is centered with equal gaps. Slide X, Turn Y and Turn Z are removed, so 3 of 6. Uses shown, a tab in a slot, a plate between two brackets, and a rod between two guide rails, each removing 3.
 
+**mates_screw.png**
+Screw card. Before, a hex nut floats tilted beside a threaded rod standing on a plate, with the nut's bore and the rod's face selected. After, the nut is on the rod's axis, a blue dash-dot line, with a blue helix arrow showing that it turns and moves along the axis together. Slide X, Slide Z, Turn X and Turn Z are removed, and Slide Y and Turn Y are tied to each other, so 5 of 6 with one motion left. Uses shown, a nut on a bolt, a lead screw that drives a carriage, and a preload nut on a coilover body at 3 mm per turn.
+
 **mates_edge_tip.png**
 Two views of a block on a plate. Avoid, the block is mated by its bottom edge to the plate's top face and tips up on that edge, with a red arrow showing it can still tip. Preferred, the block's bottom face is mated to the plate's top face and it sits flat.
 

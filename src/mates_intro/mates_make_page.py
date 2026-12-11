@@ -13,6 +13,7 @@ ALT={
 "mates_distance":"Distance card. Before, a tilted block floats high above a plate with the block's bottom face and the plate's top face selected. After, the block is level with a 12 gap. Slide Y, Turn X and Turn Z are removed, so 3 of 6. Uses shown, a 0.3 clearance gap, a part placed 25 from an edge, and two plates spaced 20 apart on standoffs, each removing 3.",
 "mates_angle":"Angle card. Before, a flap hinged at the edge of a plate stands at 70 degrees. After, it is at 30 degrees. Only the tilt that changes the angle is removed, so 1 of 6. The slides, the swing about Y and the spin on the leaf stay free. Uses shown, a lid opened to a set angle, a bend between two links, and a tilted ramp, each removing 1.",
 "mates_width":"Width card. Before, a tab sits off center and turned in a slot, with the tab's two faces and the slot's two walls selected. After, the tab is centered with equal gaps. Slide X, Turn Y and Turn Z are removed, so 3 of 6. Uses shown, a tab in a slot, a plate between two brackets, and a rod between two guide rails, each removing 3.",
+"mates_screw":"Screw card. Before, a hex nut floats tilted beside a threaded rod standing on a plate, with the nut's bore and the rod's face selected. After, the nut is on the rod's axis, a blue dash-dot line, with a blue helix arrow showing that it turns and moves along the axis together. Slide X, Slide Z, Turn X and Turn Z are removed, and Slide Y and Turn Y are tied to each other, so 5 of 6 with one motion left. Uses shown, a nut on a bolt, a lead screw that drives a carriage, and a preload nut on a coilover body at 3 mm per turn.",
 "mates_edge_tip":"Two views of a block on a plate. Avoid, the block is mated by its bottom edge to the plate's top face and tips up on that edge, with a red arrow showing it can still tip. Preferred, the block's bottom face is mated to the plate's top face and it sits flat.",
 "mates_edge_chamfer":"Two panels, each with a bolt in a plate's hole before and after a chamfer is added to the hole. Avoid, the bolt is mated to the hole's top edge. After the chamfer the edge is gone, the bolt turns red and a Mate error note says the selected edge no longer exists. Preferred, the bolt is mated to the hole's face. After the chamfer the face is still there and the note says Mate holds.",
 "mates_alignment":"A grid of four views of block B and plate A with black arrows showing which way each selected face points. Top row, B's bottom face to A's top face. Anti-Aligned puts B on top of A. Aligned flips B so it lands inside A, outlined in red. Bottom row, B's top face to A's top face. Anti-Aligned puts B upside down on top of A. Aligned plugs B flush into a pocket in A.",
@@ -49,6 +50,10 @@ cards=[("Coincident","mates_coincident","Makes two entities share the same place
 for nm,fig,t1,t2 in cards:
     h3(nm); p(t1); out.append(img(fig))
     if t2: p(t2)
+h3("Screw, a mechanical mate")
+p("Screw works like a nut on a thread. It lines up the two axes the way Concentric does, then ties the last slide to the last turn, so turning the part moves it along the axis by the pitch you enter. One motion is left, a turn and a slide together.")
+out.append(img("mates_screw"))
+p("Screw is under the Mechanical mates in the Mate PropertyManager. Enter Distance/revolution, the thread pitch, such as 3 mm for an M54 x 3 thread. Concentric alone would let the nut slide straight off the thread.")
 h2("3. Best practices")
 h3("Select faces, not edges")
 p("Faces give you more control and last longer. A face mate removes 3 in one step. An edge on a face removes only 2, so the part can still pivot on that edge. Edges are also tiny targets, and any feature that touches an edge can replace it.")
@@ -68,7 +73,7 @@ for r in rows: t+="<tr>"+"".join(f'<td style="border: 1px solid #d0d0d0; padding
 out.append(t+"</table>")
 h3("Test by dragging")
 p("After you add mates, drag each part. If it moves in a way the real part could not, a degree of freedom is left. If it will not move at all when it should, you have removed too many. A part should show (-) only when it is meant to move. Avoid duplicate mates that repeat each other, and fix errors as soon as they appear.")
-p("Gear, Slot, Hinge, Screw, Rack Pinion, Universal Joint and the Limit mates are not covered here. They build on the same idea of removing motion, and you will meet them when a design calls for them.")
+p("Gear, Slot, Hinge, Rack Pinion, Universal Joint and the Limit mates are not covered here. They build on the same idea of removing motion, and you will meet them when a design calls for them.")
 body="\n".join(out)
 open("canvas_body.html","w").write(body.replace("<h1>Introduction to Mates</h1>\n",""))
 open("index.html","w").write('<!DOCTYPE html><html><head><meta charset="utf-8"><title>Introduction to Mates</title><style>body{font-family:Roboto,Arial,sans-serif;max-width:940px;margin:24px auto;line-height:1.5;color:#1a1a1a}</style></head><body>'+body+"</body></html>")
