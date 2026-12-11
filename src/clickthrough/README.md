@@ -19,6 +19,7 @@ Binaries are not here. Raw captures are in Dropbox (`QS Coilover/Rebuild/claude`
 Rebuild one player: run its build, then
 `python3 skills/me1670-click-through-tutorial/scripts/build_player.py --steps <dir>/steps.json --img <dir>/img --icons icons --out <out> --title "<title>" --key <key>` and `check_player.py <out>`.
 Publish: `publish_site.py <work dir> <Pages checkout>`, commit on `spring-2027`, push.
+Template-only fix (no step or plate change): `python3 skills/me1670-click-through-tutorial/scripts/retemplate.py <Pages checkout>/a1/*/ <Pages checkout>/qs-coilover/*/` swaps every published player onto the current template in place.
 
 ## One action per card (Dec 9)
 

@@ -184,16 +184,17 @@ All Style Guide Section 6 rules hold. These are added for the player:
 - **Card:**
   - Section name above the card.
   - Step counter n/N (steps, not sub-steps) and the sub-step text on top. Notes come up as their own step (Section 10).
-  - Progress bar, then the stage.
+  - Progress bar, then the stage. The bar is split into the numbered steps by white ticks.
   - Back, Replay, a hint line, Full screen and Next at the bottom.
-- **Advance:** Next, clicking the stage, Right arrow: one sub-step. Back with Left. Shift+Right and Shift+Left jump a whole step. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
+- **Advance:** Next, clicking the stage, Right arrow: one sub-step. Back with Left. Shift+Right and Shift+Left jump a whole step. R replays.
+- **Progress bar jump** (Marty, Dec 11): click, tap or drag the progress bar and the player goes to the first sub-step of the numbered step under the pointer, and plays it. Hovering grows the bar, shades that step's segment and shows "Step n of N: title" under it. The hit zone is taller than the bar (taller still on touch screens). The bar is a `role="slider"` over the numbered steps: when focused, Right/Up and Page Up go to the next step, Left/Down and Page Down to the start of this step or the one before, Home and End to the first and last. The hint line names it. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
 - **Full screen** (Marty, Dec 10): a Full screen button (and the F key) puts the step player alone on the screen, Esc or the button again brings it back. The button shows only where the browser allows it, so it is hidden on iPhone Safari, where the "Open the tutorial in its own tab" link does the job. Inside Canvas the iframe must carry `allowfullscreen="allowfullscreen"`, which Canvas keeps.
 - **Resume:** localStorage stores the step under the key `<key>:<path>`. A returning student sees "Picked up at step n. Start over". The stored step is ignored if the step count changed. Reads and writes are in try/catch.
 - **All steps view:** a toggle beside the section name. Every step grouped by section, figures with numbered marks, numbered lists using the badge numbers, notes and tables. It is the static fallback and the print view.
 - **Accessibility:**
   - The stage is `role="img"` with the figure's alt text, or the table heads for table steps.
   - An `aria-live` region announces each step.
-  - Keyboard works throughout. No `alert`, `confirm` or `prompt`.
+  - Keyboard works throughout, the progress bar included. No `alert`, `confirm` or `prompt`.
 - **Phones:** same layout with a smaller stage. The magnifier covers small targets. Buttons stay full size. Badges and pills keep their size as the screenshot shrinks, so the player nudges each key pill clear of every badge and keeps pills above the magnifier (Marty, Dec 10).
 - **Look:** Teaching App style tokens (paper #F4F5F7, ink #1E2329, Roboto Flex), flat, one dark primary button (Next).
 
@@ -205,7 +206,8 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
 2. Put screen plates and explainers in one image folder, named as the steps call them. Screen plates are `scr_<HHMMSS>.png`.
 3. Write the step titles file (Section 4, Steps and sub-steps). Run `build_player.py --steps … --img … --icons … --out … --title … --key … --titles …`. It prints the step and sub-step counts. The key must be unique per tutorial: `me1670-<series>-<part>`.
 4. Run `check_player.py out_dir [steps to screenshot]`.
-5. Publish the folder as an artifact for Marty's review: `index.html` plus `img/`, with a new artifact per trial so the approved one stays intact. Answer artifact comments in their threads.
+5. A player-only fix (template, not steps or plates) reaches the published players with `retemplate.py <player dir> ...` run on the Pages checkout. It reads each built page's own title, key, figures and steps and writes them into the current template, the same page a full rebuild gives. Steps or plates changed: rebuild.
+6. Publish the folder as an artifact for Marty's review: `index.html` plus `img/`, with a new artifact per trial so the approved one stays intact. Answer artifact comments in their threads.
 
 **Build checks** (the builder fails on these):
 - A missing image or icon.
