@@ -27,11 +27,11 @@ Rules
 | scr_083633 | 6.2, 6.3 | QS Coilover/Rebuild/claude/2026-12-11 08_36_33-Greenshot.png |
 | sp_feat1 | 7.1 | generated figure (spring_stages.py, spring_ct_figs.py) |
 | scr_083700 | 8.1 | QS Coilover/Rebuild/claude/2026-12-11 08_37_00-Greenshot.png |
-| scr_083712 | 8.2 | QS Coilover/Rebuild/claude/2026-12-11 08_37_12-Greenshot.png |
-| scr_083725 | 8.3 | QS Coilover/Rebuild/claude/2026-12-11 08_37_25-Greenshot.png |
-| scr_083727 | 8.4 | QS Coilover/Rebuild/claude/2026-12-11 08_37_27-Greenshot.png |
-| scr_083737 | 8.5 | QS Coilover/Rebuild/claude/2026-12-11 08_37_37-Greenshot.png |
-| scr_083748 | 8.6, 8.7 | QS Coilover/Rebuild/claude/2026-12-11 08_37_48-Greenshot.png |
+| scr_083712 | 8.2, 8.3 | QS Coilover/Rebuild/claude/2026-12-11 08_37_12-Greenshot.png |
+| scr_083725 | 8.4 | QS Coilover/Rebuild/claude/2026-12-11 08_37_25-Greenshot.png |
+| scr_083727 | 8.5 | QS Coilover/Rebuild/claude/2026-12-11 08_37_27-Greenshot.png |
+| scr_083737 | 8.6 | QS Coilover/Rebuild/claude/2026-12-11 08_37_37-Greenshot.png |
+| scr_083748 | 8.7, 8.8 | QS Coilover/Rebuild/claude/2026-12-11 08_37_48-Greenshot.png |
 | scr_083853 | 9.1 | QS Coilover/Rebuild/claude/2026-12-11 08_38_53-Greenshot.png |
 | scr_083855 | 9.2 | QS Coilover/Rebuild/claude/2026-12-11 08_38_55-Greenshot.png |
 | scr_083920 | 9.3, 9.4 | QS Coilover/Rebuild/claude/2026-12-11 08_39_20-Greenshot.png |

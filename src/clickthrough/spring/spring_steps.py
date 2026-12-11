@@ -72,7 +72,9 @@ F = "Feature 1 of 4: Sweep the Coils"
 ex(F, "sp_feat1", f"<strong>Feature 1 of 4. Sweep the coils.</strong> <span class=\"add\">+ Add</span> {I('features__sweep')}Swept Boss/Base. A circle swept along a straight line while it twists makes a helix.")
 FIGALT["sp_feat1"] = "Result: ten gray coils swept along a blue path line. Drawing: the Ø8.5 wire and the Ø64 inside diameter highlighted."
 act(F, "scr_083700", "click", box(48, 328, 112, 346), "Click <strong>Front Plane</strong> in the tree.", **T('Sketch the path line'))
-act(F, "scr_083712", "click", ring(955, 242, 14), f"Click {I('sketch__sketch_or_exit_sketch')}<strong>Sketch</strong> on the toolbar that pops up.")
+act(F, "scr_083712", "click", ring(756, 500, 12), "Click the blue frame of <strong>Front Plane</strong> in the graphics area. A context toolbar pops up.",
+    pro="SolidWorks offers the commands that fit what you just clicked. Click a plane and its context toolbar offers Sketch, another way to start a sketch besides the Sketch tab.")
+act(F, "scr_083712", "click", ring(955, 242, 14), f"Click {I('sketch__sketch_or_exit_sketch')}<strong>Sketch</strong> on that toolbar.")
 act(F, "scr_083725", "click", LINE, f"Click {I('sketch__line')}<strong>Line</strong>.")
 act(F, "scr_083727", "click", ring(1020, 520, 14), "Click the <strong>origin</strong> to start the path.")
 act(F, "scr_083737", "type", box(1308, 583, 1353, 601), "Move right along X until the line snaps <strong>Horizontal</strong>. Type <strong>280</strong> in the box and press Enter.",
