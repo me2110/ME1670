@@ -32,3 +32,12 @@ def retarget_ok(S, IMG, f, html_prefix='Green check'):
     """A standalone Green check step whose target is a field: point it at the PM OK."""
     for s in S:
         if s.get('f') == f and s.get('kind') == 'act' and plain(s.get('html')).startswith(html_prefix): s['t'] = ok_ring(IMG, f); s['act'] = 'click'; s.pop('key', None)
+
+
+def click_cmds(S, table):
+    """Dec 10 (Marty): a step that names a command always shows its click. table: [(plate, html prefix, target)].
+    Turns the matching text-only step on that plate into a click. Every row must match once."""
+    for f, pre, t in table:
+        k = [i for i, s in enumerate(S) if s.get('f') == f and s.get('kind') == 'ex' and plain(s.get('html')).startswith(pre)]
+        assert len(k) == 1, (f, pre, k)
+        S[k[0]].update(kind='act', act='click', t=t)

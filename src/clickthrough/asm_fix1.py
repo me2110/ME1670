@@ -92,3 +92,7 @@ _i = _at(lambda s: _p(s).startswith('Uncompressed. The coilover is at its longes
 S[_i]['pro'] = ('<strong>Test it before you trust it.</strong> An assembly can look right in one position and collide in another. '
                 'Stepping through Preloaded, Compressed and Uncompressed is that test. This is item 16 in SolidWorks Assembly Dos and Don\'ts.'
                 + _card(IMG, 'asm_motion_test'))
+
+# Dec 10 (Marty): command steps show their click.
+from fixkit import click_cmds
+click_cmds(S, [('asm_rs_173556', 'Assembly tab > Mate.', B(150, 44, 186, 76))])
