@@ -9,3 +9,4 @@
 - Never commit student work, names or feedback.
 - Student-facing text: no en or em dashes, Roboto figures, course style guides in `src/`.
 - Commit messages say what changed in the course, not just the file.
+- Hosted pages are on `https://me1670.martinjacobson.com/` (`site.json` base, Pages repo `me2110/me1670-tutorials`, branch `spring-2027`). The Stack-Up Lab and Perspective Trainer are edited directly in that repo at `stackup-lab/` and `perspective-trainer/`. Never link `me2110.github.io` for ME1670 pages.
