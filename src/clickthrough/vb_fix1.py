@@ -70,3 +70,7 @@ _i = next(k for k, s in enumerate(S) if _pl(s.get('html', '')).startswith('The c
 S[_i]['pro'] = ('<strong>Relations first, then dimensions.</strong> Use what the sketch already has, the origin, the block edges and a Vertical relation, '
                 'and add dimensions only for what is left. This is item 7 in SolidWorks Part Modeling Dos and Don\'ts, Define sketches in priority order.'
                 + _card(IMG, 'pm_sketch_priority'))
+
+# Dec 10 (Marty): command steps show their click. The Extruded Cut plate is still on the Sketch tab, so the Features tab.
+from fixkit import click_cmds
+click_cmds(S, [('vb_scr_135443', 'Features tab > Extruded Cut.', B(2, 126, 58, 143)), ('vb_scr_135646', 'Pick Center Rectangle.', B(116, 66, 150, 92))])

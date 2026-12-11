@@ -272,3 +272,8 @@ _i = next(k for k, s in enumerate(S) if plain(s.get('html', '')).startswith('The
 S[_i]['pro'] = ('<strong>Fillets go late, and nothing is located from them.</strong> The grooves and the rod hole come next. Place them from the faces and the axis, '
                 'never from a fillet edge, so a new fillet radius cannot move them. This is item 20 in SolidWorks Part Modeling Dos and Don\'ts.'
                 + _card(IMG, 'pm_modifier_reference'))
+
+# Dec 10 (Marty): command steps show their click.
+from fixkit import click_cmds
+click_cmds(S, [('rodend_rs_165357', 'Pick Corner Rectangle', B(116, 58, 150, 84)), ('rodend_rs_170010', 'Pick Corner Rectangle', B(116, 58, 150, 84)),
+               ('rodend_rs_172828', 'Features tab > Mirror.', B(716, 90, 758, 110)), ('rodend_scr_211708', 'Features tab > Mirror.', B(716, 98, 758, 117))])

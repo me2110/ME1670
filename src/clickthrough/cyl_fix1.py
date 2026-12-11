@@ -53,3 +53,7 @@ split_plan(S, IMG, FIGALT, [('cyl_phase_body', 400), ('cyl_phase_end', 400), ('c
     ('<strong>11.</strong> Chamfer the open end edge 2 × 45°.', 'Stage 11, cut: a red ring at the open end edge, with a zoomed corner showing 2 by 45 degrees.'),
     ('<strong>12.</strong> Thread: M54 × 3 along the body, for looks only.', 'Stage 12: purple helix lines along the body, M54 by 3, cosmetic.'),
     ('<strong>Done.</strong> The cylinder in 6061-T6 aluminum.', 'The finished cylinder in a steel blue tint, labeled 6061-T6 Aluminum.')], 'cyl')
+
+# Dec 10 (Marty): command steps show their click. The Mirror plate is still on the Sketch tab, so the Features tab.
+from fixkit import click_cmds
+click_cmds(S, [('cyl_scr_213046', 'Features tab > Mirror.', B(2, 126, 58, 144))])
