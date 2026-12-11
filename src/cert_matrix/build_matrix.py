@@ -1,16 +1,35 @@
 """Certification study matrix: which ME1670 tutorial teaches each exam topic (Dec 11, 2026).
 
-python3 build_matrix.py <exam .json> <site checkout of me2110/me1670-tutorials>
+python3 build_matrix.py <exam .json> <site checkout of me2110/me1670-tutorials> [icon library folder]
 
 One data file per exam (cswa.json now, cswp.json later) gives the official exam topics, the skills under each, and
 for every skill the tutorials that teach it: F (taught click by click), R (used again), N (note or other-ways table only).
 A skill with no tutorial shows as not covered yet. Writes <site>/<path>/index.html, one self-contained page in the
 click-through players' look (Roboto Flex, paper gray, graphite ink). Source of truth for the depth codes:
-src/ME1670_Skills_Register.md. Student-facing text: no en or em dashes."""
-import sys, os, json, html
+src/ME1670_Skills_Register.md. Student-facing text: no en or em dashes.
+A row's third field names its SolidWorks icon (swi_<name>.png from the course icon library, Dropbox
+ME1670_SW_Icon_Library.zip). Icons are copied to <path>/img/ on the site. The library folder is only needed for a new
+icon: otherwise the copy already on the site, or one in any player's img/ folder, is reused, so the publish script
+can rebuild the page without the library."""
+import sys, os, json, html, glob, shutil
 
 data = json.load(open(sys.argv[1]))
 site = sys.argv[2]
+LIB = sys.argv[3] if len(sys.argv) > 3 else None
+IMG = os.path.join(site, data['path'], 'img')
+
+
+def icon(name):
+    """Copy swi_<name>.png into the page's img/ folder (library, then this page, then any player) and return its tag."""
+    if not name: return ''
+    f = f'swi_{name}.png'
+    dst = os.path.join(IMG, f)
+    if not os.path.exists(dst):
+        found = ([os.path.join(LIB, f)] if LIB else []) + glob.glob(os.path.join(site, '*', '*', 'img', f)) + glob.glob(os.path.join(site, '*', 'img', f))
+        src = next((x for x in found if os.path.exists(x)), None)
+        assert src, 'icon not found: ' + f
+        os.makedirs(IMG, exist_ok=True); shutil.copy(src, dst)
+    return f'<img class="ic" src="img/{f}" alt="" width="20" height="20">'
 E = html.escape
 COLS = data['columns']
 LEVEL = {'F': ('Taught step by step', 'f'), 'R': ('Used again', 'r'), 'N': ('Mentioned', 'n')}
@@ -42,16 +61,17 @@ for ti, t in enumerate(data['topics']):
     rows += (f'<tr class="topic" id="{tid}"><th scope="rowgroup" colspan="{len(COLS) + 1}"><span class="tn">{E(t["name"])}</span>'
              f'<span class="te">{E(t["exam"])}</span></th></tr>')
     card_items = ''
-    for skill, spec in t['rows']:
+    for row in t['rows']:
+        skill, spec = row[0], row[1]; ic = icon(row[2] if len(row) > 2 else '')
         c = cells(spec); n_skill += 1
         gap = not any(v in 'FR' for v in c.values())
         n_gap += gap
         tds = ''.join(f'<td>{mark(c[col["id"]], col, skill) if col["id"] in c else ""}</td>' for col in COLS)
         flag = '<span class="gapflag">Not in a tutorial yet</span>' if gap else ''
-        rows += f'<tr class="sk{" gap" if gap else ""}"><th scope="row">{E(skill)}{flag}</th>{tds}</tr>'
+        rows += f'<tr class="sk{" gap" if gap else ""}"><th scope="row"><span class="sn">{ic or '<span class="ic"></span>'}<span>{E(skill)}{flag}</span></span></th>{tds}</tr>'
         chips = ''.join(f'<a class="chip {LEVEL[c[col["id"]]][1]}" href="{E(col["url"])}" target="_blank" rel="noopener">'
                         f'<i></i>{E(col["name"])}</a>' for col in COLS if col['id'] in c)
-        card_items += (f'<li class="{"gap" if gap else ""}"><span class="cs">{E(skill)}</span>'
+        card_items += (f'<li class="{"gap" if gap else ""}"><span class="cs">{ic}{E(skill)}</span>'
                        f'<span class="chips">{chips}{flag}</span></li>')
     cards += f'<section class="card" id="c{tid}"><h3>{E(t["name"])}</h3><p class="te">{E(t["exam"])}</p><ul>{card_items}</ul></section>'
 
@@ -114,6 +134,9 @@ h1{{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.1;font-weight:720;fo
 .m.r{{background:linear-gradient(90deg,var(--ink) 50%,var(--sheet) 50%);box-shadow:inset 0 0 0 2px var(--ink)}}
 .m.n{{box-shadow:inset 0 0 0 2px var(--ink3);background:var(--sheet)}}
 a.m:hover{{transform:scale(1.25)}}
+.sn{{display:flex;align-items:flex-start;gap:8px}} .sn .ic{{margin-top:1px}}
+.ic{{width:20px;height:20px;flex:none}}
+tr.sk.gap img.ic{{opacity:.55}}
 .gapflag{{display:inline-block;margin-left:8px;font-size:12px;font-weight:650;color:var(--amb);background:var(--ambf);border-radius:999px;padding:1px 9px;white-space:nowrap;vertical-align:1px}}
 </style>
 <main>
@@ -152,7 +175,7 @@ body.only-gaps .card li:not(.gap){{display:none}}
  .card{{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;padding:14px 16px;scroll-margin-top:120px}}
  .card h3{{margin:0;font-size:17px}} .card .te{{margin:2px 0 8px;font-size:13px;color:var(--ink2)}}
  .card ul{{list-style:none;margin:0;padding:0}} .card li{{border-top:1px solid var(--rule);padding:9px 0}}
- .cs{{display:block;font-weight:600;margin-bottom:5px}}
+ .cs{{display:flex;align-items:center;gap:8px;font-weight:600;margin-bottom:5px}}
  .chips{{display:flex;flex-wrap:wrap;gap:6px}}
  .chip{{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 10px 4px 6px;min-height:32px}}
  .chip i{{width:14px;height:14px;border-radius:50%;flex:none}}
