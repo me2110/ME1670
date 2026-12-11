@@ -33,6 +33,20 @@ BF = os.path.join(os.path.dirname(HERE), 'basic_features', 'index.html')
 os.makedirs(os.path.join(dest, 'basic-features'), exist_ok=True)
 shutil.copy(BF, os.path.join(dest, 'basic-features', 'index.html'))
 
+# Practice tools kept in their own repo ("source" in site.json) are one self-contained page each. Both modes copy it in
+# from a checkout of that repo beside the Pages checkout (../ME1670-stackup-lab/index.html) to the tool's url path.
+# With no checkout there, the copy already in the site stays.
+for x in SITE.get('tools', []):
+    if not x.get('source'): continue
+    name = x['source'].split('/')[-1]
+    d = os.path.join(dest, x['url'])
+    found = [p for p in (os.path.join(os.path.dirname(os.path.abspath(dest)), n, 'index.html') for n in (name, name.lower())) if os.path.exists(p)]
+    if found:
+        os.makedirs(d, exist_ok=True); shutil.copy(found[0], os.path.join(d, 'index.html'))
+        print('tool', x['name'], '<-', found[0])
+    else:
+        assert os.path.exists(os.path.join(d, 'index.html')), f'{x["name"]}: no checkout of {x["source"]} beside the site, and no copy in it'
+
 
 def player_steps(path):
     h = open(os.path.join(dest, path, 'index.html'), encoding='utf-8').read()

@@ -2,7 +2,7 @@
 
 Usage: python3 s13_hd_trainer_links.py <unzipped course dir> [figure dir, unused]
 
-The trainer (https://me2110.github.io/ME1670-perspective-trainer/) has four modes: Build a figure,
+The trainer (https://me1670.martinjacobson.com/perspective-trainer/) has four modes: Build a figure,
 Proportion drill, Ellipse drill and Cutting edges. Each HD page gets a short practice note at the
 step the matching mode helps with:
   - HD Perspective Construction: Cubes and HD: Cubes: Build a figure and Proportion drill
@@ -19,7 +19,7 @@ from cclib import Course, rd, wr, gid, esc
 
 X = sys.argv[1]
 c = Course(X)
-URL = 'https://me2110.github.io/ME1670-perspective-trainer/'
+URL = 'https://me1670.martinjacobson.com/perspective-trainer/'
 MOD = 'Rapid Hand Drawing'
 A = f'<a href="{URL}" target="_blank">ME1670 Perspective Trainer</a>'
 
