@@ -223,17 +223,18 @@ json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, 
 
 # Dec 10 (Marty): a new-part click-through from an empty SolidWorks window before the units and material step.
 # The plates come from the Piston Rod captures (same 1920 x 1040 frame).
-for k, f in enumerate(('scr_171306', 'scr_171328'), 1):
-    shutil.copy(f'/home/claude/proto/fullwin/img/{f}.png', f'{IMG}/nut_new{k}.png')
+# Marty's own empty-SolidWorks captures (20_05_30 and 20_05_48, Dec 10) replace the Piston Rod plates
+for k, ts in enumerate(('20_05_30', '20_05_48'), 1):
+    Image.open(f'/home/claude/ct/nut_extra/2026-12-10_{ts}.png').convert('RGB').crop((0, 0, 1920, 1040)).save(f'{IMG}/nut_new{k}.png', optimize=True)
 NEWICON = '<img class="ic" src="img/swi_standard__new.png" alt="" width="20" height="20">'
 i = next(k for k, s in enumerate(S) if plain_(s['html']) == 'File > New > Part.')
 sec = S[i]['sec']
 S[i:i + 1] = [
-    dict(sec=sec, f='nut_new1', kind='act', act='click', t=B(462, 2, 502, 36), html=f'Open SolidWorks. Click {NEWICON}<strong>New</strong> (the white page icon at the top left).'),
-    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(630, 332, 846, 576), html='Click <strong>Part</strong>.'),
-    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(1050, 722, 1104, 748), html='Click <strong>OK</strong>.')]
-FIGALT['nut_new1'] = 'Empty SolidWorks window with the New button at the top left.'
-FIGALT['nut_new2'] = 'New SOLIDWORKS Document dialog with Part and OK.'
+    dict(sec=sec, f='nut_new1', kind='act', act='click', t=B(326, 4, 350, 32), html=f'Open SolidWorks. Click {NEWICON}<strong>New</strong> (the white page icon at the top left).'),
+    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(628, 350, 842, 570), html='Click <strong>Part</strong>.'),
+    dict(sec=sec, f='nut_new2', kind='act', act='click', t=B(1026, 722, 1101, 746), html='Click <strong>OK</strong>.')]
+FIGALT['nut_new1'] = 'SolidWorks open with no document, showing the SolidWorks 2025 logo, with the New button at the top left.'
+FIGALT['nut_new2'] = 'The New SOLIDWORKS Document dialog over the empty window, with Part selected and OK at the bottom right.'
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
 
 # Dec 10 (Marty): new thread captures. 13_40_55 shows the bore edge to pick, 13_41_27 the PropertyManager after the pick with the thread preview.
