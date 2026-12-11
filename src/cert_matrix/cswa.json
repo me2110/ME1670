@@ -1,0 +1,104 @@
+{
+ "exam": "CSWA",
+ "path": "cswa/",
+ "title": "CSWA study matrix",
+ "lede": "Which ME1670 tutorial teaches each CSWA exam topic. Use it to find the tutorial to redo for any skill you are unsure of before the exam.",
+ "source": {"text": "CSWA exam topics, SOLIDWORKS Design Associate page, checked Dec 11, 2026", "url": "https://www.solidworks.com/certifications/cswa-design-associate"},
+ "exam_note": "The CSWA is 3 hours, hands-on, with a passing grade of 70%. You build parts and assemblies from drawings and answer with masses, distances and other values.",
+ "columns": [
+  {"id": "PR", "name": "Piston Rod", "group": "QS Coilover", "url": "../qs-coilover/piston-rod/"},
+  {"id": "PN", "name": "Preload Nut", "group": "QS Coilover", "url": "../qs-coilover/preload-nut/"},
+  {"id": "CY", "name": "Cylinder", "group": "QS Coilover", "url": "../qs-coilover/cylinder/"},
+  {"id": "SS", "name": "Spring Seat", "group": "QS Coilover", "url": "../qs-coilover/spring-seat/"},
+  {"id": "RE", "name": "Rod End", "group": "QS Coilover", "url": "../qs-coilover/rod-end/"},
+  {"id": "SP", "name": "Spring", "group": "QS Coilover", "url": "../qs-coilover/spring/"},
+  {"id": "AS", "name": "Assembly", "group": "QS Coilover", "url": "../qs-coilover/assembly/"},
+  {"id": "VB", "name": "V-Block", "group": "A1", "url": "../a1/v-block/"},
+  {"id": "YK", "name": "Yoke", "group": "A1", "url": "../a1/yoke/"},
+  {"id": "BF", "name": "Seven Basic Features", "group": "Explainer", "url": "../basic-features/"}
+ ],
+ "topics": [
+  {"name": "Sketch entities", "exam": "Lines, rectangles, circles, arcs, ellipses, centerlines", "rows": [
+   ["Line", "CY:F RE:R VB:R SP:R", "sketch__line"],
+   ["Corner Rectangle", "CY:F SS:R RE:R VB:R YK:R", "sketch__corner_rectangle"],
+   ["Center Rectangle", "PN:F VB:R YK:R", "sketch__center_rectangle"],
+   ["Circle", "PR:F PN:R CY:R SS:R RE:R SP:R YK:R", "sketch__circle"],
+   ["Centerline", "CY:F VB:R YK:R SP:R", "sketch__centerline"],
+   ["Point", "YK:F", "sketch__point"],
+   ["Construction geometry", "CY:F", "sketch__construction_geometry"],
+   ["Arc", "", "sketch__centerpoint_arc"],
+   ["Ellipse", "", "sketch__ellipse"]]},
+  {"name": "Sketch tools", "exam": "Offset, convert, trim", "rows": [
+   ["Offset Entities", "SS:F", "sketch__offset_entities"],
+   ["Convert Entities", "PN:F CY:R SP:R", "sketch__convert_entities"],
+   ["Trim Entities", "RE:F VB:R", "sketch__trim_entities"],
+   ["Mirror Entities", "CY:F", "sketch__mirror_entities"]]},
+  {"name": "Sketch relations", "exam": "Sketch relations", "rows": [
+   ["Relations added as you draw (coincident, horizontal, vertical)", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "relations__coincident"],
+   ["Midpoint", "SS:F VB:R YK:R", "relations__midpoint"],
+   ["Vertical", "VB:F YK:R SP:R", "relations__vertical"],
+   ["Equal", "VB:F YK:R", "relations__equal"],
+   ["Symmetric", "VB:F", "relations__symmetric"],
+   ["Concentric", "CY:F RE:R", "relations__concentric"],
+   ["Tangent", "YK:F", "relations__tangent"],
+   ["Fully defined sketches (black, blue, red)", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R"]]},
+  {"name": "Boss and cut features", "exam": "Extrudes, revolves, sweeps, lofts", "rows": [
+   ["Extruded Boss/Base", "PR:F PN:R CY:R SS:R VB:R YK:R BF:N", "features__extruded_boss_base"],
+   ["Extruded Cut", "PN:F CY:R SS:R RE:R VB:R YK:R", "features__extruded_cut"],
+   ["Extrude with draft", "CY:F", "features__draft"],
+   ["Revolved Boss/Base", "RE:F SP:R BF:N", "features__revolved_boss_base"],
+   ["Revolved Cut", "RE:N CY:N", "features__revolved_cut"],
+   ["Swept Boss/Base", "SP:F BF:N", "features__sweep"],
+   ["Lofted Boss/Base", "BF:N", "features__loft"],
+   ["Hole Wizard", "SS:F YK:R", "features__hole_wizard"],
+   ["Mirror (feature)", "CY:F RE:R VB:R YK:R", "features__mirror_feature"]]},
+  {"name": "Fillets and chamfers", "exam": "Fillets and chamfers", "rows": [
+   ["Fillet", "PN:F CY:R SS:R RE:R YK:R BF:N", "features__fillet"],
+   ["Chamfer", "PR:F PN:R CY:R SS:R BF:N", "features__chamfer"]]},
+  {"name": "Patterns", "exam": "Linear, circular and fill patterns", "rows": [
+   ["Circular Pattern", "PN:F", "features__circular_pattern"],
+   ["Linear Pattern", "PN:N", "features__linear_pattern"],
+   ["Fill Pattern", "", "features__fill_patterns"]]},
+  {"name": "Dimensions", "exam": "Dimensions", "rows": [
+   ["Smart Dimension: length and diameter", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "relations_and_menus__smart_dimension"],
+   ["Angle", "RE:F VB:R"],
+   ["From the sketch to a model edge or the origin", "RE:F SP:R VB:R YK:R"],
+   ["Diameter shown as a radius", "YK:F"],
+   ["Arc condition (Min to the near edge)", "SP:F"],
+   ["Link a dimension to a global variable", "YK:F", "tools__equations"]]},
+  {"name": "Feature conditions", "exam": "Start and end conditions", "rows": [
+   ["Blind and Reverse Direction", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R"],
+   ["Through All and Through All - Both", "PN:F CY:R SS:R RE:R VB:R YK:R"],
+   ["Mid Plane", "VB:F YK:R PR:N"],
+   ["Start from an offset", "CY:F RE:R"],
+   ["Flip side to cut", "SS:F CY:N"]]},
+  {"name": "Mass properties", "exam": "Mass properties", "rows": [
+   ["Mass Properties", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "tools__mass_properties"],
+   ["Measure", "SS:F RE:R PN:R SP:R", "tools__measure"]]},
+  {"name": "Materials", "exam": "Materials", "rows": [
+   ["Edit Material", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "standard__edit_material"]]},
+  {"name": "Inserting components", "exam": "Inserting components", "rows": [
+   ["New assembly, first part on the origin", "AS:F", "assembly__new_assembly"],
+   ["Insert Components", "AS:F", "assembly__insert_components"]]},
+  {"name": "Standard mates", "exam": "Coincident, parallel, perpendicular, tangent, concentric, distance, angle", "rows": [
+   ["Coincident", "AS:F", "mates__coincident"],
+   ["Concentric", "AS:F", "mates__concentric"],
+   ["Distance", "AS:F", "mates__distance"],
+   ["Tangent", "AS:F", "mates__tangent"],
+   ["Parallel", "", "relations__parallel"],
+   ["Perpendicular", "", "relations__perpendicular"],
+   ["Angle", ""]]},
+  {"name": "Reference geometry", "exam": "Planes, axis, mate references", "rows": [
+   ["Default planes (sketch, mirror, mate)", "PR:F PN:R CY:R SS:R RE:R SP:R AS:R VB:R YK:R", "reference_geometry__plane"],
+   ["Temporary axes", "AS:F", "view__view_temporary_axes"],
+   ["New reference plane", "", "reference_geometry__plane"],
+   ["New reference axis", "", "reference_geometry__axis"],
+   ["Mate references", "", "reference_geometry__mate_reference"]]},
+  {"name": "Drawing views", "exam": "Drawing views", "rows": [
+   ["Read a multiview drawing", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R"],
+   ["Make drawing views", "", "drawing__model_view"]]},
+  {"name": "Annotations", "exam": "Annotations", "rows": [
+   ["Read callouts (thread, chamfer, hole, 2X)", "PR:F PN:R CY:R YK:R SP:R", "annotation__hole_callout"],
+   ["Add annotations to a drawing", "", "annotation__note"]]}
+ ]
+}
