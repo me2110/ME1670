@@ -182,3 +182,25 @@ S[_i]['pro'] = ('<strong>Fillets go last, and nothing is located from them.</str
 _i = _at(lambda s: s.get('pro', '').startswith('<strong>Next, check your model.</strong>'))
 S[_i]['pro'] += (' Flex test it first. Change YokeThickness to 25, rebuild, and look. Every feature should follow, and the tapped hole should stay centered on the tab. Then set it back to 20. '
                  'This is item 23 in SolidWorks Part Modeling Dos and Don\'ts.' + _card(IMG, 'pm_flex_test'))
+
+# Dec 10 (Marty, comment on 9/43): the extrude in step 9 gets real clicks. Features tab on the Equations plate,
+# drop the extra Mid Plane card at 9.2.
+_a = next(k for k, s in enumerate(S) if s.get('f') == 'yk_rs_185651' and 'Equations folder' in _pl(s.get('html', '')))
+_b = _a + 1
+assert _pl(S[_b]['html']).startswith('Features tab > Extruded Boss/Base.') and _pl(S[_b + 1]['html']).startswith('Direction 1: Mid Plane.')
+# Marty: only the extra Mid Plane card was wrong. Step 9.1 gets its click, the later Mid Plane click stays.
+S[_b].update(kind='act', act='click', f='yk_scr_210549', t=B(8, 64, 70, 97),
+             html='<img class="ic" src="img/swi_features__extruded_boss_base.png" alt="" width="20" height="20"><strong>Features tab > Extruded Boss/Base</strong>.')
+del S[_b + 1]
+
+# Dec 10 (Marty): "if we have the step we should show the click even if we don't have the perfect screenshot".
+# Every Features tab command step becomes a click on its button. The 1562 plates all show the same Features
+# CommandManager. The 1688 tab plate is still on the Sketch tab, so its click goes on the Features tab.
+_BTN = {'Extruded Boss/Base': B(8, 62, 70, 97), 'Extruded Cut': B(278, 62, 332, 97), 'Hole Wizard': B(336, 62, 376, 97),
+        'Fillet': B(548, 50, 582, 85), 'Mirror': B(718, 98, 756, 116)}
+for _s in S:
+    _t = _pl(_s.get('html', ''))
+    _m = re.search(r'Features tab > ([A-Za-z /]+?)\.$', _t)
+    if _s.get('kind') != 'ex' or not _m or _m.group(1) not in _BTN: continue
+    _w = Image.open(f"{IMG}/{_s['f']}.png").size[0]
+    _s.update(kind='act', act='click', t=_BTN[_m.group(1)] if _w == 1562 else B(2, 118, 58, 138))

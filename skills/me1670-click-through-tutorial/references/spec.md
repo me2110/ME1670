@@ -142,6 +142,8 @@ Notes pop up as their own step, right after the step they belong to (Marty, Dec 
 
 A Dos and Don'ts figure that explains a step goes in that step's note as `<img class="tipfig">` with its alt text.
 
+A step that names a command ("Features tab > Extruded Boss/Base") is a click on that button, never a text-only step, even when the best plate has the PropertyManager already open or another tab showing (then click the tab). Show the click on the closest plate rather than skip it (Marty, Dec 10).
+
 ### Card proposal on the first draft (Marty, Dec 10)
 
 Every first draft comes with a short card proposal for Marty, before the review artifact is published. Go through the steps and, for each idea the tutorial uses, check the existing figures:
