@@ -7,6 +7,7 @@ Each line names the tutorial, the step text and what the new capture must show. 
 - Thread size: M48x3.0 is intentional (closest library size to M54x3, cosmetic thread). Called out in the tutorial Dec 10.
 - Full-resolution drawing: received Dec 10 (2026-12-10 16_35_00-pasted.png), now the drawing step.
 - New part from an empty SolidWorks: done Dec 10 (20_05_30 empty window, 20_05_48 New dialog with Part), now steps 3.1 to 3.3.
+- Outer-edge measure (7.4): done Dec 10 (21_02_31 result, 21_02_34 hover, 21_02_41 click with Diameter: 80mm), replaces the cropped nut_f1_03_status figure.
 
 ## Rod End
 - Body steps: replaced Dec 10 by the three-revolve reshoot (rod_end_reshoot folder).
