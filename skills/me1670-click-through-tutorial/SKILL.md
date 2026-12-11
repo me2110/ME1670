@@ -27,7 +27,9 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
    - Read the spec.
    - Read the part's live Canvas page text (the v4 import is the reference) and its page plan or step list doc in the Project.
    - Find the series level (spec Section 3) and the running list of tools already taught.
-   - Raw captures are in Dropbox `ME1670 Spring 2027/<Series>/Rebuild/claude`. Look there before asking for captures.
+   - Every screenshot lives under Dropbox `ME1670 Spring 2027` (Marty's `C:\Users\Marty Jacobson\Dropbox\ME1670 Spring 2027\`). Raw captures for a series are usually in `<Series>/Rebuild/claude`. Look there before asking for captures.
+   - A pasted screenshot: search Dropbox for its filename and record that path. If none exists, save it to `Rebuild/claude` as `YYYY-MM-DD HH_MM_SS-pasted.png`.
+   - Keep `src/clickthrough/capture_maps/<Part>.md` current (plate, steps, source path) in the same commit as any plate change (spec Section 12).
 2. **Captures.**
    - Match every action step to a raw full-window capture showing the state just before the action.
    - Crop all plates to one frame (1920 × 1040 for full-screen Greenshot) with `align_plates.py`.
