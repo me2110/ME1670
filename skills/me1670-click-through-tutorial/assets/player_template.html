@@ -118,6 +118,10 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .bar .hint{flex:1 1 180px;color:var(--ink3);font-size:13px}
 .btn{min-height:34px;padding:0 14px;border-radius:8px;border:1px solid var(--rule);background:var(--sheet);cursor:pointer}
 .btn:disabled{opacity:.4;cursor:default}
+/* full screen (Marty, Dec 10): the step player fills the screen; inside Canvas the iframe needs allowfullscreen */
+.card:fullscreen{background:var(--sheet);overflow:auto;display:flex;flex-direction:column;border-radius:0}
+.card:fullscreen .stage{flex:1 1 auto}
+.card:-webkit-full-screen{background:var(--sheet);overflow:auto;width:100%;height:100%}
 .btn.pri{background:var(--ink);color:#fff;border-color:var(--ink);min-width:110px}
 @media(max-width:640px){.bar .hint{display:none}.btn.pri{flex:1}.now p{font-size:16px}.stage{height:max(200px,min(calc((100vw - 14px) * .5417),calc(100vh - 190px)))}.notes{padding-left:18px}.panel table{font-size:13px}}
 </style>
@@ -133,7 +137,8 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
     <div class="bar">
       <button class="btn" id="back" aria-label="Previous step">Back</button>
       <button class="btn" id="again" aria-label="Replay this step">Replay</button>
-      <span class="hint">Click the picture or press Next. Arrow keys go one click, Shift+arrow one whole step.</span>
+      <span class="hint">Click the picture or press Next. Arrow keys go one click, Shift+arrow one whole step, F full screen.</span>
+      <button class="btn" id="fs" aria-label="Full screen" hidden>Full screen</button>
       <button class="btn pri" id="next">Next</button>
     </div>
     <p class="sr" aria-live="polite" id="live"></p>
@@ -449,6 +454,17 @@ document.addEventListener('keydown', e => {
   else if (e.key === 'ArrowLeft') { e.preventDefault(); e.shiftKey ? backStep() : back(); }
   else if (e.key === 'r' || e.key === 'R') $('again').click();
 });
+// Full screen: shown only where the browser allows it (not iPhone Safari, not an iframe without allowfullscreen)
+const card = document.querySelector('.card'), fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+if (document.fullscreenEnabled || document.webkitFullscreenEnabled) {
+  $('fs').hidden = false;
+  const fsToggle = () => { try { if (fsEl()) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else (card.requestFullscreen || card.webkitRequestFullscreen).call(card); } catch (e) {} };
+  $('fs').addEventListener('click', fsToggle);
+  const fsSync = () => { const on = !!fsEl(); $('fs').textContent = on ? 'Exit full screen' : 'Full screen'; $('fs').setAttribute('aria-label', on ? 'Exit full screen' : 'Full screen'); };
+  document.addEventListener('fullscreenchange', fsSync); document.addEventListener('webkitfullscreenchange', fsSync);
+  document.addEventListener('keydown', e => { if ((e.key === 'f' || e.key === 'F') && !e.altKey && !e.ctrlKey && !e.metaKey && !$('allView').classList.contains('on')) fsToggle(); });
+}
 const syncRM = () => { $('again').hidden = RM.matches; }; syncRM();
 try { RM.addEventListener('change', syncRM); } catch (e) {}
 
