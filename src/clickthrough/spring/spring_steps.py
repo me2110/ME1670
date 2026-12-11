@@ -168,7 +168,7 @@ act(F, "scr_085115", "click", ring(1638, 378, 22), "Click the <strong>round edge
 act(F, "scr_085118", "click", PM_OK, f"Click the green check {OK}.")
 act(F, "scr_085151", "click", LINE_ARROW, "Open the <strong>Line</strong> flyout.", **T('Draw the axis of revolution'))
 act(F, "scr_085151", "click", box(124, 88, 284, 108), f"Pick {I('sketch__centerline')}<strong>Centerline</strong>.")
-act(F, "scr_085153", "click", ring(446, 536, 14), "Click the <strong>origin</strong>.")
+act(F, "scr_085153", "click", ring(446, 548, 14), "Click the <strong>origin</strong>.")
 act(F, "scr_085202", "click", ring(1570, 548, 12), "Move right along X, past the end of the coil, and click.")
 act(F, "scr_085203", "drag", ring(1690, 548, 12), "Drag the free end if you like. Only the direction matters.", key="Drag", arc=[1570, 548, 1690, 548, 0.8], kp=[1630, 470])
 act(F, "scr_085208", "click", FEAT_TAB, "Click the <strong>Features</strong> tab.", **T('Revolve the top flat 140°'))
