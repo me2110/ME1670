@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic features explainer</title>
+<meta name="claude:search" content="An animated, step-through explainer of the seven SolidWorks basic features for an engineering graphics course. Each feature shows its plane and allowed sketches, swings into isometric, builds the solid, then shows third-angle orthographic views with numbered key points. Covers extrude, revolve, fillet, chamfer, shell, loft and sweep, with live sliders for sizes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#F4F5F7,#15181C);--sheet:light-dark(#FFFFFF,#1E2228);--fill:light-dark(#EEF0F3,#2A2F37);--rule:light-dark(#E3E6EA,#343A43);
+--ink:light-dark(#1E2329,#E9ECEF);--ink2:light-dark(#5E6773,#A9B1BC);--ink3:light-dark(#9AA2AD,#7D8691);
+--good:#1F9D55;--bad:#D33A2C;--curve:#7B3FBF;--boss:#0E9F8E;--cut:#1F6FD6;
+--font:"Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:var(--sheet);border-bottom:1px solid var(--rule)}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:16px;font-weight:650}
+.brand span{color:var(--ink3);font-size:13px}
+.seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--fill);padding:3px;border-radius:9px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:14px;color:var(--ink2);cursor:pointer;min-height:34px}
+.seg button[aria-selected=true]{background:var(--sheet);color:var(--ink);font-weight:550;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.seg button:disabled{color:var(--ink3);cursor:default}
+.seg button:focus-visible,.strip button:focus-visible,.prog button:focus-visible{outline:2px solid var(--curve);outline-offset:1px}
+</style>
+<header class="top">
+  <div class="brand">
+    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 23 8.5v11L13 25 3 19.5v-11z" fill="#E7ECF1" stroke="#1E2329" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 8.5 13 14l10-5.5M13 14v11" fill="none" stroke="#1E2329" stroke-width="1.4"/><path d="M5.5 11.5v5l5 2.8v-5z" fill="none" stroke="#0E9F8E" stroke-width="1.6"/></svg>
+    <b>Basic features</b><span>ME1670</span>
+  </div>
+  <nav class="seg" id="tabs" role="tablist" aria-label="Feature"></nav>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;padding:20px;max-width:1500px;margin:0 auto}
+.stage{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.strip{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
+.strip button{border:0;background:none;border-radius:8px;height:34px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);cursor:pointer;font-size:14px}
+.strip button:hover{background:var(--fill);color:var(--ink)}
+.strip svg{width:18px;height:18px}
+.strip .primary{background:var(--ink);color:var(--sheet);padding:0 14px;font-weight:550}
+.strip .primary:hover{background:var(--ink);color:var(--sheet);opacity:.9}
+.step{flex:1;font-size:14px;color:var(--ink2);padding:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step b{color:var(--ink);font-weight:600}
+.sw{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--ink2);cursor:pointer;padding:0 6px;min-height:34px}
+.sw input{appearance:none;width:30px;height:18px;border-radius:9px;background:var(--rule);position:relative;cursor:pointer;margin:0}
+.sw input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
+.sw input:checked{background:var(--ink)}.sw input:checked::after{left:14px}
+.sw input:focus-visible{outline:2px solid var(--curve);outline-offset:2px}
+.draw{position:relative;aspect-ratio:3/2;max-height:calc(100vh - 230px);min-height:300px;background:#fff}
+html:fullscreen,html:-webkit-full-screen{background:var(--paper);overflow:auto}
+html:fullscreen .wrap{max-width:none}
+.draw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#ov{position:absolute;inset:0;pointer-events:none;font-size:13px;color:#1E2329}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:#9AA2AD;font-size:14px}#load[hidden]{display:none}
+.lb{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;padding:2px 8px;border-radius:6px;background:rgba(255,255,255,.88);line-height:1.35}
+.lb.pl{color:#5E6773;background:none;transform:none;font-size:12.5px}
+.lb.ft{font-weight:600;border:1px solid #E3E6EA}
+.lb.op{color:#7B3FBF;font-weight:600}
+.lb.ok::before,.lb.bad::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:1px;background:#1F9D55}
+.lb.bad::before,.rules li.no::before{display:none}
+.nv{display:inline-block;background:#D33A2C;color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;padding:1px 7px;border-radius:4px;margin-right:9px;line-height:1.5}
+.lb.ok,.lb.bad{font-size:15px;font-weight:550;border:1px solid #E3E6EA;padding:5px 12px}
+.cell{position:absolute;font-size:12.5px;color:#5E6773;padding:8px 12px}
+.vl,.hl{position:absolute;background:#E3E6EA}
+.inset{position:absolute;right:12px;top:12px;background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:8px 0 8px;font-size:12.5px;color:#5E6773;text-align:center}.inset div{font-weight:600;color:#1E2329}.inset svg{display:block}.inset small{font-size:12px;font-variant-numeric:tabular-nums}
+.mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#7B3FBF;color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.prog{display:flex;gap:3px;padding:10px 12px 0}
+.prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
+.prog i{display:block;height:4px;border-radius:2px;background:var(--fill);overflow:hidden}
+.prog i b{display:block;height:100%;width:0;background:var(--ink)}
+.hint{margin:0;padding:10px 16px 14px;color:var(--ink);font-size:15px;min-height:3.4em}
+.hint .n,.ideas .n{display:inline-grid;place-items:center;width:19px;height:19px;border-radius:50%;background:var(--curve);color:#fff;font-size:11.5px;font-weight:700;margin:0 4px 0 6px;vertical-align:1px}
+.hint .n:first-child{margin-left:0}
+</style>
+<main class="wrap">
+  <section class="stage" aria-label="Animation">
+    <div class="strip">
+      <button id="back" title="Previous step (Left arrow)"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4 6 9l5 5"/></svg>Back</button>
+      <button id="play" title="Play or pause (Space)"></button>
+      <div class="step" id="stepname"></div>
+      <label class="sw"><input type="checkbox" id="auto" checked>Play through</label>
+      <button id="fs" hidden title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4"/></svg><span class="lbl" id="fsl">Full screen</span></button>
+      <button id="next" class="primary" title="Next step (Right arrow)">Next step</button>
+    </div>
+    <div class="draw" id="draw"><canvas id="cv" aria-label="Animated 3D feature build"></canvas><div id="ov"></div><div id="load">Loading the 3D view</div></div>
+    <div class="prog" id="prog"></div>
+    <p class="hint" id="hint" aria-live="polite"></p>
+  </section>
+
+<style>
+.insp{display:flex;flex-direction:column}
+.insp section{padding:4px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:14px}
+.insp section:last-child{border-bottom:0}
+.insp h2{font-size:15px;font-weight:650;margin:0 0 8px}
+.tree,.rules,.ideas{list-style:none;margin:0;padding:0}
+.tree li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:8px;color:var(--ink3);font-size:14px}
+.tree li small{margin-left:auto;font-size:12.5px;color:var(--ink3)}
+.tree li.done{color:var(--ink)}
+.tree li.act{background:var(--fill);color:var(--ink);font-weight:600}
+.tree li svg{width:16px;height:16px;flex:none}
+.rules li{display:flex;gap:10px;align-items:baseline;padding:4px 8px;border-radius:8px;font-size:14px;color:var(--ink2)}
+.rules li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--good);transform:translateY(-1px)}
+.rules li.no::before{background:var(--bad)}
+.rules li.on{background:var(--fill);color:var(--ink)}
+.ideas li{padding:5px 0;font-size:14px;color:var(--ink2)}
+.ideas li+li{border-top:1px solid var(--rule)}
+.try label{display:block;font-size:13px;color:var(--ink2);margin:10px 0 2px}
+.try output{float:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
+.try input{width:100%;accent-color:#7B3FBF;height:28px}
+.note{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
+@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column;align-items:stretch}}
+@media (max-width:640px){.wrap{padding:12px}.strip .lbl{display:none}.sw{display:none}.hint{font-size:14px}}
+</style>
+  <aside class="insp">
+    <section><h2>Feature tree</h2><ol class="tree" id="tree"></ol></section>
+    <section><h2 id="rulesh">Sketch rules</h2><ul class="rules" id="rules"></ul></section>
+    <section><h2>Key ideas</h2><ul class="ideas" id="ideas"></ul></section>
+    <section class="try" id="try" hidden><h2>Try it</h2>
+      <div id="sl"></div>
+      <p class="note">Sliders take over from the animation. Replay to hand control back.</p>
+    </section>
+    <p class="note">Dimensions in mm.</p>
+  </aside>
+</main>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {LineSegments2} from 'three/addons/lines/LineSegments2.js';
+import {LineSegmentsGeometry} from 'three/addons/lines/LineSegmentsGeometry.js';
+import {LineMaterial} from 'three/addons/lines/LineMaterial.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+{
+const $=id=>document.getElementById(id);
+const C={ink:0x1E2329,ink2:0x5E6773,ink3:0x9AA2AD,solid:0xCBD3DC,boss:0x0E9F8E,cut:0x1F6FD6,op:0x7B3FBF,sel:0x1F6FD6,tint:0x9CC3F5,bad:0xD62828};
+const D2R=Math.PI/180, TAU=Math.PI*2;
+const ease=u=>u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2;
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const seg=(u,a,b)=>cl((u-a)/(b-a));
+const FRONT={yaw:0,pitch:0}, ISO={yaw:45,pitch:35.264};
+const vmix=t=>({yaw:45*t,pitch:35.264*t});
+
+/* ---------- 2D geometry ---------- */
+const circle=(r,n=48,cx=0,cy=0)=>Array.from({length:n},(_,i)=>[cx+r*Math.cos(i/n*TAU),cy+r*Math.sin(i/n*TAU)]);
+const rect=(x0,y0,x1,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]];
+function sharpFlags(P){const n=P.length;return P.map((p,i)=>{const a=P[(i-1+n)%n],b=P[(i+1)%n];const d1=[p[0]-a[0],p[1]-a[1]],d2=[b[0]-p[0],b[1]-p[1]];const l1=Math.hypot(d1[0],d1[1]),l2=Math.hypot(d2[0],d2[1]);if(l1<1e-9||l2<1e-9)return false;return (d1[0]*d2[0]+d1[1]*d2[1])/(l1*l2)<Math.cos(15*D2R);});}
+function roundPoly(P,R,sg=10){const n=P.length,out=[],arcs=[];
+  P.forEach((p,i)=>{const r=R[i]||0;if(r<1e-3){out.push(p);return;}
+    const a=P[(i-1+n)%n],b=P[(i+1)%n];let u=[a[0]-p[0],a[1]-p[1]],v=[b[0]-p[0],b[1]-p[1]];
+    const lu=Math.hypot(u[0],u[1]),lv=Math.hypot(v[0],v[1]);u=[u[0]/lu,u[1]/lu];v=[v[0]/lv,v[1]/lv];
+    const ang=Math.acos(cl(u[0]*v[0]+u[1]*v[1],-1,1)),t=r/Math.tan(ang/2);
+    const s=[p[0]+u[0]*t,p[1]+u[1]*t],e=[p[0]+v[0]*t,p[1]+v[1]*t];
+    let bi=[u[0]+v[0],u[1]+v[1]];const lb=Math.hypot(bi[0],bi[1]);bi=[bi[0]/lb,bi[1]/lb];
+    const h=r/Math.sin(ang/2),c=[p[0]+bi[0]*h,p[1]+bi[1]*h];
+    const a0=Math.atan2(s[1]-c[1],s[0]-c[0]);let d=Math.atan2(e[1]-c[1],e[0]-c[0])-a0;
+    while(d>Math.PI)d-=TAU;while(d<-Math.PI)d+=TAU;const arc=[];
+    for(let k=0;k<=sg;k++){const q=[c[0]+r*Math.cos(a0+d*k/sg),c[1]+r*Math.sin(a0+d*k/sg)];out.push(q);arc.push(q);}
+    arcs.push({i,pts:arc});});
+  return {P:out,arcs};}
+const V2=p=>new THREE.Vector2(p[0],p[1]);
+function shapeOf(loops){const s=new THREE.Shape(loops[0].map(V2));for(const h of loops.slice(1))s.holes.push(new THREE.Path(h.map(V2)));return s;}
+
+/* ---------- prisms ---------- */
+function prismGeom(loops,z0,z1){if(z1-z0<1e-4)return null;const g=new THREE.ExtrudeGeometry(shapeOf(loops),{depth:z1-z0,bevelEnabled:false,curveSegments:1,steps:1});g.translate(0,0,z0);return g;}
+function loopSegs(P,z,out){for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];out.push(a[0],a[1],z,b[0],b[1],z);}}
+function prismEdges(loops,z0,z1,o){const out=[];for(const P of loops){if(o.b)loopSegs(P,z0,out);if(o.f)loopSegs(P,z1,out);const s=sharpFlags(P);P.forEach((p,i)=>{if(s[i])out.push(p[0],p[1],z0,p[0],p[1],z1);});}return out;}
+function prismLimbs(loops,z0,z1,v){const out=[];if(Math.hypot(v.x,v.y)<.1)return out;
+  for(const P of loops){const n=P.length,s=sharpFlags(P);
+    for(let i=0;i<n;i++){if(s[i])continue;const a=P[(i-1+n)%n],p=P[i],b=P[(i+1)%n];
+      const d1=(p[1]-a[1])*v.x-(p[0]-a[0])*v.y,d2=(b[1]-p[1])*v.x-(b[0]-p[0])*v.y;
+      const l1=Math.hypot(p[0]-a[0],p[1]-a[1]),l2=Math.hypot(b[0]-p[0],b[1]-p[1]);
+      const e1=Math.abs(d1)<1e-6*l1, e2=Math.abs(d2)<1e-6*l2;
+      if((d1>0&&d2<0&&!e1&&!e2)||(d1<0&&d2>0&&!e1&&!e2)||e1||e2)out.push(p[0],p[1],z0,p[0],p[1],z1);}}
+  return out;}
+function stripGeom(pts,z0,z1){const a=[];for(let k=0;k<pts.length-1;k++){const p=pts[k],q=pts[k+1];a.push(p[0],p[1],z0,q[0],q[1],z0,q[0],q[1],z1,p[0],p[1],z0,q[0],q[1],z1,p[0],p[1],z1);}
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a,3));g.computeVertexNormals();return g;}
+
+/* ---------- lathes: profile [r,a], axis along world X ---------- */
+const LM=new THREE.Matrix4().makeBasis(new THREE.Vector3(0,0,1),new THREE.Vector3(1,0,0),new THREE.Vector3(0,1,0));
+const W=(r,a,ph)=>[a,r*Math.cos(ph),r*Math.sin(ph)];
+const nSeg=d=>Math.max(2,Math.ceil(96*d/TAU));
+function latheGeom(P,p0,p1,caps){const d=p1-p0;if(d<1e-4)return null;const n=nSeg(d),gs=[];
+  for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if(a[0]<1e-6&&b[0]<1e-6)continue;if(Math.hypot(a[0]-b[0],a[1]-b[1])<1e-6)continue;
+    gs.push(new THREE.LatheGeometry([V2(a),V2(b)],n,p0,d));}
+  if(caps)for(const ph of [p0,p1]){const g=new THREE.ShapeGeometry(shapeOf([P]));g.rotateY(ph-Math.PI/2);gs.push(g);}
+  const g=mergeGeometries(gs);g.applyMatrix4(LM);return g;}
+function capGeom(loops,phs){const gs=[];for(const P of loops)for(const ph of phs){const g=new THREE.ShapeGeometry(shapeOf([P]));g.rotateY(ph-Math.PI/2);gs.push(g);}
+  const g=mergeGeometries(gs);g.applyMatrix4(LM);return g;}
+function profSegs(P,ph,out,skipRadial){for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if(a[0]<1e-6&&b[0]<1e-6)continue;if(skipRadial&&Math.abs(a[1]-b[1])<1e-6)continue;out.push(...W(a[0],a[1],ph),...W(b[0],b[1],ph));}return out;}
+function latheEdges(P,p0,p1){const out=[],d=p1-p0;if(d<1e-4)return out;const n=nSeg(d),s=sharpFlags(P);
+  P.forEach((p,i)=>{if(!s[i]||p[0]<1e-6)return;for(let k=0;k<n;k++)out.push(...W(p[0],p[1],p0+d*k/n),...W(p[0],p[1],p0+d*(k+1)/n));});return out;}
+function latheLimbs(pcs,v){const out=[];if(Math.hypot(v.y,v.z)<1e-4)return out;const base=Math.atan2(-v.y,v.z);
+  for(const q of [base,base+Math.PI]){const ph=((q%TAU)+TAU)%TAU;for(const pc of pcs){if(ph>=pc.p0-1e-6&&ph<=pc.p1+1e-6){profSegs(pc.P,ph,out,true);break;}}}return out;}
+function arcPts(R,a,p0,p1){const n=nSeg(p1-p0),o=[];for(let k=0;k<=n;k++)o.push(W(R,a,p0+(p1-p0)*k/n));return o;}
+
+/* ---------- desc helpers ---------- */
+const to3=(P,z=0)=>P.map(p=>[p[0],p[1],z]);
+const toW=(P,ph=0)=>P.map(p=>W(p[0],p[1],ph));
+function polySegs(P,closed=true){const o=[],m=closed?P.length:P.length-1;for(let i=0;i<m;i++){const a=P[i],b=P[(i+1)%P.length];o.push(...a,...b);}return o;}
+function partial(loops,f,closed=true){let tot=0;const L=[];for(const P of loops){const m=closed?P.length:P.length-1;for(let i=0;i<m;i++){const a=P[i],b=P[(i+1)%P.length];const l=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);L.push([a,b,l]);tot+=l;}}
+  let rem=f*tot;const o=[];for(const [a,b,l] of L){if(rem<=1e-9)break;const t=Math.min(1,rem/l);o.push(...a,a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t);rem-=l;}return o;}
+const fx=x=>(+x).toFixed(2);
+function plane(d,key,x0,y0,x1,y1,op,name){
+  d.meshes.push({key:key+'f',basic:1,build:()=>{const g=new THREE.PlaneGeometry(x1-x0,y1-y0);g.translate((x0+x1)/2,(y0+y1)/2,0);return g;},color:C.ink2,op:.07*op});
+  d.lines.push({key:key+'e',build:()=>polySegs(to3(rect(x0,y0,x1,y1))),c:C.ink3,w:1.2,op});
+  if(op>.5)d.labels.push({p:[x0,y1,0],t:name,k:'pl',dx:6,dy:4});}
+function arrow(d,key,a,b,op=1){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),dir=B.clone().sub(A).normalize();
+  d.lines.push({key:key+':'+a+b,build:()=>[...a,...b],c:C.op,w:2.2,op,top:1});
+  const m=new THREE.Matrix4().compose(B.clone().addScaledVector(dir,1.2),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir),new THREE.Vector3(1,1,1));
+  d.meshes.push({key:'cone',build:()=>new THREE.ConeGeometry(.9,2.6,18),color:C.op,op,mat:m,top:1});}
+function arcArrow(d,R,a,th,op=1){if(th<.05)return;const P=arcPts(R,a,0,th);
+  d.lines.push({key:'arc:'+fx(th),build:()=>polySegs(P,false),c:C.op,w:2.2,op,top:1});
+  const end=new THREE.Vector3(...W(R,a,th)),dir=new THREE.Vector3(0,-Math.sin(th),Math.cos(th));
+  const m=new THREE.Matrix4().compose(end.addScaledVector(dir,1.2),new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0,1,0),dir),new THREE.Vector3(1,1,1));
+  d.meshes.push({key:'cone',build:()=>new THREE.ConeGeometry(.9,2.6,18),color:C.op,op,mat:m,top:1});}
+function prismBody(d,key,So,Sn,floor,zc,L,op=1,eop=1,T){zc=Math.round(zc*100)/100;
+  const pcs=[];if(zc>1e-4)pcs.push([So,0,zc]);if(zc<L-1e-4)pcs.push([Sn,zc,L]);const k=key+':'+fx(zc);
+  const tf=a=>T?mapArr(a,T.f):a;
+  pcs.forEach(([S,z0,z1],j)=>d.meshes.push({key:k+':m'+j,build:()=>prismGeom(S,z0,z1),color:C.solid,op,mat:T&&T.M}));
+  d.lines.push({key:k+':e',build:()=>{if(pcs.length===1){const [S,z0,z1]=pcs[0];return tf(prismEdges(S,z0,z1,{b:1,f:1}));}
+    const o=[...prismEdges(So,0,zc,{b:1}),...prismEdges(Sn,zc,L,{f:1})];for(const F of floor)loopSegs(F,zc,o);return tf(o);},c:C.ink,w:1.5,op:eop,hid:1});
+  d.limbs.push({key:k,fn:v=>tf(pcs.flatMap(([S,z0,z1])=>prismLimbs(S,z0,z1,T?T.inv(v):v))),op:eop});}
+function latheBody(d,key,Po,Pn,floor,th,op=1,eop=1){th=Math.round(th*1000)/1000;
+  const pcs=[];if(th>1e-4)pcs.push({P:Pn,p0:0,p1:th});if(Po&&th<TAU-1e-4)pcs.push({P:Po,p0:th,p1:TAU});
+  const k=key+':'+th.toFixed(3),boss=!Po&&th<TAU-1e-4,cut=Po&&th>1e-4&&th<TAU-1e-4;
+  pcs.forEach((pc,j)=>d.meshes.push({key:k+':m'+j,build:()=>latheGeom(pc.P,pc.p0,pc.p1,boss),color:C.solid,op}));
+  if(cut)d.meshes.push({key:k+':cap',build:()=>capGeom(floor,[0,th]),color:C.solid,op});
+  d.lines.push({key:k+':e',build:()=>{const o=pcs.flatMap(pc=>latheEdges(pc.P,pc.p0,pc.p1));
+    if(boss){profSegs(Pn,0,o);profSegs(Pn,th,o);}if(cut)for(const F of floor){profSegs(F,0,o);profSegs(F,th,o);}return o;},c:C.ink,w:1.5,op:eop,hid:1});
+  d.limbs.push({key:k,fn:v=>latheLimbs(pcs,v),op:eop});}
+
+/* ================= EXTRUDE: 80/20 style 2020 profile ================= */
+const EX=(()=>{const L=50;
+  const S0=[rect(-10,-10,10,10)],bore=circle(2.1,48),S1=[S0[0],bore];
+  const rot=(p,k)=>{let [x,y]=p;for(let i=0;i<k;i++)[x,y]=[-y,x];return [x,y];};
+  const topSeq=[[10,10],[3.1,10],[3.1,8.2],[5.2,8.2],[5.2,6.2],[3,4.4],[-3,4.4],[-5.2,6.2],[-5.2,8.2],[-3.1,8.2],[-3.1,10]];
+  const S2=[[0,1,2,3].flatMap(k=>topSeq.map(p=>rot(p,k))),bore];
+  const slot=y=>[[-3.1,y],[-3.1,8.2],[-5.2,8.2],[-5.2,6.2],[-3,4.4],[3,4.4],[5.2,6.2],[5.2,8.2],[3.1,8.2],[3.1,y]];
+  const slots=[0,1,2,3].map(k=>slot(11.4).map(p=>rot(p,k))),floors=[0,1,2,3].map(k=>slot(10).map(p=>rot(p,k)));
+  const RULES=[
+    {t:'Closed contour',ok:1,L:[rect(-8,-6,8,6)]},
+    {t:'Nested contours make a hole',ok:1,L:[rect(-8,-6,8,6),circle(3.5,40)]},
+    {t:'Separate closed contours make separate bodies',ok:1,L:[rect(-15,-5,-4,5),rect(4,-5,15,5)]},
+    {t:'Open contour makes a thin feature only',ok:0,L:[],O:[[[-8,6],[-8,-6],[8,-6],[8,6]]]},
+    {t:'Overlapping contours',ok:0,L:[rect(-10,-6,3,4),rect(-3,-3,10,7)]}];
+  const beats=[
+    ['plane','Plane',2.5,'Every extrude starts on a plane. The Front Plane faces you, so its normal points straight out of the screen.'],
+    ['rules','Sketch rules',7.5,'A solid extrude needs closed contours. Watch which sketches work and which fail.'],
+    ['sketch','Sketch the profile',2.5,'Sketch1 is a 20 × 20 square centered on the origin.'],
+    ['swing','Swing to isometric',2.5,'The plane swings to isometric. The square now draws as a rhombus, the same way it would on paper.'],
+    ['extrude','Repeat along the normal',3.5,'The profile repeats along the normal, slice after slice, for 50 mm.'],
+    ['solid','Solid',2,'The slices fuse into one solid. That is Boss-Extrude1.'],
+    ['cut1s','Sketch the bore',2.5,'Removing material takes a new feature. Sketch2 is a circle on the front face.'],
+    ['cut1','Cut the bore',2.5,'Cut-Extrude1 runs the circle back through the part with Through All.'],
+    ['cut2s','Sketch the T-slots',3,'Sketch3 holds four T-slot contours. They overshoot the outer edge so each cut clears it cleanly.'],
+    ['cut2','Cut the T-slots',2.5,'Cut-Extrude2 removes all four slots at once. One plain boss plus two cuts makes an 80/20 style 2020 profile.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The front view shows the true profile.<b class="n">2</b>In the top and right views every line runs parallel to the extrusion direction. An extrusion never changes along its normal.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  function pose(id,u,d){const i=ix(id);
+    d.view=i<ix('swing')?FRONT:id==='swing'?vmix(ease(u)):ISO;d.box=[[-32,-22,0],[32,22,L]];d.obox=[[-10,-10,0],[10,10,L]];
+    const pOp=id==='plane'?ease(u):i<=ix('extrude')?1:id==='solid'?1-ease(u):0;
+    if(pOp>0)plane(d,'exP',-32,-22,32,22,pOp,'Front Plane');
+    const sq=[to3(S0[0])];
+    if(id==='rules'){const k=Math.min(4,Math.floor(u*5)),r=RULES[k],f=ease(seg(u*5-k,0,.55));d.rule=k;
+      d.lines.push({key:'exR'+k+':'+fx(f),build:()=>[...partial(r.L.map(P=>to3(P)),f),...(r.O?partial(r.O.map(P=>to3(P)),f,false):[])],c:r.ok?C.boss:C.bad,w:2.6});
+      d.labels.push({p:[0,-15,0],t:r.t,k:r.ok?'ok':'bad'});}
+    if(id==='sketch'){const f=ease(u);d.lines.push({key:'exS:'+fx(f),build:()=>partial(sq,f),c:C.boss,w:2.6});if(u>.7)d.labels.push({p:[0,-13.5,0],t:'Sketch1, 20 × 20',k:'ft'});}
+    if(i>ix('sketch')&&i<=ix('extrude'))d.lines.push({key:'exS:1',build:()=>partial(sq,1),c:C.boss,w:2.6});
+    if(id==='swing'&&u>.6||id==='extrude'){const op=id==='swing'?seg(u,.6,1):1;arrow(d,'exA',[0,0,0],[0,0,L+12],op);if(id==='extrude')d.labels.push({p:[0,0,L+16],t:'Normal direction',k:'op'});}
+    if(id==='extrude'){const z=L*ease(u),N=10,nk=Math.floor(z/(L/N)+1e-6);
+      d.lines.push({key:'exG'+nk,build:()=>{const o=[];for(let k=1;k<=nk;k++)loopSegs(S0[0],k*L/N,o);return o;},c:C.boss,w:1.2,op:.55});
+      d.lines.push({key:'exM:'+fx(z),build:()=>{const o=[];loopSegs(S0[0],z,o);for(const p of S0[0])o.push(p[0],p[1],0,p[0],p[1],z);return o;},c:C.boss,w:2.2});
+      d.meshes.push({key:'exT:'+fx(z),build:()=>prismGeom(S0,0,z),color:C.solid,op:.18});}
+    if(id==='solid'){const e=ease(u);prismBody(d,'ex0',S0,S0,[],L,L,.18+.82*e,e);
+      d.lines.push({key:'exG10',build:()=>{const o=[];for(let k=1;k<=10;k++)loopSegs(S0[0],k*L/10,o);return o;},c:C.boss,w:1.2,op:.55*(1-e)});
+      if(u>.4)d.labels.push({p:[0,-10,L],t:'Boss-Extrude1',k:'ft',dy:26});}
+    if(id==='cut1s'){prismBody(d,'ex0',S0,S0,[],L,L);const f=ease(u);d.lines.push({key:'exC1:'+fx(f),build:()=>partial([to3(bore,L)],f),c:C.cut,w:2.6,top:1});
+      if(u>.5)d.labels.push({p:[0,-10,L],t:'Sketch2 on the front face',k:'ft',dy:26});}
+    if(id==='cut1'){const zc=L*(1-ease(u));prismBody(d,'exc1',S0,S1,[bore],zc,L);
+      d.lines.push({key:'exC1m:'+fx(zc),build:()=>{const o=[];loopSegs(bore,zc,o);return o;},c:C.cut,w:2.4,top:1,op:1-seg(u,.85,1)});
+      d.labels.push({p:[0,-10,L],t:'Cut-Extrude1, Through All',k:'ft',dy:26});}
+    if(id==='cut2s'){prismBody(d,'ex1',S1,S1,[],L,L);const f=ease(u);d.lines.push({key:'exC2:'+fx(f),build:()=>partial(slots.map(P=>to3(P,L)),f),c:C.cut,w:2.4,top:1});
+      if(u>.5)d.labels.push({p:[0,-11.4,L],t:'Sketch3 overshoots the edge',k:'ft',dy:26});}
+    if(id==='cut2'){const zc=L*(1-ease(u));prismBody(d,'exc2',S1,S2,floors,zc,L);
+      d.lines.push({key:'exC2m:'+fx(zc),build:()=>{const o=[];for(const P of slots)loopSegs(P,zc,o);return o;},c:C.cut,w:2,top:1,op:1-seg(u,.85,1)});
+      d.labels.push({p:[0,-10,L],t:'Cut-Extrude2, Through All',k:'ft',dy:26});}
+    if(id==='ortho'){d.mode='ortho';prismBody(d,'ex2',S2,S2,[],L,L);
+      d.marks=[{v:'front',p:[6.5,-6.5,L],n:1},{v:'top',p:[0,10,L/2],n:2},{v:'right',p:[10,0,L/2],n:2}];}
+  }
+  return {name:'Extrude',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+    tree:[['Front Plane','plane',null,'plane'],['Boss-Extrude1','sketch','solid','boss'],['Cut-Extrude1','cut1s','cut1','cut'],['Cut-Extrude2','cut2s','cut2','cut']],
+    ideas:['Sketch on a plane or a flat face. The feature grows along the sketch normal.','The cross section never changes along the extrusion direction.','A boss adds material and a cut removes it. One feature can never do both, so each gets its own sketch.','Cut sketches overshoot the edge so the cut clears it cleanly.','Complex profiles, like 80/20 extrusion, come from a plain boss plus a few cuts.']};
+})();
+
+/* ================= REVOLVE: quick-connect fitting ================= */
+const RV=(()=>{
+  const P0=[[0,-25],[5.5,-25],[6.5,-24],[6.5,-13],[10,-13],[10,-5],[7,-5],[7,19],[5,25],[0,25]];
+  const P1=[[2.5,-25],[5.5,-25],[6.5,-24],[6.5,-13],[10,-13],[10,-5],[7,-5],[7,19],[5,25],[2.5,25]];
+  const P2=[[2.5,-25],[5.5,-25],[6.5,-24],[6.5,-13],[10,-13],[10,-5],[7,-5],[7,9],[5.6,9],[5.6,12],[7,12],[7,19],[5,25],[2.5,25]];
+  const boreSk=[[0,-28],[2.5,-28],[2.5,28],[0,28]],boreF=[[0,-25],[2.5,-25],[2.5,25],[0,25]];
+  const grvSk=[[5.6,9],[8.6,9],[8.6,12],[5.6,12]],grvF=[[5.6,9],[7,9],[7,12],[5.6,12]];
+  const RULES=[
+    {t:'Profile on the axis makes a solid center',ok:1,L:[rect(-8,0,8,9)]},
+    {t:'Profile off the axis makes a hollow center',ok:1,L:[rect(-8,3,8,9)]},
+    {t:'Profile crosses the axis',ok:0,L:[rect(-8,-5,8,8)]},
+    {t:'Open profile makes a thin feature only',ok:0,L:[],O:[[[-8,3],[-8,9],[8,9],[8,3]]]}];
+  const beats=[
+    ['plane','Plane',2.5,'A revolve also starts with a sketch on a plane. Here it is the Front Plane.'],
+    ['rules','Sketch rules',6,'The profile must be closed and must stay on one side of the axis.'],
+    ['sketch','Sketch the profile',3,'Draw the centerline first, then half of the fitting outline above it.'],
+    ['axis','Pick the axis',2,'Select the centerline as the axis of revolution.'],
+    ['swing','Swing to isometric',2.5,'Swing to isometric. The profile stays flat on the Front Plane.'],
+    ['rev','Partial revolve',3.5,'The profile sweeps around the axis. Stopping early gives a partial revolve with flat ends.'],
+    ['full','Full revolve',2,'Carry it to 360° and the two ends meet. That is a full revolve.'],
+    ['solid','Solid',2,'The swept profiles fuse into one solid. That is Revolve1.'],
+    ['cut1s','Sketch the bore',2.5,'Sketch2 is a rectangle on the axis, for the bore. It sits inside the part, so the part shows see-through.'],
+    ['cut1','Cut the bore',3,'Cut-Revolve1 spins the rectangle around the same axis and removes the bore.'],
+    ['cut2s','Sketch the groove',2.5,'Sketch3 is a small rectangle at the nose for an O-ring groove. It overshoots the outside diameter.'],
+    ['cut2','Cut the groove',3,'Cut-Revolve2 cuts the groove all the way around.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The end view is all concentric circles.<b class="n">2</b>The top view matches the front view, because the part is symmetric about its axis.<b class="n">3</b>Dashed hidden lines show the bore.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  const ghosts=(P,th,op,key)=>({key:key+Math.floor(th/(30*D2R)+1e-6),build:()=>{const o=[];for(let k=1;k*30*D2R<=th+1e-6;k++)profSegs(P,k*30*D2R,o);return o;},c:C.boss,w:1.2,op});
+  function pose(id,u,d){const i=ix(id);
+    d.view=i<ix('swing')?FRONT:id==='swing'?vmix(ease(u)):ISO;d.box=[[-36,-18,-11],[36,22,11]];d.obox=[[-25,-10,-10],[25,10,10]];
+    const pOp=id==='plane'?ease(u):i<ix('solid')?1:id==='solid'?1-ease(u):(id==='cut1s'||id==='cut2s')?.6:0;
+    if(pOp>0)plane(d,'rvP',-36,-18,36,22,pOp,'Front Plane');
+    const cOp=i>=ix('rules')&&i<ix('ortho')?1:0;
+    if(cOp&&id!=='sketch'){const sel=id==='axis';d.lines.push({key:'rvAx',build:()=>[-32,0,0,32,0,0],c:sel?C.op:C.ink2,w:sel?2.6:1.3,dash:1,ds:5,gs:1.6,op:sel?.6+.4*Math.sin(u*TAU*2.5)**2:1,top:1});}
+    if(id==='axis')d.labels.push({p:[32,0,0],t:'Axis of revolution',k:'op',dx:-60,dy:-16});
+    if(id==='rules'){const k=Math.min(3,Math.floor(u*4)),r=RULES[k],f=ease(seg(u*4-k,0,.55));d.rule=k;
+      d.lines.push({key:'rvR'+k+':'+fx(f),build:()=>[...partial(r.L.map(P=>to3(P)),f),...(r.O?partial(r.O.map(P=>to3(P)),f,false):[])],c:r.ok?C.boss:C.bad,w:2.6});
+      d.labels.push({p:[0,-11,0],t:r.t,k:r.ok?'ok':'bad'});}
+    if(id==='sketch'){const f0=ease(seg(u,0,.25)),f=ease(seg(u,.25,1));
+      d.lines.push({key:'rvAxS:'+fx(f0),build:()=>partial([[[-32,0,0],[32,0,0]]],f0,false),c:C.ink2,w:1.3,dash:1,ds:5,gs:1.6,top:1});
+      if(f>0)d.lines.push({key:'rvS:'+fx(f),build:()=>partial([toW(P0)],f),c:C.boss,w:2.6,top:1});}
+    if(i>ix('sketch')&&i<=ix('full'))d.lines.push({key:'rvS:1',build:()=>partial([toW(P0)],1),c:C.boss,w:2.6,top:1});
+    if(id==='rev'||id==='full'){const th=id==='rev'?270*D2R*ease(u):(270+90*ease(u))*D2R;
+      latheBody(d,'rv0',null,P0,[],th,.22,.5);d.lines.push(ghosts(P0,th,.5,'rvG'));
+      d.lines.push({key:'rvM:'+th.toFixed(3),build:()=>profSegs(P0,th,[]),c:C.boss,w:2.2,top:1});
+      arcArrow(d,15,28,th);
+      if(id==='rev'&&u>.8)d.labels.push({p:W(15,28,th),t:'Partial revolve, 270°',k:'op',dx:70});
+      if(id==='full'&&u>.75)d.labels.push({p:W(15,28,TAU),t:'Full revolve, 360°',k:'op',dx:70});}
+    if(id==='solid'){const e=ease(u);latheBody(d,'rv0',null,P0,[],TAU,.22+.78*e,.5+.5*e);d.lines.push(ghosts(P0,TAU,.5*(1-e),'rvG'));
+      if(u>.4)d.labels.push({p:[0,-10,0],t:'Revolve1',k:'ft',dy:40});}
+    if(id==='cut1s'){latheBody(d,'rv0',null,P0,[],TAU,.3,.6);const f=ease(u);d.lines.push({key:'rvC1:'+fx(f),build:()=>partial([toW(boreSk)],f),c:C.cut,w:2.6,top:1});
+      if(u>.5)d.labels.push({p:[28,2.5,0],t:'Sketch2',k:'ft',dx:44});}
+    if(id==='cut1'){const th=TAU*ease(u);latheBody(d,'rvc1',P0,P1,[boreF],th,.45,.8);
+      d.lines.push({key:'rvC1m:'+th.toFixed(3),build:()=>profSegs(boreSk,th,[]),c:C.cut,w:2.2,top:1,op:1-seg(u,.85,1)});
+      d.labels.push({p:[0,-10,0],t:'Cut-Revolve1',k:'ft',dy:40});}
+    if(id==='cut2s'){latheBody(d,'rv1',null,P1,[],TAU,.35,.7);const f=ease(u);d.lines.push({key:'rvC2:'+fx(f),build:()=>partial([toW(grvSk)],f),c:C.cut,w:2.6,top:1});
+      if(u>.5)d.labels.push({p:[10.5,8.6,0],t:'Sketch3',k:'ft',dy:-22});}
+    if(id==='cut2'){const th=TAU*ease(u);latheBody(d,'rvc2',P1,P2,[grvF],th);
+      d.lines.push({key:'rvC2m:'+th.toFixed(3),build:()=>profSegs(grvSk,th,[]),c:C.cut,w:2.2,top:1,op:1-seg(u,.85,1)});
+      d.labels.push({p:[0,-10,0],t:'Cut-Revolve2',k:'ft',dy:40});}
+    if(id==='ortho'){d.mode='ortho';latheBody(d,'rv2',null,P2,[],TAU);
+      d.marks=[{v:'right',p:[25,0,0],n:1},{v:'top',p:[-19,0,0],n:2},{v:'front',p:[-19,2.5,0],n:3}];}
+  }
+  return {name:'Revolve',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+    tree:[['Front Plane','plane',null,'plane'],['Revolve1','sketch','solid','rev'],['Cut-Revolve1','cut1s','cut1','rcut'],['Cut-Revolve2','cut2s','cut2','rcut']],
+    ideas:['The profile sits on one side of a centerline, the axis of revolution.','Revolve any angle up to 360°. A partial revolve leaves flat faces where it starts and stops.','The part is symmetric about its axis. The end view is concentric circles and the side views match.','Revolved cuts remove material the same way, with their own sketch and axis.','Dimension revolve profiles as diameters to the centerline, so the numbers match the drawing and the caliper.']};
+})();
+
+/* ================= FILLET: I-beam ================= */
+const FI=(()=>{const L=60;
+  const base=[[-15,-15],[15,-15],[15,-11],[2,-11],[2,11],[15,11],[15,15],[-15,15],[-15,11],[-2,11],[-2,-11],[-15,-11]];
+  const roots=[3,4,9,10],tips=[0,1,2,5,6,7,8,11];
+  const prof=(rr,rt)=>roundPoly(base,base.map((_,i)=>roots.includes(i)?rr:tips.includes(i)?rt:0),10);
+  const beats=[
+    ['model','The solid',2.5,'A fillet needs no sketch. It works on edges of a solid that already exists, here an extruded I-beam.'],
+    ['select','Select edges',3,'Select the four inside edges where the web meets the flanges.'],
+    ['grow','Fillet1',5.5,'Fillet1 rounds those edges. The radius grows and shrinks while the new faces stay tangent. Try the radius slider.'],
+    ['rounds','Fillet2',4.5,'Fillet2 rounds the eight outside flange edges. On a concave edge a fillet adds material. On a convex edge it removes material.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>Fillets show as arcs only in the view that looks down the edge.<b class="n">2</b>In the other views a fillet adds no lines of its own.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  const kf=[[0,0],[.35,5],[.65,1.5],[1,3]];
+  const rAnim=u=>{for(let k=1;k<kf.length;k++)if(u<=kf[k][0]){const [a,ra]=kf[k-1],[b,rb]=kf[k];return ra+(rb-ra)*ease((u-a)/(b-a));}return 3;};
+  function pose(id,u,d,man){const i=ix(id);d.view=ISO;d.box=[[-16,-16,0],[16,16,L]];d.obox=d.box;
+    let rr=i<ix('grow')?0:id==='grow'?rAnim(u):3,rt=i<ix('rounds')?0:id==='rounds'?1.5*ease(seg(u,.3,1)):1.5;
+    if(man&&i>=ix('grow')){rr=man.rr;if(i>=ix('rounds'))rt=man.rt;}
+    const {P,arcs}=prof(rr,rt),k='fi:'+fx(rr)+':'+fx(rt);
+    prismBody(d,k,[P],[P],[],L,L);
+    const ra=arcs.filter(a=>roots.includes(a.i)),ta=arcs.filter(a=>tips.includes(a.i));
+    if(ra.length&&i<ix('ortho'))d.meshes.push({key:k+':tr',build:()=>mergeGeometries(ra.map(a=>stripGeom(a.pts,0,L))),color:C.tint,op:1,front:1});
+    if(ta.length&&id==='rounds')d.meshes.push({key:k+':tt',build:()=>mergeGeometries(ta.map(a=>stripGeom(a.pts,0,L))),color:0xF5C98E,op:1,front:1});
+    if(id==='model'&&u>.3)d.labels.push({p:[-15,-15,L],t:'Boss-Extrude1',k:'ft',dy:24});
+    if(id==='select'){const n=Math.min(4,Math.floor(u*5));d.lines.push({key:'fiSel'+n,build:()=>roots.slice(0,n).flatMap(j=>[base[j][0],base[j][1],0,base[j][0],base[j][1],L]),c:C.sel,w:4,top:1});
+      if(n===4)d.labels.push({p:[2,-11,L],t:'4 edges selected',k:'ft',dx:70,dy:8});}
+    if(id==='grow')d.labels.push({p:[2,-11,L],t:'Fillet1  R'+rr.toFixed(1),k:'ft',dx:70,dy:8});
+    if(id==='rounds'){if(u<.3){const n=Math.min(8,Math.floor(u/.3*9));d.lines.push({key:'fiTS'+n,build:()=>tips.slice(0,n).flatMap(j=>[base[j][0],base[j][1],0,base[j][0],base[j][1],L]),c:C.sel,w:4,top:1});}
+      d.labels.push({p:[15,-15,L],t:'Fillet2  R'+rt.toFixed(1)+', removes material',k:'ft',dx:110,dy:14});
+      d.labels.push({p:[-2,11,L],t:'Fillet1  R'+rr.toFixed(1)+', adds material',k:'ft',dx:-110,dy:-12});}
+    if(id==='ortho'){d.mode='ortho';d.marks=[{v:'front',p:[2+rr*.3,-11+rr*.3,L],n:1},{v:'top',p:[9,15,L/2],n:2},{v:'right',p:[15,6,L/2],n:2}];}
+    d.vals={rr,rt};}
+  return {name:'Fillet',beats,pose,rulesTitle:'What you select',
+    rules:[{t:'Edges',ok:1},{t:'Faces, which take all their edges',ok:1},{t:'Whole features',ok:1},{t:'A sketch',ok:0}],
+    tree:[['Boss-Extrude1','model','model','boss'],['Fillet1','select','grow','fil'],['Fillet2','rounds','rounds','fil']],
+    ideas:['No sketch. Select edges, faces or features of an existing solid.','A fillet on a concave edge adds material. A round on a convex edge removes it.','The radius is the one size that matters. Change it and the tangent faces follow.','Add fillets near the end of the tree, and never sketch on or dimension to their edges.','Fillets show as arcs only in the view that looks down the edge.'],
+    sliders:[{id:'rr',t:'Fillet1 radius, inside edges',min:0,max:6,step:.1},{id:'rt',t:'Fillet2 radius, outside edges',min:0,max:1.9,step:.1}],tryFrom:'grow'};
+})();
+
+/* ---------- generic helpers for the new features ---------- */
+const V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const mapArr=(a,f)=>{const o=[];for(let i=0;i<a.length;i+=3)o.push(...f([a[i],a[i+1],a[i+2]]));return o;};
+function quad(d,key,c,op,name,lp){
+  d.meshes.push({key:key+'f',basic:1,build:()=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute([...c[0],...c[1],...c[2],...c[0],...c[2],...c[3]],3));return g;},color:C.ink2,op:.07*op});
+  d.lines.push({key:key+'e',build:()=>polySegs(c),c:C.ink3,w:1.2,op});
+  if(op>.5&&name)d.labels.push({p:lp||c[3],t:name,k:'pl',dx:6,dy:4});}
+function tintStrips(d,key,faces,z0,z1,col,T){if(!faces.length)return;d.meshes.push({key,build:()=>{const g=mergeGeometries(faces.map(a=>stripGeom(a.pts,z0,z1)));return g;},color:col,front:1,mat:T&&T.M});}
+/* grid surfaces: F(s,th)->[x,y,z], Cn(s)->center */
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+function gridGeom(F,S,Ns,Nt){const pos=[],nrm=[],idx=[],e=1e-3;
+  for(let i=0;i<=Ns;i++){const s=S*i/Ns;for(let j=0;j<=Nt;j++){const th=j/Nt*TAU;pos.push(...F(s,th));
+    const n=crs(sub(F(s+e,th),F(s-e,th)),sub(F(s,th+e),F(s,th-e)));const l=Math.hypot(...n)||1;nrm.push(n[0]/l,n[1]/l,n[2]/l);}}
+  for(let i=0;i<nrm.length;i+=3)nrm[i]=-nrm[i],nrm[i+1]=-nrm[i+1],nrm[i+2]=-nrm[i+2];
+  for(let i=0;i<Ns;i++)for(let j=0;j<Nt;j++){const a=i*(Nt+1)+j,b=a+Nt+1;idx.push(a,a+1,b,a+1,b+1,b);}
+  const g=new THREE.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(nrm,3));return g;}
+function capsGeom(F,Cn,ss,Nt){const gs=ss.map(s=>{const pos=[...Cn(s)],idx=[];for(let j=0;j<=Nt;j++)pos.push(...F(s,j/Nt*TAU));for(let j=1;j<=Nt;j++)idx.push(0,j,j+1);
+  const g=new THREE.BufferGeometry();g.setIndex(idx);g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.computeVertexNormals();return g;});return mergeGeometries(gs);}
+const ringPts=(F,s,Nt)=>Array.from({length:Nt},(_,j)=>F(s,j/Nt*TAU));
+function gridLimbs(F,S,Ns,Nt,v){const e=1e-3,P=[],f=[],vv=[v.x,v.y,v.z],out=[];
+  for(let i=0;i<=Ns;i++){const s=S*i/Ns,rp=[],rf=[];for(let j=0;j<Nt;j++){const th=j/Nt*TAU;const p=F(s,th);
+    const n=crs(sub(F(s+e,th),F(s-e,th)),sub(F(s,th+e),F(s,th-e)));rp.push(p);rf.push(n[0]*vv[0]+n[1]*vv[1]+n[2]*vv[2]);}P.push(rp);f.push(rf);}
+  const X=(a,fa,b,fb)=>{const t=fa/(fa-fb);return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t];};
+  for(let i=0;i<Ns;i++)for(let j=0;j<Nt;j++){const j2=(j+1)%Nt;const cs=[[i,j],[i+1,j],[i+1,j2],[i,j2]],pts=[];
+    for(let k=0;k<4;k++){const [a1,b1]=cs[k],[a2,b2]=cs[(k+1)%4];const fa=f[a1][b1],fb=f[a2][b2];if((fa>0)!==(fb>0))pts.push(X(P[a1][b1],fa,P[a2][b2],fb));}
+    if(pts.length>=2)out.push(...pts[0],...pts[1]);if(pts.length===4)out.push(...pts[2],...pts[3]);}
+  return out;}
+function gridBody(d,key,F,Cn,S,ns,Nt,op=1,eop=1){S=Math.round(S*1000)/1000;if(S<1e-3)return;const Ns=Math.max(2,Math.ceil(ns*S)),k=key+':'+S.toFixed(3);
+  d.meshes.push({key:k+':s',build:()=>gridGeom(F,S,Ns,Nt),color:C.solid,op});
+  d.meshes.push({key:k+':c',build:()=>capsGeom(F,Cn,[0,S],Nt),color:C.solid,op});
+  d.lines.push({key:k+':e',build:()=>[...polySegs(ringPts(F,0,Nt)),...polySegs(ringPts(F,S,Nt))],c:C.ink,w:1.5,op:eop,hid:1});
+  d.limbs.push({key:k,fn:v=>gridLimbs(F,S,Ns,Nt,v),op:eop});}
+function chamferPoly(P,D){const n=P.length,out=[],faces=[];
+  P.forEach((p,i)=>{const dd=D[i];if(!dd||Math.max(dd[0],dd[1])<1e-3){out.push(p);return;}
+    const a=P[(i-1+n)%n],b=P[(i+1)%n],la=Math.hypot(a[0]-p[0],a[1]-p[1]),lb=Math.hypot(b[0]-p[0],b[1]-p[1]);
+    const s=[p[0]+(a[0]-p[0])/la*dd[0],p[1]+(a[1]-p[1])/la*dd[0]],e=[p[0]+(b[0]-p[0])/lb*dd[1],p[1]+(b[1]-p[1])/lb*dd[1]];
+    out.push(s,e);faces.push({i,pts:[s,e]});});return {P:out,faces};}
+const IBEAM=[[-15,-15],[15,-15],[15,-11],[2,-11],[2,11],[15,11],[15,15],[-15,15],[-15,11],[-2,11],[-2,-11],[-15,-11]];
+
+/* ================= CHAMFER: I-beam ================= */
+const CH=(()=>{const L=60,cv=[0,1,6,7],legs={0:'vh',1:'hv',6:'vh',7:'hv'};
+  const prof=(h,v)=>chamferPoly(IBEAM,IBEAM.map((_,i)=>cv.includes(i)?(legs[i]==='vh'?[v,h]:[h,v]):0));
+  const kf=[[0,0],[.35,3.5],[.65,1],[1,3]];
+  const dAnim=u=>{for(let k=1;k<kf.length;k++)if(u<=kf[k][0]){const [a,ra]=kf[k-1],[b,rb]=kf[k];return ra+(rb-ra)*ease((u-a)/(b-a));}return 3;};
+  const beats=[
+    ['model','The solid',2.5,'A chamfer, like a fillet, needs no sketch. It bevels edges of a solid that already exists.'],
+    ['select','Select edges',3,'Select the four outside corner edges of the flanges.'],
+    ['grow','Chamfer1',5,'Chamfer1 cuts each edge at 45°. One distance sets the size. Try the distance sliders.'],
+    ['dd','Distance Distance',4,'Switch to Distance Distance and the two legs can differ, here 3 mm by 1.5 mm. Angle Distance reaches the same result from a length and an angle.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The front view shows the true size and angle of each chamfer.<b class="n">2</b>In the other views each chamfer adds real edge lines. A fillet does not, because a chamfer face meets the flats at a sharp corner.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  function pose(id,u,d,man){const i=ix(id);d.view=ISO;d.box=[[-16,-16,0],[16,16,L]];d.obox=d.box;
+    let h=i<ix('grow')?0:id==='grow'?dAnim(u):3,v=i<ix('grow')?0:id==='grow'?h:id==='dd'?3-1.5*ease(u):1.5;
+    if(man&&i>=ix('grow')){h=man.ch;v=man.cv;}
+    const {P,faces}=prof(h,v),k='ch:'+fx(h)+':'+fx(v);prismBody(d,k,[P],[P],[],L,L);
+    if(i<ix('ortho'))tintStrips(d,k+':t',faces,0,L,C.tint);
+    if(id==='model'&&u>.3)d.labels.push({p:[-15,-15,L],t:'Boss-Extrude1',k:'ft',dy:24});
+    if(id==='select'){const n=Math.min(4,Math.floor(u*5));d.lines.push({key:'chSel'+n,build:()=>cv.slice(0,n).flatMap(j=>[IBEAM[j][0],IBEAM[j][1],0,IBEAM[j][0],IBEAM[j][1],L]),c:C.sel,w:4,top:1});
+      if(n===4)d.labels.push({p:[15,-15,L],t:'4 edges selected',k:'ft',dx:80,dy:14});}
+    if(id==='grow')d.labels.push({p:[15,-15,L],t:'Chamfer1  '+h.toFixed(1)+' × 45°',k:'ft',dx:90,dy:14});
+    if(id==='dd')d.labels.push({p:[15,-15,L],t:'Chamfer1  '+h.toFixed(1)+' × '+v.toFixed(1),k:'ft',dx:90,dy:14});
+    if(id==='ortho'){d.mode='ortho';d.marks=[{v:'front',p:[15-h*.5,-15+v*.5,L],n:1},{v:'top',p:[15-h,15,L/2],n:2},{v:'right',p:[15,15-v,L/2],n:2}];}
+    d.vals={ch:h,cv:v};}
+  return {name:'Chamfer',beats,pose,rulesTitle:'What you select',
+    rules:[{t:'Edges',ok:1},{t:'Faces, which take all their edges',ok:1},{t:'Vertices, for a corner chamfer',ok:1},{t:'A sketch',ok:0}],
+    tree:[['Boss-Extrude1','model','model','boss'],['Chamfer1','select','dd','cham']],
+    ideas:['No sketch. Select edges, faces or vertices of an existing solid.','Equal distances give a 45° chamfer. Distance Distance or Angle Distance sets unequal legs.','Chamfers break sharp edges, guide parts together and help a bolt or pin start.','Like fillets, add chamfers late in the tree and never dimension to their edges.','Call out a chamfer on the drawing as distance × angle, for example 3 × 45°.'],
+    sliders:[{id:'ch',t:'Distance along the flange',min:0,max:3.5,step:.1},{id:'cv',t:'Distance along the edge',min:0,max:3.5,step:.1}],tryFrom:'grow'};
+})();
+
+/* ================= SHELL: block, outside fillets, top face removed ================= */
+const SH=(()=>{const H=24,X=22,Y=16;
+  const T={M:new THREE.Matrix4().makeBasis(V3(1,0,0),V3(0,0,-1),V3(0,1,0)),f:p=>[p[0],p[2],-p[1]],inv:v=>({x:v.x,y:-v.z,z:v.y})};
+  const rr=(x,y,R)=>roundPoly(rect(-x,-y,x,y),[R,R,R,R],12);
+  const outer=R=>rr(X,Y,R),inner=(t,R)=>rr(X-t,Y-t,Math.max(0,R-t)).P;
+  const kf=[[0,3],[.3,6],[.65,1.5],[1,3]];
+  const anim=(kf,u)=>{for(let k=1;k<kf.length;k++)if(u<=kf[k][0]){const [a,ra]=kf[k-1],[b,rb]=kf[k];return ra+(rb-ra)*ease((u-a)/(b-a));}return kf[kf.length-1][1];};
+  const beats=[
+    ['model','The solid',2.5,'Shell starts from a finished solid, here a 44 × 32 × 24 block. The inset shows Section A-A, cut at mid height.'],
+    ['select','Select the face',2.5,'Select the face to remove. The top face becomes the opening.'],
+    ['shell','Shell1',3.5,'Shell1 hollows the block to one wall thickness, 3 mm, and removes the selected face. Watch Section A-A turn into a ring.'],
+    ['thick','Change the thickness',5,'Change the thickness and every wall follows, sides and floor alike. Try the thickness slider.'],
+    ['fillet','Fillet the outside',6,'Add Fillet1 to the four outside corner edges, above Shell1 in the tree. The shell rebuilds around it: the inside corners follow with radius R minus the wall, and stay sharp when R is smaller than the wall.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The top view shows the wall thickness as an inner outline that follows the fillets.<b class="n">2</b>The front and right views show the cavity as hidden lines.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  const tag=(P,y)=>P.map(p=>[p[0],y,-p[1]]);
+  function pose(id,u,d,man){const i=ix(id);d.view=ISO;d.box=[[-X,0,-Y],[X,H,Y]];d.obox=d.box;
+    let t=id==='thick'?anim(kf,u):3,R=id==='fillet'?anim([[0,0],[.3,8],[.6,2],[1,6]],u):i>ix('fillet')?6:0;
+    if(man&&i>=ix('shell')){t=man.st;if(i>=ix('fillet'))R=man.sr;}
+    t=Math.round(t*100)/100;R=Math.round(R*100)/100;
+    const O=outer(R),I=inner(t,R),S=[O.P,I],k='sh:'+fx(t)+':'+fx(R);let shelled=true;
+    if(i<ix('shell')){prismBody(d,'sh0',[O.P],[O.P],[],H,H,1,1,T);shelled=false;}
+    else if(id==='shell'&&!man){const zc=H-(H-t)*ease(u);prismBody(d,'shc'+k,[O.P],S,[I],zc,H,1,1,T);shelled=u>.05;}
+    else prismBody(d,k,[O.P],S,[I],t,H,1,1,T);
+    if(id==='fillet'&&R>0)tintStrips(d,k+':tf',O.arcs,0,H,C.tint,T);
+    if(id==='model'&&u>.3)d.labels.push({p:[0,0,Y],t:'Boss-Extrude1',k:'ft',dy:24});
+    if(id==='select'||id==='shell'&&u<.3){const op=id==='select'?ease(seg(u,0,.4)):1-u/.3;
+      d.meshes.push({key:'shTop',build:()=>{const g=new THREE.PlaneGeometry(2*X,2*Y);g.rotateX(-Math.PI/2);g.translate(0,H,0);return g;},color:C.tint,op,front:1});
+      if(id==='select'&&u>.4)d.labels.push({p:[0,H,0],t:'Face to remove',k:'ft'});}
+    if(id==='shell'&&u>.5||id==='thick')d.labels.push({p:[X,H,Y],t:'Shell1  '+t.toFixed(1)+' mm wall',k:'ft',dx:80,dy:-6});
+    if(id==='fillet')d.labels.push({p:[X,H,Y],t:'Fillet1  R'+R.toFixed(1)+', Shell1 follows',k:'ft',dx:90,dy:-6});
+    /* section A-A at mid height */
+    if(id!=='ortho'){const ym=H/2,P=[[-X-5,ym,-Y-5],[X+5,ym,-Y-5],[X+5,ym,Y+5],[-X-5,ym,Y+5]];
+      d.lines.push({key:'shCut',build:()=>polySegs(P),c:C.op,w:1.3,dash:1,ds:3,gs:1.5,op:.9,top:1});
+      d.labels.push({p:[-X-5,ym,Y+5],t:'A-A',k:'op',dx:-22});
+      const sec=shelled&&(id!=='shell'||u>.5)?[O.P,I]:[O.P];
+      d.lines.push({key:'shSec:'+k+':'+sec.length,build:()=>sec.flatMap(L=>polySegs(tag(L,ym))),c:C.op,w:2.2,top:1});
+      d.inset={t:'Section A-A',loops:sec,w:2*X,h:2*Y,note:sec.length>1?'Wall '+t.toFixed(1)+(R>0?'   Outside R'+R.toFixed(1)+'   Inside R'+Math.max(0,R-t).toFixed(1):''):'Solid'};}
+    if(id==='ortho'){d.mode='ortho';d.marks=[{v:'top',p:[X-t/2,H,0],n:1},{v:'front',p:[0,t+(H-t)/2,Y],n:2},{v:'right',p:[X,t+(H-t)/2,0],n:2}];}
+    d.vals={st:t,sr:R};}
+  return {name:'Shell',beats,pose,rulesTitle:'What you select',
+    rules:[{t:'One face to remove',ok:1},{t:'Several faces to remove',ok:1},{t:'No faces, for a closed hollow body',ok:1},{t:'A wall thicker than the thinnest part of the model',ok:0}],
+    tree:[['Boss-Extrude1','model','model','boss'],['Fillet1','fillet','fillet','fil'],['Shell1','select','fillet','shell']],
+    ideas:['Shell hollows a solid to one uniform wall thickness.','Faces you select are removed and become openings. Select none for a closed hollow body.','One thickness drives every wall, so molded and printed housings stay consistent.','Fillet the outside before you shell. The shell follows, so the inside rounds match and the wall stays even.','Use multi-thickness when one wall needs to be thicker.'],
+    sliders:[{id:'st',t:'Wall thickness',min:.5,max:8,step:.1},{id:'sr',t:'Outside fillet radius',min:0,max:14,step:.5}],tryFrom:'shell'};
+})();
+
+/* ================= LOFT: 1990s handset ================= */
+const LO=(()=>{const Nt=48;let midW=8,midH=6;
+  const C0=[-42,20,0],C1=[0,0,0],C2=[42,20,0],K=56;
+  const herm=(p0,m0,p1,m1,t)=>{const t2=t*t,t3=t2*t,a=2*t3-3*t2+1,b=t3-2*t2+t,c=-2*t3+3*t2,e=t3-t2;return p0.map((_,k)=>a*p0[k]+b*m0[k]+c*p1[k]+e*m1[k]);};
+  const cen=s=>{s=cl(s);return s<.5?herm(C0,[0,-K,0],C1,[K,0,0],s*2):herm(C1,[K,0,0],C2,[0,K,0],s*2-1);};
+  const blend=(a,b,c,s)=>{s=cl(s);const w=s<.5?(1-Math.cos(s*2*Math.PI))/2:(1-Math.cos((1-s)*2*Math.PI))/2;return s<.5?a+(b-a)*w:c+(b-c)*w;};
+  const mk=(mw,mh)=>({F:(s,th)=>{const c=cen(s),al=Math.PI*cl(s),w=blend(14,mw,13,s),h=blend(10,mh,9,s);return [c[0]-h*Math.sin(th)*Math.cos(al),c[1]-h*Math.sin(th)*Math.sin(al),c[2]+w*Math.cos(th)];},Cn:s=>cen(s)});
+  const secLoop=(G,s)=>ringPts(G.F,s,Nt);
+  const RULES=[
+    {t:'One closed contour per profile',ok:1,L:[circle(1,48).map(p=>[p[0]*12,p[1]*7])]},
+    {t:'Profiles can be different shapes, each on its own plane',ok:1,stack:1,L:[]},
+    {t:'Two regions in one profile. A loft blends one region at a time',ok:0,L:[circle(1,48).map(p=>[p[0]*12,p[1]*7]),circle(3,32)]},
+    {t:'Open profile makes a surface or thin feature only',ok:0,L:[],O:[circle(1,48).slice(0,30).map(p=>[p[0]*12,p[1]*7])]}];
+  const planes=[{c:[[-59,20,-17],[-25,20,-17],[-25,20,17],[-59,20,17]],n:'Plane1'},{c:[[0,-12,-17],[0,12,-17],[0,12,17],[0,-12,17]],n:'Right Plane'},{c:[[25,20,-17],[59,20,-17],[59,20,17],[25,20,17]],n:'Plane2'}];
+  const beats=[
+    ['rules','Sketch rules',9,'A loft blends two or more profiles. Each profile is its own sketch and must be one closed contour.'],
+    ['planes','Planes',3,'Swing to isometric and add the planes: Plane1 at the ear end, the Right Plane in the middle and Plane2 at the mouth end.'],
+    ['sketch','Sketch the profiles',3.5,'Sketch an ellipse on each plane: the ear cup, the handle and the mouthpiece.'],
+    ['order','Pick in order',2.5,'Select the profiles in order, 1, 2, 3. The loft passes through them in that order.'],
+    ['loft','Blend',3.5,'The loft blends each profile into the next, changing size and orientation along the way.'],
+    ['solid','Solid',2,'The blended sections fuse into Loft1, a 1990s telephone handset.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The front view shows the curved spine.<b class="n">2</b>No view shows a constant section. Every cut through a loft is different, unlike an extrude or a revolve.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  function pose(id,u,d,man){const i=ix(id);
+    const mw=man&&i>=ix('loft')?man.lw:8,mh=man&&i>=ix('loft')?man.lh:6,G=mk(mw,mh),gk=fx(mw)+':'+fx(mh);
+    d.view=id==='rules'?FRONT:id==='planes'?vmix(ease(seg(u,0,.6))):ISO;d.box=[[-59,-12,-17],[59,32,17]];d.obox=[[-56,-8,-15],[56,32,15]];
+    if(id==='rules'){const k=Math.min(3,Math.floor(u*4)),r=RULES[k],lu=u*4-k,f=ease(seg(lu,0,.55));d.rule=k;
+      const m=r.stack?ease(seg(lu,0,.3))*(1-ease(seg(lu,.85,1))):0;d.view=vmix(m);
+      plane(d,'loP',-30,-18,30,18,ease(seg(u,0,.15))*(1-m),'Front Plane');
+      if(r.stack){const qy=[-14,14];qy.forEach((y,j)=>{if(m>.01)quad(d,'loRQ'+j,[[-26,y,-20],[26,y,-20],[26,y,20],[-26,y,20]],m,j?'Plane2':'Plane1');});
+        const r3=rect(-16,-11,16,11).map(p=>[p[0],-14,p[1]]),c3=circle(11,48).map(p=>[p[0],14,p[1]]);
+        const f1=ease(seg(lu,.25,.55)),f2=ease(seg(lu,.4,.7)),f3=ease(seg(lu,.65,.8))*(1-ease(seg(lu,.85,1)));
+        if(f1>0)d.lines.push({key:'loRr:'+fx(f1),build:()=>partial([r3],f1),c:C.boss,w:2.6});
+        if(f2>0)d.lines.push({key:'loRc:'+fx(f2),build:()=>partial([c3],f2),c:C.boss,w:2.6});
+        if(f3>0)d.lines.push({key:'loRg',build:()=>r3.flatMap(p=>{const a=Math.atan2(p[2],p[0]);return [...p,11*Math.cos(a),14,11*Math.sin(a)];}),c:C.boss,w:1.4,op:.6*f3,dash:1,ds:1.5,gs:1});
+        d.labels.push({p:[0,-28,0],t:r.t,k:'ok'});return;}
+      d.lines.push({key:'loR'+k+':'+fx(f),build:()=>[...partial(r.L.map(P=>to3(P)),f),...(r.O?partial(r.O.map(P=>to3(P)),f,false):[])],c:r.ok?C.boss:C.bad,w:2.6});
+      d.labels.push({p:[0,-12,0],t:r.t,k:r.ok?'ok':'bad'});return;}
+    const pOp=id==='planes'?1:i<ix('solid')?1:id==='solid'?1-ease(u):0;
+    planes.forEach((p,j)=>{const op=id==='planes'?ease(seg(u,.3+j*.2,.5+j*.2)):pOp;if(op>0)quad(d,'loQ'+j,p.c,op,p.n);});
+    const ss=[0,.5,1];
+    if(id==='sketch')ss.forEach((s,j)=>{const f=ease(seg(u,j/3,(j+1)/3));if(f>0)d.lines.push({key:'loS'+j+':'+fx(f),build:()=>partial([secLoop(G,s)],f),c:C.boss,w:2.6,top:1});});
+    if(i>ix('sketch')&&i<=ix('loft'))ss.forEach((s,j)=>d.lines.push({key:'loS'+j+':1:'+gk,build:()=>polySegs(secLoop(G,s)),c:C.boss,w:2.6,top:1}));
+    if(id==='order'||id==='loft'){const f=id==='order'?ease(u):1;const path=Array.from({length:61},(_,k)=>cen(k/60));
+      d.lines.push({key:'loPath:'+fx(f),build:()=>partial([path],f,false),c:C.op,w:2,dash:1,ds:2.5,gs:1.5,top:1});
+      if(id==='order')ss.forEach((s,j)=>{if(f>=s-.01)d.labels.push({p:cen(s),t:String(j+1),k:'op',dy:j===1?18:-30});});}
+    if(id==='loft'){const S=ease(u),n=Math.floor(S*12+1e-6);gridBody(d,'lo'+gk,G.F,G.Cn,S,60,Nt,.22,.6);
+      d.lines.push({key:'loG'+n+':'+gk,build:()=>{const o=[];for(let k=1;k<=n;k++)o.push(...polySegs(secLoop(G,k/12)));return o;},c:C.boss,w:1.2,op:.5});}
+    if(id==='solid'){const e=ease(u);gridBody(d,'lo'+gk,G.F,G.Cn,1,60,Nt,.22+.78*e,.6+.4*e);
+      d.lines.push({key:'loG12:'+gk,build:()=>{const o=[];for(let k=1;k<=12;k++)o.push(...polySegs(secLoop(G,k/12)));return o;},c:C.boss,w:1.2,op:.5*(1-e)});
+      if(u>.4)d.labels.push({p:[0,-6,0],t:'Loft1',k:'ft',dy:30});}
+    if(id==='ortho'){d.mode='ortho';gridBody(d,'lo'+gk,G.F,G.Cn,1,60,Nt);d.marks=[{v:'front',p:[0,-mh,0],n:1},{v:'top',p:[0,0,mw],n:2},{v:'right',p:[0,0,mw],n:2}];}
+    d.vals={lw:mw,lh:mh};}
+  return {name:'Loft',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+    tree:[['Front Plane','rules','rules','plane'],['Plane1, Plane2','planes',null,'plane'],['Sketch1 to Sketch3','sketch','order','sk'],['Loft1','loft','solid','loft']],
+    ideas:['A loft blends two or more profiles, in the order you select them.','Each profile is one closed contour on its own plane or face.','Profiles can change shape, size and orientation. Guide curves steer the shape between them.','Pick each profile near matching points to avoid a twisted loft.','Use a loft only when an extrude, revolve or sweep cannot make the shape.'],
+    sliders:[{id:'lw',t:'Handle width (half)',min:4,max:13,step:.5},{id:'lh',t:'Handle depth (half)',min:3,max:10,step:.5}],tryFrom:'solid'};
+})();
+
+/* ================= SWEEP: coil spring ================= */
+const SWP=(()=>{const R=12,turns=4,Nt=24;
+  const mk=(r,pitch)=>{const c=pitch/TAU,tM=turns*TAU;const hx=t=>[R*Math.cos(t),c*t,-R*Math.sin(t)];
+    return {hx,H:pitch*turns,F:(s,th)=>{const t=s*tM,p=hx(t),T=[-R*Math.sin(t),c,-R*Math.cos(t)],lt=Math.hypot(...T),Tn=T.map(x=>x/lt),N=[-Math.cos(t),0,Math.sin(t)],B=crs(Tn,N);
+      return [p[0]+r*(Math.cos(th)*N[0]+Math.sin(th)*B[0]),p[1]+r*(Math.cos(th)*N[1]+Math.sin(th)*B[1]),p[2]+r*(Math.cos(th)*N[2]+Math.sin(th)*B[2])];},Cn:s=>hx(s*tM)};};
+  const sine=Array.from({length:25},(_,k)=>[-12+k,18+4*Math.sin(k/24*Math.PI*1.6)]);
+  const RULES=[
+    {t:'Profile is one closed contour',ok:1,L:[circle(2.5,32,-12,18)],P:[sine]},
+    {t:'Path is one open or closed curve',ok:1,L:[circle(2.5,32,10,18)],P:[circle(10,64,0,18).concat([[10,18]])]},
+    {t:'Profile bigger than the tightest bend',ok:0,L:[circle(7,48,3,18)],P:[Array.from({length:25},(_,k)=>[3*Math.cos(Math.PI*k/24),18+3*Math.sin(Math.PI*k/24)])]},
+    {t:'Path that crosses itself',ok:0,L:[circle(2.5,32,14,18)],P:[Array.from({length:97},(_,k)=>{const a=k/96*TAU;return [14*Math.cos(a),18+8*Math.sin(a)*Math.cos(a)];})]}];
+  const beats=[
+    ['plane','Planes',2.5,'A sweep needs two sketches, a path and a profile. Both start from the planes.'],
+    ['rules','Sketch rules',7,'The profile is one closed contour, usually set where the path starts. It does not have to touch the path. The path is one open or closed curve that never crosses itself.'],
+    ['path','Draw the path',3,'The path is Helix1: four turns at a 9 mm pitch on a 24 mm diameter.'],
+    ['sketch','Sketch the profile',2.5,'The profile is a 4.4 mm circle on the Front Plane, centered where the helix pierces it.'],
+    ['swing','Swing to isometric',2.5,'Swing to isometric. The helix climbs the vertical axis.'],
+    ['sweep','Sweep',4,'The profile travels along the path and stays square to it the whole way.'],
+    ['solid','Solid',2,'The swept profiles fuse into Sweep1, a coil spring.'],
+    ['ortho','Orthographic views',2,'<b class="n">1</b>The top view is a ring.<b class="n">2</b>The front and right views show the coils as slanted bands. Try the wire and pitch sliders.']];
+  const ids=beats.map(b=>b[0]),ix=id=>ids.indexOf(id);
+  function pose(id,u,d,man){const i=ix(id);
+    const r=man&&i>=ix('sweep')?man.wr:2.2,pitch=man&&i>=ix('sweep')?man.wp:9,G=mk(r,pitch),gk=fx(r)+':'+fx(pitch),H=G.H;
+    d.view=i<ix('swing')?FRONT:id==='swing'?vmix(ease(u)):ISO;d.box=[[-26,-6,-15],[26,42,15]];d.obox=[[-R-r,-r-1,-R-r],[R+r,H+r+1,R+r]];
+    const pOp=id==='plane'?ease(u):i<ix('solid')?1:id==='solid'?1-ease(u):0;
+    if(pOp>0)plane(d,'swP',-26,-6,26,42,pOp,'Front Plane');
+    if(id==='rules'){const k=Math.min(3,Math.floor(u*4)),q=RULES[k],f=ease(seg(u*4-k,0,.55));d.rule=k;
+      d.lines.push({key:'swRP'+k+':'+fx(f),build:()=>partial(q.P.map(P=>to3(P)),f,false),c:C.op,w:2.2});
+      d.lines.push({key:'swRL'+k+':'+fx(f),build:()=>partial(q.L.map(P=>to3(P)),f),c:q.ok?C.boss:C.bad,w:2.6});
+      d.labels.push({p:[0,1,0],t:q.t,k:q.ok?'ok':'bad'});}
+    const hpts=Array.from({length:turns*48+1},(_,k)=>G.hx(k/(turns*48)*turns*TAU));
+    if(id==='path'){const f=ease(u);d.lines.push({key:'swH:'+fx(f),build:()=>partial([hpts],f,false),c:C.op,w:2.2,top:1});if(u>.6)d.labels.push({p:[R,H,0],t:'Path: Helix1',k:'op',dx:60});}
+    if(i>ix('path')&&i<=ix('sweep'))d.lines.push({key:'swH:1:'+gk,build:()=>polySegs(hpts,false),c:C.op,w:2,top:1,op:id==='sweep'?.6:1});
+    const prof=s=>ringPts(G.F,s,Nt);
+    if(id==='sketch'){const f=ease(u);d.lines.push({key:'swS:'+fx(f),build:()=>partial([prof(0)],f),c:C.boss,w:2.6,top:1});if(u>.5)d.labels.push({p:[R,0,0],t:'Profile: Sketch2',k:'ft',dx:80,dy:10});}
+    if(id==='swing')d.lines.push({key:'swS:1',build:()=>polySegs(prof(0)),c:C.boss,w:2.6,top:1});
+    if(id==='sweep'){const S=ease(u),n=Math.floor(S*turns*12+1e-6);gridBody(d,'sw'+gk,G.F,G.Cn,S,turns*48,Nt,.25,.6);
+      d.lines.push({key:'swG'+n+':'+gk,build:()=>{const o=[];for(let k=0;k<=n;k++)o.push(...polySegs(prof(k/(turns*12))));return o;},c:C.boss,w:1.2,op:.5});
+      d.lines.push({key:'swM:'+fx(S)+gk,build:()=>polySegs(prof(S)),c:C.boss,w:2.4,top:1});}
+    if(id==='solid'){const e=ease(u);gridBody(d,'sw'+gk,G.F,G.Cn,1,turns*48,Nt,.25+.75*e,.6+.4*e);
+      d.lines.push({key:'swG48:'+gk,build:()=>{const o=[];for(let k=0;k<=48;k++)o.push(...polySegs(prof(k/48)));return o;},c:C.boss,w:1.2,op:.5*(1-e)});
+      if(u>.4)d.labels.push({p:[R,0,0],t:'Sweep1',k:'ft',dx:50,dy:20});}
+    if(id==='ortho'){d.mode='ortho';gridBody(d,'sw'+gk,G.F,G.Cn,1,turns*48,Nt);d.marks=[{v:'top',p:[0,H,R],n:1},{v:'front',p:[R+r,H/2,0],n:2},{v:'right',p:[0,H/2,R+r],n:2}];}
+    if(i>=ix('sweep')&&2*r>=pitch)d.labels.push({p:[-R,H/2,0],t:'Coils overlap: the sweep fails',k:'bad',dx:-90});
+    d.vals={wr:r,wp:pitch};}
+  return {name:'Sweep',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(q=>({t:q.t,ok:q.ok})),
+    tree:[['Front Plane','plane',null,'plane'],['Helix1, path','path','path','path'],['Sketch2, profile','sketch','sketch','sk'],['Sweep1','sweep','solid','sweep']],
+    ideas:['A sweep moves one profile along one path.','The profile is one closed contour, usually set at the start of the path. It does not have to touch it.','The path can be a sketch, an edge, a helix or a 3D sketch.','Keep the profile smaller than the tightest bend in the path, or the sweep folds into itself.','Use guide curves or twist options when the section must change along the way.'],
+    sliders:[{id:'wr',t:'Wire radius',min:.5,max:5,step:.1},{id:'wp',t:'Pitch',min:5,max:14,step:.5}],tryFrom:'solid'};
+})();
+
+const FEATS={extrude:EX,revolve:RV,fillet:FI,chamfer:CH,shell:SH,loft:LO,sweep:SWP};
+const TABS=[['extrude','Extrude'],['revolve','Revolve'],['fillet','Fillet'],['chamfer','Chamfer'],['shell','Shell'],['loft','Loft'],['sweep','Sweep']];
+
+/* ---------- renderer ---------- */
+const cv=$('cv'),ov=$('ov');
+const R=new THREE.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));R.setClearColor(0xffffff,1);R.autoClear=false;R.localClippingEnabled=false;
+const scene=new THREE.Scene();scene.add(new THREE.AmbientLight(0xffffff,1.3));const dl=new THREE.DirectionalLight(0xffffff,1.7);dl.position.set(.45,1,.75);scene.add(dl);
+const world=new THREE.Group(),vg=new THREE.Group();scene.add(world,vg);
+const cache=new Map();let frameNo=0;
+function geo(key,build,line){let e=cache.get(key);if(!e){let g=build();if(line){g=g&&g.length?new LineSegmentsGeometry().setPositions(g):null;}e={g};cache.set(key,e);}e.used=frameNo;return e.g;}
+function sweepCache(){if(frameNo%120)return;for(const [k,e] of cache)if(frameNo-e.used>240){e.g&&e.g.dispose();cache.delete(k);}}
+const pools={};function pool(t,make){const p=pools[t]||(pools[t]={a:[],i:0});if(p.i>=p.a.length)p.a.push(make());return p.a[p.i++];}
+const resetPools=()=>{for(const k in pools)pools[k].i=0;};
+let lineMats=[];
+function addMesh(m){const g=geo(m.key,m.build);if(!g)return;
+  const o=pool(m.basic?'bm':'m',()=>{const mt=m.basic?new THREE.MeshBasicMaterial({side:THREE.DoubleSide,transparent:true,depthWrite:false}):new THREE.MeshLambertMaterial({side:THREE.DoubleSide,polygonOffset:true});const x=new THREE.Mesh(g,mt);x.matrixAutoUpdate=false;return x;});
+  o.geometry=g;const mt=o.material,op=m.op??1;mt.color.setHex(m.color);mt.opacity=op;
+  if(!m.basic){mt.transparent=op<.999;mt.depthWrite=op>.98;mt.polygonOffsetFactor=m.front?-1:1;mt.polygonOffsetUnits=m.front?-2:1;mt.depthTest=!m.top;}
+  o.renderOrder=m.basic?2:m.top?40:op<.999?3:0;o.matrix.copy(m.mat||new THREE.Matrix4());o.matrixWorldNeedsUpdate=true;world.add(o);}
+function mkLine(dashed){return ()=>new LineSegments2(new LineSegmentsGeometry(),new LineMaterial({linewidth:1.5,transparent:true,dashed,dashSize:1.2,gapSize:.8}));}
+function addLine(l,group){const g=geo(l.key,l.build,true);if(!g)return;const o=pool(l.dash?'dl':'l',mkLine(!!l.dash));o.geometry=g;
+  if(l.dash&&!g.userData.ld){o.computeLineDistances();g.userData.ld=1;}
+  const m=o.material;m.color.setHex(l.c);m.linewidth=l.w||1.5;m.opacity=l.op??1;m.depthTest=!l.top;if(l.dash){m.dashSize=l.ds||1.2;m.gapSize=l.gs||.8;}
+  o.renderOrder=l.top?35:20;group.add(o);lineMats.push(m);}
+function addHidden(l,group){const g=geo(l.key,l.build,true);if(!g)return;const o=pool('dl',mkLine(true));o.geometry=g;
+  if(!g.userData.ld){o.computeLineDistances();g.userData.ld=1;}
+  const m=o.material;m.color.setHex(C.ink3);m.linewidth=1.1;m.opacity=1;m.depthTest=false;m.dashSize=1.3;m.gapSize=.9;o.renderOrder=10;group.add(o);lineMats.push(m);}
+function corners(b){const o=[];for(const x of [b[0][0],b[1][0]])for(const y of [b[0][1],b[1][1]])for(const z of [b[0][2],b[1][2]])o.push(new THREE.Vector3(x,y,z));return o;}
+function setCam(view,box){const cam=pool('cam',()=>new THREE.OrthographicCamera());const y=view.yaw*D2R,p=view.pitch*D2R;
+  const dir=new THREE.Vector3(Math.cos(p)*Math.sin(y),Math.sin(p),Math.cos(p)*Math.cos(y));
+  const c=new THREE.Vector3((box[0][0]+box[1][0])/2,(box[0][1]+box[1][1])/2,(box[0][2]+box[1][2])/2);
+  cam.position.copy(c).addScaledVector(dir,500);cam.up.set(0,1,0);if(view.pitch>89)cam.up.set(0,0,-1);cam.lookAt(c);cam.near=1;cam.far=1000;cam.updateMatrixWorld();
+  const rx=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,0),uy=new THREE.Vector3().setFromMatrixColumn(cam.matrixWorld,1);let ex=0,ey=0;
+  for(const q of corners(box)){const d=q.clone().sub(c);ex=Math.max(ex,Math.abs(d.dot(rx)));ey=Math.max(ey,Math.abs(d.dot(uy)));}
+  return {cam,dir,ex,ey};}
+function frameCam(o,vp,s){o.cam.left=-s*vp.w/2;o.cam.right=s*vp.w/2;o.cam.top=s*vp.h/2;o.cam.bottom=-s*vp.h/2;o.cam.updateProjectionMatrix();}
+const fitS=(o,vp,m)=>Math.max(o.ex/(vp.w/2),o.ey/(vp.h/2))*m;
+function proj(p,cam,vp){const v=new THREE.Vector3(...p).project(cam);return [vp.x+(v.x+1)/2*vp.w,vp.y+(1-v.y)/2*vp.h];}
+
+function render(d){
+  frameNo++;resetPools();world.clear();lineMats=[];
+  const Wd=cv.clientWidth,Ht=cv.clientHeight;if(!Wd)return;
+  const pr=R.getPixelRatio();if(cv.width!==Math.round(Wd*pr)||cv.height!==Math.round(Ht*pr))R.setSize(Wd,Ht,false);
+  d.meshes.forEach(addMesh);d.lines.forEach(l=>addLine(l,world));
+  R.setScissorTest(false);R.clear();
+  let views,html='';
+  if(d.mode==='ortho'){const w=Wd/2,h=Ht/2;
+    views=[{n:'top',t:'Top',view:{yaw:0,pitch:90},vp:{x:0,y:0,w,h},hid:1},{n:'iso',t:'Isometric',view:ISO,vp:{x:w,y:0,w,h}},
+           {n:'front',t:'Front',view:FRONT,vp:{x:0,y:h,w,h},hid:1},{n:'right',t:'Right',view:{yaw:90,pitch:0},vp:{x:w,y:h,w,h},hid:1}];
+    views.forEach(v=>v.o=setCam(v.view,d.obox));
+    const s=Math.max(...views.filter(v=>v.hid).map(v=>fitS(v.o,v.vp,1.45)));
+    views.forEach(v=>frameCam(v.o,v.vp,v.hid?s:fitS(v.o,v.vp,1.3)));
+    html+=`<div class="vl" style="left:${w}px;top:0;width:1px;height:${Ht}px"></div><div class="hl" style="top:${h}px;left:0;height:1px;width:${Wd}px"></div>`;
+    views.forEach(v=>html+=`<div class="cell" style="left:${v.vp.x}px;top:${v.vp.y}px">${v.t}</div>`);
+  }else{views=[{n:'main',view:d.view,vp:{x:0,y:0,w:Wd,h:Ht}}];views[0].o=setCam(d.view,d.box);frameCam(views[0].o,views[0].vp,fitS(views[0].o,views[0].vp,1.12));}
+  for(const v of views){vg.clear();const pv=pools.l?pools.l.i:0;
+    for(const lb of d.limbs){const dk=v.o.dir.toArray().map(x=>x.toFixed(3)).join(',');addLine({key:'limb:'+lb.key+':'+dk,build:()=>lb.fn(v.o.dir),c:C.ink,w:1.5,op:lb.op,hid:1},vg);}
+    if(v.hid){for(const l of d.lines)if(l.hid)addHidden(l,vg);for(const lb of d.limbs){const dk=v.o.dir.toArray().map(x=>x.toFixed(3)).join(',');addHidden({key:'limb:'+lb.key+':'+dk},vg);}}
+    for(const m of lineMats)m.resolution.set(v.vp.w,v.vp.h);
+    R.setViewport(v.vp.x,Ht-v.vp.y-v.vp.h,v.vp.w,v.vp.h);R.setScissor(v.vp.x,Ht-v.vp.y-v.vp.h,v.vp.w,v.vp.h);R.setScissorTest(true);R.render(scene,v.o.cam);
+    if(d.mode!=='ortho')for(const lb of d.labels){const [x,y]=proj(lb.p,v.o.cam,v.vp);const sty=lb.k==='pl'?`left:${x+(lb.dx||0)}px;top:${y+(lb.dy||0)}px`:`left:${x+(lb.dx||0)}px;top:${y+(lb.dy||0)}px`;html+=`<div class="lb ${lb.k}" style="${sty}">${lb.k==='bad'?'<b class="nv">NEVER</b>':''}${lb.t}</div>`;}
+    for(const mk of d.marks||[])if(mk.v===v.n){const [x,y]=proj(mk.p,v.o.cam,v.vp);html+=`<div class="mk" style="left:${x}px;top:${y}px">${mk.n}</div>`;}
+  }
+  if(d.inset&&d.mode!=='ortho'){const q=d.inset,bw=Math.min(240,Wd*.3),sc=(bw-24)/q.w,bh=q.h*sc+24;
+    const pth=q.loops.map(L=>'M'+L.map(p=>(12+(p[0]+q.w/2)*sc).toFixed(1)+','+(12+(q.h/2-p[1])*sc).toFixed(1)).join('L')+'Z').join('');
+    html+=`<div class="inset" style="width:${bw}px"><div>${q.t}</div><svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7B3FBF" stroke-width="1.1"/></pattern></defs><path d="${pth}" fill="url(#hx)" fill-rule="evenodd" stroke="#7B3FBF" stroke-width="1.8"/></svg><small>${q.note}</small></div>`;}
+  vg.clear();ov.innerHTML=html;sweepCache();}
+
+/* ---------- app state and UI ---------- */
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let cur='extrude',bi=0,t=0,playing=true,auto=true,man=null,dirty=true,lastBi=-1;
+const icons={play:'<svg viewBox="0 0 18 18" fill="currentColor"><path d="M5 3.5v11l9-5.5z"/></svg><span class="lbl">Play</span>',
+  pause:'<svg viewBox="0 0 18 18" fill="currentColor"><rect x="4.5" y="3.5" width="3" height="11" rx="1"/><rect x="10.5" y="3.5" width="3" height="11" rx="1"/></svg><span class="lbl">Pause</span>',
+  replay:'<svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 9a5.5 5.5 0 1 0 1.7-4"/><path d="M4.5 2.5v3h3"/></svg><span class="lbl">Replay</span>'};
+const tIcon={cham:'<svg viewBox="0 0 16 16" fill="none" stroke="#7B3FBF" stroke-width="1.5"><path d="M3 2v7l5 5h6"/></svg>',
+  shell:'<svg viewBox="0 0 16 16" fill="none" stroke="#7B3FBF" stroke-width="1.4"><path d="M2 4v9h12V4"/><path d="M4.5 4v6.5h7V4"/></svg>',
+  sk:'<svg viewBox="0 0 16 16" fill="none" stroke="#0E9F8E" stroke-width="1.4"><ellipse cx="8" cy="8" rx="6" ry="4"/></svg>',
+  loft:'<svg viewBox="0 0 16 16" fill="none" stroke="#0E9F8E" stroke-width="1.4"><ellipse cx="3.5" cy="8" rx="1.5" ry="5"/><ellipse cx="12.5" cy="8" rx="1" ry="3"/><path d="M3.5 3 12.5 5M3.5 13l9-2"/></svg>',
+  path:'<svg viewBox="0 0 16 16" fill="none" stroke="#7B3FBF" stroke-width="1.4"><path d="M3 14c6-1 6-4 0-5s0-4 10-5"/></svg>',
+  sweep:'<svg viewBox="0 0 16 16" fill="none" stroke="#0E9F8E" stroke-width="1.4"><path d="M4 13c5 0 5-4 0-4s-1-4 8-5"/><circle cx="4" cy="13" r="1.8"/></svg>',
+plane:'<svg viewBox="0 0 16 16" fill="none" stroke="#9AA2AD" stroke-width="1.3"><path d="M2 5l6-3 6 3-6 3z" /><path d="M2 5v6l6 3 6-3V5"/></svg>',
+  boss:'<svg viewBox="0 0 16 16" fill="none" stroke="#0E9F8E" stroke-width="1.4"><path d="M3 6h7v7H3z"/><path d="M3 6l3-3h7v7l-3 3M10 6l3-3"/></svg>',
+  cut:'<svg viewBox="0 0 16 16" fill="none" stroke="#1F6FD6" stroke-width="1.4"><path d="M3 6h7v7H3z"/><path d="M3 6l3-3h7v7l-3 3M10 6l3-3"/><circle cx="6.5" cy="9.5" r="1.6"/></svg>',
+  rev:'<svg viewBox="0 0 16 16" fill="none" stroke="#0E9F8E" stroke-width="1.4"><ellipse cx="8" cy="8" rx="3" ry="6"/><path d="M8 2h6M8 14h6M14 2v12" /></svg>',
+  rcut:'<svg viewBox="0 0 16 16" fill="none" stroke="#1F6FD6" stroke-width="1.4"><ellipse cx="8" cy="8" rx="3" ry="6"/><ellipse cx="8" cy="8" rx="1.2" ry="2.5"/></svg>',
+  fil:'<svg viewBox="0 0 16 16" fill="none" stroke="#7B3FBF" stroke-width="1.5"><path d="M3 2v6a6 6 0 0 0 6 6h5"/></svg>'};
+function buildTabs(){$('tabs').innerHTML=TABS.map(([k,n])=>`<button role="tab" data-k="${k}" aria-selected="${k===cur}" ${FEATS[k]?'':'disabled title="Coming next"'}>${n}</button>`).join('');}
+function buildFeature(){const F=FEATS[cur];buildTabs();
+  $('prog').innerHTML=F.beats.map((b,i)=>`<button data-i="${i}" title="${i+1}. ${b[1]}" aria-label="Step ${i+1}, ${b[1]}"><i><b></b></i></button>`).join('');
+  $('rulesh').textContent=F.rulesTitle;$('rules').innerHTML=F.rules.map(r=>`<li class="${r.ok?'':'no'}">${r.ok?'':'<b class="nv">NEVER</b>'}<span>${r.t}</span></li>`).join('');
+  $('ideas').innerHTML=F.ideas.map(s=>`<li>${s}</li>`).join('');$('try').hidden=!F.sliders;$('sl').innerHTML=(F.sliders||[]).map(q=>`<label for="s_${q.id}">${q.t} <output id="o_${q.id}"></output></label><input type="range" id="s_${q.id}" data-id="${q.id}" min="${q.min}" max="${q.max}" step="${q.step}">`).join('');lastBi=-1;}
+function syncUI(d){const F=FEATS[cur],B=F.beats[bi],ids=F.beats.map(b=>b[0]);
+  if(lastBi!==bi){lastBi=bi;$('stepname').innerHTML=`<b>${bi+1} of ${F.beats.length}</b>&ensp;${B[1]}`;$('hint').innerHTML=B[3];
+    $('tree').innerHTML=F.tree.map(([n,a,z,ic])=>{const ia=ids.indexOf(a),iz=z?ids.indexOf(z):1e9;const st=bi>=ia&&bi<=iz&&z?'act':bi>iz||(!z&&bi>=ia)?'done':'';return `<li class="${st}">${tIcon[ic]}${n}</li>`;}).join('');}
+  [...$('rules').children].forEach((li,i)=>li.classList.toggle('on',d.rule===i));
+  [...$('prog').querySelectorAll('b')].forEach((b,i)=>b.style.width=(i<bi?100:i>bi?0:100*cl(t/B[2]))+'%');
+  if(d.vals&&!man)for(const k in d.vals){const el=$('s_'+k);if(el){el.value=d.vals[k];$('o_'+k).textContent=(+d.vals[k]).toFixed(1);}}
+  const atEnd=bi===F.beats.length-1&&t>=B[2];$('play').innerHTML=playing?icons.pause:atEnd?icons.replay:icons.play;}
+function draw(){const F=FEATS[cur],B=F.beats[bi],u=cl(t/B[2]);const d={meshes:[],lines:[],labels:[],limbs:[],marks:[],mode:'single',rule:-1};
+  F.pose(B[0],u,d,man);render(d);syncUI(d);$('load').hidden=true;}
+function go(i){const n=FEATS[cur].beats.length;bi=cl(i,0,n-1);t=RM?FEATS[cur].beats[bi][2]:0;playing=!RM;dirty=true;}
+let last=performance.now();
+function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const F=FEATS[cur],B=F.beats[bi];
+  if(playing){t+=dt;if(t>=B[2]){if(auto&&bi<F.beats.length-1)go(bi+1);else if(auto){if(t>=B[2]+3){const ks=Object.keys(FEATS);setFeat(ks[(ks.indexOf(cur)+1)%ks.length]);}}else{t=B[2];playing=false;}}dirty=true;}
+  if(dirty){dirty=false;try{draw();}catch(e){console.error(e);}}requestAnimationFrame(tick);}
+function setFeat(k){if(!FEATS[k])return;cur=k;man=null;buildFeature();go(0);try{history.replaceState(null,'','#'+k);}catch(e){}}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.disabled)setFeat(b.dataset.k);});
+$('prog').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i);});
+$('next').onclick=()=>go(bi+1);$('back').onclick=()=>go(bi-1);
+$('play').onclick=()=>{const F=FEATS[cur],B=F.beats[bi];if(playing)playing=false;else if(bi===F.beats.length-1&&t>=B[2]){man=null;go(0);}else{if(t>=B[2])go(bi+1);else playing=true;}dirty=true;};
+$('auto').onchange=e=>{auto=e.target.checked;if(auto&&!playing){playing=true;}dirty=true;};
+$('sl').addEventListener('input',()=>{const F=FEATS[cur];man={};for(const el of $('sl').querySelectorAll('input')){man[el.dataset.id]=+el.value;$('o_'+el.dataset.id).textContent=(+el.value).toFixed(1);}
+  const tf=F.beats.findIndex(b=>b[0]===F.tryFrom);if(bi<tf)bi=tf;playing=false;t=F.beats[bi][2];dirty=true;});
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;if((e.key==='f'||e.key==='F')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){fsToggle&&fsToggle();return;}if(e.key==='ArrowRight'){go(bi+1);e.preventDefault();}else if(e.key==='ArrowLeft'){go(bi-1);e.preventDefault();}else if(e.key===' '){$('play').click();e.preventDefault();}});
+addEventListener('hashchange',()=>{const k=location.hash.slice(1);if(FEATS[k]&&k!==cur)setFeat(k);});
+/* Full screen, as in the click-through tutorials: shown only where the browser allows it (inside Canvas the iframe needs allowfullscreen) */
+const root=document.documentElement,fsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;let fsToggle=null;
+if(document.fullscreenEnabled||document.webkitFullscreenEnabled){$('fs').hidden=false;
+  fsToggle=()=>{try{if(fsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);else(root.requestFullscreen||root.webkitRequestFullscreen).call(root);}catch(e){}};
+  $('fs').addEventListener('click',fsToggle);
+  const fsSync=()=>{const on=!!fsEl();$('fsl').textContent=on?'Exit full screen':'Full screen';$('fs').setAttribute('aria-label',on?'Exit full screen':'Full screen');dirty=true;};
+  document.addEventListener('fullscreenchange',fsSync);document.addEventListener('webkitfullscreenchange',fsSync);}
+const ro=new ResizeObserver(()=>{dirty=true;});ro.observe($('draw'));
+const h0=location.hash.slice(1);cur=FEATS[h0]?h0:'extrude';buildFeature();go(0);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
