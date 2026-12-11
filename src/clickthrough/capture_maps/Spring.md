@@ -41,10 +41,10 @@ Rules
 | scr_084004 | 10.4 | QS Coilover/Rebuild/claude/2026-12-11 08_40_04-Greenshot.png |
 | scr_084007 | 10.5 | QS Coilover/Rebuild/claude/2026-12-11 08_40_07-Greenshot.png |
 | scr_084014 | 11.1, 11.2 | QS Coilover/Rebuild/claude/2026-12-11 08_40_14-Greenshot.png |
-| scr_084021 | 11.3 | QS Coilover/Rebuild/claude/2026-12-11 08_40_21-Greenshot.png |
-| scr_084028 | 11.4 | QS Coilover/Rebuild/claude/2026-12-11 08_40_28-Greenshot.png |
-| scr_084037 | 11.5 | QS Coilover/Rebuild/claude/2026-12-11 08_40_37-Greenshot.png |
-| scr_084038 | 11.6 | QS Coilover/Rebuild/claude/2026-12-11 08_40_38-Greenshot.png |
+| scr_084021 | 11.3, 11.4 | QS Coilover/Rebuild/claude/2026-12-11 08_40_21-Greenshot.png |
+| scr_084028 | 11.5, 11.6 | QS Coilover/Rebuild/claude/2026-12-11 08_40_28-Greenshot.png |
+| scr_084037 | 11.7 | QS Coilover/Rebuild/claude/2026-12-11 08_40_37-Greenshot.png |
+| scr_084038 | 11.8 | QS Coilover/Rebuild/claude/2026-12-11 08_40_38-Greenshot.png |
 | scr_084433 | 12.1, 12.2 | QS Coilover/Rebuild/claude/2026-12-11 08_44_33-Greenshot.png |
 | scr_084438 | 12.3, 12.4 | QS Coilover/Rebuild/claude/2026-12-11 08_44_38-Greenshot.png |
 | scr_084449 | 12.5 | QS Coilover/Rebuild/claude/2026-12-11 08_44_49-Greenshot.png |

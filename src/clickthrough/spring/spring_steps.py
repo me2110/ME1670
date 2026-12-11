@@ -94,6 +94,8 @@ act(F, "scr_084007", "click", ring(564, 416, 11), "Click the green check in the 
 act(F, "scr_084014", "click", LINE, f"Click {I('sketch__line')}<strong>Line</strong>.", **T('Tie the center above the origin'))
 act(F, "scr_084014", "click", ring(834, 756, 14), "Click the <strong>origin</strong>.")
 act(F, "scr_084021", "click", ring(832, 440, 12), "Click the <strong>center</strong> of the circle. The line snaps <strong>Vertical</strong>.")
+act(F, "scr_084021", "type", box(700, 400, 960, 780), "Press <strong>Esc</strong> twice to end the Line tool.", key="Esc, Esc", kp=[1060, 600], nocur=1)
+act(F, "scr_084028", "click", ring(834, 660, 12), "Click the <strong>line</strong>. The Line PropertyManager opens.", g_join=True)
 act(F, "scr_084028", "click", box(36, 540, 140, 556), "Check <strong>For construction</strong>. The line turns into a dashed centerline, a helper that is not part of the profile.",
     hint="The vertical construction line holds the center straight above the origin. That replaces a Vertical relation, and you can see it.")
 act(F, "scr_084037", "drag", ring(832, 510, 12), "Drag the center down. It only slides up and down the construction line.", key="Drag", arc=[832, 440, 832, 510, 0.6], kp=[960, 470])
