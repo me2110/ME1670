@@ -53,10 +53,7 @@ ICON = {  # small line drawings for the practice tools, in the house colors
              + '<rect x="58" y="52" width="70" height="26" rx="3" fill="#E8F0FB" stroke="#1f5fbf" stroke-width="2.5"/>'
              + '<rect x="112" y="34" width="70" height="26" rx="3" fill="#FBEAE8" stroke="#b3261e" stroke-width="2.5"/>'
              + '<path d="M112 112 v-18 M128 112 v-18" stroke="#6A3D9A" stroke-width="2.5"/><path d="M112 116 h16" stroke="#6A3D9A" stroke-width="2.5"/></svg>',
-    'persp': '<svg viewBox="0 0 240 140" aria-hidden="true"><line x1="10" y1="40" x2="230" y2="40" stroke="#9AA2AD" stroke-width="2"/>'
-             '<circle cx="22" cy="40" r="4" fill="#b3261e"/><circle cx="218" cy="40" r="4" fill="#b3261e"/>'
-             '<path d="M22 40 L120 62 L218 40 M22 40 L120 118 L218 40" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 4"/>'
-             '<path d="M120 62 L120 118 L82 100 L82 54 Z M120 62 L158 54 L158 100 L120 118" fill="#E8F0FB" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/></svg>',
+    'persp': ('<svg viewBox="0 0 240 140" aria-hidden="true"><line x1="0" y1="40" x2="240" y2="40" stroke="#9AA2AD" stroke-width="2"/><path d="M8.0 40.0 L108.0 58.0 M8.0 40.0 L108.0 94.0 M232.0 40.0 L108.0 58.0 M232.0 40.0 L108.0 94.0 M80.0 53.0 L232.0 40.0 M146.0 52.5 L8.0 40.0" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M108.0 58.0 L80.0 53.0 L80.0 78.9 L108.0 94.0 Z" fill="#E8F0FB" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><path d="M108.0 58.0 L146.0 52.5 L146.0 77.5 L108.0 94.0 Z" fill="#D5E2F5" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><path d="M108.0 58.0 L80.0 53.0 L116.7 49.8 L146.0 52.5 Z" fill="#fff" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><circle cx="8" cy="40" r="4" fill="#b3261e"/><circle cx="232" cy="40" r="4" fill="#b3261e"/></svg>'),  # true two-point perspective: receding edges run to the two vanishing points, verticals stay vertical
 }
 E = html.escape
 sections, groups = '', {}
