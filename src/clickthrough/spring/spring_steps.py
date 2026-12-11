@@ -49,8 +49,7 @@ for t, h in [
 
 # Set up the part
 P = "Set up the part"
-act(P, "scr_083512", "hover", box(2, 6, 118, 30), "Point at the <strong>SOLIDWORKS</strong> logo. The menus (File, View, Tools) slide out.",
-    info="Now open SolidWorks and follow along, one step at a time.", **T('Start a new part'))
+act(P, "scr_083512", "hover", box(2, 6, 118, 30), "Point at the <strong>SOLIDWORKS</strong> logo. The menus (File, View, Tools) slide out.", **T('Start a new part'))
 act(P, "scr_083519", "hover", box(198, 6, 220, 30), f"Point at {I('standard__new')}<strong>New</strong> on the toolbar.")
 act(P, "scr_083525", "click", box(198, 6, 220, 30), f"Click {I('standard__new')}<strong>New</strong>.")
 act(P, "scr_083528", "click", box(676, 346, 792, 506), "Click <strong>Part</strong>.")

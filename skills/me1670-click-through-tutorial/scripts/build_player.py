@@ -24,6 +24,9 @@ else:
     g = runpy.run_path(A.steps); S = g['S']; FIGALT = g.get('FIGALT', {})
 
 sys.path.insert(0, HERE); from grouping import group
+# Marty, Dec 11: the "Now open SolidWorks and follow along" note is gone from every tutorial, old sources included
+for _s in S:
+    if re.search(r'open SolidWorks and follow along', _s.get('info', '') or '', re.I): _s.pop('info')
 if A.titles:
     for row in json.load(open(A.titles)):
         pre, t, nth = (row + [0])[:3]
