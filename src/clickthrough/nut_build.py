@@ -285,3 +285,30 @@ split_plan(S, IMG, FIGALT, [('nut_plan1', 524), ('nut_plan2', 524), ('nut_plan3'
     ('<strong>9.</strong> Add the M54 × 3 thread.', 'Stage 9: the thread on the hub.'),
     ('<strong>Done.</strong> The finished preload nut, 6061-T6 aluminum, about 72 g.', 'The finished preload nut, 6061-T6 aluminum, about 72 grams.')], 'nut')
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 10 (Marty): the outer-edge measure as a real click-through (21_02_31 result, 21_02_34 hover, 21_02_41 click
+# with Diameter: 80mm in the status bar). Replaces the old cropped figure nut_f1_03_status.
+d = json.load(open(OUT + '/steps.json')); S, FIGALT = d['S'], d['FIGALT']
+for ts, key in (('21_02_31', 'nut_meas1'), ('21_02_34', 'nut_meas2'), ('21_02_41', 'nut_meas3')):
+    Image.open(f'/home/claude/ct/nut_extra/2026-12-10 {ts}-Greenshot.png').convert('RGB').crop((0, 0, 1920, 1040)).save(f'{IMG}/{key}.png', optimize=True)
+FIGALT['nut_meas1'] = 'The finished flange, a red disc 80 across and 8 thick, with Boss-Extrude1 at the bottom of the tree.'
+FIGALT['nut_meas2'] = 'The pointer on the outer edge of the flange, which is highlighted in orange with a Boss-Extrude1 tooltip.'
+FIGALT['nut_meas3'] = 'The outer edge selected, shown dotted blue, and the status bar at the bottom right reading Diameter: 80mm, Center: 0mm,0mm,8mm.'
+i = next(k for k, s in enumerate(S) if s.get('f') == 'nut_f1_03_status')
+o = S[i]; base = {k: v for k, v in o.items() if k in ('sec',)}
+S[i:i + 1] = [
+    dict(base, g_join=True, f='nut_meas1', kind='act', act='look', t=R(925, 555, 300), html='The flange: a disc 80 across and 8 thick.'),
+    dict(base, g_join=True, f='nut_meas2', kind='act', act='hover', t=R(1213, 560, 16), html='Hover over the <strong>outer edge</strong> of the flange. It turns orange.'),
+    dict(base, g_join=True, f='nut_meas3', kind='act', act='click', t=R(1213, 560, 16), html='Click it.'),
+    dict({k: v for k, v in o.items() if k not in ('f', 'kind', 'act', 't', 'html', 'n')}, g_join=True, f='nut_meas3', kind='act', act='look',
+         t=B(1434, 1014, 1668, 1033), html='The status bar shows <strong>Diameter: 80mm</strong>.')]
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 10 (Marty): the one-region exception card (concentric circles, nut_overlap_regions figure) belongs on 11.5,
+# where the second circle goes in, not on the extrude's green check.
+d = json.load(open(OUT + '/steps.json')); S, FIGALT = d['S'], d['FIGALT']
+src = next(k for k, s in enumerate(S) if s.get('hint', '').startswith('<strong>One enclosed region per sketch') or 'One enclosed region per sketch, with one exception' in plain_(s.get('hint', '')))
+dst = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Add a second circle on the origin'))
+assert 'hint' not in S[dst] and dst < src
+S[dst]['hint'] = S[src].pop('hint')
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
