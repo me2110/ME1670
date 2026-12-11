@@ -13,7 +13,23 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 5 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. Hole Wizard (Dec 4): the motor and bearing mounting holes in the plate, since the Pillow Block and 18.6a/b that taught it are gone. Moved up to follow the V-Block Assembly (Dec 4), so it lands before the 2/26 CAD submission it supports. The U-joint is dropped (Dec 4) |
 | 6 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
 | 7 | Tank | Drawing only | Draft and Shell |
-| 8 | Global Variables (Practice Problem 16.6) | Guided, inside the quiz | Global variables, linking dimensions to them, updating and re-measuring |
+
+## A1 pacing (Dec 6, Marty: settled for A1)
+
+| Week | Work | New ideas |
+|---|---|---|
+| 4 | V-Block series, all of it: V-Block, Yoke, Thumbscrew, V-Block Assembly, quiz A1 V-Block Series: Modeling and Assembly, Stack-Up page, Yoke Clearance Configurations, quiz A1 V-Block Series: Final Check. The two quizzes stay separate. The modeling is quick and the stack-up is a walkthrough, so it is one week's work. | Decomposing a part, relations, global variables, first mates, tolerance and clearance, configurations |
+| 5 | Water Bottle walkthrough (new): a bottle with SPI neck finish threads. Marty premakes the model with a named SPI finish (for example 28-400), so the thread pitch and the T, E and H dimensions come from the standard. | Revolve, Shell, swept thread on a helix, Cavity. Cavity (Marty, Dec 7) fills the bottle with water: a water body larger than the bottle's interior is cut by the bottle with the Cavity feature, leaving the water shaped to the inside. Its volume or mass gives the fill capacity. |
+| 6 | Gear Train | McMaster downloads, gear and slot mates, Hole Wizard |
+| 7 | Hex Key and Screw Bit (CAD and Embodiment week) | Revolve, polygon, chamfer, re-measure |
+| 8 | Tank, plus a CSWA practice assembly: Scissor Jack (new, Marty builds it). Then the A1 survey. | Draft and Shell unaided, CSWA-style assembly measurement |
+
+Open:
+- Tank repeats Shell after the bottle; it stays as drawing-only practice (Draft plus Shell unaided).
+
+Global Variables (Practice Problem 16.6) is dropped (Marty, Dec 7): the Yoke teaches global variables, so it is redundant.
+
+This supersedes the Dec 5 pacing below.
 
 Planning (Dec 5): the V-Block, Yoke and Thumbscrew are all quick and count as one exercise for pacing, though each keeps its own quiz. Proposed CSWA pacing: week 4 V-Block, Yoke and Thumbscrew; week 5 V-Block Assembly; week 6 Gear Train; week 7 Hex Key and Screw Bit (CAD and Embodiment week); week 8 Tank, then the A1 survey.
 
@@ -28,7 +44,7 @@ Changes Dec 4:
 - The Gear Train loses the U-joint, and with it the zipped flexible subassembly step.
 - The NEMA 17 Stepper moves to A2 as its first exercise.
 - The Chain Assembly and the Bearing Chase move to the start of A2 (Dec 4, second pass), so Accelerated students, who skip A1, get them too.
-- The Global Variables quiz closes the A1 modeling, ahead of the Stepper and Bearing Chase that open A2.
+- The Global Variables quiz closes the A1 modeling, ahead of the Stepper and Bearing Chase that open A2. (Dropped Dec 7.)
 - The Gear Train moves up to follow the V-Block Assembly and picks up Hole Wizard. SolidWorks Practice Problem 18.6a/b is dropped for now (Fall 2027 backlog), so Mirror has no A1 home.
 - Width mate is first taught on the V-Block Assembly.
 - The Bearing Chase answers the open circular pattern question for A1.
@@ -55,7 +71,9 @@ What Marty's models need so the measurement questions work:
 
 Answers come from Marty's files: Claude reads them with mass properties once the files arrive.
 
-## Global Variables exercise (Dec 4)
+## Global Variables exercise (Dec 4, dropped Dec 7)
+
+Dropped: the Yoke teaches global variables (YokeThickness linked with = and the Σ indicator), so this is redundant. Kept here for reference only.
 
 Based on SolidWorks Practice Problem 16.6 (Global Variables, Link Values, and Equations), with permission. Students open 16.6_START.sldprt, create three global variables that group the fillets (Fillet Set 1 = 4 mm, Set 2 = 7 mm, Set 3 = 11 mm), link each fillet's radius to its set, then update the sets to 3, 6 and 14 mm. One quiz with the walkthrough inside it:
 - The practice sheet prints the updated volume (1331331 mm³), so students use it as a self-check, not a graded answer.
