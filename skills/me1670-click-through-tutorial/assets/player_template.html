@@ -71,7 +71,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .prog .hov{position:absolute;top:0;height:7px;background:var(--pur);opacity:0;pointer-events:none}
 .prog:hover :is(i,.tk),.prog.drag :is(i,.tk),.prog:focus-visible :is(i,.tk){height:7px}
 .prog:hover .hov,.prog.drag .hov{opacity:.55}
-.ptip{position:absolute;z-index:9;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:6px;white-space:nowrap;max-width:min(420px,90%);overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .12s}
+.ptip{position:absolute;z-index:9;top:0;transform:translate(-50%,-100%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:6px;white-space:nowrap;max-width:min(420px,90%);overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .12s}
 .ptip.on{opacity:1}
 .stage{position:relative;height:max(200px,min(calc((100vw - 14px) * .5417),calc(100vh - 190px)));background:var(--fill);overflow:hidden;touch-action:manipulation;cursor:pointer}
 .fig{position:absolute;opacity:0;transition:opacity .28s ease;overflow:visible;pointer-events:none}
@@ -492,7 +492,7 @@ const gAt = e => { const r = prog.getBoundingClientRect(), u = Math.min(.9999, M
 function showTip(g, e) { const r = prog.getBoundingClientRect(), x = e.clientX - r.left;
   Object.assign($('progHov').style, {left: FIRST[g] / N * 100 + '%', width: (END(g) - FIRST[g]) / N * 100 + '%'});
   ptip.textContent = `Step ${g} of ${NG}: ${(S[FIRST[g]].gt || '').replace(/<[^>]+>/g, '')}`; ptip.classList.add('on');
-  const w = ptip.offsetWidth / 2; ptip.style.left = Math.max(w + 4, Math.min(r.width - w - 4, x)) + 'px'; ptip.style.top = '10px'; }
+  const w = ptip.offsetWidth / 2; ptip.style.left = Math.max(w + 4, Math.min(r.width - w - 4, x)) + 'px'; ptip.style.top = '-12px'; }   // above the bar, clear of the pointer (Marty, Dec 11)
 const hideTip = () => ptip.classList.remove('on');
 function goStep(g) { g = Math.max(1, Math.min(NG, g)); if (FIRST[g] != null && cur !== FIRST[g]) play(FIRST[g]); }
 prog.addEventListener('pointermove', e => showTip(gAt(e), e));
