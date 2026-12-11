@@ -23,3 +23,7 @@ Publish: `publish_site.py <work dir> <Pages checkout>`, commit on `spring-2027`,
 ## One action per card (Dec 9)
 
 Each card names one action, and the plate shows that action. A step that bundled several actions is split: the actions the plate does not show become text-only steps, and a standalone "Green check" points at the PropertyManager OK (`gcheck.py` finds it). The rewrites for each tutorial live in `<name>_fix1.py` (Rod End: `re_fix.py`), exec'd at the end of its build. `fixkit.py` holds the helpers. `bp.py <out>` rebuilds one player from `site.json`. `reshoot_list.md` lists the captures still needed.
+
+## Capture maps (Dec 11)
+
+`capture_maps/<Part>.md` lists every plate in a player, the steps that use it and its source file under Dropbox `ME1670 Spring 2027/`. Change a plate and its map row in the same commit. New build blocks read raws from `RAWD` (Dropbox), not from a work folder. Maps so far: Preload Nut.

@@ -312,3 +312,39 @@ dst = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Add a sec
 assert 'hint' not in S[dst] and dst < src
 S[dst]['hint'] = S[src].pop('hint')
 json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
+
+# Dec 11 (Marty): the units and material plates showed the finished part. Units and save now use the Piston Rod plates
+# (2026-11-21 17_14_00 and 17_14_18), and the material steps use his Dec 11 captures on an empty part
+# (08_21_34 right-click, 08_21_39 menu, 08_22_00 search, 08_22_06 6061 Alloy selected; 08_21_31 is a spare).
+# All raws are in Dropbox QS Coilover/Rebuild/claude. Source of every plate: src/clickthrough/capture_maps/PreloadNut.md.
+d = json.load(open(OUT + '/steps.json')); S, FIGALT = d['S'], d['FIGALT']
+for ts, key in (('2026-11-21 17_14_00', 'scr_171400'), ('2026-11-21 17_14_18', 'scr_171418'),
+                ('2026-12-11 08_21_34', 'nut_scr_1211082134'), ('2026-12-11 08_21_39', 'nut_scr_1211082139'),
+                ('2026-12-11 08_22_00', 'nut_scr_1211082200'), ('2026-12-11 08_22_06', 'nut_scr_1211082206')):
+    Image.open(f'{RAWD}{ts}-Greenshot.png').convert('RGB').crop((0, 0, 1920, 1040)).save(f'{IMG}/{key}.png', optimize=True)
+SAVEI = '<img class="ic" src="img/swi_standard__save.png" alt="" width="20" height="20">'
+i = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Check the units at the bottom right'))
+j = next(k for k, s in enumerate(S) if plain_(s['html']).startswith('Save as PreloadNut'))
+sec = S[i]['sec']
+def C(f, act, t, html, key=None, **kw):
+    d = dict(sec=sec, f=f, kind='act', act=act, t=t, html=html, **kw)
+    if key: d['key'] = key
+    return d
+S[i:j + 1] = [
+    C('scr_171400', 'click', B(1696, 929, 1916, 952), 'Click the <strong>unit selector</strong> at the bottom right of the status bar. It should already say <strong>MMGS</strong> (millimeter, gram, second). If not, pick it.', g_new=True, gt='Check the units and save'),
+    C('scr_171418', 'type', B(762, 822, 1858, 848), 'Press <strong>Ctrl+S</strong>. Type <strong>PreloadNut</strong> as the <strong>File name</strong>. Use the same folder as your other coilover parts.', 'Ctrl+S, type', p=[940, 835], kp=[1060, 804]),
+    C('scr_171418', 'click', B(1656, 980, 1748, 1006), f'Click {SAVEI}<strong>Save</strong>.'),
+    C('nut_scr_1211082134', 'rclick', B(26, 306, 183, 323), 'Right-click <strong>Material</strong> in the tree.', 'Right-click', p=[100, 314], kp=[122, 470], g_new=True, gt='Set the material'),
+    C('nut_scr_1211082139', 'click', B(142, 327, 354, 346), f'Click {EM}<strong>Edit Material</strong>.'),
+    C('nut_scr_1211082200', 'type', B(284, 252, 584, 274), 'Search <strong>6061</strong>.', 'Type 6061'),
+    C('nut_scr_1211082200', 'click', B(355, 343, 437, 361), 'Pick <strong>6061 Alloy</strong>.', tip='It is under Aluminium Alloys. Pick plain <strong>6061 Alloy</strong>, not the -O, -T4 or -T6 (SS) entries.'),
+    C('nut_scr_1211082206', 'click', B(882, 782, 932, 801), 'Click <strong>Apply</strong>.', info='The tree now shows <strong>6061 Alloy</strong> in place of Material &lt;not specified&gt;.'),
+    C('nut_scr_1211082206', 'click', B(947, 782, 997, 801), 'Click <strong>Close</strong>.')]
+FIGALT.update({
+    'scr_171400': 'Status bar unit menu open with MMGS checked.',
+    'scr_171418': 'Save As dialog with the File name box.',
+    'nut_scr_1211082134': 'Empty part with Material <not specified> highlighted in the tree.',
+    'nut_scr_1211082139': 'Right-click menu on Material, Edit Material at the top.',
+    'nut_scr_1211082200': 'Material dialog with 6061 typed in the search box and the Aluminium Alloys results listed.',
+    'nut_scr_1211082206': 'Material dialog with 6061 Alloy selected and its properties shown.'})
+json.dump({'S': S, 'FIGALT': FIGALT}, open(OUT + '/steps.json', 'w'), indent=1, ensure_ascii=False)
