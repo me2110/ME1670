@@ -37,6 +37,13 @@ Known drift in v3 is listed in `ME1670_v4_Plan.md`. Build Notes items 25 to 27 w
 - `steps/s21_clickthrough_pages.py`: the new SolidWorks tutorials become click-through players hosted on GitHub Pages (me2110/me1670-tutorials, branch spring-2027): A1 V-Block, QS Coilover 1: Piston Rod, QS Coilover 3: Cylinder Body, QS Coilover: Spring Seat, Rod End and Assembly. Each page keeps its title and module item, and its body becomes an iframe to the hosted player plus an "Open the tutorial in its own tab" link. One click per step on full-window screenshots, a magnifier on small targets, and notes (hints, Dos and Don'ts figures, checks) as cards. Preload Nut keeps its v4 page until its captures are redone. Player sources in `clickthrough/`, player template and spec in `skills/me1670-click-through-tutorial`. Hosting is v4 plan decision 7.
 - `rectangular_hole_pattern.png` and `bolt_circle_pattern.png` (s18) were missing from `build-figures/`. Both were regenerated from `drawing_bp/figs_hole_patterns.py` and added on Dec 7.
 
+## v7 (next build), Dec 11
+
+- `steps/s23_qs_spring_page.py` (merged in PR #39): **QS Coilover: Spring** joins the Quick Start after the Rod End and before the Assembly, with a view requirement. The page is an iframe to the hosted player at `qs-coilover/spring/` (37 steps, 153 sub-steps, rebuilt from Marty's Dec 11 captures) plus an "Open the tutorial in its own tab" link. `s21` skips it because its site.json entry carries `canvas: s23`.
+- Click-through players: the "Now open SolidWorks and follow along" note is dropped from every tutorial (spec and `build_player.py`). The hosted players lose it as each one is rebuilt and pushed to `me2110/me1670-tutorials` `spring-2027`; Canvas shows whatever is live there, so no package step is needed.
+- Test build Dec 11 from main at 575ddde against `mj151-sandbox-20261118-export_v3live.imscc` with `Canvas Build/build-figures/`: verify passed (172 XML files, 267 documents, 910 images), 397 MB. Quick Start order: Piston Rod, Preload Nut, Cylinder Body, Spring Seat, Rod End, Spring, Assembly, QS Completion. Not imported.
+- Still open for the semester archive: spec Section 15 says the full-course package copies the current players into `web_resources/`. No step does that yet, so the package depends on the Pages site.
+
 ## v5 (Dec 4, 2026)
 
 Package: `Canvas Exports/ME1670_Spring2027_build_v5.imscc` (394 MB, sha256 f63626487ca59c68...), built from main at cba798f against `mj151-sandbox-20261118-export_v3live.imscc`. Figure dir: `Canvas Build/build-figures/` (13 PNGs: the two spline figures, taken unchanged from the v4 package, and the 11 Individual Project figures). Verify passed. Not yet imported.
