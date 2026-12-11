@@ -207,6 +207,7 @@
    "url": "cswa/",
    "icon": "matrix",
    "meta": "Study guide",
+   "section": "Reference",
    "blurb": "Every CSWA exam topic against the tutorials that teach it. Click a dot to open the tutorial, or filter to the skills you still need to practice elsewhere."
   },
   {
