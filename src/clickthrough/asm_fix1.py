@@ -76,3 +76,19 @@ split_plan(S, IMG, FIGALT, [('qsasm_asm_phase2_place', 420), ('qsasm_asm_phase2_
     ('<strong>10.</strong> Spring Sketch1 Concentric to the rod.', 'Step 10, mate: the spring around the rod, Concentric.'),
     ('<strong>11.</strong> Two Tangent mates, the spring flats to the seats.', 'Step 11, mate: the spring ends Tangent to the nut and the spring seat.'),
     ('<strong>Done.</strong> 6 parts, 2454.7 g.', 'The finished coilover assembly, 6 parts, 2454.7 grams.')], 'asm')
+
+# Dec 10 (Marty): Screw mate card on its first use, and two assembly Dos and Don'ts cards at the end.
+from dd_cards import card as _card
+def _at(pred): return next(k for k, s in enumerate(S) if pred(s))
+_p = lambda s: _pl(s.get('html', ''))
+_i = _at(lambda s: s.get('sec', '').startswith('Step 8 of 12') and _p(s).startswith('Green check'))
+S[_i]['pro'] = (ic('swi_mates__screw') + '<strong>New mate: Screw.</strong> What it does and what it removes. More in Introduction to Mates.'
+                + _card(IMG, 'qsasm_mates_screw'))
+_i = _at(lambda s: _p(s).startswith('The assembly is done.'))
+S[_i]['pro'] = ('<strong>Mate to something stable.</strong> Every link in a long chain of mates adds the errors of the parts before it. '
+                'Where you can, mate a part to the fixed part or to a part that cannot move, not just to the last part you added. '
+                'This is item 6 in SolidWorks Assembly Dos and Don\'ts.' + _card(IMG, 'asm_mate_chain'))
+_i = _at(lambda s: _p(s).startswith('Uncompressed. The coilover is at its longest.'))
+S[_i]['pro'] = ('<strong>Test it before you trust it.</strong> An assembly can look right in one position and collide in another. '
+                'Stepping through Preloaded, Compressed and Uncompressed is that test. This is item 16 in SolidWorks Assembly Dos and Don\'ts.'
+                + _card(IMG, 'asm_motion_test'))

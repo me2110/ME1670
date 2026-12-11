@@ -168,3 +168,17 @@ _i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_mmgs_set' and 'tip' in
 _t = S[_i].pop('tip')
 _j = next(k for k, s in enumerate(S) if s.get('f') == 'yk_mmgs_set' and 'MMGS</strong> (millimeter' in s.get('html', ''))
 S[_j]['info'] = _t
+
+# Dec 10 (Marty): more Dos and Don'ts cards. Overshoot on the top tab, modifiers last on the fillets, flex test at the end.
+from dd_cards import card as _card
+def _at(pred): return next(k for k, s in enumerate(S) if pred(s))
+_p = lambda s: _pl(s.get('html', ''))
+_i = _at(lambda s: _p(s).startswith('The bottom line drops onto the top of the bore.'))
+S[_i]['pro'] += (' The tab reaches down through the ring, so it overlaps the ring and merges into one body. A boss that only touches another body can come out as two bodies. '
+                 'This is item 17 in SolidWorks Part Modeling Dos and Don\'ts, Overshoot, don\'t just touch.' + _card(IMG, 'pm_overshoot_boss'))
+_i = _at(lambda s: _p(s).startswith('Items To Fillet lists four edges.'))
+S[_i]['pro'] = ('<strong>Fillets go last, and nothing is located from them.</strong> The tapped hole next is placed from the origin, not from a fillet edge, '
+                'so changing a fillet radius never moves it. This is item 20 in SolidWorks Part Modeling Dos and Don\'ts.' + _card(IMG, 'pm_modifier_reference'))
+_i = _at(lambda s: s.get('pro', '').startswith('<strong>Next, check your model.</strong>'))
+S[_i]['pro'] += (' Flex test it first. Change YokeThickness to 25, rebuild, and look. Every feature should follow, and the tapped hole should stay centered on the tab. Then set it back to 20. '
+                 'This is item 23 in SolidWorks Part Modeling Dos and Don\'ts.' + _card(IMG, 'pm_flex_test'))

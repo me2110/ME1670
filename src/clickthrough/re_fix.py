@@ -262,3 +262,13 @@ shutil.copy('/home/claude/ct/re_reshoot/pm_drag_blue.png', f'{IMG}/pm_drag_blue.
 _i = next(k for k, s in enumerate(S) if plain(s['html']).startswith('The circle turns black'))
 S[_i]['tip'] = ("<strong>In case it didn't work</strong> Still blue lines? Drag a blue line or point to see which way it can still move, then add the dimension or relation that stops it."
     '<details class="tipd"><summary>Show the figure</summary><img class="tipfig" src="img/pm_drag_blue.png" alt="Two panels. 1, a rectangle on the origin with a height of 20, its right, top and bottom lines blue, a dashed copy stretched to the right, and a green arrow labeled Drag on the right edge, status Under Defined. 2, the same rectangle with a width of 40 added, all black, status Fully Defined."></details>')
+
+# Dec 10 (Marty): Dos and Don'ts cards. One sketch per feature on the three revolves, modifiers last on the fillets.
+from dd_cards import card as _card
+_i = next(k for k, s in enumerate(S) if plain(s.get('html', '')).startswith('Ball, neck and flange: three revolves.'))
+S[_i]['pro'] = ('<strong>One sketch per feature.</strong> Each revolve has its own simple sketch, so you can change the ball without touching the neck or the flange. '
+                'This is item 19 in SolidWorks Part Modeling Dos and Don\'ts.' + _card(IMG, 'pm_one_sketch_per_feature'))
+_i = next(k for k, s in enumerate(S) if plain(s.get('html', '')).startswith('These fillets fill inside corners'))
+S[_i]['pro'] = ('<strong>Fillets go late, and nothing is located from them.</strong> The grooves and the rod hole come next. Place them from the faces and the axis, '
+                'never from a fillet edge, so a new fillet radius cannot move them. This is item 20 in SolidWorks Part Modeling Dos and Don\'ts.'
+                + _card(IMG, 'pm_modifier_reference'))

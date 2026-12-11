@@ -13,7 +13,7 @@ def glyph(x,y,kind,col,struck=False):
         arrow(*pts[0],math.atan2(pts[0][1]-pts[2][1],pts[0][0]-pts[2][0]),col,12,6)
     if struck: line(x-34,y+16,x+34,y-16,"#8a9099",3)
 
-def dof_strip(x0,y0,states,labels=None,colors=None,count=None):
+def dof_strip(x0,y0,states,labels=None,colors=None,count=None,status=None):
     """states: six bools in the order slide X,Y,Z then turn X,Y,Z. True means removed."""
     n=sum(states) if count is None else count
     text(x0,y0,"What it removes",20,INK,anchor="start",weight="bold")
@@ -32,9 +32,9 @@ def dof_strip(x0,y0,states,labels=None,colors=None,count=None):
         else: rect(x,y,tw_,th_,"white",col,2.4,6)
         text(x+tw_/2,y+24,nm,16,"#7d848d" if rm else col,weight="bold")
         glyph(x+tw_/2,y+52,"slide" if i<3 else "turn","#a4abb3" if rm else col,struck=rm)
-        text(x+tw_/2,y+th_-8,"removed" if rm else "free",15,"#6b727b" if rm else INK,weight="bold" if rm else "normal")
+        text(x+tw_/2,y+th_-8,(status[i] if status else ("removed" if rm else "free")),15,"#6b727b" if rm else INK,weight="bold" if rm else "normal")
 
-def card(fname,name,tagline,states,before,after,uses,labels=None,colors=None,count=None,H=760,after_note=None,sel_note=None,legend=True):
+def card(fname,name,tagline,states,before,after,uses,labels=None,colors=None,count=None,H=760,after_note=None,sel_note=None,legend=True,status=None):
     start(H)
     render.setview((0.75,0.55,1.0))
     title(name,tagline)
@@ -46,7 +46,7 @@ def card(fname,name,tagline,states,before,after,uses,labels=None,colors=None,cou
     if after_note: text(530,424,after_note,16,GREY,anchor="start",style="italic")
     if legend:
         x=40; x=chip(x,438,SEL_M,"selection on the moving part"); chip(x,438,SEL_F,"selection on the fixed part")
-    dof_strip(880,128,states,labels,colors,count)
+    dof_strip(880,128,states,labels,colors,count,status)
     line(30,462,W-30,462,LGREY,1.2)
     text(40,498,"Common uses",22,INK,anchor="start",weight="bold")
     xs=[240,670,1100]

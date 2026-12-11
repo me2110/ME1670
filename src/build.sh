@@ -9,6 +9,7 @@
 #   and a1_vblock_figures.zip plus VBlock_, Yoke_ and Thumbscrew_Multiview.pdf (s17, src/a1_vblock/pages)
 #   and qsasm_a08_menu/dialog/zip.png, qsasm_a05_axes2.png, qsasm_asm_edge_face.png (s19, asm_page_bundle.py)
 #   and asm_edge_face.png (s20, dd_figkit/figs_edge.py)
+#   and mates_screw.png (s22, mates_intro/cards_d.py)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
 BASE="$1"; FIGS="$2"; OUT="$(realpath -m "$3")"

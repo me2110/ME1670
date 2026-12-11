@@ -142,6 +142,18 @@ Notes pop up as their own step, right after the step they belong to (Marty, Dec 
 
 A Dos and Don'ts figure that explains a step goes in that step's note as `<img class="tipfig">` with its alt text.
 
+### Card proposal on the first draft (Marty, Dec 10)
+
+Every first draft comes with a short card proposal for Marty, before the review artifact is published. Go through the steps and, for each idea the tutorial uses, check the existing figures:
+
+- **SolidWorks Part Modeling Dos and Don'ts** (items 1 to 26, `src/SW_Part_Modeling_Dos_Donts_DRAFT.md`, figures in Canvas `ME1670 Dos and Donts/images/pm_*`).
+- **SolidWorks Assembly Dos and Don'ts** (`src/SW_Assembly_Dos_Donts_DRAFT.md`, figures `asm_*`).
+- **Mate cards** (`src/mates_intro`, one per mate, `mates_<name>.png`). Every mate gets its card on its first use in the series, as a Pro tip "New mate: <Name>" with the mate icon, on that mate's green check.
+- **Engineering Drawing Best Practices** figures (`src/drawing_bp/figlib.py` and the Canvas page) for drawing tutorials, on the step where the student places that view, dimension or note.
+- Concept figures already on the series pages (dd_figkit, the page bundles).
+
+List each proposal as step, card, note type and one line on why, and say which items you left out and why (too early for this level, not used in the part). Add what Marty approves as a Pro tip or Hint with a Show the figure block (`<details class="tipd">`), using the alt text from the live Canvas page. Say which item it is ("This is item 17 in SolidWorks Part Modeling Dos and Don'ts"). Keep it to the ideas the step actually uses, and no more than one card per step. When an idea has no figure yet, say so in the proposal instead of drawing one.
+
 ## 11. Explainer figures
 
 - **Build plan:** the stacked stage overview (Style Guide Section 4), Python vector, at 2x, one stage per row so it splits into sub-steps (Section 4). A plan that changes with the model is redrawn from its script (Rod End: `src/rodend_fig_plan.py`, one panel per stage).
