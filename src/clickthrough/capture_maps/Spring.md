@@ -6,7 +6,7 @@ Every screenshot lives under Dropbox `ME1670 Spring 2027/` (Marty's PC: `C:\User
 
 Rules
 - A screen plate is the raw 1920 x 1080 Greenshot cropped to the top 1920 x 1040 (taskbar removed). No marks are drawn into plates.
-- `scr_HHMMSS` comes from `2026-12-11 HH_MM_SS-Greenshot.png` (Dec 11 session, 08:35 to 08:56, dark theme). It replaces the Nov 30 set in `QS_Coilover_Spring_CaptureMap.md`.
+- `scr_HHMMSS` comes from `2026-12-11 HH_MM_SS-Greenshot.png` (Dec 11 session, 08:35 to 08:56, plus the 09:29 reshoot, dark theme). It replaces the Nov 30 set in `QS_Coilover_Spring_CaptureMap.md`.
 - Update this map in the same commit as any plate change.
 
 | Plate | Steps | Source (under ME1670 Spring 2027/) |
@@ -92,7 +92,8 @@ Rules
 | scr_085202 | 23.4 | QS Coilover/Rebuild/claude/2026-12-11 08_52_02-Greenshot.png |
 | scr_085203 | 23.5 | QS Coilover/Rebuild/claude/2026-12-11 08_52_03-Greenshot.png |
 | scr_085208 | 24.1, 24.2 | QS Coilover/Rebuild/claude/2026-12-11 08_52_08-Greenshot.png |
-| scr_085216 | 24.3, 24.4, 24.5 | QS Coilover/Rebuild/claude/2026-12-11 08_52_16-Greenshot.png |
+| scr_085216 | 24.3, 24.4 | QS Coilover/Rebuild/claude/2026-12-11 08_52_16-Greenshot.png |
+| scr_092937 | 24.5, 24.6 | QS Coilover/Rebuild/claude/2026-12-11 09_29_37-Greenshot.png (reshoot, Revolve2 preview at 140°) |
 | scr_085226 | 25.1 | QS Coilover/Rebuild/claude/2026-12-11 08_52_26-Greenshot.png |
 | scr_085258 | 25.2 | QS Coilover/Rebuild/claude/2026-12-11 08_52_58-Greenshot.png |
 | sp_feat4 | 26.1 | generated figure (spring_stages.py, spring_ct_figs.py) |

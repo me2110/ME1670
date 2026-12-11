@@ -144,7 +144,7 @@ act(F, "scr_084902", "click", CONVERT, f"Click {I('sketch__convert_entities')}<s
 act(F, "scr_084913", "click", PM_OK, f"Click the green check {OK}.")
 act(F, "scr_084935", "click", LINE, f"Click {I('sketch__line')}<strong>Line</strong>.", **T('Draw the axis of revolution'))
 act(F, "scr_084935", "click", box(36, 450, 140, 466), "Check <strong>For construction</strong>, so the line is a centerline.")
-act(F, "scr_084935", "click", ring(522, 622, 14), "Click the <strong>origin</strong>.")
+act(F, "scr_084935", "click", ring(522, 638, 14), "Click the <strong>origin</strong>.")
 act(F, "scr_084945", "click", ring(324, 638, 12), "Move left along X and click. The centerline lies on the axis of the coil.")
 act(F, "scr_084946", "click", ring(380, 638, 12), "Click the free end of the centerline.")
 act(F, "scr_084947", "drag", ring(300, 638, 12), "Drag it. Its length does not matter, only that it lies on the axis.", key="Drag", arc=[380, 638, 300, 638, 0.8], kp=[340, 560])
@@ -175,7 +175,8 @@ act(F, "scr_085208", "click", FEAT_TAB, "Click the <strong>Features</strong> tab
 act(F, "scr_085208", "click", REVOLVE, f"Click {I('features__revolved_boss_base')}<strong>Revolved Boss/Base</strong>.")
 act(F, "scr_085216", "look", box(40, 285, 212, 301), "Axis of Revolution already reads <strong>Line2</strong>, the only centerline in the sketch.")
 act(F, "scr_085216", "type", box(40, 379, 195, 395), "Direction 1, Blind: type <strong>140</strong>.", key="Type 140", kp=[330, 420])
-act(F, "scr_085216", "click", PM_OK, f"Click the green check {OK}.")
+act(F, "scr_092937", "look", box(1480, 370, 1660, 750), "The yellow preview wraps 140° of wire at the far end.")
+act(F, "scr_092937", "click", PM_OK, f"Click the green check {OK}.")
 act(F, "scr_085226", "type", box(700, 240, 1900, 1030), "Press <strong>F</strong> to fit the whole spring in the window.", key="F", kp=[1300, 200], nocur=1, **T('Fit and check the spring'))
 act(F, "scr_085258", "look", box(320, 240, 1880, 840), "Both flats are on. The spring is done in one length, 280.")
 
