@@ -4,10 +4,10 @@ rod_ui_s1..3 are full-screen captures from Dec 9 cropped the same way; everythin
 from tutkit import S, FIGALT, ex, act, panel, I, OK
 
 # Dec 10 (Marty): the build plan as one step, one stage per sub-step (rows of rod_stages_overview, 400 px each)
-ex("Build plan", "rod_plan_s1", "<strong>1.</strong> Sketch a Ø15 circle on the Front Plane.", gt="The build plan", g_new=True)
-ex("Build plan", "rod_plan_s2", "<strong>2.</strong> Extrude it 208.", g_join=True)
-ex("Build plan", "rod_plan_s3", "<strong>3.</strong> Chamfer both ends 1 × 45°.", g_join=True)
-ex("Build plan", "rod_plan_s4", "<strong>Done.</strong> The finished rod in AISI 4130 steel. Next, read the drawing.", g_join=True)
+ex("Build plan", "rod_plan_s1", "", gt="The build plan", g_new=True)
+ex("Build plan", "rod_plan_s2", "", g_join=True)
+ex("Build plan", "rod_plan_s3", "", g_join=True)
+ex("Build plan", "rod_plan_s4", "", g_join=True)
 ex("Read the drawing", "rod_dwg_full", "This is the <strong>piston rod</strong>, the long shaft of the strut. One end threads onto the rod end and the shaft slides through the Ø15 bore of the cylinder. As a model it is the simplest part in the series, a Ø15 cylinder 208 long with a 1 × 45° chamfer on each end, so it is also where you learn the SolidWorks basics. Before you open SolidWorks, read the drawing. Same conventions as <strong>HD Orthographic &amp; Isometric Views</strong>: the views line up, and each line type means one thing.")
 act("Read the drawing", "rod_dwg_full", "look", {"box": [100, 40, 793, 200]}, "<strong>Notes</strong>: rules for the whole part. Units, material, finish, thread, burrs.", n=1, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [1200, 20, 1773, 380]}, "<strong>Isometric view</strong>: a 3D picture of the rod. Shape only, no dimensions.", n=2, fit=1, nocur=1)

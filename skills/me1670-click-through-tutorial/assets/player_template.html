@@ -356,7 +356,7 @@ function setText(i) {
   const st = S[i];
   stage.style.height = st.aspect ? Math.max(260, Math.min(stage.clientWidth / eval(st.aspect), innerHeight - 190)) + 'px' : '';
   $('num').textContent = `${st.g}/${NG}`;
-  $('txt').innerHTML = (st.kind === 'note' || CNT[st.g] < 2 ? '' : `<span class="ss">${subOf(st)}</span>`) + st.html;
+  $('txt').innerHTML = (st.kind === 'note' || CNT[st.g] < 2 ? '' : `<span class="ss">${subOf(st)}</span>`) + (st.html || (st.gt ? `<strong>${st.gt}</strong>` : ''));   // a figure that labels itself shows only the step title
   if (st.kind === 'note') { const d = document.createElement('div'); d.innerHTML = st.card; $('live').textContent = d.textContent; }
   $('notes').innerHTML = notesHtml(st);
   $('secName').textContent = st.sec;
