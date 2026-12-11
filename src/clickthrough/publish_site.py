@@ -33,6 +33,11 @@ BF = os.path.join(os.path.dirname(HERE), 'basic_features', 'index.html')
 os.makedirs(os.path.join(dest, 'basic-features'), exist_ok=True)
 shutil.copy(BF, os.path.join(dest, 'basic-features', 'index.html'))
 
+# Certification study matrices (src/cert_matrix/, one data file per exam) ride along too.
+import subprocess, glob
+for exam in sorted(glob.glob(os.path.join(os.path.dirname(HERE), 'cert_matrix', '*.json'))):
+    subprocess.run([sys.executable, os.path.join(os.path.dirname(HERE), 'cert_matrix', 'build_matrix.py'), exam, dest], check=True)
+
 
 
 def player_steps(path):
@@ -54,6 +59,14 @@ def thumb(t):
 
 
 ICON = {  # small line drawings for the practice tools, in the house colors
+    'matrix': ('<svg viewBox="0 0 240 140" aria-hidden="true"><rect x="40" y="22" width="160" height="96" rx="6" fill="#fff" stroke="#9AA2AD" stroke-width="1.5"/>'
+               + ''.join(f'<line x1="40" y1="{y}" x2="200" y2="{y}" stroke="#E3E6EA" stroke-width="1.5"/>' for y in (46, 70, 94))
+               + '<line x1="96" y1="22" x2="96" y2="118" stroke="#E3E6EA" stroke-width="1.5"/>'
+               + '<rect x="52" y="30" width="34" height="8" rx="2" fill="#5E6773"/><rect x="52" y="54" width="28" height="8" rx="2" fill="#9AA2AD"/>'
+               + '<rect x="52" y="78" width="32" height="8" rx="2" fill="#9AA2AD"/><rect x="52" y="102" width="24" height="8" rx="2" fill="#9AA2AD"/>'
+               + '<circle cx="116" cy="58" r="7" fill="#1E2329"/><circle cx="144" cy="58" r="7" fill="#fff" stroke="#1E2329" stroke-width="2.5"/><path d="M144 51 a7 7 0 0 0 0 14 z" fill="#1E2329"/>'
+               + '<circle cx="172" cy="82" r="7" fill="#1E2329"/><circle cx="116" cy="82" r="7" fill="#fff" stroke="#9AA2AD" stroke-width="2"/>'
+               + '<rect x="108" y="100" width="72" height="12" rx="6" fill="#FFF4DC"/></svg>'),  # skill rows, tutorial columns, the three dot levels
     'stack': '<svg viewBox="0 0 240 140" aria-hidden="true"><line x1="20" y1="96" x2="220" y2="96" stroke="#9AA2AD" stroke-width="2"/>'
              + ''.join(f'<line x1="{x}" y1="90" x2="{x}" y2="102" stroke="#9AA2AD" stroke-width="2"/>' for x in range(20, 221, 25))
              + '<rect x="58" y="52" width="70" height="26" rx="3" fill="#E8F0FB" stroke="#1f5fbf" stroke-width="2.5"/>'
