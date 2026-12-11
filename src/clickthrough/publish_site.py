@@ -109,7 +109,7 @@ footer{{margin-top:56px;padding-top:18px;padding-bottom:40px;border-top:1px soli
 @media (prefers-reduced-motion:reduce){{.card{{transition:none}}.card:hover{{transform:none}}}}
 </style></head>
 <body>
-<header><p class="kicker">ME1670 · Georgia Tech</p><h1>SolidWorks tutorials</h1>
+<header><p class="kicker">ME1670 · Marty Jacobson</p><h1>SolidWorks tutorials</h1>
 <p class="lede">Click-through tutorials for Introduction to Engineering Graphics and Design. Each one walks a part or assembly one click at a time, with the real SolidWorks window. Open them from the course in Canvas, or start here.</p></header>
 <main>{sections}</main>
 <footer>ME1670 Introduction to Engineering Graphics and Design, George W. Woodruff School of Mechanical Engineering, Georgia Tech.</footer>
