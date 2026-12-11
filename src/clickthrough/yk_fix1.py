@@ -149,7 +149,7 @@ S[_i:_i + 1] = [
 
 # Dec 10 (Marty): restore the Dos and Don'ts figures the conversion dropped (v4 Yoke page): Start Simple
 # (yk_concept) and item 5 Keep sketches stupid simple (pm_simple_kernel) on Read the drawing; item on global
-# variable links (pm_global_link) on the Add global variable step.
+# variable links (pm_global_link) on the Add global variable step. Dec 10 (Marty): yk_concept only on Start simple, both was too much.
 for _n in ('yk_concept', 'pm_simple_kernel', 'pm_global_link'): shutil.copy(f'/home/claude/ct/yk_extra/{_n}.png', f'{IMG}/{_n}.png')
 def _fig(n, alt, open_=False): return f'<details class="tipd"{" open" if open_ else ""}><summary>Show the figure</summary><img class="tipfig" src="img/{n}.png" alt="{alt}"></details>'
 _A1 = ('Two ways to start. Left, marked avoid with a red X: brute force sketching, the whole front view in one sketch as drawn, one sketch with 20 lines and arcs, 9 dimensions and about 30 relations, labeled bad practice, slower, breaks models, because one wrong relation breaks the sketch and every feature after it. Right, marked preferred with a green check: start with one circle, 1 dimension, fully defined after one click and one value, labeled fast, easy to fix, changes cleanly, then one simple shape per feature, each with one or two dimensions.')
@@ -159,7 +159,7 @@ _i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_dwg_full' and 'stupid 
 S[_i]['html'] += ' The crossed centerlines on the front view meet at the center of R36 and R24. That point is the origin, and the R36 circle holds most of the material. Start there.'
 S[_i].pop('info')
 S[_i]['pro'] = ('<strong>Start simple.</strong> A sketch is the first link in the chain. When a big sketch breaks, its feature fails, and every feature built on it fails too. '
-    'This is item 5 in SolidWorks Part Modeling Dos and Don\'ts, Keep sketches stupid simple.' + _fig('yk_concept', _A1) + _fig('pm_simple_kernel', _A2))
+    'This is item 5 in SolidWorks Part Modeling Dos and Don\'ts, Keep sketches stupid simple.' + _fig('yk_concept', _A1))
 _i = next(k for k, s in enumerate(S) if 'only as reliable as its links' in s.get('hint', ''))
 S[_i]['hint'] += _fig('pm_global_link', _A3)
 
