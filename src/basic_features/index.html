@@ -73,6 +73,7 @@ html:fullscreen .wrap{max-width:none}
 .cell{position:absolute;font-size:12.5px;color:#5E6773;padding:8px 12px}
 .vl,.hl{position:absolute;background:#E3E6EA}
 .inset{position:absolute;right:12px;top:12px;background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:8px 0 8px;font-size:12.5px;color:#5E6773;text-align:center}.inset div{font-weight:600;color:#1E2329}.inset svg{display:block}.inset small{font-size:12px;font-variant-numeric:tabular-nums}
+.intro{position:absolute;left:28px;top:18px;pointer-events:none;max-width:60%}.intro b{display:block;font-size:clamp(34px,5.6vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.01em;color:#1E2329}.intro span{display:block;margin-top:4px;font-size:clamp(14px,1.7vw,20px);color:#5E6773}
 .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#7B3FBF;color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
 .prog{display:flex;gap:3px;padding:10px 12px 0}
 .prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
@@ -297,7 +298,7 @@ const EX=(()=>{const L=50;
     if(id==='ortho'){d.mode='ortho';prismBody(d,'ex2',S2,S2,[],L,L);
       d.marks=[{v:'front',p:[6.5,-6.5,L],n:1},{v:'top',p:[0,10,L/2],n:2},{v:'right',p:[10,0,L/2],n:2}];}
   }
-  return {name:'Extrude',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+  return {name:'Extrude',tag:'A sketch pushed out along its normal',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
     tree:[['Front Plane','plane',null,'plane'],['Boss-Extrude1','sketch','solid','boss'],['Cut-Extrude1','cut1s','cut1','cut'],['Cut-Extrude2','cut2s','cut2','cut']],
     ideas:['Sketch on a plane or a flat face. The feature grows along the sketch normal.','The cross section never changes along the extrusion direction.','A boss adds material and a cut removes it. One feature can never do both, so each gets its own sketch.','Cut sketches overshoot the edge so the cut clears it cleanly.','Complex profiles, like 80/20 extrusion, come from a plain boss plus a few cuts.']};
 })();
@@ -365,7 +366,7 @@ const RV=(()=>{
     if(id==='ortho'){d.mode='ortho';latheBody(d,'rv2',null,P2,[],TAU);
       d.marks=[{v:'right',p:[25,0,0],n:1},{v:'top',p:[-19,0,0],n:2},{v:'front',p:[-19,2.5,0],n:3}];}
   }
-  return {name:'Revolve',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+  return {name:'Revolve',tag:'A sketch spun around an axis',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
     tree:[['Front Plane','plane',null,'plane'],['Revolve1','sketch','solid','rev'],['Cut-Revolve1','cut1s','cut1','rcut'],['Cut-Revolve2','cut2s','cut2','rcut']],
     ideas:['The profile sits on one side of a centerline, the axis of revolution.','Revolve any angle up to 360°. A partial revolve leaves flat faces where it starts and stops.','The part is symmetric about its axis. The end view is concentric circles and the side views match.','Revolved cuts remove material the same way, with their own sketch and axis.','Dimension revolve profiles as diameters to the centerline, so the numbers match the drawing and the caliper.']};
 })();
@@ -401,7 +402,7 @@ const FI=(()=>{const L=60;
       d.labels.push({p:[-2,11,L],t:'Fillet1  R'+rr.toFixed(1)+', adds material',k:'ft',dx:-110,dy:-12});}
     if(id==='ortho'){d.mode='ortho';d.marks=[{v:'front',p:[2+rr*.3,-11+rr*.3,L],n:1},{v:'top',p:[9,15,L/2],n:2},{v:'right',p:[15,6,L/2],n:2}];}
     d.vals={rr,rt};}
-  return {name:'Fillet',beats,pose,rulesTitle:'What you select',
+  return {name:'Fillet',tag:'Rounded edges on a solid that already exists',beats,pose,rulesTitle:'What you select',
     rules:[{t:'Edges',ok:1},{t:'Faces, which take all their edges',ok:1},{t:'Whole features',ok:1},{t:'A sketch',ok:0}],
     tree:[['Boss-Extrude1','model','model','boss'],['Fillet1','select','grow','fil'],['Fillet2','rounds','rounds','fil']],
     ideas:['No sketch. Select edges, faces or features of an existing solid.','A fillet on a concave edge adds material. A round on a convex edge removes it.','The radius is the one size that matters. Change it and the tangent faces follow.','Add fillets near the end of the tree, and never sketch on or dimension to their edges.','Fillets show as arcs only in the view that looks down the edge.'],
@@ -471,7 +472,7 @@ const CH=(()=>{const L=60,cv=[0,1,6,7],legs={0:'vh',1:'hv',6:'vh',7:'hv'};
     if(id==='dd')d.labels.push({p:[15,-15,L],t:'Chamfer1  '+h.toFixed(1)+' × '+v.toFixed(1),k:'ft',dx:90,dy:14});
     if(id==='ortho'){d.mode='ortho';d.marks=[{v:'front',p:[15-h*.5,-15+v*.5,L],n:1},{v:'top',p:[15-h,15,L/2],n:2},{v:'right',p:[15,15-v,L/2],n:2}];}
     d.vals={ch:h,cv:v};}
-  return {name:'Chamfer',beats,pose,rulesTitle:'What you select',
+  return {name:'Chamfer',tag:'Beveled edges on a solid that already exists',beats,pose,rulesTitle:'What you select',
     rules:[{t:'Edges',ok:1},{t:'Faces, which take all their edges',ok:1},{t:'Vertices, for a corner chamfer',ok:1},{t:'A sketch',ok:0}],
     tree:[['Boss-Extrude1','model','model','boss'],['Chamfer1','select','dd','cham']],
     ideas:['No sketch. Select edges, faces or vertices of an existing solid.','Equal distances give a 45° chamfer. Distance Distance or Angle Distance sets unequal legs.','Chamfers break sharp edges, guide parts together and help a bolt or pin start.','Like fillets, add chamfers late in the tree and never dimension to their edges.','Call out a chamfer on the drawing as distance × angle, for example 3 × 45°.'],
@@ -518,7 +519,7 @@ const SH=(()=>{const H=24,X=22,Y=16;
       d.inset={t:'Section A-A',loops:sec,w:2*X,h:2*Y,note:sec.length>1?'Wall '+t.toFixed(1)+(R>0?'   Outside R'+R.toFixed(1)+'   Inside R'+Math.max(0,R-t).toFixed(1):''):'Solid'};}
     if(id==='ortho'){d.mode='ortho';d.marks=[{v:'top',p:[X-t/2,H,0],n:1},{v:'front',p:[0,t+(H-t)/2,Y],n:2},{v:'right',p:[X,t+(H-t)/2,0],n:2}];}
     d.vals={st:t,sr:R};}
-  return {name:'Shell',beats,pose,rulesTitle:'What you select',
+  return {name:'Shell',tag:'A solid hollowed out to one wall thickness',beats,pose,rulesTitle:'What you select',
     rules:[{t:'One face to remove',ok:1},{t:'Several faces to remove',ok:1},{t:'No faces, for a closed hollow body',ok:1},{t:'A wall thicker than the thinnest part of the model',ok:0}],
     tree:[['Boss-Extrude1','model','model','boss'],['Fillet1','fillet','fillet','fil'],['Shell1','select','fillet','shell']],
     ideas:['Shell hollows a solid to one uniform wall thickness.','Faces you select are removed and become openings. Select none for a closed hollow body.','One thickness drives every wall, so molded and printed housings stay consistent.','Fillet the outside before you shell. The shell follows, so the inside rounds match and the wall stays even.','Use multi-thickness when one wall needs to be thicker.'],
@@ -578,7 +579,7 @@ const LO=(()=>{const Nt=48;let midW=8,midH=6;
       if(u>.4)d.labels.push({p:[0,-6,0],t:'Loft1',k:'ft',dy:30});}
     if(id==='ortho'){d.mode='ortho';gridBody(d,'lo'+gk,G.F,G.Cn,1,60,Nt);d.marks=[{v:'front',p:[0,-mh,0],n:1},{v:'top',p:[0,0,mw],n:2},{v:'right',p:[0,0,mw],n:2}];}
     d.vals={lw:mw,lh:mh};}
-  return {name:'Loft',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
+  return {name:'Loft',tag:'A blend between two or more profiles',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(r=>({t:r.t,ok:r.ok})),
     tree:[['Front Plane','rules','rules','plane'],['Plane1, Plane2','planes',null,'plane'],['Sketch1 to Sketch3','sketch','order','sk'],['Loft1','loft','solid','loft']],
     ideas:['A loft blends two or more profiles, in the order you select them.','Each profile is one closed contour on its own plane or face.','Profiles can change shape, size and orientation. Guide curves steer the shape between them.','Pick each profile near matching points to avoid a twisted loft.','Use a loft only when an extrude, revolve or sweep cannot make the shape.'],
     sliders:[{id:'lw',t:'Handle width (half)',min:4,max:13,step:.5},{id:'lh',t:'Handle depth (half)',min:3,max:10,step:.5}],tryFrom:'solid'};
@@ -629,13 +630,14 @@ const SWP=(()=>{const R=12,turns=4,Nt=24;
     if(id==='ortho'){d.mode='ortho';gridBody(d,'sw'+gk,G.F,G.Cn,1,turns*48,Nt);d.marks=[{v:'top',p:[0,H,R],n:1},{v:'front',p:[R+r,H/2,0],n:2},{v:'right',p:[0,H/2,R+r],n:2}];}
     if(i>=ix('sweep')&&2*r>=pitch)d.labels.push({p:[-R,H/2,0],t:'Coils overlap: the sweep fails',k:'bad',dx:-90});
     d.vals={wr:r,wp:pitch};}
-  return {name:'Sweep',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(q=>({t:q.t,ok:q.ok})),
+  return {name:'Sweep',tag:'A profile carried along a path',beats,pose,rulesTitle:'Sketch rules',rules:RULES.map(q=>({t:q.t,ok:q.ok})),
     tree:[['Front Plane','plane',null,'plane'],['Helix1, path','path','path','path'],['Sketch2, profile','sketch','sketch','sk'],['Sweep1','sweep','solid','sweep']],
     ideas:['A sweep moves one profile along one path.','The profile is one closed contour, usually set at the start of the path. It does not have to touch it.','The path can be a sketch, an edge, a helix or a 3D sketch.','Keep the profile smaller than the tightest bend in the path, or the sweep folds into itself.','Use guide curves or twist options when the section must change along the way.'],
     sliders:[{id:'wr',t:'Wire radius',min:.5,max:5,step:.1},{id:'wp',t:'Pitch',min:5,max:14,step:.5}],tryFrom:'solid'};
 })();
 
 const FEATS={extrude:EX,revolve:RV,fillet:FI,chamfer:CH,shell:SH,loft:LO,sweep:SWP};
+for(const F of Object.values(FEATS))F.beats[0][2]+=2;
 const TABS=[['extrude','Extrude'],['revolve','Revolve'],['fillet','Fillet'],['chamfer','Chamfer'],['shell','Shell'],['loft','Loft'],['sweep','Sweep']];
 
 /* ---------- renderer ---------- */
@@ -701,6 +703,7 @@ function render(d){
   if(d.inset&&d.mode!=='ortho'){const q=d.inset,bw=Math.min(240,Wd*.3),sc=(bw-24)/q.w,bh=q.h*sc+24;
     const pth=q.loops.map(L=>'M'+L.map(p=>(12+(p[0]+q.w/2)*sc).toFixed(1)+','+(12+(q.h/2-p[1])*sc).toFixed(1)).join('L')+'Z').join('');
     html+=`<div class="inset" style="width:${bw}px"><div>${q.t}</div><svg width="${bw}" height="${bh}" viewBox="0 0 ${bw} ${bh}"><defs><pattern id="hx" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="#7B3FBF" stroke-width="1.1"/></pattern></defs><path d="${pth}" fill="url(#hx)" fill-rule="evenodd" stroke="#7B3FBF" stroke-width="1.8"/></svg><small>${q.note}</small></div>`;}
+  if(d.intro&&d.mode!=='ortho')html+=`<div class="intro" style="opacity:${d.intro.op}"><b>${d.intro.t}</b><span>${d.intro.s}</span></div>`;
   vg.clear();ov.innerHTML=html;sweepCache();}
 
 /* ---------- app state and UI ---------- */
@@ -734,7 +737,7 @@ function syncUI(d){const F=FEATS[cur],B=F.beats[bi],ids=F.beats.map(b=>b[0]);
   if(d.vals&&!man)for(const k in d.vals){const el=$('s_'+k);if(el){el.value=d.vals[k];$('o_'+k).textContent=(+d.vals[k]).toFixed(1);}}
   const atEnd=bi===F.beats.length-1&&t>=B[2];$('play').innerHTML=playing?icons.pause:atEnd?icons.replay:icons.play;}
 function draw(){const F=FEATS[cur],B=F.beats[bi],u=cl(t/B[2]);const d={meshes:[],lines:[],labels:[],limbs:[],marks:[],mode:'single',rule:-1};
-  F.pose(B[0],u,d,man);render(d);syncUI(d);$('load').hidden=true;}
+  F.pose(B[0],u,d,man);if(bi===0){const k=RM?0:ease(seg(u,.78,1)),h=d.box[1][1]-d.box[0][1];d.box[1][1]+=.5*h*(1-k);d.intro={t:F.name,s:F.tag,op:(RM?1:ease(seg(u,0,.2)))*(1-k)};}render(d);syncUI(d);$('load').hidden=true;}
 function go(i){const n=FEATS[cur].beats.length;bi=cl(i,0,n-1);t=RM?FEATS[cur].beats[bi][2]:0;playing=!RM;dirty=true;}
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const F=FEATS[cur],B=F.beats[bi];
