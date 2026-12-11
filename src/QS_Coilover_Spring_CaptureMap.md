@@ -1,5 +1,5 @@
 ---
-status: reshoot done Nov 30 2026 14:27 to 14:36 with the larger window. Supersedes the 14:10 to 14:20 set.
+status: superseded Dec 11 2026 by the 08:35 to 08:56 click-through session, see src/clickthrough/capture_maps/Spring.md
 ---
 
 # QS Coilover: Spring capture map (larger window)

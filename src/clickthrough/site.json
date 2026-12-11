@@ -9,6 +9,6 @@
   {"page": "QS Coilover: Assembly", "path": "qs-coilover/assembly/", "title": "QS Coilover: Assembly", "key": "me1670-qs-asm", "build": "asm_build.py", "steps": "asm", "out": "asm_out", "titles": "titles/asm.json"},
   {"page": "A1 Yoke", "path": "a1/yoke/", "title": "A1 Yoke", "key": "me1670-a1-yoke", "build": "yk_build.py", "steps": "yoke", "out": "yk_out", "titles": "titles/yoke.json"},
   {"page": "QS Coilover 2: Preload Nut", "path": "qs-coilover/preload-nut/", "title": "QS Coilover: Preload Nut", "key": "me1670-qs-nut", "build": "nut_build.py", "steps": "nut", "out": "nut_out", "titles": "titles/nut.json"}
-  ,{"page": "QS Coilover: Spring", "path": "qs-coilover/spring/", "title": "QS Coilover: Spring", "key": "me1670-qs-spring", "steps": "spring/spring_steps.py", "titles": "spring/spring_titles.json", "img": "/home/claude/ct_spring/img", "out": "sp_out", "canvas": "s23"}
+  ,{"page": "QS Coilover: Spring", "path": "qs-coilover/spring/", "title": "QS Coilover: Spring", "key": "me1670-qs-spring", "steps": "spring/spring_steps.py", "img": "/home/claude/sp/img", "out": "sp_out", "canvas": "s23"}
 ]
 }
