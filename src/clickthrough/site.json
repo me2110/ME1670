@@ -207,7 +207,9 @@
    "url": "basic-features/",
    "icon": "basics",
    "meta": "Interactive explainer",
-   "blurb": "Watch each basic feature build from its plane and sketch, with the sketch rules, the finished solid and its orthographic views. Extrude, revolve, fillet, chamfer, shell, loft and sweep."
+   "blurb": "Watch each basic feature build from its plane and sketch, with the sketch rules, the finished solid and its orthographic views. Extrude, revolve, fillet, chamfer, shell, loft and sweep.",
+   "thumb": "thumbs/basic-features.png",
+   "alt": "Finished extrusion, fitting, shell and spring from the explainer"
   },
   {
    "name": "Stack-Up Lab",
