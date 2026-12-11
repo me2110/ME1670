@@ -11,7 +11,9 @@ for t in SITE['tutorials']:
     assert os.path.exists(os.path.join(src, 'index.html')), src
     shutil.rmtree(d, ignore_errors=True); shutil.copytree(src, d)
     ix = os.path.join(d, 'index.html')   # review artifacts carry a draft suffix in the title; the live page never does
-    open(ix, 'w').write(open(ix).read().replace(' (click-through draft)', ''))
+    txt = open(ix).read()   # read before opening for write, or the page is truncated to nothing
+    assert len(txt) > 1000, ix
+    open(ix, 'w').write(txt.replace(' (click-through draft)', '').replace(' (uncropped trial)', ''))
     rows.append(f'<li><a href="{t["path"]}">{html.escape(t["title"])}</a></li>')
 open(os.path.join(dest, '.nojekyll'), 'w').close()
 open(os.path.join(dest, 'index.html'), 'w').write('<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>ME1670 SolidWorks tutorials</title>'
