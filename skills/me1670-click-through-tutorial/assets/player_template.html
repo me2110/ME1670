@@ -60,8 +60,19 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
 .chk{border-left:5px solid var(--grn);background:#eef7f1}
 .pro,.hnote{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4}.pro{border-left:5px solid #1f5fbf;background:#E8F0FB}.hnote{border-left:5px solid #b3261e;background:#FBEAE8}
 .info{margin:0;padding:4px 10px;font-size:13.5px;line-height:1.4;border-left:5px solid #1F6FD6;background:#EAF2FC}
-.prog{height:3px;background:var(--fill)}
-.prog i{display:block;height:100%;background:var(--ink);width:0;transition:width .25s}
+.prog{position:relative;z-index:8;height:3px;background:var(--fill);cursor:pointer;touch-action:none}
+/* progress bar jump (Marty, Dec 11): click or drag the bar to land on the start of the step at that point. The hit zone is taller than the 3 px bar. */
+.prog::before{content:"";position:absolute;left:0;right:0;top:-7px;bottom:-9px}
+@media (pointer:coarse){.prog::before{top:-12px;bottom:-14px}}
+.prog:hover,.prog.drag,.prog:focus-visible{box-shadow:0 4px 0 var(--fill)}
+.prog:focus-visible{outline-offset:3px}
+.prog i{position:absolute;left:0;top:0;display:block;height:3px;background:var(--ink);width:0;transition:width .25s,height .12s}
+.prog .tk{position:absolute;top:0;width:2px;height:3px;margin-left:-1px;background:var(--sheet);pointer-events:none;transition:height .12s}
+.prog .hov{position:absolute;top:0;height:7px;background:var(--pur);opacity:0;pointer-events:none}
+.prog:hover :is(i,.tk),.prog.drag :is(i,.tk),.prog:focus-visible :is(i,.tk){height:7px}
+.prog:hover .hov,.prog.drag .hov{opacity:.55}
+.ptip{position:absolute;z-index:9;top:0;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:13px;font-weight:600;line-height:1.3;padding:4px 10px;border-radius:6px;white-space:nowrap;max-width:min(420px,90%);overflow:hidden;text-overflow:ellipsis;pointer-events:none;opacity:0;transition:opacity .12s}
+.ptip.on{opacity:1}
 .stage{position:relative;height:max(200px,min(calc((100vw - 14px) * .5417),calc(100vh - 190px)));background:var(--fill);overflow:hidden;touch-action:manipulation;cursor:pointer}
 .fig{position:absolute;opacity:0;transition:opacity .28s ease;overflow:visible;pointer-events:none}
 .fig.on{opacity:1}
@@ -129,7 +140,8 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
   <section class="card" aria-label="Step player">
     <div class="now"><span class="n" id="num"></span><p id="txt"></p></div>
     <div class="notes" id="notes"></div>
-    <div class="prog" aria-hidden="true"><i id="progBar"></i></div>
+    <div class="prog" id="prog" role="slider" tabindex="0" aria-label="Jump to step" aria-valuemin="1"><i id="progBar"></i><span class="hov" id="progHov"></span></div>
+    <div style="position:relative;height:0"><span class="ptip" id="ptip" aria-hidden="true"></span></div>
     <div class="stage" id="stage" role="img" aria-label="">
       <div class="panel" id="panel"></div>
       <div class="sp" id="sp" aria-hidden="true"></div>
@@ -137,7 +149,7 @@ img.ic{width:20px;height:20px;vertical-align:-4px;margin:0 4px 0 1px}
     <div class="bar">
       <button class="btn" id="back" aria-label="Previous step">Back</button>
       <button class="btn" id="again" aria-label="Replay this step">Replay</button>
-      <span class="hint">Click the picture or press Next. Arrow keys go one click, Shift+arrow one whole step, F full screen.</span>
+      <span class="hint">Click the picture or press Next. Click the progress bar to jump to a step. Arrow keys go one click, Shift+arrow one whole step, F full screen.</span>
       <button class="btn" id="fs" aria-label="Full screen" hidden>Full screen</button>
       <button class="btn pri" id="next">Next</button>
     </div>
@@ -366,6 +378,7 @@ function setText(i) {
   $('notes').innerHTML = notesHtml(st);
   $('secName').textContent = st.sec;
   $('progBar').style.width = (i + 1) / N * 100 + '%';
+  prog.setAttribute('aria-valuenow', st.g); prog.setAttribute('aria-valuetext', `Step ${st.g} of ${NG}: ${(st.gt || '').replace(/<[^>]+>/g, '')}`);
   stage.setAttribute('aria-label', st.kind === 'html' ? 'Table: ' + st.head.join(', ') : st.kind === 'note' ? $('txt').textContent : FIG[st.f].alt);
   $('live').textContent = `Step ${st.g} of ${NG}, ${st.gt}` + (subOf(st) ? `, part ${st.n} of ${CNT[st.g]}. ` : '. ') + st.html.replace(/<[^>]+>/g, '');
   save(i);
@@ -470,6 +483,31 @@ try { RM.addEventListener('change', syncRM); } catch (e) {}
 
 // Remember the step in this browser so a student can pick up where they left off. Storage can be blocked
 // (private windows, some Safari settings inside Canvas), so every read and write is guarded.
+// Progress bar jump (Marty, Dec 11): the bar is split into the numbered steps (white ticks). Click or drag it and the player
+// lands on the first sub-step of the step under the pointer. Focused, it works as a slider: arrows, Page keys, Home, End.
+const prog = $('prog'), ptip = $('ptip'), END = g => g < NG ? FIRST[g + 1] : N;
+prog.setAttribute('aria-valuemax', NG);
+for (let g = 2; g <= NG; g++) if (FIRST[g] != null) prog.insertAdjacentHTML('beforeend', `<span class="tk" style="left:${FIRST[g] / N * 100}%"></span>`);
+const gAt = e => { const r = prog.getBoundingClientRect(), u = Math.min(.9999, Math.max(0, (e.clientX - r.left) / r.width)); return S[Math.floor(u * N)].g; };
+function showTip(g, e) { const r = prog.getBoundingClientRect(), x = e.clientX - r.left;
+  Object.assign($('progHov').style, {left: FIRST[g] / N * 100 + '%', width: (END(g) - FIRST[g]) / N * 100 + '%'});
+  ptip.textContent = `Step ${g} of ${NG}: ${(S[FIRST[g]].gt || '').replace(/<[^>]+>/g, '')}`; ptip.classList.add('on');
+  const w = ptip.offsetWidth / 2; ptip.style.left = Math.max(w + 4, Math.min(r.width - w - 4, x)) + 'px'; ptip.style.top = '10px'; }
+const hideTip = () => ptip.classList.remove('on');
+function goStep(g) { g = Math.max(1, Math.min(NG, g)); if (FIRST[g] != null && cur !== FIRST[g]) play(FIRST[g]); }
+prog.addEventListener('pointermove', e => showTip(gAt(e), e));
+prog.addEventListener('pointerleave', () => { if (!prog.classList.contains('drag')) hideTip(); });
+prog.addEventListener('pointerdown', e => { if (e.button) return; e.preventDefault();
+  try { prog.setPointerCapture(e.pointerId); } catch (x) {} prog.classList.add('drag'); showTip(gAt(e), e); });
+prog.addEventListener('pointerup', e => { if (!prog.classList.contains('drag')) return; prog.classList.remove('drag');
+  const g = gAt(e); if (e.pointerType !== 'mouse') hideTip(); goStep(g); });
+prog.addEventListener('pointercancel', () => { prog.classList.remove('drag'); hideTip(); });
+prog.addEventListener('click', e => e.stopPropagation());
+prog.addEventListener('keydown', e => { const g = S[cur].g, k = e.key;
+  const to = k === 'ArrowRight' || k === 'ArrowUp' || k === 'PageUp' ? g + 1 : k === 'ArrowLeft' || k === 'ArrowDown' || k === 'PageDown' ? (cur > FIRST[g] ? g : g - 1) : k === 'Home' ? 1 : k === 'End' ? NG : null;
+  if (to == null) return; e.preventDefault(); e.stopPropagation(); goStep(to); });
+prog.addEventListener('blur', hideTip);
+
 const KEY = '{{KEY}}:' + location.pathname;
 function save(i) { try { localStorage.setItem(KEY, JSON.stringify({i, n: N, t: Date.now()})); } catch (e) {} }
 function load() { try { const v = JSON.parse(localStorage.getItem(KEY)); return v && v.n === N && v.i > 0 && v.i < N ? v.i : 0; } catch (e) { return 0; } }

@@ -17,6 +17,7 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
 - `scripts/tutkit.py`: step helpers `ex`, `act`, `panel`, `I` (icon), `OK`, `box`, `ring`.
 - `scripts/build_player.py`: builds `index.html` and `img/` from a step file and fails on rule breaks.
 - `scripts/align_plates.py`: aligns region captures to one frame and crops off the taskbar.
+- `scripts/retemplate.py`: moves built players onto the current template (keeps their data), for template-only fixes.
 - `scripts/check_player.py`: steps through at 1100 px and 390 px, reports errors and magnifier steps, takes screenshots.
 - `scripts/build_imscc.py`: Canvas package with one unpublished page that iframes the player.
 - `examples/piston_rod_steps.py`: the full reference step list (87 steps).
@@ -58,6 +59,7 @@ The master copy of this skill lives in the ME1670 repo (me2110/ME1670) at `skill
 8. **Record.**
    - When Marty gives a new ruling, add it to `references/spec.md` in the repo, on a branch with a PR, per the repo's CLAUDE.md.
    - Template and script fixes go in the repo copy too. Then offer Marty an updated skill package.
+   - A template fix goes to every published player: run `retemplate.py` on each player in the `me2110/me1670-tutorials` checkout, test, and open a PR there.
    - Step files and page sources for each tutorial go in `src/`. Screen plates and figures stay in Dropbox, because PNGs are kept out of the repo.
 
 ## Style
