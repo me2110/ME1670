@@ -24,8 +24,7 @@ def split_plan(S, IMG, FIGALT, images, rows, prefix, sec='Build plan', pre=None)
         key = f'{prefix}_plan_s{k + 1}'
         im.save(f'{IMG}/{key}.png', optimize=True)
         FIGALT[key] = alt
-        new.append(dict(sec=sec, f=key, kind='ex', html=html))
-    if pre: new[0]['html'] = pre + ' ' + new[0]['html']
+        new.append(dict(sec=sec, f=key, kind='ex', html=''))   # the row is labeled on the figure; card text would repeat it (Marty, Dec 10)
     new[0].update(gt='The build plan', g_new=True)
     for d in new[1:]: d['g_join'] = True
     S[idx[0]:idx[-1] + 1] = new

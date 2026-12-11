@@ -254,5 +254,5 @@ _ST = [('<strong>1.</strong> Sketch three profiles on the Front Plane: a half ci
 _new = []
 for _k, (_h, _a) in enumerate(_ST, 1):
     shutil.copy(f'/home/claude/ct/re_plan/rodend_stage_{_k}.png', f'{IMG}/rodend_stage_{_k}.png'); FIGALT[f'rodend_stage_{_k}'] = _a
-    _new.append(dict(sec='Build plan', f=f'rodend_stage_{_k}', kind='ex', html=_h, **({'gt': 'The build plan', 'g_new': True} if _k == 1 else {'g_join': True})))
+    _new.append(dict(sec='Build plan', f=f'rodend_stage_{_k}', kind='ex', html='', **({'gt': 'The build plan', 'g_new': True} if _k == 1 else {'g_join': True})))
 S[0:0] = _new
