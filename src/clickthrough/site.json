@@ -1,19 +1,225 @@
-{"base": "https://me2110.github.io/me1670-tutorials/",
+{
+ "base": "https://me2110.github.io/me1670-tutorials/",
  "repo": "me2110/me1670-tutorials",
  "branch": "spring-2027",
  "tutorials": [
-  {"page": "A1 V-Block", "path": "a1/v-block/", "title": "A1 V-Block", "key": "me1670-a1-vblock", "build": "vb_build.py", "steps": "vblock", "out": "vb_out", "series": "A1 V-Block series", "name": "V-Block", "blurb": "Extrude, cut and mirror a V-block: symmetric relations, an 80° V-groove and two side grooves.", "thumb": ["vb_plan_s6", [0.649, 0.154, 0.797, 0.839]]},
-  {"page": "A1 Yoke", "path": "a1/yoke/", "title": "A1 Yoke", "key": "me1670-a1-yoke", "build": "yk_build.py", "steps": "yoke", "out": "yk_out", "titles": "titles/yoke.json", "series": "A1 V-Block series", "name": "Yoke", "blurb": "A global variable for thickness, a radius bore, a mirrored foot, a tangent tab and a tapped hole.", "thumb": ["yk_plan_s10", [0.657, 0.073, 0.789, 0.793]]},
-  {"page": "QS Coilover 1: Piston Rod", "path": "qs-coilover/piston-rod/", "title": "QS Coilover: Piston Rod", "key": "me1670-qs-rod", "steps": "skills/me1670-click-through-tutorial/examples/piston_rod_steps.py", "img": "/home/claude/proto/fullwin/img", "out": "rod_out", "titles": "titles/rod.json", "series": "QS Coilover", "name": "Piston Rod", "blurb": "Your first part: units, material, a Ø15 rod extruded 208 and chamfered at both ends. Learn to move around the model.", "thumb": ["rod_plan_s4", [0.25, 0.319, 0.84, 0.757]]},
-  {"page": "QS Coilover 2: Preload Nut", "path": "qs-coilover/preload-nut/", "title": "QS Coilover: Preload Nut", "key": "me1670-qs-nut", "build": "nut_build.py", "steps": "nut", "out": "nut_out", "titles": "titles/nut.json", "series": "QS Coilover", "name": "Preload Nut", "blurb": "A flange and hub, chamfers, one slot patterned six times, fillets and a thread.", "thumb": ["nut_plan_s10", [0.405, 0.24, 0.655, 0.86]]},
-  {"page": "QS Coilover 3: Cylinder Body", "path": "qs-coilover/cylinder/", "title": "QS Coilover: Cylinder", "key": "me1670-qs-cyl", "build": "cyl_build.py", "steps": "cyl", "out": "cyl_out", "titles": "titles/cyl.json", "series": "QS Coilover", "name": "Cylinder", "blurb": "Twelve features: extrudes, fillets, wrench flats, an eye, mirrored ring grooves, a bore and a thread.", "thumb": ["cyl_plan_s13", [0.33, 0.154, 0.72, 0.84]]},
-  {"page": "QS Coilover: Spring Seat", "path": "qs-coilover/spring-seat/", "title": "QS Coilover: Spring Seat", "key": "me1670-qs-seat", "build": "ss_build.py", "steps": "ss", "out": "ss_out", "titles": "titles/ss.json", "series": "QS Coilover", "name": "Spring Seat", "blurb": "A counterbored hole, an offset undercut, a recess, an insertion notch and fillets.", "thumb": ["seat_dwg_full", [0.638, 0.189, 0.957, 0.444]]},
-  {"page": "QS Coilover: Rod End", "path": "qs-coilover/rod-end/", "title": "QS Coilover: Rod End", "key": "me1670-qs-rodend", "build": "w_build.py re.json", "steps": "re", "out": "re_out", "titles": "titles/re.json", "series": "QS Coilover", "name": "Rod End", "blurb": "Revolve the ball, neck and flange, then cut the flats, bore, ring groove and rod hole.", "thumb": ["rodend_stage_6", [0.321, 0.341, 0.769, 0.955]]},
-  {"page": "QS Coilover: Spring", "path": "qs-coilover/spring/", "title": "QS Coilover: Spring", "key": "me1670-qs-spring", "steps": "spring/spring_steps.py", "img": "/home/claude/sp/img", "out": "sp_out", "canvas": "s23", "series": "QS Coilover", "name": "Spring", "blurb": "Sweep a twisted coil, revolve the flat ends and drive three lengths with configurations.", "thumb": ["sp_plan_s4", [0.25, 0.04, 0.695, 0.34]]},
-  {"page": "QS Coilover: Assembly", "path": "qs-coilover/assembly/", "title": "QS Coilover: Assembly", "key": "me1670-qs-asm", "build": "asm_build.py", "steps": "asm", "out": "asm_out", "titles": "titles/asm.json", "series": "QS Coilover", "name": "Assembly", "blurb": "Mate all six parts: concentric, plane, screw and distance mates, a section view, configurations and Pack and Go.", "thumb": ["asm_plan_s12", [0.335, 0.195, 0.979, 0.8]]}
+  {
+   "page": "A1 V-Block",
+   "path": "a1/v-block/",
+   "title": "A1 V-Block",
+   "key": "me1670-a1-vblock",
+   "build": "vb_build.py",
+   "steps": "vblock",
+   "out": "vb_out",
+   "series": "A1 V-Block series",
+   "name": "V-Block",
+   "blurb": "Extrude, cut and mirror a V-block: symmetric relations, an 80° V-groove and two side grooves.",
+   "thumb": [
+    "vb_plan_s6",
+    [
+     0.649,
+     0.154,
+     0.797,
+     0.839
+    ]
+   ]
+  },
+  {
+   "page": "A1 Yoke",
+   "path": "a1/yoke/",
+   "title": "A1 Yoke",
+   "key": "me1670-a1-yoke",
+   "build": "yk_build.py",
+   "steps": "yoke",
+   "out": "yk_out",
+   "titles": "titles/yoke.json",
+   "series": "A1 V-Block series",
+   "name": "Yoke",
+   "blurb": "A global variable for thickness, a radius bore, a mirrored foot, a tangent tab and a tapped hole.",
+   "thumb": [
+    "yk_plan_s10",
+    [
+     0.657,
+     0.073,
+     0.789,
+     0.793
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover 1: Piston Rod",
+   "path": "qs-coilover/piston-rod/",
+   "title": "QS Coilover: Piston Rod",
+   "key": "me1670-qs-rod",
+   "steps": "skills/me1670-click-through-tutorial/examples/piston_rod_steps.py",
+   "img": "/home/claude/proto/fullwin/img",
+   "out": "rod_out",
+   "titles": "titles/rod.json",
+   "series": "QS Coilover",
+   "name": "Piston Rod",
+   "blurb": "Your first part: units, material, a Ø15 rod extruded 208 and chamfered at both ends. Learn to move around the model.",
+   "thumb": [
+    "rod_plan_s4",
+    [
+     0.25,
+     0.319,
+     0.84,
+     0.757
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover 2: Preload Nut",
+   "path": "qs-coilover/preload-nut/",
+   "title": "QS Coilover: Preload Nut",
+   "key": "me1670-qs-nut",
+   "build": "nut_build.py",
+   "steps": "nut",
+   "out": "nut_out",
+   "titles": "titles/nut.json",
+   "series": "QS Coilover",
+   "name": "Preload Nut",
+   "blurb": "A flange and hub, chamfers, one slot patterned six times, fillets and a thread.",
+   "thumb": [
+    "nut_plan_s10",
+    [
+     0.405,
+     0.24,
+     0.655,
+     0.86
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover 3: Cylinder Body",
+   "path": "qs-coilover/cylinder/",
+   "title": "QS Coilover: Cylinder",
+   "key": "me1670-qs-cyl",
+   "build": "cyl_build.py",
+   "steps": "cyl",
+   "out": "cyl_out",
+   "titles": "titles/cyl.json",
+   "series": "QS Coilover",
+   "name": "Cylinder",
+   "blurb": "Twelve features: extrudes, fillets, wrench flats, an eye, mirrored ring grooves, a bore and a thread.",
+   "thumb": [
+    "cyl_plan_s13",
+    [
+     0.33,
+     0.154,
+     0.72,
+     0.84
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover: Spring Seat",
+   "path": "qs-coilover/spring-seat/",
+   "title": "QS Coilover: Spring Seat",
+   "key": "me1670-qs-seat",
+   "build": "ss_build.py",
+   "steps": "ss",
+   "out": "ss_out",
+   "titles": "titles/ss.json",
+   "series": "QS Coilover",
+   "name": "Spring Seat",
+   "blurb": "A counterbored hole, an offset undercut, a recess, an insertion notch and fillets.",
+   "thumb": [
+    "seat_dwg_full",
+    [
+     0.638,
+     0.189,
+     0.957,
+     0.444
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover: Rod End",
+   "path": "qs-coilover/rod-end/",
+   "title": "QS Coilover: Rod End",
+   "key": "me1670-qs-rodend",
+   "build": "w_build.py re.json",
+   "steps": "re",
+   "out": "re_out",
+   "titles": "titles/re.json",
+   "series": "QS Coilover",
+   "name": "Rod End",
+   "blurb": "Revolve the ball, neck and flange, then cut the flats, bore, ring groove and rod hole.",
+   "thumb": [
+    "rodend_stage_6",
+    [
+     0.321,
+     0.341,
+     0.769,
+     0.955
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover: Spring",
+   "path": "qs-coilover/spring/",
+   "title": "QS Coilover: Spring",
+   "key": "me1670-qs-spring",
+   "steps": "spring/spring_steps.py",
+   "img": "/home/claude/sp/img",
+   "out": "sp_out",
+   "canvas": "s23",
+   "series": "QS Coilover",
+   "name": "Spring",
+   "blurb": "Sweep a twisted coil, revolve the flat ends and drive three lengths with configurations.",
+   "thumb": [
+    "sp_plan_s4",
+    [
+     0.25,
+     0.04,
+     0.695,
+     0.34
+    ]
+   ]
+  },
+  {
+   "page": "QS Coilover: Assembly",
+   "path": "qs-coilover/assembly/",
+   "title": "QS Coilover: Assembly",
+   "key": "me1670-qs-asm",
+   "build": "asm_build.py",
+   "steps": "asm",
+   "out": "asm_out",
+   "titles": "titles/asm.json",
+   "series": "QS Coilover",
+   "name": "Assembly",
+   "blurb": "Mate all six parts: concentric, plane, screw and distance mates, a section view, configurations and Pack and Go.",
+   "thumb": [
+    "asm_plan_s12",
+    [
+     0.335,
+     0.195,
+     0.979,
+     0.8
+    ]
+   ]
+  }
  ],
  "tools": [
-  {"name": "Stack-Up Lab", "url": "https://me2110.github.io/ME1670-stackup-lab/", "icon": "stack", "blurb": "Tolerance, fits, MMC and datums, then worst case and statistical stack-ups on the A1 yoke and V-block. Every tolerance is exaggerated so you can see it move."},
-  {"name": "Perspective Trainer", "url": "https://me2110.github.io/ME1670-perspective-trainer/", "icon": "persp", "blurb": "Build perspective figures by drawing lines to the vanishing points, then check your work and get a score."}
+  {
+   "name": "Seven Basic Features",
+   "url": "basic-features/",
+   "icon": "basics",
+   "meta": "Interactive explainer",
+   "blurb": "Watch each basic feature build from its plane and sketch, with the sketch rules, the finished solid and its orthographic views. Extrude, revolve, fillet, chamfer, shell, loft and sweep."
+  },
+  {
+   "name": "Stack-Up Lab",
+   "url": "https://me2110.github.io/ME1670-stackup-lab/",
+   "icon": "stack",
+   "blurb": "Tolerance, fits, MMC and datums, then worst case and statistical stack-ups on the A1 yoke and V-block. Every tolerance is exaggerated so you can see it move."
+  },
+  {
+   "name": "Perspective Trainer",
+   "url": "https://me2110.github.io/ME1670-perspective-trainer/",
+   "icon": "persp",
+   "blurb": "Build perspective figures by drawing lines to the vanishing points, then check your work and get a score."
+  }
  ]
 }

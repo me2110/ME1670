@@ -28,6 +28,11 @@ if not index_only:
         assert len(txt) > 1000, ix
         open(ix, 'w').write(txt.replace(' (click-through draft)', '').replace(' (uncropped trial)', ''))
 
+# The Seven Basic Features explainer (one self-contained page, master copy in src/basic_features/) rides along in both modes.
+BF = os.path.join(os.path.dirname(HERE), 'basic_features', 'index.html')
+os.makedirs(os.path.join(dest, 'basic-features'), exist_ok=True)
+shutil.copy(BF, os.path.join(dest, 'basic-features', 'index.html'))
+
 
 def player_steps(path):
     h = open(os.path.join(dest, path, 'index.html'), encoding='utf-8').read()
@@ -53,6 +58,12 @@ ICON = {  # small line drawings for the practice tools, in the house colors
              + '<rect x="58" y="52" width="70" height="26" rx="3" fill="#E8F0FB" stroke="#1f5fbf" stroke-width="2.5"/>'
              + '<rect x="112" y="34" width="70" height="26" rx="3" fill="#FBEAE8" stroke="#b3261e" stroke-width="2.5"/>'
              + '<path d="M112 112 v-18 M128 112 v-18" stroke="#6A3D9A" stroke-width="2.5"/><path d="M112 116 h16" stroke="#6A3D9A" stroke-width="2.5"/></svg>',
+    'basics': ('<svg viewBox="0 0 240 140" aria-hidden="true"><path d="M48 92 L120 50 L192 92 L120 134 Z" fill="#EEF0F3" stroke="#9AA2AD" stroke-width="1.5"/>'
+               '<path d="M96 84 L96 40 L120 54 L120 98 Z" fill="#E8F0FB" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/>'
+               '<path d="M144 84 L144 40 L120 54 L120 98 Z" fill="#D5E2F5" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/>'
+               '<path d="M96 40 L120 26 L144 40 L120 54 Z" fill="#fff" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/>'
+               '<path d="M96 84 L120 98 L144 84" fill="none" stroke="#0E9F8E" stroke-width="3" stroke-linejoin="round"/>'
+               '<path d="M72 96 v-50" stroke="#7B3FBF" stroke-width="2.5"/><path d="M66 50 l6 -11 l6 11 z" fill="#7B3FBF"/></svg>'),  # a square sketch on a plane, extruded along its normal
     'persp': ('<svg viewBox="0 0 240 140" aria-hidden="true"><line x1="0" y1="40" x2="240" y2="40" stroke="#9AA2AD" stroke-width="2"/><path d="M8.0 40.0 L108.0 58.0 M8.0 40.0 L108.0 94.0 M232.0 40.0 L108.0 58.0 M232.0 40.0 L108.0 94.0 M80.0 53.0 L232.0 40.0 M146.0 52.5 L8.0 40.0" fill="none" stroke="#b3261e" stroke-width="1.2" stroke-dasharray="4 4"/><path d="M108.0 58.0 L80.0 53.0 L80.0 78.9 L108.0 94.0 Z" fill="#E8F0FB" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><path d="M108.0 58.0 L146.0 52.5 L146.0 77.5 L108.0 94.0 Z" fill="#D5E2F5" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><path d="M108.0 58.0 L80.0 53.0 L116.7 49.8 L146.0 52.5 Z" fill="#fff" stroke="#1E2329" stroke-width="2.5" stroke-linejoin="round"/><circle cx="8" cy="40" r="4" fill="#b3261e"/><circle cx="232" cy="40" r="4" fill="#b3261e"/></svg>'),  # true two-point perspective: receding edges run to the two vanishing points, verticals stay vertical
 }
 E = html.escape
@@ -67,7 +78,7 @@ for series, ts in groups.items():
     sections += f'<section><h2>{E(series)}</h2><div class="grid">{cards}</div></section>'
 tools = ''.join(
     f'<a class="card" href="{E(x["url"])}"><div class="pic">{ICON[x["icon"]]}</div>'
-    f'<div class="body"><h3>{E(x["name"])}</h3><p>{E(x["blurb"])}</p><p class="meta">Practice tool</p></div></a>' for x in SITE.get('tools', []))
+    f'<div class="body"><h3>{E(x["name"])}</h3><p>{E(x["blurb"])}</p><p class="meta">{E(x.get("meta", "Practice tool"))}</p></div></a>' for x in SITE.get('tools', []))
 if tools:
     sections += f'<section><h2>Practice tools</h2><div class="grid">{tools}</div></section>'
 
