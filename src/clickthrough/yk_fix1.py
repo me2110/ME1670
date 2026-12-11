@@ -138,9 +138,9 @@ S[_i:_i + 1] = [
 shutil.copy('/home/claude/ct/yk_extra/yk_feat9_hires.png', f'{IMG}/yk_feat9.png')
 
 # Dec 10 (Marty): step 8.8 on a full-window capture (17_41_30): the Equations folder expanded in the tree
-# 18_56_51 replaces 17_41_30: the sketch is still open and the later features are rolled back, as at this point in the build
-Image.open('/home/claude/ct/yk_reshoot/18_56_51.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_185651.png', optimize=True)
-FIGALT['yk_rs_185651'] = 'The R36 circle sketch still open on the Front Plane. In the tree the Equations folder is expanded, showing "YokeThickness"=20.00mm, and the later features are rolled back.'
+# 20_04_02 (replaces 18_56_51 and 17_41_30): the sketch is still open and nothing comes after it in the tree, as at this point in the build
+Image.open('/home/claude/ct/yk_reshoot/20_04_02.png').convert('RGB').crop((0, 0, 1688, 1035)).save(f'{IMG}/yk_rs_185651.png', optimize=True)
+FIGALT['yk_rs_185651'] = 'The R36 circle sketch still open on the Front Plane. In the tree the Equations folder is expanded, showing "YokeThickness"=20.00mm, and Sketch2 is the last item.'
 _i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_f1_eqfolder')
 _o = S[_i]
 S[_i:_i + 1] = [

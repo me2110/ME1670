@@ -6,10 +6,7 @@ Each line names the tutorial, the step text and what the new capture must show. 
 - Thread edge selection: done Dec 10 (13_40_55 and 13_41_27).
 - Thread size: M48x3.0 is intentional (closest library size to M54x3, cosmetic thread). Called out in the tutorial Dec 10.
 - Full-resolution drawing: received Dec 10 (2026-12-10 16_35_00-pasted.png), now the drawing step.
-- New part from an empty SolidWorks (goes before "Set the units and material"). Two captures at 1920 x 1040:
-  1. SolidWorks open with no document, cursor on **New** at the top left.
-  2. The **New SOLIDWORKS Document** dialog over that empty window, with **Part** selected.
-  Save both to QS Coilover/Rebuild/claude. The current steps use Piston Rod shots with Rod.SLDPRT open behind them.
+- New part from an empty SolidWorks: done Dec 10 (20_05_30 empty window, 20_05_48 New dialog with Part), now steps 3.1 to 3.3.
 
 ## Rod End
 - Body steps: replaced Dec 10 by the three-revolve reshoot (rod_end_reshoot folder).
@@ -24,5 +21,5 @@ Each line names the tutorial, the step text and what the new capture must show. 
 ## Yoke
 - Tab centerline and tangent: reshot Dec 10 (17_45_26 to 17_47_38), now steps 31 to 33 (tangent pick and tangent done).
 - Tab extrude: done Dec 10 (17_53_21), now step 34.
-- Equations folder (8.8): done Dec 10 (18_56_51, sketch open and later features rolled back; replaces 17_41_30). The Point step (now 38.3) already uses a real screenshot, so it needs no reshoot. Yoke reshoots complete.
+- Equations folder (8.8): done Dec 10 (20_04_02, sketch open with Sketch2 last in the tree; replaces 18_56_51 and 17_41_30). The Point step (now 38.3) already uses a real screenshot, so it needs no reshoot. Yoke reshoots complete.
 - Moved Dec 10: the Yoke and V-Block reshoots now live in `A1/V-Block/screenshots`.
