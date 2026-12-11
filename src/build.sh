@@ -10,7 +10,7 @@
 #   and qsasm_a08_menu/dialog/zip.png, qsasm_a05_axes2.png, qsasm_asm_edge_face.png (s19, asm_page_bundle.py)
 #   and asm_edge_face.png (s20, dd_figkit/figs_edge.py)
 #   and mates_screw.png (s22, mates_intro/cards_d.py)
-#   (s23 adds the QS Coilover: Spring page; its player is hosted on Pages and needs no figures here)
+#   (s21 and s23 point the click-through pages at the players hosted on Pages (site.json); they need no figures here)
 # Steps run in number order on a fresh unzipped copy of the baseline; nothing touches the baseline itself.
 set -e
 BASE="$1"; FIGS="$2"; OUT="$(realpath -m "$3")"
