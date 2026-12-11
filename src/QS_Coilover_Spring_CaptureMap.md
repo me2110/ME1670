@@ -34,3 +34,22 @@ Notes
 - The saved-table step was NOT executed. The name was typed, shot taken, then Cancel, so no table view was saved in Marty's file.
 - Not captured: New Part / Front Plane / first line steps (f1_01), mass properties dialog, a sweep-only result.
 - Old 14_10 to 14_19 captures are superseded.
+
+## Click-through build (Dec 10, 2026)
+
+Player source: `src/clickthrough/spring/` (steps, titles, explainer script). Plates are the 21 captures above, cropped to the
+SolidWorks window (198, 72, 1805, 964), frame 1607 x 892. Level 3 (terse), 30 steps, 111 sub-steps.
+
+Reshoot list. These steps are text-only cards today because no capture shows the action. One full-window shot each, at
+the same window size and position, with the state just before the click:
+- File > New, Part dialog
+- Front Plane selected with the context toolbar showing Sketch (start of Sketch1)
+- Line tool active, then Smart Dimension on the 280 line (empty sketch, before the line exists)
+- Circle tool active above the origin (empty Sketch3)
+- Circle center and origin selected with Vertical showing under Add Relations
+- Features tab with Swept Boss/Base visible
+- Convert Entities PropertyManager with the start edge picked
+- Line flyout open with Centerline highlighted
+- Features tab with Revolved Boss/Base visible
+- Mass Properties dialog in each configuration, and Measure on the overall length
+- The capture set is from Marty's finished part, so the tree already shows Sweep1, Revolve1 and Revolve2 on the sketch plates

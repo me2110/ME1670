@@ -17,6 +17,7 @@ SITE = json.load(open(os.path.join(os.path.dirname(HERE), 'clickthrough', 'site.
 H = 900
 c = Course(X)
 for t in SITE['tutorials']:
+    if t.get('canvas'): continue   # the page is made by its own step (QS Coilover: Spring, s23)
     url = SITE['base'] + t['path']
     page = c.page_file(t['page'])
     s = rd(page)
