@@ -12,7 +12,7 @@ Converts each new SolidWorks tutorial page (feature-box format, from the v4 base
 | `vb_extra/mirror_figs.py` | V-Block mirror intro figures, on `src/a1_vblock/pages/vblock/stages.py` |
 | `vb_extra/vb_f2_symdrag.svg` | Symmetric drag animation (V-Block Try it) |
 | `fit_pasted.py` | Fits a full-screen pasted screenshot to the main frame |
-| `publish_site.py` | Copies the built players into a checkout of the Pages repo |
+| `publish_site.py` | Copies the built players into a checkout of the Pages repo and writes the landing page (cards from `site.json`: `series`, `name`, `blurb`, `thumb` crop of a player figure, plus `tools`). `--index-only <checkout>` rebuilds just the landing page and `thumbs/` |
 
 Binaries are not here. Raw captures are in Dropbox (`QS Coilover/Rebuild/claude`, `A1/V-Block/screenshots`). The scripts were written in a work folder (`/home/claude/ct`) and still name it and the Dropbox upload paths; set those at the top of each script before a rebuild.
 
@@ -28,3 +28,7 @@ Each card names one action, and the plate shows that action. A step that bundled
 ## Capture maps (Dec 11)
 
 `capture_maps/<Part>.md` lists every plate in a player, the steps that use it and its source file under Dropbox `ME1670 Spring 2027/`. Change a plate and its map row in the same commit. New build blocks read raws from `RAWD` (Dropbox), not from a work folder. Maps so far: Preload Nut.
+
+## Landing page (Dec 11)
+
+The site is served at `me1670.martinjacobson.com` (CNAME file in the Pages repo; the old `me2110.github.io/me1670-tutorials/` addresses redirect). Its index is one card per tutorial, grouped by series in `site.json` order, with a picture of the finished part cut from the player's own build plan figure and the step count read from the player, then the practice tools (Stack-Up Lab, Perspective Trainer). Change a card in `site.json` and run `publish_site.py --index-only <Pages checkout>`.
