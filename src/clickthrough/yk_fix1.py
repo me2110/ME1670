@@ -146,3 +146,25 @@ _o = S[_i]
 S[_i:_i + 1] = [
     dict(sec=_o['sec'], f='yk_rs_185651', kind='act', act='look', t=B(46, 306, 222, 345), html='The <strong>Equations</strong> folder now shows in the tree. Expand it to see "YokeThickness"=20.00mm.'),
     dict(sec=_o['sec'], f='yk_scr_210549', kind='ex', html='Features tab > ' + ic('swi_features__extruded_boss_base') + '<strong>Extruded Boss/Base</strong>.', g_new=True)]
+
+# Dec 10 (Marty): restore the Dos and Don'ts figures the conversion dropped (v4 Yoke page): Start Simple
+# (yk_concept) and item 5 Keep sketches stupid simple (pm_simple_kernel) on Read the drawing; item on global
+# variable links (pm_global_link) on the Add global variable step.
+for _n in ('yk_concept', 'pm_simple_kernel', 'pm_global_link'): shutil.copy(f'/home/claude/ct/yk_extra/{_n}.png', f'{IMG}/{_n}.png')
+def _fig(n, alt, open_=False): return f'<details class="tipd"{" open" if open_ else ""}><summary>Show the figure</summary><img class="tipfig" src="img/{n}.png" alt="{alt}"></details>'
+_A1 = ('Two ways to start. Left, marked avoid with a red X: brute force sketching, the whole front view in one sketch as drawn, one sketch with 20 lines and arcs, 9 dimensions and about 30 relations, labeled bad practice, slower, breaks models, because one wrong relation breaks the sketch and every feature after it. Right, marked preferred with a green check: start with one circle, 1 dimension, fully defined after one click and one value, labeled fast, easy to fix, changes cleanly, then one simple shape per feature, each with one or two dimensions.')
+_A2 = ('Avoid, a feature tree with every feature showing a red error, beside the big sketch after the notch is changed from 10 by 15 to 15 by 40, where its lines now cross the step. Preferred, a clean feature tree beside an isometric part where the same 15 by 40 notch is a separate red cut that rebuilds without errors.')
+_A3 = ('Avoid, a Modify box holding the plain number 20, typed to match YokeThickness. After YokeThickness changes from 20 to 25, the ring dimension shows sigma 25 but the tab still reads 20 in red and stops short of the ring, circled. Preferred, the Modify box holds equals, YokeThickness in quotes, with the equals sign and the quoted name called out. After the change both the ring and the tab show sigma 25 and finish flush, with the sigma on the dimension called out.')
+_i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_dwg_full' and 'stupid simple' in s.get('info', ''))
+S[_i]['html'] += ' The crossed centerlines on the front view meet at the center of R36 and R24. That point is the origin, and the R36 circle holds most of the material. Start there.'
+S[_i].pop('info')
+S[_i]['pro'] = ('<strong>Start simple.</strong> A sketch is the first link in the chain. When a big sketch breaks, its feature fails, and every feature built on it fails too. '
+    'This is item 5 in SolidWorks Part Modeling Dos and Don\'ts, Keep sketches stupid simple.' + _fig('yk_concept', _A1) + _fig('pm_simple_kernel', _A2))
+_i = next(k for k, s in enumerate(S) if 'only as reliable as its links' in s.get('hint', ''))
+S[_i]['hint'] += _fig('pm_global_link', _A3)
+
+# Dec 10: page edit carried over: the Options reminder moves from 3.1 (tip) to 3.3 (info), after MMGS is set
+_i = next(k for k, s in enumerate(S) if s.get('f') == 'yk_mmgs_set' and 'tip' in s and s.get('tip'))
+_t = S[_i].pop('tip')
+_j = next(k for k, s in enumerate(S) if s.get('f') == 'yk_mmgs_set' and 'MMGS</strong> (millimeter' in s.get('html', ''))
+S[_j]['info'] = _t

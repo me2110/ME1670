@@ -256,3 +256,9 @@ for _k, (_h, _a) in enumerate(_ST, 1):
     shutil.copy(f'/home/claude/ct/re_plan/rodend_stage_{_k}.png', f'{IMG}/rodend_stage_{_k}.png'); FIGALT[f'rodend_stage_{_k}'] = _a
     _new.append(dict(sec='Build plan', f=f'rodend_stage_{_k}', kind='ex', html='', **({'gt': 'The build plan', 'g_new': True} if _k == 1 else {'g_join': True})))
 S[0:0] = _new
+
+# Dec 10 (Marty): restore the Dos and Don'ts drag figure (pm_drag_blue) the rework dropped, on the first fully defined sketch
+shutil.copy('/home/claude/ct/re_reshoot/pm_drag_blue.png', f'{IMG}/pm_drag_blue.png')
+_i = next(k for k, s in enumerate(S) if plain(s['html']).startswith('The circle turns black'))
+S[_i]['tip'] = ("<strong>In case it didn't work</strong> Still blue lines? Drag a blue line or point to see which way it can still move, then add the dimension or relation that stops it."
+    '<details class="tipd"><summary>Show the figure</summary><img class="tipfig" src="img/pm_drag_blue.png" alt="Two panels. 1, a rectangle on the origin with a height of 20, its right, top and bottom lines blue, a dashed copy stretched to the right, and a green arrow labeled Drag on the right edge, status Under Defined. 2, the same rectangle with a width of 40 added, all black, status Fully Defined."></details>')
