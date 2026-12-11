@@ -77,7 +77,8 @@ for series, ts in groups.items():
         for t in ts)
     sections += f'<section><h2>{E(series)}</h2><div class="grid">{cards}</div></section>'
 tools = ''.join(
-    f'<a class="card" href="{E(x["url"])}"><div class="pic">{ICON[x["icon"]]}</div>'
+    f'<a class="card" href="{E(x["url"])}"><div class="pic">'
+    + (f'<img src="{E(x["thumb"])}" alt="{E(x.get("alt", x["name"]))}" loading="lazy">' if x.get('thumb') else ICON[x['icon']]) + '</div>'
     f'<div class="body"><h3>{E(x["name"])}</h3><p>{E(x["blurb"])}</p><p class="meta">{E(x.get("meta", "Practice tool"))}</p></div></a>' for x in SITE.get('tools', []))
 if tools:
     sections += f'<section><h2>Practice tools</h2><div class="grid">{tools}</div></section>'
