@@ -13,6 +13,7 @@ The CSWA and CSWP columns are left blank on purpose. They get filled in during t
 | CY | QS Coilover 3: Cylinder Body | Quick Start | 38 | 77 |
 | SS | QS Coilover: Spring Seat | Quick Start | 28 | 93 |
 | RE | QS Coilover: Rod End | Quick Start | 38 | 115 |
+| SP | QS Coilover: Spring | Quick Start | 30 | 111 sub-steps |
 | AS | QS Coilover: Assembly | Quick Start | 41 | 85 |
 | VB | A1 V-Block | A1 (CSWA) | 31 | 104 |
 | YK | A1 Yoke | A1 (CSWA) | 43 | 120 |
@@ -22,6 +23,8 @@ Codes are listed in student order. "First taught" means the first tutorial a stu
 Concept pages (read, not practiced): **7BF** Identifying the Seven Basic Features, **MI** Introduction to Mates, **SU** A1 Stack-Up: Yoke and V-Block.
 
 Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, A1 Yoke Clearance Configurations.
+
+SP was added Dec 10 after it was found dropped from the build. Its player is in review and reaches Canvas through step s23.
 
 ## Depth codes
 
@@ -52,6 +55,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | A15 | Mouse gestures (right-drag wheel) | VB (N) | | | | |
 | A16 | Task Pane: Appearances, Scenes and Decals | AS (F) | | | | |
 | A17 | Rollback bar to troubleshoot a bad mass | CY (N) | RE, SS | | | |
+| A18 | ConfigurationManager tab | SP (F) | | | | |
 
 ## B. Files
 
@@ -95,7 +99,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | E04 | Corner Rectangle | CY (F) | SS, RE, VB, YK | | | |
 | E05 | Center Rectangle | PN (F) | VB, YK | | | |
 | E06 | Line | CY (F) | RE, VB | | | |
-| E07 | Centerline | CY (F) | VB, YK | | | |
+| E07 | Centerline | CY (F) | VB, YK, SP | | | |
 | E08 | Point | YK (F) | | Locates the Hole Wizard hole | | |
 | E09 | For construction checkbox | CY (F) | | | | |
 | E10 | On screen numeric entry while drawing, Tab between fields | RE (F) | VB, YK | | | |
@@ -105,7 +109,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 
 | ID | Skill or tool | First taught | Also used | Notes | CSWA | CSWP |
 |---|---|---|---|---|---|---|
-| F01 | Convert Entities | PN (F) | CY | | | |
+| F01 | Convert Entities | PN (F) | CY, SP | | | |
 | F02 | Mirror Entities about a centerline | CY (F) | | | | |
 | F03 | Offset Entities (distance, Reverse) | SS (F) | | | | |
 | F04 | Trim Entities, Trim to closest, keep trimmed as construction | RE (F) | VB | | | |
@@ -119,7 +123,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | G01 | Inferred relations while drawing (coincident to origin, quadrant, midpoint, horizontal, vertical) | PR (F) | all | | | |
 | G02 | Coincident (added on purpose) | YK (N) | | Fix tip for a missed origin | | |
 | G03 | Midpoint | SS (F) | VB, YK | | | |
-| G04 | Vertical (Make Vertical) | VB (F) | YK | | | |
+| G04 | Vertical (Make Vertical) | VB (F) | YK, SP | SP adds it point to origin | | |
 | G05 | Equal (added by Center Rectangle) | VB (F) | YK | | | |
 | G06 | Symmetric | VB (F) | | | | |
 | G07 | Concentric | CY (F) | RE | | | |
@@ -138,6 +142,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | H06 | Show a diameter as a radius (Leaders > Radius) | YK (F) | | | | |
 | H07 | Dimension the way the drawing gives it | VB (F) | YK | | | |
 | H08 | Oversized clearance dimensions (overshoot) | RE (F) | SS, VB | | | |
+| H09 | Arc Condition Min on a dimension to a circle (Leaders tab) | SP (F) | | Ties the coil ID to the wire | | |
 
 ## I. Sketch state and design intent
 
@@ -158,7 +163,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | J01 | Extruded Boss/Base | PR (F) | all parts | | | |
 | J02 | Extruded Cut | PN (F) | CY, SS, RE, VB, YK | | | |
 | J03 | Extrude with Draft (angle, Draft outward) | CY (F) | | | | |
-| J04 | Revolved Boss/Base, axis of revolution | RE (F) | | Revolved Cut appears only in Another way | | |
+| J04 | Revolved Boss/Base, axis of revolution | RE (F) | SP | SP revolves a partial angle (140°) about a centerline | | |
 | J05 | Fillet by edges, multiple edges | PN (F) | CY, SS, RE, YK | Inside corners add material | | |
 | J06 | Fillet by face (all edges of a face) | CY (F) | | | | |
 | J07 | Chamfer, Angle Distance, Flip direction | PR (F) | PN, CY, SS | Distance Distance in Another way | | |
@@ -167,6 +172,7 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | J10 | Thread feature (Metric Tap, Metric Die, offset, blind) | PN (F) | CY | Cosmetic Thread in Another way | | |
 | J11 | Mirror feature about a plane | CY (F) | RE, VB, YK | | | |
 | J12 | Circular Pattern (face as axis, equal spacing, instances) | PN (F) | | Linear Pattern in Another way only | | |
+| J13 | Swept Boss/Base: profile, path, Follow Path, Specify Twist Value | SP (F) | | Helix by twisting a profile along a straight path | | |
 
 ## K. End conditions and feature options
 
@@ -187,7 +193,9 @@ Drafted but not live, so not counted below: A1 Thumbscrew, A1 V-Block Assembly, 
 | L01 | Global variable in Equations, naming rules | YK (F) | | | | |
 | L02 | Link a feature depth to a global variable (=, quotes, Σ) | YK (F) | | | | |
 | L03 | Flex test: change the variable, rebuild, restore | YK (F) | | | | |
-| L04 | Switch component configurations in an assembly | AS (F) | | Uses configurations only, no creation yet | | |
+| L04 | Switch configurations (part and assembly) | SP (F) | AS | | | |
+| L05 | Configure Feature table: add configurations, set a dimension per row, name and save the table view | SP (F) | | | | |
+| L06 | Rename a configuration (Properties) | SP (F) | | | | |
 
 ## M. Materials and evaluation
 
@@ -261,7 +269,7 @@ Items from the Dos and Don'ts pages, practiced inside the tutorials.
 |---|---|---|---|---|---|
 | Q01 | Recognize Shell | 7BF | Not practiced yet | | |
 | Q02 | Recognize Loft | 7BF | Not practiced yet | | |
-| Q03 | Recognize Sweep | 7BF | Not practiced yet | | |
+| Q03 | Recognize Sweep | 7BF | Practiced in SP (J13) | | |
 | Q04 | Tolerance, clearance, implied datums | SU | | | |
 | Q05 | Worst case MMC and LMC stack-up | SU | | | |
 | Q06 | Revising nominals to fix a fit | SU | Model change lands in the Clearance Configurations draft | | |

@@ -19,7 +19,7 @@ act("Read the drawing", "rod_dwg_full", "look", {"box": [20, 349, 93, 387]}, "<s
 act("Read the drawing", "rod_dwg_full", "look", {"box": [633, 740, 1307, 780]}, "<strong>208 overall length</strong>: the zigzag in the dimension line says the rod is drawn shorter than the real 208.", n=8, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [400, 367, 547, 400]}, "<strong>Chamfer</strong>: 1 mm at 45°, one on each end, so 2X.", n=9, fit=1, nocur=1)
 act("Read the drawing", "rod_dwg_full", "look", {"box": [1100, 397, 1207, 469]}, "<strong>Surface finish</strong>: ground to Ra 0.4 µm. Not modeled.", n=10, fit=1, nocur=1)
-act("Set up the part", "scr_171306", "click", {"box": [462, 2, 502, 36]}, "Open <strong>SolidWorks</strong>. Click <img class=\"ic\" src=\"img/swi_standard__new.png\" alt=\"\" width=\"20\" height=\"20\"><strong>New</strong> (the white page icon at the top left).", info="Now open SolidWorks and follow along, one step at a time.", n=1)
+act("Set up the part", "scr_171306", "click", {"box": [462, 2, 502, 36]}, "Open <strong>SolidWorks</strong>. Click <img class=\"ic\" src=\"img/swi_standard__new.png\" alt=\"\" width=\"20\" height=\"20\"><strong>New</strong> (the white page icon at the top left).", n=1)
 act("Set up the part", "scr_171328", "click", {"box": [630, 332, 846, 576]}, "Click <strong>Part</strong>.", p=[738, 445], n=1)
 act("Set up the part", "scr_171328", "click", {"box": [1050, 722, 1104, 748]}, "Click <strong>OK</strong>.", n=2)
 act("Set up the part", "scr_171341", "look", {"box": [0, 30, 1000, 140]}, "The <strong>CommandManager</strong>: tabs of tools. You will use Features and Sketch.", n=1)
