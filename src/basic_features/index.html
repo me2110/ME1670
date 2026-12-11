@@ -8,40 +8,30 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wdth,wght@8..144,25..151,300..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---paper:light-dark(#F4F5F7,#15181C);--sheet:light-dark(#FFFFFF,#1E2228);--fill:light-dark(#EEF0F3,#2A2F37);--rule:light-dark(#E3E6EA,#343A43);
---ink:light-dark(#1E2329,#E9ECEF);--ink2:light-dark(#5E6773,#A9B1BC);--ink3:light-dark(#9AA2AD,#7D8691);
+:root{color-scheme:light;
+--paper:#F4F5F7;--sheet:#FFFFFF;--fill:#EEF0F3;--rule:#E3E6EA;
+--ink:#1E2329;--ink2:#5E6773;--ink3:#9AA2AD;
 --good:#1F9D55;--bad:#D33A2C;--curve:#7B3FBF;--boss:#0E9F8E;--cut:#1F6FD6;
 --font:"Roboto Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
+body{margin:0;background:#fff;color:var(--ink);font:15px/1.5 var(--font);overflow-x:clip}
 button{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <style>
-.top{display:flex;align-items:center;gap:16px;justify-content:space-between;flex-wrap:wrap;padding:10px 20px;background:var(--sheet);border-bottom:1px solid var(--rule)}
-.brand{display:flex;align-items:center;gap:10px}
-.brand b{font-size:16px;font-weight:650}
-.brand span{color:var(--ink3);font-size:13px}
+.tabs{display:flex;justify-content:center}
 .seg{display:flex;flex-wrap:wrap;gap:2px;background:var(--fill);padding:3px;border-radius:9px}
 .seg button{border:0;background:none;padding:6px 12px;border-radius:7px;font-size:14px;color:var(--ink2);cursor:pointer;min-height:34px}
 .seg button[aria-selected=true]{background:var(--sheet);color:var(--ink);font-weight:550;box-shadow:0 1px 1px rgba(0,0,0,.08)}
 .seg button:disabled{color:var(--ink3);cursor:default}
 .seg button:focus-visible,.strip button:focus-visible,.prog button:focus-visible{outline:2px solid var(--curve);outline-offset:1px}
 </style>
-<header class="top">
-  <div class="brand">
-    <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><path d="M13 3 23 8.5v11L13 25 3 19.5v-11z" fill="#E7ECF1" stroke="#1E2329" stroke-width="1.4" stroke-linejoin="round"/><path d="M3 8.5 13 14l10-5.5M13 14v11" fill="none" stroke="#1E2329" stroke-width="1.4"/><path d="M5.5 11.5v5l5 2.8v-5z" fill="none" stroke="#0E9F8E" stroke-width="1.6"/></svg>
-    <b>Basic features</b><span>ME1670</span>
-  </div>
-  <nav class="seg" id="tabs" role="tablist" aria-label="Feature"></nav>
-</header>
+
 
 <style>
-.wrap{display:grid;grid-template-columns:minmax(0,1fr) 336px;gap:24px;padding:20px;max-width:1500px;margin:0 auto}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:12px;max-width:1240px;margin:0 auto;background:#fff}
 .stage{background:var(--sheet);border:1px solid var(--rule);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
 .strip{display:flex;align-items:center;gap:6px;padding:8px 10px;border-bottom:1px solid var(--rule);flex-wrap:wrap}
 .strip button{border:0;background:none;border-radius:8px;height:34px;padding:0 10px;display:inline-flex;align-items:center;gap:6px;color:var(--ink2);cursor:pointer;font-size:14px}
@@ -56,8 +46,8 @@ button{font:inherit;color:inherit}
 .sw input::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#fff;transition:left .15s}
 .sw input:checked{background:var(--ink)}.sw input:checked::after{left:14px}
 .sw input:focus-visible{outline:2px solid var(--curve);outline-offset:2px}
-.draw{position:relative;aspect-ratio:3/2;max-height:calc(100vh - 230px);min-height:300px;background:#fff}
-html:fullscreen,html:-webkit-full-screen{background:var(--paper);overflow:auto}
+.draw{position:relative;aspect-ratio:3/2;max-height:calc(100vh - 200px);min-height:300px;background:#fff}
+html:fullscreen,html:-webkit-full-screen{background:#fff;overflow:auto}
 html:fullscreen .wrap{max-width:none}
 .draw canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 #ov{position:absolute;inset:0;pointer-events:none;font-size:13px;color:#1E2329}
@@ -72,8 +62,8 @@ html:fullscreen .wrap{max-width:none}
 .lb.ok,.lb.bad{font-size:15px;font-weight:550;border:1px solid #E3E6EA;padding:5px 12px}
 .cell{position:absolute;font-size:12.5px;color:#5E6773;padding:8px 12px}
 .vl,.hl{position:absolute;background:#E3E6EA}
-.inset{position:absolute;right:12px;top:12px;background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:8px 0 8px;font-size:12.5px;color:#5E6773;text-align:center}.inset div{font-weight:600;color:#1E2329}.inset svg{display:block}.inset small{font-size:12px;font-variant-numeric:tabular-nums}
-.intro{position:absolute;left:28px;top:18px;pointer-events:none;max-width:60%}.intro b{display:block;font-size:clamp(34px,5.6vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.01em;color:#1E2329}.intro span{display:block;margin-top:4px;font-size:clamp(14px,1.7vw,20px);color:#5E6773}
+.inset{position:absolute;right:12px;bottom:12px;background:#fff;border:1px solid #E3E6EA;border-radius:12px;padding:8px 0 8px;font-size:12.5px;color:#5E6773;text-align:center}.inset div{font-weight:600;color:#1E2329}.inset svg{display:block}.inset small{font-size:12px;font-variant-numeric:tabular-nums}
+.intro{position:absolute;left:28px;bottom:18px;pointer-events:none;max-width:60%}.intro b{display:block;font-size:clamp(34px,5.6vw,66px);font-weight:700;line-height:1.04;letter-spacing:-.01em;color:#1E2329}.intro span{display:block;margin-top:4px;font-size:clamp(14px,1.7vw,20px);color:#5E6773}
 .mk{position:absolute;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#7B3FBF;color:#fff;font-size:12.5px;font-weight:700;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
 .prog{display:flex;gap:3px;padding:10px 12px 0}
 .prog button{flex:1;height:14px;border:0;padding:5px 0;background:none;cursor:pointer}
@@ -84,6 +74,7 @@ html:fullscreen .wrap{max-width:none}
 .hint .n:first-child{margin-left:0}
 </style>
 <main class="wrap">
+  <nav class="tabs"><div class="seg" id="tabs" role="tablist" aria-label="Feature"></div></nav>
   <section class="stage" aria-label="Animation">
     <div class="strip">
       <button id="back" title="Previous step (Left arrow)"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M11 4 6 9l5 5"/></svg>Back</button>
@@ -93,16 +84,21 @@ html:fullscreen .wrap{max-width:none}
       <button id="fs" hidden title="Full screen (F)" aria-label="Full screen"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7V3h4M11 3h4v4M15 11v4h-4M7 15H3v-4"/></svg><span class="lbl" id="fsl">Full screen</span></button>
       <button id="next" class="primary" title="Next step (Right arrow)">Next step</button>
     </div>
-    <div class="draw" id="draw"><canvas id="cv" aria-label="Animated 3D feature build"></canvas><div id="ov"></div><div id="load">Loading the 3D view</div></div>
+    <div class="draw" id="draw"><canvas id="cv" aria-label="Animated 3D feature build"></canvas><div id="ov"></div><div class="treebox" id="treebox"><h2>Feature tree</h2><ol class="tree" id="tree"></ol></div><div id="load">Loading the 3D view</div></div>
     <div class="prog" id="prog"></div>
     <p class="hint" id="hint" aria-live="polite"></p>
   </section>
 
 <style>
-.insp{display:flex;flex-direction:column}
-.insp section{padding:4px 0 16px;border-bottom:1px solid var(--rule);margin-bottom:14px}
-.insp section:last-child{border-bottom:0}
-.insp h2{font-size:15px;font-weight:650;margin:0 0 8px}
+.below{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 32px;padding:4px 4px 8px}
+.below section{padding:4px 0}
+.below h2{font-size:15px;font-weight:650;margin:0 0 8px}
+.below .try{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:12px}
+#sl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 32px}
+.below>.note{grid-column:1/-1;margin:0}
+.treebox{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid #E3E6EA;border-radius:12px;padding:8px 6px 6px;min-width:190px;pointer-events:none}
+.treebox h2{font-size:12.5px;font-weight:600;color:#5E6773;margin:0 8px 4px}
+.treebox .tree li{padding:3px 8px;font-size:13px}
 .tree,.rules,.ideas{list-style:none;margin:0;padding:0}
 .tree li{display:flex;align-items:center;gap:10px;padding:5px 8px;border-radius:8px;color:var(--ink3);font-size:14px}
 .tree li small{margin-left:auto;font-size:12.5px;color:var(--ink3)}
@@ -119,11 +115,10 @@ html:fullscreen .wrap{max-width:none}
 .try output{float:right;color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
 .try input{width:100%;accent-color:#7B3FBF;height:28px}
 .note{font-size:12.5px;color:var(--ink3);margin:6px 0 0}
-@media (max-width:1000px){.wrap{grid-template-columns:minmax(0,1fr)}.top{flex-direction:column;align-items:stretch}}
+@media (max-width:700px){.below{grid-template-columns:minmax(0,1fr)}.treebox{display:none}}
 @media (max-width:640px){.wrap{padding:12px}.strip .lbl{display:none}.sw{display:none}.hint{font-size:14px}}
 </style>
-  <aside class="insp">
-    <section><h2>Feature tree</h2><ol class="tree" id="tree"></ol></section>
+  <div class="below">
     <section><h2 id="rulesh">Sketch rules</h2><ul class="rules" id="rules"></ul></section>
     <section><h2>Key ideas</h2><ul class="ideas" id="ideas"></ul></section>
     <section class="try" id="try" hidden><h2>Try it</h2>
@@ -131,7 +126,7 @@ html:fullscreen .wrap{max-width:none}
       <p class="note">Sliders take over from the animation. Replay to hand control back.</p>
     </section>
     <p class="note">Dimensions in mm.</p>
-  </aside>
+  </div>
 </main>
 
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -737,7 +732,7 @@ function syncUI(d){const F=FEATS[cur],B=F.beats[bi],ids=F.beats.map(b=>b[0]);
   if(d.vals&&!man)for(const k in d.vals){const el=$('s_'+k);if(el){el.value=d.vals[k];$('o_'+k).textContent=(+d.vals[k]).toFixed(1);}}
   const atEnd=bi===F.beats.length-1&&t>=B[2];$('play').innerHTML=playing?icons.pause:atEnd?icons.replay:icons.play;}
 function draw(){const F=FEATS[cur],B=F.beats[bi],u=cl(t/B[2]);const d={meshes:[],lines:[],labels:[],limbs:[],marks:[],mode:'single',rule:-1};
-  F.pose(B[0],u,d,man);if(bi===0){const k=RM?0:ease(seg(u,.78,1)),h=d.box[1][1]-d.box[0][1];d.box[1][1]+=.5*h*(1-k);d.intro={t:F.name,s:F.tag,op:(RM?1:ease(seg(u,0,.2)))*(1-k)};}render(d);syncUI(d);$('load').hidden=true;}
+  F.pose(B[0],u,d,man);$('treebox').hidden=d.mode==='ortho';if(bi===0){const k=RM?0:ease(seg(u,.78,1)),h=d.box[1][1]-d.box[0][1];d.box[0][1]-=.5*h*(1-k);d.intro={t:F.name,s:F.tag,op:(RM?1:ease(seg(u,0,.2)))*(1-k)};}render(d);syncUI(d);$('load').hidden=true;}
 function go(i){const n=FEATS[cur].beats.length;bi=cl(i,0,n-1);t=RM?FEATS[cur].beats[bi][2]:0;playing=!RM;dirty=true;}
 let last=performance.now();
 function tick(now){const dt=Math.min(.05,(now-last)/1000);last=now;const F=FEATS[cur],B=F.beats[bi];
