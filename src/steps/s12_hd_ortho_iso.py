@@ -22,7 +22,7 @@ X, FIGS = sys.argv[1], sys.argv[2]
 c = Course(X)
 TITLE = 'HD: Orthographic & Isometric'
 PDF = 'Multiview_-_Bracket_Orthographic_accessible.pdf'
-TRAINER = 'https://me2110.github.io/ME1670-perspective-trainer/'
+TRAINER = 'https://me1670.martinjacobson.com/perspective-trainer/'
 LEVELS = (('Proficient', 1.0), ('Approaching', 0.65), ('Developing', 0.35), ('Missing', 0.0))
 
 # ---------- 1. bracket template PDF ----------

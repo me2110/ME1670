@@ -34,6 +34,7 @@ os.makedirs(os.path.join(dest, 'basic-features'), exist_ok=True)
 shutil.copy(BF, os.path.join(dest, 'basic-features', 'index.html'))
 
 
+
 def player_steps(path):
     h = open(os.path.join(dest, path, 'index.html'), encoding='utf-8').read()
     S, _ = json.JSONDecoder().raw_decode(h, h.index('const S0 = ') + 11)

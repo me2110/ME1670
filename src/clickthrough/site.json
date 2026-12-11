@@ -1,5 +1,5 @@
 {
- "base": "https://me2110.github.io/me1670-tutorials/",
+ "base": "https://me1670.martinjacobson.com/",
  "repo": "me2110/me1670-tutorials",
  "branch": "spring-2027",
  "tutorials": [
@@ -213,13 +213,13 @@
   },
   {
    "name": "Stack-Up Lab",
-   "url": "https://me2110.github.io/ME1670-stackup-lab/",
+   "url": "stackup-lab/",
    "icon": "stack",
    "blurb": "Tolerance, fits, MMC and datums, then worst case and statistical stack-ups on the A1 yoke and V-block. Every tolerance is exaggerated so you can see it move."
   },
   {
    "name": "Perspective Trainer",
-   "url": "https://me2110.github.io/ME1670-perspective-trainer/",
+   "url": "perspective-trainer/",
    "icon": "persp",
    "blurb": "Build perspective figures by drawing lines to the vanishing points, then check your work and get a score."
   }

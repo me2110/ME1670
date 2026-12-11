@@ -31,4 +31,6 @@ Each card names one action, and the plate shows that action. A step that bundled
 
 ## Landing page (Dec 11)
 
-The site is served at `me1670.martinjacobson.com` (CNAME file in the Pages repo; the old `me2110.github.io/me1670-tutorials/` addresses redirect). Its index is one card per tutorial, grouped by series in `site.json` order, with a picture of the finished part cut from the player's own build plan figure and the step count read from the player, then the practice tools (Stack-Up Lab, Perspective Trainer). Change a card in `site.json` and run `publish_site.py --index-only <Pages checkout>`.
+The site is served at `me1670.martinjacobson.com` (CNAME file in the Pages repo; the old `me2110.github.io/me1670-tutorials/` addresses redirect). Its index is one card per tutorial, grouped by series in `site.json` order, with a picture of the finished part cut from the player's own build plan figure and the step count read from the player, then the practice tools (Seven Basic Features, Stack-Up Lab, Perspective Trainer). Change a card in `site.json` and run `publish_site.py --index-only <Pages checkout>`.
+
+The Stack-Up Lab and Perspective Trainer are edited in the Pages repo itself (`stackup-lab/`, `perspective-trainer/`): each is one self-contained page, and that copy is the master. `publish_site.py` never touches them. Their old repos are archived and forward to the new addresses.
