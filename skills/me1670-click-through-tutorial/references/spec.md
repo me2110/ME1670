@@ -171,8 +171,9 @@ All Style Guide Section 6 rules hold. These are added for the player:
   - Section name above the card.
   - Step counter n/N (steps, not sub-steps) and the sub-step text on top. Notes come up as their own step (Section 10).
   - Progress bar, then the stage.
-  - Back, Replay, a hint line and Next at the bottom.
+  - Back, Replay, a hint line, Full screen and Next at the bottom.
 - **Advance:** Next, clicking the stage, Right arrow: one sub-step. Back with Left. Shift+Right and Shift+Left jump a whole step. R replays. Replay is hidden under `prefers-reduced-motion`, where steps show their end state with no animation.
+- **Full screen** (Marty, Dec 10): a Full screen button (and the F key) puts the step player alone on the screen, Esc or the button again brings it back. The button shows only where the browser allows it, so it is hidden on iPhone Safari, where the "Open the tutorial in its own tab" link does the job. Inside Canvas the iframe must carry `allowfullscreen="allowfullscreen"`, which Canvas keeps.
 - **Resume:** localStorage stores the step under the key `<key>:<path>`. A returning student sees "Picked up at step n. Start over". The stored step is ignored if the step count changed. Reads and writes are in try/catch.
 - **All steps view:** a toggle beside the section name. Every step grouped by section, figures with numbered marks, numbered lists using the badge numbers, notes and tables. It is the static fallback and the print view.
 - **Accessibility:**
@@ -207,7 +208,7 @@ Kit: the `me1670-click-through-tutorial` skill. Its master copy is in the ME1670
   - **Two repos.** Source (steps, converter, build scripts, template) stays in the course repo, binary-free. The built players (`index.html` plus `img/`) go to a separate public Pages repo, `me2110/me1670-tutorials`, because Pages needs the screenshots and the course repo keeps binaries out.
   - **Stable URL per lesson**, for example `.../<series>/<part>/`. Never rename or move a published path. Canvas links to it.
   - **Publish from the semester branch** (`spring-2027`). Work and review happen on main, and a fix goes live only when it is merged into the semester branch.
-  - **Canvas page:** an iframe to the hosted `index.html` (100 % wide, 900 px high) plus an "Open the tutorial in its own tab" link.
+  - **Canvas page:** an iframe to the hosted `index.html` (100 % wide, 900 px high, with `allowfullscreen="allowfullscreen"` so the Full screen button works) plus an "Open the tutorial in its own tab" link.
   - **The Pages repo holds course content only.** No student work, names or feedback, because the site is public.
 - **Once a semester: full course IMSCC.** The course build step copies the current players into `web_resources/` with their pages, so the saved package is the archive and still works if the hosted site is ever unavailable (`claude/ME1670_Canvas_IMSCC_Workflow.md`). The player then lives in Course Files under `<Series> Click Through/<Part>/`. Scripts run from Course Files in the iframe (confirmed Dec 9).
 - **Single test page:** `build_imscc.py` makes a Canvas Course Export package with one unpublished page and its files, for a sandbox trial. Import as Canvas Course Export Package.
