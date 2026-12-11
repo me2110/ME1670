@@ -185,27 +185,35 @@ F = "Feature 4 of 4: Make the Configurations"
 ex(F, "sp_feat4", "<strong>Feature 4 of 4. Make the configurations.</strong> Configure Feature. Each configuration changes only the path length. The twist stays 3600°, so the pitch changes and the coil count stays 10.",
    info="<strong>Configurations</strong> are the last stage of a parametric model. A configuration table stores named sets of values for chosen parameters, such as a dimension. Each row rebuilds the same feature tree with its own values, so one file holds every version of the part.")
 FIGALT["sp_feat4"] = "Result: the same spring in three lengths, Uncompressed 280, Preloaded 260 and Compressed 160. Drawing: the A and B dimensions and the length table with the A row highlighted."
-act(F, "scr_085301", "click", ring(11, 447, 9), "Expand <strong>Sweep1</strong>.", **T('Configure the path length'))
-act(F, "scr_085318", "rclick", box(70, 481, 118, 499), "Right-click <strong>Sketch1</strong>, the path.", key="Right-click", kp=[300, 430])
-act(F, "scr_085419", "click", box(130, 594, 262, 610), "Click <strong>Configure Feature</strong>.")
-act(F, "scr_085452", "click", box(70, 481, 118, 499), "Double-click <strong>Sketch1</strong> in the tree to show its dimension.", key="Double-click", kp=[300, 430])
-act(F, "scr_085459", "look", box(1080, 606, 1122, 644), "The <strong>280</strong> path length shows on the model as <strong>D1</strong>.")
-act(F, "scr_085504", "click", box(1080, 606, 1122, 644), "Double-click the <strong>280</strong> dimension. It becomes a column in the table.", key="Double-click", kp=[1200, 560])
-act(F, "scr_085509", "click", box(256, 234, 420, 250), "Double-click <strong>Default</strong>, the 280 row.", key="Double-click", kp=[560, 250], **T('Name the three lengths'))
-act(F, "scr_085509", "type", box(256, 234, 420, 250), "Type <strong>Uncompressed</strong>.", key="Type Uncompressed", kp=[560, 250])
-act(F, "scr_085509", "click", box(256, 250, 420, 266), "Click <strong>&lt; Creates a new configuration &gt;</strong>.")
-act(F, "scr_085509", "type", box(256, 250, 420, 266), "Type <strong>Compressed</strong> and press Enter.", key="Type Compressed, Enter", kp=[600, 300])
-act(F, "scr_085509", "type", box(256, 266, 420, 282), "In the next new row, type <strong>Preloaded</strong> and press Enter. New rows copy 280.", key="Type Preloaded, Enter", kp=[600, 320])
-act(F, "scr_085553", "type", box(484, 251, 548, 265), "Under <strong>D1</strong>, type <strong>160</strong> for Compressed.", key="Type 160", kp=[640, 230], **T('Set the lengths'))
-act(F, "scr_085553", "type", box(484, 267, 548, 281), "Type <strong>260</strong> for Preloaded. Uncompressed keeps 280.", key="Type 260", kp=[640, 300])
-act(F, "scr_085616", "type", box(476, 354, 592, 370), "Type a name for the table, <strong>Spring Lengths</strong>.", key="Type Spring Lengths", kp=[560, 420], **T('Name and save the table'))
-act(F, "scr_085619", "click", box(450, 350, 472, 374), "Click <strong>Save table view</strong>.",
+act(F, "scr_093538", "click", ring(11, 447, 9), "Find the expand arrow beside <strong>Sweep1</strong> and click it.", **T('Open Configure Feature on the path'))
+act(F, "scr_093546", "rclick", box(70, 481, 118, 499), "Right-click <strong>Sketch1</strong>, the path.", key="Right-click", kp=[300, 430])
+act(F, "scr_093549", "click", box(130, 594, 262, 610), "Click <strong>Configure Feature</strong>.")
+act(F, "scr_093633", "look", box(250, 136, 970, 350), "The <strong>Modify Configurations</strong> box appears. It lists Default and an empty Sketch1 column.")
+act(F, "scr_093646", "click", box(70, 481, 118, 499), "Double-click <strong>Sketch1</strong> in the FeatureManager tree. Its dimension shows on the model.", key="Double-click", kp=[300, 430], **T('Add the path length to the table'))
+act(F, "scr_093659", "click", box(1018, 578, 1062, 620), "Double-click <strong>D1</strong>, the 280 mm dimension, in the graphics area.", key="Double-click", kp=[1160, 540])
+act(F, "scr_093711", "look", box(250, 200, 560, 260), "D1 is now a column under <strong>Sketch1</strong>, with 280 for Default.")
+act(F, "scr_093711", "click", box(252, 239, 414, 255), "Click <strong>&lt; Creates a new configuration &gt;</strong>.", **T('Add Compressed and Preloaded'))
+act(F, "scr_093711", "type", box(252, 239, 414, 255), "Type <strong>Compressed</strong> and press Enter.", key="Type Compressed, Enter", kp=[620, 300])
+act(F, "scr_093719", "type", box(252, 255, 414, 271), "Type <strong>Preloaded</strong> and press Enter. New rows copy 280.", key="Type Preloaded, Enter", kp=[620, 320])
+act(F, "scr_093733", "rclick", box(252, 223, 414, 239), "Right-click <strong>Default</strong>.", key="Right-click", kp=[620, 200], **T('Rename Default to Uncompressed'))
+act(F, "scr_093736", "click", box(356, 230, 540, 247), "Click <strong>Rename Configuration</strong>.")
+act(F, "scr_093736", "type", box(252, 223, 414, 239), "Type <strong>Uncompressed</strong> and press Enter.", key="Type Uncompressed, Enter", kp=[620, 200])
+act(F, "scr_093753", "click", box(480, 239, 548, 253), "Double-click the 280 under D1 in the <strong>Compressed</strong> row.", key="Double-click", kp=[660, 220], **T('Set the lengths'))
+act(F, "scr_093753", "type", box(480, 239, 548, 253), "Type <strong>160</strong> and press Enter.", key="Type 160, Enter", kp=[660, 220])
+act(F, "scr_093802", "type", box(480, 255, 548, 269), "In the <strong>Preloaded</strong> row, type <strong>260</strong> and press Enter. Uncompressed keeps 280.", key="Type 260, Enter", kp=[660, 300])
+act(F, "scr_093816", "type", box(476, 344, 592, 360), "Type <strong>Spring Lengths</strong> as the name of the table.", key="Type Spring Lengths", kp=[560, 410], **T('Name and save the table'))
+act(F, "scr_093820", "click", box(444, 340, 466, 364), "Click <strong>Save table view</strong>.",
     hint="The table must be named and saved with Save table view. If you skip it, the table is gone when the dialog closes.")
-act(F, "scr_085619", "click", box(770, 356, 806, 372), "Click <strong>OK</strong>.")
-act(F, "scr_085632", "click", box(86, 166, 118, 190), "Open the <strong>ConfigurationManager</strong> tab.", **T('Step through the configurations'))
-act(F, "scr_085635", "look", box(68, 300, 178, 316), "<strong>Spring Lengths</strong> is saved under Tables. Double-click it to change the lengths later.")
-act(F, "scr_085642", "click", box(92, 344, 206, 360), "Double-click <strong>Preloaded</strong>.", key="Double-click", kp=[330, 352])
-act(F, "scr_085645", "click", box(92, 322, 212, 338), "Double-click <strong>Compressed</strong>. Same coils, shorter pitch.", key="Double-click", kp=[330, 330])
+act(F, "scr_093820", "click", box(764, 344, 800, 360), "Click <strong>OK</strong>.")
+act(F, "scr_093845", "click", box(88, 164, 116, 190), "Find the <strong>ConfigurationManager</strong> tab at the top of the FeatureManager tree and click it.", **T('Step through the configurations'))
+act(F, "scr_093852", "click", box(70, 276, 236, 292), "Find <strong>Compressed</strong> and double-click it.", key="Double-click", kp=[330, 250])
+act(F, "scr_093857", "look", box(640, 280, 1900, 780), "The <strong>Compressed</strong> spring, 160 mm path. Same ten coils, shorter pitch.")
+act(F, "scr_093857", "click", box(70, 300, 230, 316), "Double-click <strong>Preloaded</strong>.", key="Double-click", kp=[330, 280])
+act(F, "scr_093902", "look", box(640, 260, 1900, 800), "The <strong>Preloaded</strong> spring, 260 mm path.")
+act(F, "scr_093902", "click", box(70, 322, 230, 338), "Double-click <strong>Uncompressed</strong>.", key="Double-click", kp=[330, 300])
+act(F, "scr_093909", "look", box(640, 260, 1900, 800), "The <strong>Uncompressed</strong> spring, 280 mm path.")
+act(F, "scr_093909", "click", ring(34, 264, 9), "Find <strong>Tables</strong> in the ConfigurationManager and expand it.", **T('Find the saved table'))
+act(F, "scr_093917", "look", box(68, 300, 178, 316), "<strong>Spring Lengths</strong> is saved under Tables. Double-click it to change the lengths later.")
 
 # Final check
 C = "Final check"
@@ -214,7 +222,7 @@ panel(C, f"Open {I('tools__mass_properties')}<strong>Mass Properties</strong> in
       [["Uncompressed", "280", "288.5", "1072.50 g"], ["Preloaded", "260", "268.5", "1072.50 g"], ["Compressed", "160", "168.5", "1072.51 g"]],
       check="Alloy Steel, MMGS. The mass barely changes between configurations, so the overall length is the check that tells them apart. It should match B in the drawing table.",
       **T('Check the mass and length'))
-ex(C, "scr_085642", f"Double-click <strong>Preloaded</strong> again and {I('standard__save')}<strong>Save</strong>. The assembly uses this configuration.", **T('Save on Preloaded'))
+ex(C, "scr_093902", f"Double-click <strong>Preloaded</strong> again and {I('standard__save')}<strong>Save</strong>. The assembly uses this configuration.", **T('Save on Preloaded'))
 
 panel("Another way", "There is no one right way. Each option has a trade-off.", ["Instead of", "Why we did not"], [
     ["Global variable and equation", "Link the length to a global variable (Tools &gt; Equations). Fine for one value, but the table keeps all three sizes together."],

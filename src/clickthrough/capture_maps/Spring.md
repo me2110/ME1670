@@ -6,7 +6,7 @@ Every screenshot lives under Dropbox `ME1670 Spring 2027/` (Marty's PC: `C:\User
 
 Rules
 - A screen plate is the raw 1920 x 1080 Greenshot cropped to the top 1920 x 1040 (taskbar removed). No marks are drawn into plates.
-- `scr_HHMMSS` comes from `2026-12-11 HH_MM_SS-Greenshot.png` (Dec 11 session, 08:35 to 08:56, plus the 09:29 reshoot, dark theme). It replaces the Nov 30 set in `QS_Coilover_Spring_CaptureMap.md`.
+- `scr_HHMMSS` comes from `2026-12-11 HH_MM_SS-Greenshot.png` (Dec 11 session: 08:35 to 08:56 main set, 09:29 top flat preview, 09:35 to 09:39 configurations reshoot; dark theme). It replaces the Nov 30 set in `QS_Coilover_Spring_CaptureMap.md`.
 - Update this map in the same commit as any plate change.
 
 | Plate | Steps | Source (under ME1670 Spring 2027/) |
@@ -93,21 +93,29 @@ Rules
 | scr_085203 | 23.5 | QS Coilover/Rebuild/claude/2026-12-11 08_52_03-Greenshot.png |
 | scr_085208 | 24.1, 24.2 | QS Coilover/Rebuild/claude/2026-12-11 08_52_08-Greenshot.png |
 | scr_085216 | 24.3, 24.4 | QS Coilover/Rebuild/claude/2026-12-11 08_52_16-Greenshot.png |
-| scr_092937 | 24.5, 24.6 | QS Coilover/Rebuild/claude/2026-12-11 09_29_37-Greenshot.png (reshoot, Revolve2 preview at 140°) |
+| scr_092937 | 24.5, 24.6 | QS Coilover/Rebuild/claude/2026-12-11 09_29_37-Greenshot.png |
 | scr_085226 | 25.1 | QS Coilover/Rebuild/claude/2026-12-11 08_52_26-Greenshot.png |
 | scr_085258 | 25.2 | QS Coilover/Rebuild/claude/2026-12-11 08_52_58-Greenshot.png |
 | sp_feat4 | 26.1 | generated figure (spring_stages.py, spring_ct_figs.py) |
-| scr_085301 | 27.1 | QS Coilover/Rebuild/claude/2026-12-11 08_53_01-Greenshot.png |
-| scr_085318 | 27.2 | QS Coilover/Rebuild/claude/2026-12-11 08_53_18-Greenshot.png |
-| scr_085419 | 27.3 | QS Coilover/Rebuild/claude/2026-12-11 08_54_19-Greenshot.png |
-| scr_085452 | 27.4 | QS Coilover/Rebuild/claude/2026-12-11 08_54_52-Greenshot.png |
-| scr_085459 | 27.5 | QS Coilover/Rebuild/claude/2026-12-11 08_54_59-Greenshot.png |
-| scr_085504 | 27.6 | QS Coilover/Rebuild/claude/2026-12-11 08_55_04-Greenshot.png |
-| scr_085509 | 28.1 to 28.5 | QS Coilover/Rebuild/claude/2026-12-11 08_55_09-Greenshot.png |
-| scr_085553 | 29.1, 29.2 | QS Coilover/Rebuild/claude/2026-12-11 08_55_53-Greenshot.png |
-| scr_085616 | 30.1 | QS Coilover/Rebuild/claude/2026-12-11 08_56_16-Greenshot.png |
-| scr_085619 | 30.2, 30.3 | QS Coilover/Rebuild/claude/2026-12-11 08_56_19-Greenshot.png |
-| scr_085632 | 31.1 | QS Coilover/Rebuild/claude/2026-12-11 08_56_32-Greenshot.png |
-| scr_085635 | 31.2 | QS Coilover/Rebuild/claude/2026-12-11 08_56_35-Greenshot.png |
-| scr_085642 | 31.3, 33.1 | QS Coilover/Rebuild/claude/2026-12-11 08_56_42-Greenshot.png |
-| scr_085645 | 31.4 | QS Coilover/Rebuild/claude/2026-12-11 08_56_45-Greenshot.png |
+| scr_093538 | 27.1 | QS Coilover/Rebuild/claude/2026-12-11 09_35_38-Greenshot.png |
+| scr_093546 | 27.2 | QS Coilover/Rebuild/claude/2026-12-11 09_35_46-Greenshot.png |
+| scr_093549 | 27.3 | QS Coilover/Rebuild/claude/2026-12-11 09_35_49-Greenshot.png |
+| scr_093633 | 27.4 | QS Coilover/Rebuild/claude/2026-12-11 09_36_33-Greenshot.png |
+| scr_093646 | 28.1 | QS Coilover/Rebuild/claude/2026-12-11 09_36_46-Greenshot.png |
+| scr_093659 | 28.2 | QS Coilover/Rebuild/claude/2026-12-11 09_36_59-Greenshot.png |
+| scr_093711 | 28.3, 29.1, 29.2 | QS Coilover/Rebuild/claude/2026-12-11 09_37_11-Greenshot.png |
+| scr_093719 | 29.3 | QS Coilover/Rebuild/claude/2026-12-11 09_37_19-Greenshot.png |
+| scr_093733 | 30.1 | QS Coilover/Rebuild/claude/2026-12-11 09_37_33-Greenshot.png |
+| scr_093736 | 30.2, 30.3 | QS Coilover/Rebuild/claude/2026-12-11 09_37_36-Greenshot.png |
+| scr_093753 | 31.1, 31.2 | QS Coilover/Rebuild/claude/2026-12-11 09_37_53-Greenshot.png |
+| scr_093802 | 31.3 | QS Coilover/Rebuild/claude/2026-12-11 09_38_02-Greenshot.png |
+| scr_093816 | 32.1 | QS Coilover/Rebuild/claude/2026-12-11 09_38_16-Greenshot.png |
+| scr_093820 | 32.2, 32.3 | QS Coilover/Rebuild/claude/2026-12-11 09_38_20-Greenshot.png |
+| scr_093845 | 33.1 | QS Coilover/Rebuild/claude/2026-12-11 09_38_45-Greenshot.png |
+| scr_093852 | 33.2 | QS Coilover/Rebuild/claude/2026-12-11 09_38_52-Greenshot.png |
+| scr_093857 | 33.3, 33.4 | QS Coilover/Rebuild/claude/2026-12-11 09_38_57-Greenshot.png |
+| scr_093902 | 33.5, 33.6, 36.1 | QS Coilover/Rebuild/claude/2026-12-11 09_39_02-Greenshot.png |
+| scr_093909 | 33.7, 34.1 | QS Coilover/Rebuild/claude/2026-12-11 09_39_09-Greenshot.png |
+| scr_093917 | 34.2 | QS Coilover/Rebuild/claude/2026-12-11 09_39_17-Greenshot.png |
+
+Retired Dec 11: the 08:53 to 08:56 configuration plates (scr_085301 to scr_085645), replaced by the 09:35 to 09:39 reshoot.
