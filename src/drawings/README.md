@@ -43,6 +43,7 @@ Locked in Dec 5, 2026 from the V-Block drawing (`src/a1_vblock/vblock_drawing.py
   - A symmetric feature is then located by its size, centered on a located centerline.
 - **No closed chains.** If a value can be added up from other dimensions, one of them comes off. For example, 4X 10 with a 40 opening and a 60 overall closes the chain, so the 4X 10 was dropped. Reference dimensions are only for a closed chain, so a dimension that isn't part of a full chain is a regular dimension, never in parentheses.
 - **Count notation goes first,** as in 2X 40, for features that repeat, including mirrored ones.
+- **No TYP** (Marty, Dec 11). Y14.5 no longer uses it. Give a count (4X) for repeated features, or a general note for a value that holds everywhere (for example a wall thickness), dimensioned once.
 - **Placement.**
   - Dimensions go outside the part, on the view that shows the feature's shape.
   - Shorter dimensions sit inside longer ones, and related dimensions sit in line (the slot location 24 in line with its 2X 12).

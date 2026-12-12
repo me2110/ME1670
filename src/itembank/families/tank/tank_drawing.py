@@ -22,7 +22,8 @@ Dimensioning choices:
 - Each port is located 15 from its own end face (top or bottom), the way the part is designed, and by C
   from the tank axis. The axis is located by the 75 diameter. No overall height (it would close D and E).
 - The port diameter is on the top view, where the port shows its width with nothing around it.
-- Wall thickness A is shown once in the section as TYP, with a note that it holds throughout.
+- Wall thickness A is dimensioned once on the section, and note 4 says it holds throughout. No TYP:
+  Y14.5 dropped it, so a value that applies everywhere goes in a general note (Marty, Dec 11).
 - The NPT threads come from McMaster-Carr 5350K32, called out on the section.
 """
 import os, sys, csv, math
@@ -185,7 +186,7 @@ def draw(out, name, labels, table_head, table_vals, title_note):
     xa_ = fv(14, 0)[0]; yo, yi = fv(0, Hu)[1], fv(0, Hu - t)[1]; tail = 5.0 * drawkit.TXT / 3.5
     s.line((xa_, yo - tail - 4), (xa_, yi + tail)); s.arrow((xa_, yo), (xa_, yo - tail)); s.arrow((xa_, yi), (xa_, yi + tail))
     s.line((xa_, yo - tail - 4), (xa_ + 3, yo - tail - 4))
-    s.text(xa_ + 4, yo - tail - 4 + drawkit.TXT / 2 - 0.4, labels['A'] + ' TYP', anchor='start')
+    s.text(xa_ + 4, yo - tail - 4 + drawkit.TXT / 2 - 0.4, labels['A'], anchor='start')
     q = fv(-L + 3, zi - pr + 0.4)
     s.leader(q, (q[0] - 16, q[1] + 9), ['2X 1/4-18 NPT', 'FOR McMASTER-CARR', '5350K32 FITTING'], side='left', size=4.6)
 
