@@ -174,4 +174,4 @@ Self-grade notes for Marty:
 
 ## Next families (Marty, Dec 11)
 
-Hex Key, Screw Bit (both A1, revolve families) and a new A2 Linear Rail family. Each gets the same pipeline: Marty's model or drawing, family.yaml, CadQuery model, sweep, SolidWorks spot checks, lettered and filled-in drawings.
+Hex Key, Screw Bit (both A1, revolve families), a new A2 Linear Rail family, and two more from A2 (Marty, Dec 11): the Bearing Chase ball cage, which already runs on global variables (ball diameter A, pitch diameter B, number of rings C, mass for three value sets) and so needs only the item bank wrapper, and Lid and Cap. Each gets the same pipeline: Marty's model or drawing, family.yaml, CadQuery model, sweep, SolidWorks spot checks, lettered and filled-in drawings.

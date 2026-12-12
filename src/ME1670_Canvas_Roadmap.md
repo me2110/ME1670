@@ -390,7 +390,7 @@ In rough priority order, with URGENT items first. When Marty asks what's next fo
   4. ~~SolidWorks spot checks~~ Done Dec 11: base plus four extremes all within 0.016 % of CadQuery.
   5. Q1 distractor feedback (missing R3, missing fitting cut, wrong wall, default material).
   6. Canvas test package (question banks, quiz, drawings in hidden Course Files), then the sandbox tests in the plan (multiple dropdowns import, hidden-file images).
-  7. Propose the me1670-cert-item-bank skill update with the proven workflow, then the next families: Hex Key and Screw Bit (A1) and a new Linear Rail (A2) (Marty, Dec 11).
+  7. Propose the me1670-cert-item-bank skill update with the proven workflow, then the next families: Hex Key and Screw Bit (A1), and from A2 the Bearing Chase ball cage (already variable-driven), Lid and Cap, and a new Linear Rail (Marty, Dec 11).
 
 ### Everything else
 
