@@ -1,0 +1,24 @@
+id: tank
+title: A1 Tank
+unit: mm
+model: tank_model.py
+material: abs
+materials:            # g/cm^3, SolidWorks library (ABS 1020 kg/m^3); confirm others before use
+  abs: 1.02
+seed: 1670
+tol: 0.0025          # ±0.25 % so a missing R3 fillet (0.29 %) fails (Marty, Dec 11)
+variables:
+  t:        {base: 2.0,  range: [1.5, 3.0], step: 0.1}   # one decimal place (register D03)
+  draft_up: {base: 12,   range: [8, 15],    step: 1}
+  draft_dn: {base: 7,    range: [7, 7],     step: 1}
+  L_port:   {base: 50,   range: [50, 65],   step: 2.5}   # threads run past the bore below 50 (Marty, Dec 11)
+  H_up:     {base: 40,   range: [30, 50],   step: 2.5}
+  H_dn:     {base: 40,   range: [30, 50],   step: 2.5}
+details: [fillet_big, fillet_small, shell, fitting]
+items:
+  - id: F1
+    vary: [t, draft_up, H_up]
+    count: 28
+  - id: F2
+    vary: [t, L_port, H_up, H_dn]
+    count: 28
