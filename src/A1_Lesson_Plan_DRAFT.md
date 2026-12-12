@@ -13,6 +13,7 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 | 5 | Gear Train | Terse, plus a walkthrough page | Spur gears downloaded from McMaster-Carr and then modified, gear mate, slot mate, a downloaded NEMA 17 mounted through the slots, all built into a starting point assembly Marty provides. Hole Wizard (Dec 4): the motor and bearing mounting holes in the plate, since the Pillow Block and 18.6a/b that taught it are gone. Moved up to follow the V-Block Assembly (Dec 4), so it lands before the 2/26 CAD submission it supports. The U-joint is dropped (Dec 4) |
 | 6 | Hex Key and Screw Bit | Drawing only, solution video | Revolve, polygon, chamfer, a "change this dimension and re-measure" question |
 | 7 | Tank | Drawing only | Draft and Shell |
+| 8 | COE2030 Hammer (added Dec 11, pacing week 6) | Drawing only for the parts, light guidance for the two-part assembly | See "COE2030 Hammer" below |
 
 ## A1 pacing (Dec 6, Marty: settled for A1)
 
@@ -20,7 +21,7 @@ Drafted Nov 23, 2026 with Marty. Every lesson follows the fading scaffolding use
 |---|---|---|
 | 4 | V-Block series, all of it: V-Block, Yoke, Thumbscrew, V-Block Assembly, quiz A1 V-Block Series: Modeling and Assembly, Stack-Up page, Yoke Clearance Configurations, quiz A1 V-Block Series: Final Check. The two quizzes stay separate. The modeling is quick and the stack-up is a walkthrough, so it is one week's work. | Decomposing a part, relations, global variables, first mates, tolerance and clearance, configurations |
 | 5 | Water Bottle walkthrough (new): a bottle with SPI neck finish threads. Marty premakes the model with a named SPI finish (for example 28-400), so the thread pitch and the T, E and H dimensions come from the standard. | Revolve, Shell, swept thread on a helix, Cavity. Cavity (Marty, Dec 7) fills the bottle with water: a water body larger than the bottle's interior is cut by the bottle with the Cavity feature, leaving the water shaped to the inside. Its volume or mass gives the fill capacity. |
-| 6 | Gear Train | McMaster downloads, gear and slot mates, Hole Wizard |
+| 6 | COE2030 Hammer (Dec 11), then the Gear Train | Hammer: revolve with a cosmetic thread, prismatic head with pockets and a circular chamfer, two-part assembly. Gear Train: McMaster downloads, gear and slot mates, Hole Wizard |
 | 7 | Hex Key and Screw Bit (CAD and Embodiment week) | Revolve, polygon, chamfer, re-measure |
 | 8 | Tank, plus a CSWA practice assembly: Scissor Jack (new, Marty builds it). Then the A1 survey. | Draft and Shell unaided, CSWA-style assembly measurement |
 
@@ -48,6 +49,16 @@ Changes Dec 4:
 - The Gear Train moves up to follow the V-Block Assembly and picks up Hole Wizard. SolidWorks Practice Problem 18.6a/b is dropped for now (Fall 2027 backlog), so Mirror has no A1 home.
 - Width mate is first taught on the V-Block Assembly.
 - The Bearing Chase answers the open circular pattern question for A1.
+
+## COE2030 Hammer (added Dec 11)
+
+Marty's addition: students build the COE2030 hammer from the actual COE2030 drawings, so ME1670 modeling connects to a real part made in another GT course.
+
+- **Handle:** revolve plus a **cosmetic thread**, the way threads are usually shown for production (Marty, Dec 11). It repeats the Thumbscrew's cosmetic thread on a real part. The mass check excludes the thread, and the quiz tells students to model the thread's major diameter.
+- **Head:** a prismatic body with pockets and a circular chamfer. The circular chamfer is a good place for a revolved cut on a prismatic part ("no one right way," as on the Rod End).
+- **Assembly:** the handle threaded into the head (concentric plus coincident to the shoulder). Assembly mass and center of mass make a CSWA-style check after the V-Block Assembly taught the first mates.
+- **Week:** pacing week 6 (2/19), before the Gear Train (confirmed by Marty, Dec 11). Week 6 has one light graded item (Concept Sketches, 2.5%).
+- **Needs:** the COE2030 drawings and Marty's model. Check the drawing units (likely inch, which also feeds the inch and metric mix). A candidate for a certification item bank family later.
 
 ## V-Block and Adjuster series (Dec 4, replaces lessons 1 and 2)
 

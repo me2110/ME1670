@@ -1,6 +1,6 @@
 # ME1670 Canvas Restructure Roadmap
 
-Version 2.11, Nov 24 2026. **Nov 24:** A1 and A2 lineups revised for CSWA coverage and due date stacking, the week by week submission map is in `claude/ME1670_Spring2027_Due_Date_Map.md`, and the Your Track pages are planned to get timelines (backlog). Version 2.10, Nov 23 2026. **Since Nov 18:** the QS coilover tutorial pages are being built (see section 2), and the A1 lesson series is planned in `claude/A1_Lesson_Plan_DRAFT.md`. A2 revisions are next. Version 2.8, Nov 18 2026: **Final build Nov 18 (4:10 PM):** `ME1670_Spring2027.imscc` includes Build Notes items 1 to 24, verified against all 148 manifest items with zero problems, and the accessibility re-audit is clean. Build calls and the post-import checklist are in `claude/ME1670_Build_Notes.md`. Next: import, mastery path setup, Student View checks, then Quick Start content (coilover series and screener). The package can be imported into Canvas sandboxes as many times as needed, so "final" means current, not frozen. Rebuild whenever changes pile up.
+Version 2.12, Dec 11 2026. **Dec 11:** the certification item bank Tank pilot is the URGENT top item in the Backlog (plan in `src/itembank/ME1670_Cert_ItemBank_Architecture.md`), and the COE2030 Hammer joins A1 in pacing week 6. Version 2.11, Nov 24 2026. **Nov 24:** A1 and A2 lineups revised for CSWA coverage and due date stacking, the week by week submission map is in `claude/ME1670_Spring2027_Due_Date_Map.md`, and the Your Track pages are planned to get timelines (backlog). Version 2.10, Nov 23 2026. **Since Nov 18:** the QS coilover tutorial pages are being built (see section 2), and the A1 lesson series is planned in `claude/A1_Lesson_Plan_DRAFT.md`. A2 revisions are next. Version 2.8, Nov 18 2026: **Final build Nov 18 (4:10 PM):** `ME1670_Spring2027.imscc` includes Build Notes items 1 to 24, verified against all 148 manifest items with zero problems, and the accessibility re-audit is clean. Build calls and the post-import checklist are in `claude/ME1670_Build_Notes.md`. Next: import, mastery path setup, Student View checks, then Quick Start content (coilover series and screener). The package can be imported into Canvas sandboxes as many times as needed, so "final" means current, not frozen. Rebuild whenever changes pile up.
 
 Scope: the SolidWorks sequence, the new Rapid Hand Drawing module, completion credit automation, and course-wide cleanup. The Individual Project and Team Project modules are mostly untouched for now, apart from moving the Technical Report Glossary into the Individual Project and the new Team Meeting Minutes rubric.
 
@@ -126,6 +126,8 @@ Full plan in `claude/A1_Lesson_Plan_DRAFT.md`. The old video lesson pages and mo
 8. NEMA 17 Stepper configured to 23 and 34, the A1 capstone (guided; global variables, equations, configurations, Linear Sketch Pattern; optional Replace Components swap into the gear train)
 
 The Creative Build is dropped (Marty, Nov 24: no room).
+
+Added Dec 11: **COE2030 Hammer** (Marty's addition), built from the actual COE2030 hammer drawings. Handle: revolve plus a cosmetic thread. Head: prismatic with pockets and a circular chamfer. Pacing week 6 (2/19), before the Gear Train, with the handle threaded into the head as a two-part assembly. Details in `src/A1_Lesson_Plan_DRAFT.md`.
 
 Open: the Equations quiz, the sketch drill quizzes, and whether the gear train reuses the stepper, pillow blocks, and collars. The manifest still lists the old A1 items; update it once the plan settles.
 
@@ -377,7 +379,20 @@ The full list is in the Build Notes, After import. In short:
 
 ## Backlog
 
-In rough priority order.
+In rough priority order, with URGENT items first. When Marty asks what's next for ME1670, start here.
+
+### URGENT (top of the list)
+
+- **Certification item banks: Tank pilot** (added Dec 11, URGENT). Graded CSWA/CSWP-style quiz banks in Canvas, built from drawing families with letter variables and SolidWorks-verified answers. Full plan and status in `src/itembank/ME1670_Cert_ItemBank_Architecture.md`, code in `src/itembank/`. Done: architecture, the CadQuery answer pipeline, the Tank model from the 5B Tank drawing (mm, ABS) with the McMaster 5350K32 fitting cut, 56 variants, base mass 44.67 g, ±0.25 % tolerance, ports 50 to 65. Next, in order:
+  1. ~~Letters~~ Approved Dec 11: A wall 2.0, B top draft 12°, C port length 50, D top height 40, E bottom height 40.
+  2. ~~Lettered base drawing~~ Draft Dec 11 for Marty's review (`src/itembank/families/tank/tank_drawing.py`).
+  3. ~~One filled-in drawing per variant~~ Done Dec 11 (56 sheets, same script with `--variants`).
+  4. ~~SolidWorks spot checks~~ Done Dec 11: base plus four extremes all within 0.016 % of CadQuery.
+  5. Q1 distractor feedback (missing R3, missing fitting cut, wrong wall, default material).
+  6. Canvas test package (question banks, quiz, drawings in hidden Course Files), then the sandbox tests in the plan (multiple dropdowns import, hidden-file images).
+  7. Propose the me1670-cert-item-bank skill update with the proven workflow, then the next families: Hex Key and Screw Bit (A1) and a new Linear Rail (A2) (Marty, Dec 11).
+
+### Everything else
 
 - **Quick Start content:** the coilover series (Coilover 1 to 4 and their checkpoints) and the screener, which now also carries the sketch relationships concepts. Needed by weeks 1 to 3. See the coilover content notes under Module contents, section 2.
 - **Your Track timelines** (added Nov 24): replace each Your Track page's plain pacing table with a vertical timeline like the draft in the ME1670 Track Timelines artifact (one colored line per track, a station for every submission, graded work as rings with its weight, practice as dots, a week rail with the share of the grade due). Each page shows only its own track, and every graded deadline sits on the line alongside the practice stops, so students see the whole week in one place. Source data is `claude/ME1670_Spring2027_Due_Date_Map.md`; the build script generates the three timelines from it, so a date change updates every page. Canvas limits: pages strip `<style>` and `<script>` and allow only some inline styles, so the timeline is a table or list styled inline (a colored left border for the line, bold rings as text badges), with no filters or sticky headers. Keep it real HTML, not an image, so each challenge name still links to its quiz and screen readers read it in order. Check it in the Canvas editor, on the mobile app, and with Ally before the screener opens (Your Track pages release 1/29). Also consider the combined three-track view on the Class Schedule page for instructors and TAs.
