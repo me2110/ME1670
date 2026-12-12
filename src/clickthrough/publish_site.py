@@ -90,12 +90,19 @@ for series, ts in groups.items():
         f'<div class="body"><h3>{E(t["name"])}</h3><p>{E(t["blurb"])}</p><p class="meta">{player_steps(t["path"])} steps</p></div></a>'
         for t in ts)
     sections += f'<section><h2>{E(series)}</h2><div class="grid">{cards}</div></section>'
-tools = ''.join(
-    f'<a class="card" href="{E(x["url"])}"><div class="pic">'
-    + (f'<img src="{E(x["thumb"])}" alt="{E(x.get("alt", x["name"]))}" loading="lazy">' if x.get('thumb') else ICON[x['icon']]) + '</div>'
-    f'<div class="body"><h3>{E(x["name"])}</h3><p>{E(x["blurb"])}</p><p class="meta">{E(x.get("meta", "Practice tool"))}</p></div></a>' for x in SITE.get('tools', []))
-if tools:
-    sections += f'<section><h2>Practice tools</h2><div class="grid">{tools}</div></section>'
+
+
+def tool_card(x):
+    return (f'<a class="card" href="{E(x["url"])}"><div class="pic">'
+            + (f'<img src="{E(x["thumb"])}" alt="{E(x.get("alt", x["name"]))}" loading="lazy">' if x.get('thumb') else ICON[x['icon']]) + '</div>'
+            f'<div class="body"><h3>{E(x["name"])}</h3><p>{E(x["blurb"])}</p><p class="meta">{E(x.get("meta", "Practice tool"))}</p></div></a>')
+
+
+# Practice tools, then Reference (study guides such as the certification matrices): a tool's "section" picks its group.
+for head in ('Practice tools', 'Reference'):
+    cards = ''.join(tool_card(x) for x in SITE.get('tools', []) if x.get('section', 'Practice tools') == head)
+    if cards:
+        sections += f'<section><h2>{head}</h2><div class="grid">{cards}</div></section>'
 
 page = f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
