@@ -12,7 +12,7 @@ A row's third field names its SolidWorks icon (swi_<name>.png from the course ic
 ME1670_SW_Icon_Library.zip). Icons are copied to <path>/img/ on the site. The library folder is only needed for a new
 icon: otherwise the copy already on the site, or one in any player's img/ folder, is reused, so the publish script
 can rebuild the page without the library."""
-import sys, os, json, html, glob, shutil
+import sys, os, re, json, html, glob, shutil
 
 data = json.load(open(sys.argv[1]))
 site = sys.argv[2]
@@ -45,15 +45,34 @@ def cells(spec):
     return out
 
 
+def link(col, inner, cls, extra=''):
+    """A tutorial on the site links to it. A Canvas assignment has no stable URL across semesters, so it is plain."""
+    if col.get('url'):
+        return f'<a class="{cls}" href="{E(col["url"])}" target="_blank" rel="noopener"{extra}>{inner}</a>'
+    return f'<span class="{cls}"{extra}>{inner}</span>'
+
+
 def mark(level, col, skill):
     label, cls = LEVEL[level]
-    return (f'<a class="m {cls}" href="{E(col["url"])}" target="_blank" rel="noopener" '
-            f'title="{E(col["name"])}: {label}" aria-label="{E(skill)}: {label} in {E(col["name"])}"></a>')
+    return link(col, '', f'm {cls}', f' title="{E(col["name"])}: {label}" aria-label="{E(skill)}: {label} in {E(col["name"])}"')
+
+
+# a column that starts a new group gets a rule on its left; practice (tested) columns get a tint
+GS = {i for i, c in enumerate(COLS) if i and c['group'] != COLS[i - 1]['group']}
+def ccls(i):
+    return (' gs' if i in GS else '') + (' tc' if 'Practice' in COLS[i]['group'] else '')
 
 
 # ---------- table (wide screens) and cards (phones) ----------
-head = ''.join(f'<th scope="col" class="col g-{E(c["group"].split()[0].lower())}"><a href="{E(c["url"])}" target="_blank" rel="noopener">'
-               f'<span class="grp">{E(c["group"])}</span><span class="nm">{E(c["name"])}</span></a></th>' for c in COLS)
+gslug = lambda g: re.sub(r'[^a-z0-9]+', '-', g.lower()).strip('-')
+head = ''.join(f'<th scope="col" class="col g-{gslug(c["group"])}{ccls(i)}">'
+               + link(c, f'<span class="nm">{E(c["name"])}</span>', 'hd') + '</th>' for i, c in enumerate(COLS))
+# group row above the names: one cell per run of columns in the same group
+groups = []
+for i, c in enumerate(COLS):
+    if groups and groups[-1][0] == c['group']: groups[-1][1] += 1
+    else: groups.append([c['group'], 1, i])
+ghead = ''.join(f'<th scope="colgroup" colspan="{n}" class="grp g-{gslug(g)}{ccls(i)}">{E(g)}</th>' for g, n, i in groups)
 rows, cards, jump = '', '', ''
 n_skill = n_gap = 0
 for ti, t in enumerate(data['topics']):
@@ -67,11 +86,10 @@ for ti, t in enumerate(data['topics']):
         c = cells(spec); n_skill += 1
         gap = not c
         n_gap += gap
-        tds = ''.join(f'<td>{mark(c[col["id"]], col, skill) if col["id"] in c else ""}</td>' for col in COLS)
-        flag = '<span class="gapflag">Not in a tutorial yet</span>' if gap else ''
+        tds = ''.join(f'<td class="{ccls(k).strip()}">{mark(c[col["id"]], col, skill) if col["id"] in c else ""}</td>' for k, col in enumerate(COLS))
+        flag = '<span class="gapflag">Not in the course yet</span>' if gap else ''
         rows += f'<tr class="sk{" gap" if gap else ""}"><th scope="row"><span class="sn">{ic or '<span class="ic"></span>'}<span>{E(skill)}{flag}</span></span></th>{tds}</tr>'
-        chips = ''.join(f'<a class="chip {LEVEL[c[col["id"]]][1]}" href="{E(col["url"])}" target="_blank" rel="noopener">'
-                        f'<i></i>{E(col["name"])}</a>' for col in COLS if col['id'] in c)
+        chips = ''.join(link(col, f'<i></i>{E(col["name"])}', f'chip {LEVEL[c[col["id"]]][1]}') for col in COLS if col['id'] in c)
         card_items += (f'<li class="{"gap" if gap else ""}"><span class="cs">{ic}{E(skill)}</span>'
                        f'<span class="chips">{chips}{flag}</span></li>')
     cards += f'<section class="card" id="c{tid}"><h3>{E(t["name"])}</h3><p class="te">{E(t["exam"])}</p><ul>{card_items}</ul></section>'
@@ -116,7 +134,7 @@ h1{{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.1;font-weight:720;fo
 <p class="lede">{E(data["lede"])}</p>
 <p class="exam">{E(data["exam_note"])}</p>
 <div class="stats"><div class="stat"><b>{len(data["topics"])}</b><span>exam topics</span></div>
-<div class="stat"><b>{n_skill - n_gap}</b><span>skills in a tutorial</span></div>
+<div class="stat"><b>{n_skill - n_gap}</b><span>skills taught or tested</span></div>
 <div class="stat gapst"><b>{n_gap}</b><span>to study elsewhere</span></div></div>
 </header>
 
@@ -143,7 +161,7 @@ tr.sk.gap img.ic{{opacity:.55}}
 <main>
 <div class="bar">
 <div class="legend"><span><i class="m f"></i>Taught step by step</span><span><i class="m r"></i>Used again</span>
-<span><i class="m t"></i>Tested in an assignment</span><span><span class="gapflag" style="margin:0">Not in a tutorial yet</span></span>
+<span><i class="m t"></i>Tested in an assignment</span><span><span class="gapflag" style="margin:0">Not in the course yet</span></span>
 <label class="tog"><input type="checkbox" id="gaps"> Show only skills to study elsewhere</label></div>
 <nav class="jump" aria-label="Exam topics">{jump}</nav>
 </div>
@@ -151,23 +169,24 @@ tr.sk.gap img.ic{{opacity:.55}}
 <style>
 .wrap{{background:var(--sheet);border:1px solid var(--rule);border-radius:12px;margin-top:16px;overflow-x:auto}}
 table{{border-collapse:separate;border-spacing:0;width:100%;font-size:14px}}
-thead th{{position:sticky;top:0;background:var(--sheet);z-index:2}}
-th.col{{vertical-align:bottom;padding:12px 4px 10px;border-bottom:1px solid var(--rule);width:74px;min-width:74px}}
-th.col a{{display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;text-align:center;line-height:1.15}}
-th.col a:hover .nm{{text-decoration:underline}}
-th.col .grp{{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}}
-th.col .nm{{font-weight:650;font-stretch:90%}}
-th.col.g-a1 .grp{{color:var(--pur)}} th.col.g-explainer .grp{{color:var(--grn)}}
-th.corner{{text-align:left;padding:12px 16px 10px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink2);font-weight:600;min-width:250px}}
+thead th{{background:var(--sheet)}}
+th.col{{vertical-align:bottom;padding:8px 0 10px;border-bottom:1px solid var(--rule);width:40px;min-width:40px;height:160px}}
+thead tr:first-child th{{height:auto}}
+th.col .hd{{display:block;margin:0 auto;writing-mode:vertical-rl;transform:rotate(180deg);text-decoration:none;text-align:left;line-height:1.1;height:148px;white-space:normal}}
+th.col a.hd:hover .nm{{text-decoration:underline}}
+th.grp{{font-size:11px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);padding:10px 4px 4px;text-align:center;white-space:nowrap;position:static}}
+th.col .nm{{font-weight:600;font-size:13px;font-stretch:88%}}
+th.grp.g-a1,th.grp.tc{{color:var(--pur)}}
+.tc{{background:#FAF8FD}} thead th.tc{{background:#FAF8FD}}
+th.corner{{text-align:left;vertical-align:bottom;padding:12px 16px 10px;border-bottom:1px solid var(--rule);font-size:13px;color:var(--ink2);font-weight:600;min-width:250px}}
 tr.topic th{{text-align:left;background:var(--fill);padding:9px 16px;border-top:1px solid var(--rule);scroll-margin-top:120px}}
 tr.topic .tn{{font-weight:720;font-size:15px}}
 tr.topic .te{{margin-left:10px;font-weight:400;color:var(--ink2);font-size:13px}}
 tr.sk th{{text-align:left;font-weight:500;padding:8px 16px;border-top:1px solid var(--rule);position:sticky;left:0;background:var(--sheet);z-index:1}}
-tr.sk td{{text-align:center;border-top:1px solid var(--rule);padding:6px 2px}}
-tr.sk:hover th,tr.sk:hover td{{background:#FAFAFC}}
+tr.sk td{{text-align:center;border-top:1px solid var(--rule);padding:6px 0}}
+tr.sk:hover th,tr.sk:hover td{{background:#F3F4F7}}
 tr.sk.gap th{{color:var(--ink2)}}
-td:nth-child(8),th.col:nth-child(8){{border-left:1px solid var(--rule)}}
-td:nth-child(11),th.col:nth-child(11){{border-left:1px solid var(--rule)}}
+.gs{{border-left:1px solid var(--rule)}}
 .cards{{display:none}}
 body.only-gaps tr.sk:not(.gap){{display:none}}
 body.only-gaps .card li:not(.gap){{display:none}}
@@ -187,7 +206,7 @@ body.only-gaps .card li:not(.gap){{display:none}}
 }}
 </style>
 <div class="wrap"><table>
-<thead><tr><th class="corner" scope="col">Exam topic and skill</th>{head}</tr></thead>
+<thead><tr><th class="corner" rowspan="2" scope="col">Exam topic and skill</th>{ghead}</tr><tr>{head}</tr></thead>
 <tbody>{rows}</tbody></table></div>
 <div class="cards">{cards}</div>
 
@@ -198,8 +217,8 @@ body.only-gaps .card li:not(.gap){{display:none}}
 footer{{padding:24px 20px 48px;font-size:13px;color:var(--ink3)}}
 </style>
 <div class="how">
-<div><h2>How to use it</h2><p>Find a skill you are unsure of and click a dot. A solid dot opens the tutorial that teaches it step by step. Redo that part of the tutorial, then try the skill on a part of your own. A purple ring marks an assignment that tests the skill: do it on your own, then check your work against its solution video.</p></div>
-<div><h2>Not in a tutorial yet</h2><p>These skills are on the exam but not yet in an ME1670 tutorial. Practice them with the SOLIDWORKS CSWA practice problems and sample exam, and ask in class if you get stuck.</p></div>
+<div><h2>How to use it</h2><p>Find a skill you are unsure of and click a dot. A solid dot opens the tutorial that teaches it step by step. Redo that part of the tutorial, then try the skill on a part of your own. A purple ring marks a practice assignment in Canvas that tests the skill: do it on your own, then check your work against its solution video.</p></div>
+<div><h2>Not in the course yet</h2><p>These skills are on the exam but not yet in an ME1670 tutorial or assignment. Practice them with the SOLIDWORKS CSWA practice problems and sample exam, and ask in class if you get stuck.</p></div>
 </div>
 </main>
 <footer>Exam topics from the <a href="{E(data["source"]["url"])}" target="_blank" rel="noopener">{E(data["source"]["text"])}</a>. The exam can include related topics not listed here.</footer>
