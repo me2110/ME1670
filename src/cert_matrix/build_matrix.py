@@ -3,7 +3,8 @@
 python3 build_matrix.py <exam .json> <site checkout of me2110/me1670-tutorials> [icon library folder]
 
 One data file per exam (cswa.json now, cswp.json later) gives the official exam topics, the skills under each, and
-for every skill the tutorials that teach it: F (taught click by click), R (used again), N (note or other-ways table only).
+for every skill the lessons that teach it: F (taught click by click), R (used again), T (tested: an assignment the
+student does on their own, checked against a solution video).
 A skill with no tutorial shows as not covered yet. Writes <site>/<path>/index.html, one self-contained page in the
 click-through players' look (Roboto Flex, paper gray, graphite ink). Source of truth for the depth codes:
 src/ME1670_Skills_Register.md. Student-facing text: no en or em dashes.
@@ -32,7 +33,7 @@ def icon(name):
     return f'<img class="ic" src="img/{f}" alt="" width="20" height="20">'
 E = html.escape
 COLS = data['columns']
-LEVEL = {'F': ('Taught step by step', 'f'), 'R': ('Used again', 'r'), 'N': ('Mentioned', 'n')}
+LEVEL = {'F': ('Taught step by step', 'f'), 'R': ('Used again', 'r'), 'T': ('Tested in an assignment', 't')}
 
 
 def cells(spec):
@@ -64,7 +65,7 @@ for ti, t in enumerate(data['topics']):
     for row in t['rows']:
         skill, spec = row[0], row[1]; ic = icon(row[2] if len(row) > 2 else '')
         c = cells(spec); n_skill += 1
-        gap = not any(v in 'FR' for v in c.values())
+        gap = not c
         n_gap += gap
         tds = ''.join(f'<td>{mark(c[col["id"]], col, skill) if col["id"] in c else ""}</td>' for col in COLS)
         flag = '<span class="gapflag">Not in a tutorial yet</span>' if gap else ''
@@ -132,7 +133,7 @@ h1{{margin:0;font-size:clamp(30px,4.6vw,44px);line-height:1.1;font-weight:720;fo
 .m{{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:middle;flex:none}}
 .m.f{{background:var(--ink)}}
 .m.r{{background:linear-gradient(90deg,var(--ink) 50%,var(--sheet) 50%);box-shadow:inset 0 0 0 2px var(--ink)}}
-.m.n{{box-shadow:inset 0 0 0 2px var(--ink3);background:var(--sheet)}}
+.m.t{{background:radial-gradient(circle,var(--pur) 0 3px,var(--sheet) 3.5px);box-shadow:inset 0 0 0 2px var(--pur)}}
 a.m:hover{{transform:scale(1.25)}}
 .sn{{display:flex;align-items:flex-start;gap:8px}} .sn .ic{{margin-top:1px}}
 .ic{{width:20px;height:20px;flex:none}}
@@ -142,7 +143,7 @@ tr.sk.gap img.ic{{opacity:.55}}
 <main>
 <div class="bar">
 <div class="legend"><span><i class="m f"></i>Taught step by step</span><span><i class="m r"></i>Used again</span>
-<span><i class="m n"></i>Mentioned only</span><span><span class="gapflag" style="margin:0">Not in a tutorial yet</span></span>
+<span><i class="m t"></i>Tested in an assignment</span><span><span class="gapflag" style="margin:0">Not in a tutorial yet</span></span>
 <label class="tog"><input type="checkbox" id="gaps"> Show only skills to study elsewhere</label></div>
 <nav class="jump" aria-label="Exam topics">{jump}</nav>
 </div>
@@ -180,7 +181,7 @@ body.only-gaps .card li:not(.gap){{display:none}}
  .chip{{display:inline-flex;align-items:center;gap:6px;font-size:13px;text-decoration:none;border:1px solid var(--rule);border-radius:999px;padding:4px 10px 4px 6px;min-height:32px}}
  .chip i{{width:14px;height:14px;border-radius:50%;flex:none}}
  .chip.f i{{background:var(--ink)}} .chip.r i{{background:linear-gradient(90deg,var(--ink) 50%,#fff 50%);box-shadow:inset 0 0 0 2px var(--ink)}}
- .chip.n i{{box-shadow:inset 0 0 0 2px var(--ink3)}} .chip.n{{color:var(--ink2)}}
+ .chip.t i{{background:radial-gradient(circle,var(--pur) 0 2.5px,#fff 3px);box-shadow:inset 0 0 0 2px var(--pur)}}
  .gapflag{{margin-left:0}}
  .tog{{margin-left:0}}
 }}
@@ -197,7 +198,7 @@ body.only-gaps .card li:not(.gap){{display:none}}
 footer{{padding:24px 20px 48px;font-size:13px;color:var(--ink3)}}
 </style>
 <div class="how">
-<div><h2>How to use it</h2><p>Find a skill you are unsure of and click a dot. A solid dot opens the tutorial that teaches it step by step. Redo that part of the tutorial, then try the skill on a part of your own.</p></div>
+<div><h2>How to use it</h2><p>Find a skill you are unsure of and click a dot. A solid dot opens the tutorial that teaches it step by step. Redo that part of the tutorial, then try the skill on a part of your own. A purple ring marks an assignment that tests the skill: do it on your own, then check your work against its solution video.</p></div>
 <div><h2>Not in a tutorial yet</h2><p>These skills are on the exam but not yet in an ME1670 tutorial. Practice them with the SOLIDWORKS CSWA practice problems and sample exam, and ask in class if you get stuck.</p></div>
 </div>
 </main>

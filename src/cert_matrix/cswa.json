@@ -14,8 +14,7 @@
   {"id": "SP", "name": "Spring", "group": "QS Coilover", "url": "../qs-coilover/spring/"},
   {"id": "AS", "name": "Assembly", "group": "QS Coilover", "url": "../qs-coilover/assembly/"},
   {"id": "VB", "name": "V-Block", "group": "A1", "url": "../a1/v-block/"},
-  {"id": "YK", "name": "Yoke", "group": "A1", "url": "../a1/yoke/"},
-  {"id": "BF", "name": "Seven Basic Features", "group": "Explainer", "url": "../basic-features/"}
+  {"id": "YK", "name": "Yoke", "group": "A1", "url": "../a1/yoke/"}
  ],
  "topics": [
   {"name": "Sketch entities", "exam": "Lines, rectangles, circles, arcs, ellipses, centerlines", "rows": [
@@ -43,21 +42,21 @@
    ["Tangent", "YK:F", "relations__tangent"],
    ["Fully defined sketches (black, blue, red)", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R"]]},
   {"name": "Boss and cut features", "exam": "Extrudes, revolves, sweeps, lofts", "rows": [
-   ["Extruded Boss/Base", "PR:F PN:R CY:R SS:R VB:R YK:R BF:N", "features__extruded_boss_base"],
+   ["Extruded Boss/Base", "PR:F PN:R CY:R SS:R VB:R YK:R", "features__extruded_boss_base"],
    ["Extruded Cut", "PN:F CY:R SS:R RE:R VB:R YK:R", "features__extruded_cut"],
    ["Extrude with draft", "CY:F", "features__draft"],
-   ["Revolved Boss/Base", "RE:F SP:R BF:N", "features__revolved_boss_base"],
-   ["Revolved Cut", "RE:N CY:N", "features__revolved_cut"],
-   ["Swept Boss/Base", "SP:F BF:N", "features__sweep"],
-   ["Lofted Boss/Base", "BF:N", "features__loft"],
+   ["Revolved Boss/Base", "RE:F SP:R", "features__revolved_boss_base"],
+   ["Revolved Cut", "", "features__revolved_cut"],
+   ["Swept Boss/Base", "SP:F", "features__sweep"],
+   ["Lofted Boss/Base", "", "features__loft"],
    ["Hole Wizard", "SS:F YK:R", "features__hole_wizard"],
    ["Mirror (feature)", "CY:F RE:R VB:R YK:R", "features__mirror_feature"]]},
   {"name": "Fillets and chamfers", "exam": "Fillets and chamfers", "rows": [
-   ["Fillet", "PN:F CY:R SS:R RE:R YK:R BF:N", "features__fillet"],
-   ["Chamfer", "PR:F PN:R CY:R SS:R BF:N", "features__chamfer"]]},
+   ["Fillet", "PN:F CY:R SS:R RE:R YK:R", "features__fillet"],
+   ["Chamfer", "PR:F PN:R CY:R SS:R", "features__chamfer"]]},
   {"name": "Patterns", "exam": "Linear, circular and fill patterns", "rows": [
    ["Circular Pattern", "PN:F", "features__circular_pattern"],
-   ["Linear Pattern", "PN:N", "features__linear_pattern"],
+   ["Linear Pattern", "", "features__linear_pattern"],
    ["Fill Pattern", "", "features__fill_patterns"]]},
   {"name": "Dimensions", "exam": "Dimensions", "rows": [
    ["Smart Dimension: length and diameter", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "relations_and_menus__smart_dimension"],
@@ -69,9 +68,9 @@
   {"name": "Feature conditions", "exam": "Start and end conditions", "rows": [
    ["Blind and Reverse Direction", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R"],
    ["Through All and Through All - Both", "PN:F CY:R SS:R RE:R VB:R YK:R"],
-   ["Mid Plane", "VB:F YK:R PR:N"],
+   ["Mid Plane", "VB:F YK:R"],
    ["Start from an offset", "CY:F RE:R"],
-   ["Flip side to cut", "SS:F CY:N"]]},
+   ["Flip side to cut", "SS:F"]]},
   {"name": "Mass properties", "exam": "Mass properties", "rows": [
    ["Mass Properties", "PR:F PN:R CY:R SS:R RE:R SP:R VB:R YK:R", "tools__mass_properties"],
    ["Measure", "SS:F RE:R PN:R SP:R", "tools__measure"]]},
